@@ -1,4 +1,4 @@
-flowchart LR
+flowchart TB
     RS["resolved_sources\ncatalog_downloadable"] -->|"trigger +1 / -1"| DS["download_sources\ncatalog_downloadable_count"]
     DS --> GA["catalog_available\ngenerada"]
     GA -->|"trigger disponible +1 / -1"| APP["software_apps\ncontadores por fuente"]

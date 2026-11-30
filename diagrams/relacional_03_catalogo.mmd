@@ -1,0 +1,39 @@
+%% Generado desde data/esquemas_2026-11-06.json; PK y FK, salvo H2 completo.
+%% Los nodos externos se repiten para mostrar las FK, sin trasladar su propiedad.
+erDiagram
+    direction LR
+    catalog_counters {
+        tinyint_unsigned id PK
+    }
+    download_sources {
+        binary_16 id PK
+        binary_16 software_app_id FK
+    }
+    linux_install_profiles {
+        binary_16 source_ref PK, FK
+    }
+    resolved_sources {
+        binary_16 id PK
+        binary_16 download_source_id FK
+    }
+    software_app_dependencies {
+        binary_16 app_id PK, FK
+        binary_16 dependency_app_id PK, FK
+    }
+    software_app_dependency_versions {
+        binary_16 app_id PK, FK
+    }
+    software_app_tags {
+        binary_16 id PK
+        binary_16 software_app_id FK
+    }
+    software_apps {
+        binary_16 id PK
+    }
+    software_apps ||..o{ software_app_tags : "software_app_id"
+    software_apps ||..o{ download_sources : "software_app_id"
+    download_sources ||..o{ resolved_sources : "download_source_id"
+    resolved_sources ||--o| linux_install_profiles : "source_ref"
+    software_apps ||--o{ software_app_dependencies : "app_id"
+    software_apps ||--o{ software_app_dependencies : "dependency_app_id"
+    software_apps ||--o| software_app_dependency_versions : "app_id"

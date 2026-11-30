@@ -1,0 +1,46 @@
+%% Generado desde data/esquemas_2026-11-06.json; PK y FK, salvo H2 completo.
+%% Los nodos externos se repiten para mostrar las FK, sin trasladar su propiedad.
+erDiagram
+    direction LR
+    bundles {
+        binary_16 id PK
+        char_36 owner_id FK
+    }
+    core_users {
+        char_36 id PK
+    }
+    download_inbox {
+        varchar_64 event_id PK
+    }
+    download_job_capacity_guard {
+        tinyint id PK
+    }
+    download_job_items {
+        char_36 id PK
+        char_36 job_id FK
+    }
+    download_job_linux_context {
+        char_36 job_id PK, FK
+    }
+    download_job_receipts {
+        char_36 job_id PK
+        binary_16 bundle_id FK
+    }
+    download_job_storage {
+        bigint queue_sequence PK
+        char_36 job_id FK
+    }
+    download_job_transfers {
+        char_36 transfer_id PK
+        char_36 job_id FK
+    }
+    download_jobs {
+        char_36 id PK
+        char_36 owner_id FK
+    }
+    core_users |o..o{ download_jobs : "owner_id"
+    download_jobs ||..o{ download_job_items : "job_id"
+    download_jobs ||--o| download_job_linux_context : "job_id"
+    download_jobs ||..o| download_job_storage : "job_id"
+    download_jobs ||..o{ download_job_transfers : "job_id"
+    bundles |o..o{ download_job_receipts : "bundle_id"

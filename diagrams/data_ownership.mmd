@@ -1,25 +1,21 @@
-flowchart TB
+flowchart LR
     MYSQL[("MySQL 8.4 compartido")]
-    C["Core API\nmigraciones Flyway"] --> CORE["identidad, sesiones, bundles,\njobs, outbox y proyecciones Core"]
+    C["Core API\nFlyway V28"] --> CORE["identidad, sesiones, bundles,\ndescargas, auditoría y outbox"]
     S["Scraper API y scheduler\nmigraciones Alembic"] --> CAT["apps, fuentes, resoluciones,\npipeline y catalog_counters"]
     CORE --> MYSQL
     CAT --> MYSQL
 
-    W["Download worker"] --> H2W[("H2: inbox idempotente")]
+    W["Download worker\nFlyway propio V1"] --> INBOX["download_inbox\nhistorial de migración separado"]
+    INBOX --> MYSQL
+    W --> TMP["Temporales y bloqueos\ncompartidos en el mismo host"]
     W --> M[("MinIO: ZIP y\nmanifest temporal")]
     N["Notification service"] --> H2N[("H2: inbox idempotente")]
-    N --> MAIL["Mailpit / SMTP"]
     T["Translation service"] --> L["Locales JSON versionados"]
-
-    C -. "IDs y correlación" .-> R{{"RabbitMQ"}}
-    R -. "comandos" .-> W
-    W -. "progreso y resultado" .-> R
-    R -. "avisos" .-> N
 
     SEM["semantic-service\nmodelo local"] --> PG[("PostgreSQL + pgvector\nproyección reconstruible")]
 
     classDef owner fill:#e6f6f8,stroke:#007f86,color:#123;
     classDef data fill:#fff4d6,stroke:#b7791f,color:#423;
     class C,S,W,N,T owner;
-    class MYSQL,CORE,CAT,H2W,H2N,M,L,MAIL,PG data;
+    class MYSQL,CORE,CAT,INBOX,TMP,H2N,M,L,PG data;
     class SEM owner;

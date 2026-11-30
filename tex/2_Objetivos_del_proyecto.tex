@@ -25,7 +25,7 @@ El objetivo general es diseñar e implementar una plataforma web que permita loc
 	\item Descargar los instaladores en el servidor, generar un ZIP con un manifiesto, incluir accesos \ruta{.url} cuando el instalador no es accesible y limpiar el staging y el resultado conforme al guardado, la cancelación y la inactividad.
 	\item Procesar las solicitudes de manera asíncrona con RabbitMQ para separar la interacción web de las operaciones de resolución, descarga y compresión.
 	\item Aplicar reintentos controlados y permitir resultados \emph{PARTIAL} o \emph{MANUAL\_ONLY} cuando una aplicación falle o solo admita instalación manual, manteniendo una explicación individual para cada incidencia.
-	\item Calcular, cuando las fuentes lo permitan, un tamaño estimado antes de iniciar el trabajo y aplicar límites por archivo, ZIP, usuario, dirección IP y número de operaciones concurrentes.
+	\item Consultar la compatibilidad antes de una descarga Linux, reservar espacio para el trabajo y aplicar límites por archivo, usuario, dirección IP y capacidad de procesamiento.
 \end{enumerate}
 
 \section{Estado de consecución}
@@ -34,7 +34,7 @@ La iteración documentada materializa el flujo esencial de catálogo y descarga.
 
 La creación de un trabajo es asíncrona: Core persiste el trabajo, sus elementos y el evento de salida en una única transacción; RabbitMQ entrega solo identificadores al worker. El resultado se publica como progreso y estado, y la ruta autorizada de Core transmite el ZIP desde MinIO con soporte de reanudación. La admisión reserva capacidad y ordena los trabajos que esperan recursos.
 
-La descarga funciona tanto para selecciones como para bundles. El servidor resuelve un bundle completo, no la previsualización mostrada por la interfaz, impone el máximo de cien aplicaciones y comunica las aplicaciones solicitadas, aceptadas y omitidas. Los trabajos anónimos se asocian a una cookie aleatoria cuyo HMAC se almacena en la base de datos; no se incluyen tokens de propiedad en mensajes, URL ni registros. Los trabajos autenticados y anónimos comparten los estados \emph{QUEUED}, \emph{RESOLVING}, \emph{DOWNLOADING}, \emph{PACKAGING}, \emph{READY}, \emph{PARTIAL}, \emph{MANUAL\_ONLY}, \emph{FAILED}, \emph{CANCELLED} y \emph{EXPIRED}. Para Linux se seleccionan perfiles APT, DNF, Pacman o Zypper y se conservan las comprobaciones SHA-256/GPG y la posibilidad de rollback.
+La descarga funciona tanto para selecciones como para bundles. Los trabajos anónimos se asocian a una cookie aleatoria cuyo HMAC se almacena en la base de datos; no se incluyen tokens de propiedad en mensajes, URL ni registros. Los trabajos autenticados y anónimos comparten los estados \emph{QUEUED}, \emph{RESOLVING}, \emph{DOWNLOADING}, \emph{PACKAGING}, \emph{READY}, \emph{PARTIAL}, \emph{MANUAL\_ONLY}, \emph{FAILED}, \emph{CANCELLED} y \emph{EXPIRED}. Para Linux se seleccionan perfiles APT, DNF, Pacman o Zypper y se conservan las comprobaciones SHA-256/GPG y la posibilidad de rollback.
 
 \section{Objetivos de búsqueda semántica}
 
@@ -43,17 +43,17 @@ La descarga funciona tanto para selecciones como para bundles. El servidor resue
 	\item Representar esos documentos mediante un modelo de embeddings local aprovisionado y mantenerlos en PostgreSQL con pgvector como una proyección reconstruible del catálogo MySQL.
 	\item Interpretar consultas en lenguaje natural, enumerar candidatos mediante similitud coseno y aplicar después los filtros ordinarios en MySQL.
 	\item Validar la revisión, dimensión, manifiesto y cobertura del modelo local sin descargar pesos dinámicamente.
-	\item Degradar de forma íntegra al modo literal ante timeout, error, falta de cobertura o consulta no elegible; el índice vectorial nunca decide estados, totales o permisos.
+	\item Degradar de forma íntegra al modo literal ante un tiempo de espera agotado, un fallo, ausencia de vectores utilizables, truncamiento o una consulta no elegible; el índice vectorial nunca decide estados, totales o permisos.
 \end{enumerate}
 
 \section{Objetivos técnicos y de calidad}
 
 \begin{itemize}
-	\item Desarrollar un cliente con React, React Router, Vite, HTML, CSS y TypeScript, con las versiones de Vite/Vitest fijadas por el lockfile.
+	\item Desarrollar un cliente con React, React Router, Vite, HTML, CSS y TypeScript.
 	\item Compilar y ejecutar los servicios con Java 25 LTS, manteniendo una separación explícita entre Core API, worker de descarga, notificaciones y traducciones.
 	\item Documentar la API HTTP mediante OpenAPI, cuyo propósito es describir de forma independiente del lenguaje las capacidades de una API~\cite{openapi}.
 	\item Utilizar MySQL para la información transaccional y su proyección incremental del catálogo; mantener PostgreSQL con pgvector como proyección semántica reconstruible.
-	\item Ejecutar el scraper sobre CPython 3.14.6 \emph{free-threaded}, comprobar que el GIL continúa deshabilitado tras importar extensiones y reservar los hilos para funciones puras de CPU.
+	\item Ejecutar el scraper sobre la versión fijada de CPython 3.14, reservar los hilos para funciones puras de CPU y ajustar el consumo del scheduler a los recursos del servidor.
 	\item Contenerizar los componentes con Docker y desplegarlos en Compose local y en el VPS de Oracle mediante Coolify, usando imágenes multi-arquitectura de GHCR y tags inmutables.
 	\item Configurar Resend/SMTP, healthchecks, métricas expuestas, copias OCI y monitorización diaria sin afirmar un servidor Prometheus central.
 	\item Definir pruebas unitarias, de integración, de seguridad, de resolución de enlaces, de generación de ZIP y de extremo a extremo.
@@ -63,6 +63,6 @@ La descarga funciona tanto para selecciones como para bundles. El servidor resue
 
 \section{Objetivos de seguridad y sostenibilidad}
 
-El sistema reduce los riesgos derivados de procesar URL externas y ejecutables validando HTTPS, host, puerto, todas las direcciones DNS y la IP efectiva tras cada redirección. Se rechazan redes privadas, reservadas, de enlace local y puntos de metadatos; no se degrada a HTTP. A ello se añaden sanitización de nombres, validación de MIME y firma, control de acceso, CSRF y cuotas de uso. La plataforma no ejecuta los instaladores descargados.
+El sistema reduce los riesgos derivados de procesar URL externas y ejecutables validando HTTPS, host, puerto, todas las direcciones DNS y la IP efectiva tras cada redirección. Se rechazan redes privadas, reservadas, de enlace local y puntos de metadatos. A ello se añaden sanitización de nombres, validación de MIME y firma, control de acceso, CSRF y cuotas de uso.
 
 Desde el punto de vista de sostenibilidad, se buscará evitar copias permanentes, eliminar temporales, limitar trabajos innecesarios, reutilizar metadatos válidos y escalar los servicios según su carga. También se atenderá a la accesibilidad, la claridad de la información, la protección de datos y el acceso equitativo a la funcionalidad básica.

@@ -327,3 +327,6 @@ TSWLatexianTemp*
 # expex forward references with \gathertags
 
 # End of https://www.gitignore.io/api/latex,tex
+
+# Caché local de los generadores de documentación.
+/tools/__pycache__/

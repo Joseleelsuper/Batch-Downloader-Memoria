@@ -8,9 +8,9 @@ La decisión de no conservar instaladores permanentemente se mantiene como princ
 
 Los bundles aportan reutilización sin perder control sobre su composición. Las rutas públicas permiten consultar y descargar bundles oficiales y propios públicos; cada cuenta gestiona sus bundles públicos o privados desde el panel personal y consulta su historial de descargas. El acceso ordinario usa enlaces de un solo uso por correo, mientras que la administración mantiene una credencial separada.
 
-La búsqueda semántica se incorpora sin convertir el modelo en autoridad del catálogo. El modelo se aprovisiona localmente y el índice de PostgreSQL/pgvector se reconstruye desde el feed canónico. Ante una consulta no elegible, un modelo ausente, un índice incompleto o un error de servicio, Core degrada la petición completa a búsqueda literal.
+La búsqueda semántica se incorpora sin convertir el modelo en autoridad del catálogo. El modelo se aprovisiona localmente y el índice de PostgreSQL/pgvector se reconstruye desde el feed canónico. Core conserva los resultados semánticos cuando la cobertura parcial es válida. Ante una consulta no elegible, un modelo ausente, falta de vectores utilizables, truncamiento o error del servicio, aplica búsqueda literal.
 
-La entrega también materializa la selección de versiones y perfiles de instalador, el descubrimiento e inspección manual, los accesos \ruta{.url}, los estados \emph{PACKAGING} y \emph{MANUAL\_ONLY} y los bundles Linux para APT, DNF, Pacman y Zypper. El corte final añade traducciones españolas e inglesas y entrega del ZIP por streaming con reanudación y reserva de capacidad. Estas decisiones reducen fricción y riesgo operativo, sin garantizar que todas las fuentes externas estén disponibles.
+El corte final añade traducciones españolas e inglesas y entrega del ZIP por streaming con reanudación y reserva de capacidad. Estas decisiones reducen fricción y riesgo operativo, sin garantizar que todas las fuentes externas estén disponibles.
 
 \section{Limitaciones actuales y verificación}
 
@@ -22,20 +22,20 @@ El repositorio describe un despliegue Oracle/Coolify con imágenes multi-arquite
 
 \subsection{Rendimiento y pruebas de extremo a extremo}
 
-La siguiente línea de trabajo es ejecutar una campaña reproducible con MySQL, RabbitMQ, MinIO, SMTP de producción y un servidor HTTP controlado. Debe cubrir el flujo visitante--bundle--job--ZIP, revalidación JIT, cancelación, resultados parciales, alternativas manuales, recuperación tras caída y los límites de admisión. Las pruebas de SSRF y limpieza temporal seguirán siendo criterios de aceptación.
+La siguiente línea de trabajo es ejecutar una campaña reproducible con MySQL, RabbitMQ, MinIO, SMTP de producción y un servidor HTTP controlado. Debe cubrir el flujo visitante--bundle--job--ZIP, revalidación JIT, cancelación, resultados parciales, alternativas manuales, recuperación tras caída y los límites de admisión.
 
 \subsection{Resolvers y salud del catálogo}
 
-Se podrán desarrollar resolvers específicos para proveedores frecuentes y mejorar el panel que prioriza aplicaciones rotas. El historial permitirá detectar cambios repetidos y decidir qué entradas necesitan mantenimiento manual. El estado público continuará dependiendo de invalidaciones explícitas, no del paso del tiempo.
+Se podrán desarrollar resolvers específicos para proveedores frecuentes y mejorar el panel que prioriza aplicaciones rotas. El estado público continuará dependiendo de invalidaciones explícitas.
 
 \subsection{Rendimiento y streaming}
 
-Tras medir el uso de disco y memoria se estudiará añadir archivos al ZIP mediante streaming. Esta técnica reduciría almacenamiento temporal, pero requiere resolver cuidadosamente los fallos parciales, la cancelación y la imposibilidad de conocer el tamaño final.
+Tras medir el uso de disco y memoria tengo pensado añadir archivos al ZIP mediante streaming. Esta técnica reduciría almacenamiento temporal, pero requiere resolver cuidadosamente los fallos parciales, la cancelación y la imposibilidad de conocer el tamaño final.
 
 \subsection{Accesibilidad y calidad de la localización}
 
-La interfaz ya publica catálogos en español e inglés. Queda por revisar con usuarios la calidad de traducciones y completar las descripciones largas pendientes en cada idioma.
+La interfaz ya publica catálogos en español e inglés, al igual que descripciones largas en ambos idiomas para cada ejecutable.
 
 \section{Cierre}
 
-Batch Downloader reúne en una experiencia sencilla un conjunto complejo de responsabilidades: catálogo, seguridad, procesamiento asíncrono, bundles con propiedad explícita, enriquecimiento de descripciones, instaladores Linux y recuperación semántica degradable. La implementación establece límites claros para cada componente y proporciona una base verificable para continuar el trabajo sin presentar como terminadas funciones retiradas, campañas de carga o cambios contractivos de base de datos aún no promovidos.
+Batch Downloader reúne en una experiencia sencilla un conjunto complejo de responsabilidades: catálogo, seguridad, procesamiento asíncrono, bundles con propiedad explícita, enriquecimiento de descripciones, instaladores Linux y recuperación semántica degradable.

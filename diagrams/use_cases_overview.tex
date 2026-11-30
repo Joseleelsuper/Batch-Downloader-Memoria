@@ -1,0 +1,65 @@
+% Diagrama UML general. Los identificadores corresponden al apendice B.
+\documentclass[tikz,border=3mm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\normalsize,
+  usecase/.style={ellipse,draw,fill=white,align=center,text width=2.85cm,
+    minimum width=4.15cm,minimum height=1.1cm,inner sep=2pt},
+  support/.style={draw=black!60},
+  pics/actor/.style={code={
+    \draw (0,.55) circle (.15);
+    \draw (0,.4)--(0,-.1) (-.33,.2)--(.33,.2)
+      (0,-.1)--(-.25,-.45) (0,-.1)--(.25,-.45);
+  }}]
+\draw (.55,.35) rectangle (16.8,13.9);
+\node[fill=white,inner sep=4pt] at (8.9,13.9) {Batch-Downloader};
+\pic at (3.4,15.5) {actor};
+\pic at (8.6,15.5) {actor};
+\pic at (13.8,15.5) {actor};
+\node[align=center] at (3.4,14.65) {Usuario de la web};
+\node at (8.6,14.65) {Cuenta USER};
+\node at (13.8,14.65) {Cuenta ADMIN};
+% Especializacion: las cuentas tambien realizan los casos de acceso comun.
+\draw[-{Triangle[open,length=2.5mm,width=2.5mm]}]
+  (8.6,16.2)--(8.6,17.0)--(3.65,17.0)--(3.65,16.05)--(3.57,16.05);
+\draw[-{Triangle[open,length=2.5mm,width=2.5mm]}]
+  (13.8,16.2)--(13.8,17.65)--(3.1,17.65)--(3.1,16.05)--(3.23,16.05);
+\node[usecase] (cu01) at (3.4,12.0) {CU-01\\Generar ZIP};
+\node[usecase] (cu03) at (3.4,10.2) {CU-03\\Descargar bundle\\público};
+\node[usecase] (cu07) at (3.4,8.4) {CU-07\\Búsqueda\\semántica};
+\node[usecase] (cu08) at (3.4,6.6) {CU-08\\Acceder por\\correo};
+\node[usecase] (cu10) at (3.4,4.8) {CU-10\\Cambiar idioma};
+\node[usecase] (cu11) at (3.4,3.0) {CU-11\\Personalizar selección};
+\node[usecase] (cu09) at (8.6,12.0) {CU-09\\Mantener bundle\\propio};
+\node[usecase] (cu12) at (8.6,9.7) {CU-12\\Clonar bundle};
+\node[usecase] (cu13) at (8.6,7.4) {CU-13\\Valorar bundle\\público};
+\node[usecase] (cu15) at (8.6,5.1) {CU-15\\Solicitar software};
+\node[usecase] (cu02) at (13.8,12.0) {CU-02\\Mantener bundle\\oficial};
+\node[usecase] (cu04) at (13.8,9.7) {CU-04\\Auditar proyección};
+\node[usecase] (cu05) at (13.8,7.4) {CU-05\\Mantener fuente};
+\node[usecase] (cu06) at (13.8,5.1) {CU-06\\Enriquecer descripción};
+% Cada columna comparte una asociacion al actor, sin representar flujo temporal.
+\draw (3.07,15.7)--(.95,15.7)--(.95,3.0);
+\foreach \cu in {01,03,07,08,10,11} \draw (.95,0 |- cu\cu.west)--(cu\cu.west);
+\draw (8.27,15.7)--(6.15,15.7)--(6.15,5.1);
+\foreach \cu in {09,12,13,15} \draw (6.15,0 |- cu\cu.west)--(cu\cu.west);
+\draw (13.47,15.7)--(11.35,15.7)--(11.35,5.1);
+\foreach \cu in {02,04,05,06} \draw (11.35,0 |- cu\cu.west)--(cu\cu.west);
+\draw (11.35,6.0)--(10.95,6.0)--(10.95,5.1)--(cu15.east);
+% Actores secundarios. Solo se asocian a los casos en los que intervienen.
+\pic at (3.4,-1.2) {actor};
+\pic at (8.6,-1.2) {actor};
+\pic at (13.8,-1.2) {actor};
+\node[align=center] at (3.4,-2.1) {Sitios y servicios\\de editores};
+\node[align=center] at (8.6,-2.1) {Servicio de correo\\Resend};
+\node[align=center] at (13.8,-2.1) {Proveedor LLM\\OpenAI / DeepSeek / Groq};
+\draw[support] (3.73,-1.0)--(5.65,-1.0)--(5.65,12.0)--(cu01.east);
+\draw[support] (3.4,-.65)--(3.4,-.15)--(17.45,-.15)--(17.45,7.4)--(cu05.east);
+\draw[support] (8.27,-1.0)--(6.0,-1.0)--(6.0,-2.8)--(.15,-2.8)--(.15,6.6)--(cu08.west);
+\draw[support] (14.13,-1.0)--(17.05,-1.0)--(17.05,5.1)--(cu06.east);
+\end{tikzpicture}
+\end{document}

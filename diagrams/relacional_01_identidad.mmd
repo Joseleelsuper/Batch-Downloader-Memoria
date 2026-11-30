@@ -1,0 +1,30 @@
+%% Generado desde data/esquemas_2026-11-06.json; PK y FK, salvo H2 completo.
+%% Los nodos externos se repiten para mostrar las FK, sin trasladar su propiedad.
+erDiagram
+    direction LR
+    SPRING_SESSION {
+        char_36 PRIMARY_ID PK
+    }
+    SPRING_SESSION_ATTRIBUTES {
+        char_36 SESSION_PRIMARY_ID PK, FK
+        varchar_200 ATTRIBUTE_NAME PK
+    }
+    account_deletion_requests {
+        char_36 user_id PK, FK
+    }
+    core_users {
+        char_36 id PK
+    }
+    identity_tokens {
+        char_36 id PK
+        char_36 user_id FK
+    }
+    pending_magic_link_guard {
+        tinyint id PK
+    }
+    pending_magic_link_requests {
+        char_36 id PK
+    }
+    core_users ||..o{ identity_tokens : "user_id"
+    core_users ||--o| account_deletion_requests : "user_id"
+    SPRING_SESSION ||--o{ SPRING_SESSION_ATTRIBUTES : "SESSION_PRIMARY_ID"

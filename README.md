@@ -7,6 +7,7 @@ Memoria del proyecto de mi TFG Batch Downloader. Puedes encontrar el código del
 ## Índice
 
 - [Compilar desde el código fuente](#compilar-desde-el-código-fuente)
+- [Verificación de las fuentes](#verificación-de-las-fuentes)
 - [Licencia](#licencia)
 - [Personas](#personas)
 
@@ -43,6 +44,42 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build \
 ```
 
 Los resultados quedan en `build/memoria.pdf` y `build/anexos.pdf`. Si Mermaid CLI no encuentra Chrome, ejecuta `npx --no-install puppeteer browsers install chrome` y repite el paso 2. Si da un error de paquete o de idioma en LaTeX, instala la dependencia indicada en el mensaje y vuelve a compilar.
+
+## Verificación de las fuentes
+
+La trazabilidad de los 74 requisitos está en `data/trazabilidad_requisitos.json`.
+La captura del esquema de noviembre está en `data/esquemas_2026-11-06.json`.
+Incluye el contraste aislado de Flyway V29 y recoge 57 tablas funcionales y 501 campos.
+Sus límites y versiones se conservan en el propio fichero. Los estados de
+verificación de requisitos son una evaluación explícita; no se deducen de que
+exista una prueba o un fichero.
+
+El inventario de licencias de la entrega está en `data/inventario_licencias.csv`.
+`data/licencias_recursos.csv` recoge los recursos, los servicios externos y las
+imágenes de infraestructura. Para repetir el cruce de dependencias, consulta
+las opciones de `python tools/generar_inventario_licencias.py --help`.
+
+Con Python 3.10 o posterior, las siguientes órdenes comprueban las referencias
+y los documentos generados. Sustituye `RUTA_APLICACION` por el checkout del
+repositorio de la aplicación:
+
+```console
+python tools/generar_trazabilidad.py --application-root "RUTA_APLICACION" --check
+python tools/generar_diseno_datos.py --check
+```
+
+Sin `--check`, las órdenes regeneran sus tablas TeX y las vistas relacionales
+Mermaid. No ejecutan las suites ni aplican migraciones. Los diagramas E/R usan
+`assets/mermaid-pdf-config.json`, al igual que los diagramas de diseño revisados
+en noviembre; los demás conservan `assets/mermaid-config.json`. Sus PDF vectoriales se generaron con Mermaid CLI
+11.12.0 y deben actualizarse junto con la fuente `.mmd` correspondiente.
+
+Los borradores PDF se compilan con un entorno LaTeX que incluya `latexmk`:
+
+```console
+latexmk -pdf -outdir=build memoria.tex
+latexmk -pdf -outdir=build anexos.tex
+```
 
 ## Licencia
 

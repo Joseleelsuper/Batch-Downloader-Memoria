@@ -383,7 +383,7 @@
 \title{Aplicación web de descarga centralizada de software con gestión de bundles y búsqueda semántica mediante embeddings}
 \author{\nombre}
 \tutor{José Manuel Aroca Fernández, Rodrigo Pascual García}
-\date{\today}
+\date{enero de 2027}
 
 \begin{document}
 
@@ -451,9 +451,7 @@ La instalación inicial de un equipo obliga habitualmente a localizar y descarga
 
 La plataforma no mantiene ejecutables de forma permanente. Cada solicitud crea un trabajo asíncrono que resuelve y valida fuentes externas, descarga temporalmente los archivos y prepara un ZIP que Core entrega mediante streaming y limpia según el estado de guardado y la actividad. El scraper y la búsqueda semántica constituyen dos partes centrales del proyecto. El sistema admite descargas anónimas, bundles oficiales y personales, acceso de usuarios mediante enlaces de un solo uso por correo y una interfaz en español e inglés.
 
-La búsqueda ofrece modos literal y semántico. El servicio semántico usa un modelo local aprovisionado en la imagen o en el volumen persistente, sin descargar pesos dinámicamente; PostgreSQL con pgvector mantiene una proyección reconstruible, mientras MySQL conserva la autoridad sobre filtros, estados, facetas y paginación. Ante un índice incompleto, una consulta no elegible o un fallo, la petición completa se degrada a modo literal. Esta ampliación no introduce recomendaciones generativas ni creación automática de bundles.
-
-La arquitectura utiliza Vite y TypeScript en el cliente, Java 25 y Spring Boot en el servidor, MySQL para los datos transaccionales, PostgreSQL con pgvector para la proyección semántica, RabbitMQ para el procesamiento asíncrono, Playwright para la resolución dinámica de páginas y contenedores Docker. La evaluación relaciona requisitos, riesgos y pruebas en dos cortes identificados de Git; los resultados no ejecutados se distinguen de los verificados.
+La búsqueda ofrece modos literal y semántico. El servicio semántico usa un modelo local aprovisionado en la imagen o en el volumen persistente, sin descargar pesos dinámicamente; PostgreSQL con pgvector mantiene una proyección reconstruible, mientras MySQL conserva la autoridad sobre filtros, estados, facetas y paginación. Una cobertura parcial válida conserva los resultados semánticos. Si faltan vectores utilizables, se truncan los candidatos o falla el servicio, Core ejecuta la búsqueda en modo literal. Esta ampliación no introduce recomendaciones generativas ni creación automática de bundles.
 \end{abstract}
 
 \renewcommand*\abstractname{Descriptores}
@@ -470,9 +468,7 @@ Setting up a computer usually requires locating and downloading every applicatio
 
 The platform does not store executable files permanently. Each request creates an asynchronous job that resolves and validates external sources, temporarily downloads the files, and prepares a ZIP archive. Core streams the archive to the user and cleans up storage according to save and activity state. Source scraping and semantic search are both central to the project. The system supports anonymous downloads, official and user-owned bundles, single-use email links for user sign-in, and a Spanish and English interface.
 
-Search supports lexical and semantic modes. A locally provisioned embedding model runs without dynamic weight downloads; PostgreSQL with pgvector stores a rebuildable projection, while MySQL remains authoritative for filters, status, facets, and pagination. An incomplete or unavailable semantic index, an ineligible query, or a service failure causes the entire request to fall back to lexical search. This extension does not add generative recommendations or automatic bundle creation.
-
-The architecture uses Vite and TypeScript for the client, Java 25 and Spring Boot for the server, MySQL for transactional data, PostgreSQL with pgvector for the semantic projection, RabbitMQ for asynchronous processing, Playwright for dynamic page resolution, and Docker containers. The evaluation links requirements, risks, and tests across two identified Git revisions and distinguishes executed results from unverified claims.
+Search supports lexical and semantic modes. A locally provisioned embedding model runs without dynamic weight downloads; PostgreSQL with pgvector stores a rebuildable projection, while MySQL remains authoritative for filters, status, facets, and pagination. Valid partial coverage can still produce semantic results. Core falls back to lexical search when usable vectors are unavailable, the candidate set is truncated, or the service fails. This extension does not add generative recommendations or automatic bundle creation.
 \end{abstract}
 
 \renewcommand*\abstractname{Keywords}

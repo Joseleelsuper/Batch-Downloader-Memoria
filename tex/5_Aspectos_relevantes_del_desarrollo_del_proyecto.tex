@@ -134,7 +134,7 @@ La figura~\ref{fig:secuencia-descripciones} refleja el flujo de generación de u
 
 El supervisor selecciona aplicaciones sin descripción larga, calcula un hash de la entrada y encola el trabajo de forma idempotente. El descriptor reúne únicamente metadatos persistidos y llama al proveedor configurado con límites de concurrencia y tiempo.
 
-La respuesta se valida antes de persistirla junto con idioma, proveedor, modelo, fecha y hash. El corte final permite completar por separado la descripción en español y en inglés; la falta de una de ellas no se presenta como enriquecimiento bilingüe completo. La procedencia se guarda en \ruta{long\_description\_source}: se asigna \ruta{admin\_manual} cuando el texto revisado difiere de la propuesta de IA; si coincide, se conservan el proveedor y el modelo. Esta marca clasifica el contenido, no registra las acciones de edición, por lo que un texto idéntico a la propuesta mantiene la atribución al proveedor. La respuesta normal del catálogo no expone la procedencia, aunque la previsualización administrativa muestra el origen de las sugerencias antes de publicar. El enriquecimiento automático no sobrescribe una descripción manual. Los fallos quedan registrados y pueden reintentarse. Groq y DeepSeek son intercambiables mediante configuración.
+La respuesta se valida antes de persistirla junto con idioma, proveedor, modelo, fecha y hash. El corte final permite completar por separado la descripción en español y en inglés; la falta de una de ellas no se presenta como enriquecimiento bilingüe completo. La procedencia se guarda en \ruta{long\_description\_source}: se asigna \ruta{admin\_manual} cuando el texto revisado difiere de la propuesta de IA; si coincide, se conservan el proveedor y el modelo. Esta marca clasifica el contenido, no registra las acciones de edición, por lo que un texto idéntico a la propuesta mantiene la atribución al proveedor. La respuesta normal del catálogo no expone la procedencia, aunque la previsualización administrativa muestra el origen de las sugerencias antes de publicar. El enriquecimiento automático no sobrescribe una descripción manual. Los fallos quedan registrados y pueden reintentarse. La configuración determina qué proveedores de la cadena OpenAI, DeepSeek y Groq están disponibles.
 
 Este flujo no genera embeddings, no consulta pgvector y no interviene en la clasificación de fuentes. El indexador semántico reutiliza después la descripción persistida junto con el resto de metadatos autorizados.
 
@@ -160,7 +160,7 @@ No se confía en una allowlist de dominios como único control. La fuente aporta
 
 \subsection{Límites y protección frente a abuso}
 
-El perfil de producción versionado admite hasta 100 aplicaciones por trabajo, archivos de hasta 4 GB, cinco redirecciones y, ante fallos temporales, hasta dos reintentos de descarga (tres intentos en total). Cada trabajo descarga como máximo dos archivos en paralelo y el worker puede empaquetar dos trabajos simultáneamente. Para usuarios anónimos se configuran diez creaciones por hora y navegador y treinta por hora e IP. No se fija un máximo de 20 GiB por trabajo ni un tope de trabajos no terminales por navegador: Core reserva un máximo global de 10 GiB para temporales, ZIP y transferencias multipart, y los trabajos que no caben esperan en FIFO. El worker mantiene 8 GB libres en el host y el bucket de ZIP tiene una cuota de 10 GB. Estos valores describen la configuración versionada; no acreditan por sí solos las variables efectivas del contenedor en producción.
+El perfil de producción versionado admite hasta 100 aplicaciones por trabajo, archivos de hasta 4 GB, cinco redirecciones y, ante fallos temporales, hasta dos reintentos de descarga. Cada trabajo descarga como máximo dos archivos en paralelo y el worker puede empaquetar dos trabajos simultáneamente. Para usuarios anónimos se configuran diez creaciones por hora y navegador y treinta por hora e IP. No se fija un máximo de 20 GiB por trabajo ni un tope de trabajos no terminales por navegador: Core reserva un máximo global de 10 GiB para temporales, ZIP y transferencias multipart, y los trabajos que no caben esperan en FIFO. El worker mantiene 8 GB libres en el host y el bucket de ZIP tiene una cuota de 10 GB. Estos valores describen la configuración versionada; no acreditan por sí solos las variables efectivas del contenedor en producción.
 
 Los usuarios anónimos conservan la funcionalidad básica mediante una cookie de propiedad y cuotas inferiores.
 
@@ -201,6 +201,36 @@ Spring Actuator, los eventos de progreso y las métricas persistidas del scraper
 
 Los servicios Java exponen salud mediante Actuator y métricas compatibles, y el despliegue publica healthchecks y monitorización diaria. El scraper guarda instantáneas de colas, trabajadores y evolución; el panel recibe cambios por WebSocket y los trabajos por SSE. Estas señales permiten observar reintentos, leases y límites. No se afirma que exista un servidor Prometheus central ni una capacidad de producción medida.
 
+\section{Comparación de runtimes del scraper}
+
+El 26 de noviembre de 2026 se ejecutaron las dos imágenes del scraper del commit \ruta{4803aaa} en Docker Desktop sobre un Intel Core i7-13620H. Se comparó CPython 3.14.10 estándar con CPython 3.14.10t sin GIL. Cada configuración ejecutó 200 tareas por repetición y se tomó la mediana de cinco repeticiones. Las cargas procesan HTML guardado o servido por HTTP local, extraen candidatos y calculan sus puntuaciones. Las imágenes se ejecutaron por turnos, primero sin cuota y luego con una cuota de una CPU. El comparador comprobó la coincidencia de las sumas de verificación de ambas variantes.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lr*{4}{r}@{}}
+\toprule
+& & \multicolumn{2}{c}{Sin cuota} & \multicolumn{2}{c}{Cuota de una CPU}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Carga & Hilos & Estándar & Sin GIL & Estándar & Sin GIL\\
+\midrule
+HTML y puntuación & 1 & 284,33 & 262,68 & 314,57 & 274,12\\
+HTML y puntuación & 2 & 281,71 & 508,15 & 317,52 & 224,96\\
+HTML y puntuación & 4 & 265,56 & 800,79 & 307,53 & 184,30\\
+HTML y puntuación & 8 & 279,67 & 1070,29 & 305,66 & 117,61\\
+HTTP local & 1 & 239,30 & 185,73 & 253,98 & 214,90\\
+HTTP local & 2 & 244,24 & 403,07 & 242,55 & 185,95\\
+HTTP local & 4 & 221,40 & 675,31 & 232,21 & 133,91\\
+HTTP local & 8 & 190,04 & 852,11 & 168,99 & 99,78\\
+\bottomrule
+\end{tabular}
+\caption{Mediana de tareas por segundo en las dos cargas del scraper.}
+\label{tabla:benchmark-runtime-scraper}
+\end{table}
+
+En la comparación anterior, con CPython 3.14.6 y ocho hilos, la variante sin GIL alcanzó 3,10 veces el rendimiento de la estándar en HTML y 3,38 veces en HTTP local. En la repetición con CPython 3.14.10 y cuatro hilos, el valor por defecto del pool, la variante sin GIL alcanzó 3,02 y 3,05 veces el rendimiento de la estándar sin cuota. Con la cuota de una CPU, la estándar rindió 1,67 y 1,73 veces más, respectivamente, y obtuvo la mayor mediana con todos los números de hilos ensayados.
+
+El servidor dispone de dos OCPU y Compose limita el scheduler a una CPU. Se eligió CPython estándar para la imagen del scraper y se conservó el límite del scheduler, que también alcanza a sus subprocesos de Chromium. La rama \ruta{scraper-multihilo} conserva la variante sin GIL, sus pruebas y el perfil de comparación de Docker Compose. Las cifras corresponden a cargas locales controladas. Un rastreo completo también depende de MySQL, los sitios externos y Chromium, por lo que su duración requiere una medición propia.
+
 \section{Riesgos y estrategia de pruebas}
 
 El anexo de planificación evalúa riesgos inherentes y residuales en los dos cortes mediante probabilidad e impacto de 1 a 5. Se priorizan los riesgos con puntuación alta y los controles que protegen datos, integridad y disponibilidad.
@@ -216,7 +246,7 @@ La selección de casos se relaciona con requisitos funcionales y no funcionales 
 	\item Pruebas de extremo a extremo del catálogo, selección, progreso, bundles y administración.
 	\item Pruebas PostgreSQL/pgvector de migraciones, dimensiones, sincronización, leases, cobertura, promoción y rollback.
 	\item Pruebas de filtros, totales, facetas, páginas y fallback íntegro del modo semántico.
-	\item Verificación de CPython, imports sin reactivación del GIL, Chromium y concurrencia repetida.
+	\item Verificación del arranque de Chromium y del parseo concurrente en la imagen de CPython.
 	\item Compilación de contratos, imágenes y documentos reproducibles.
 \end{itemize}
 

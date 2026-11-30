@@ -1,0 +1,27 @@
+%% Generado desde data/esquemas_2026-11-06.json; PK y FK, salvo H2 completo.
+%% Los nodos externos se repiten para mostrar las FK, sin trasladar su propiedad.
+erDiagram
+    direction LR
+    bundle_embedding_jobs {
+        bigint id PK
+        uuid bundle_id FK
+        text model_version FK
+    }
+    bundle_embeddings {
+        uuid bundle_id PK, FK
+        text model_version PK, FK
+    }
+    bundle_index_state {
+        text model_version PK, FK
+    }
+    bundle_semantic_documents {
+        uuid bundle_id PK
+    }
+    embedding_models {
+        text model_version PK
+    }
+    bundle_semantic_documents ||--o{ bundle_embeddings : "bundle_id"
+    embedding_models ||--o{ bundle_embeddings : "model_version"
+    bundle_semantic_documents ||..o{ bundle_embedding_jobs : "bundle_id"
+    embedding_models ||..o{ bundle_embedding_jobs : "model_version"
+    embedding_models ||--o| bundle_index_state : "model_version"

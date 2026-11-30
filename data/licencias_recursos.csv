@@ -1,0 +1,44 @@
+ecosistema,componente,version,uso,licencia_declarada,evidencia
+Código,Batch Downloader,v1.0.1,Código propio,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/v1.0.1/LICENSE
+Documentación,Memoria y anexos,,PDF y fuentes propias,CC BY-NC-ND 4.0,https://github.com/Joseleelsuper/Batch-Downloader-Memoria/blob/development/LICENSE
+Contenedor,MySQL Community Server,8.4.13,Datos transaccionales,GPL-2.0,https://github.com/mysql/mysql-server/blob/mysql-8.4.13/LICENSE
+Contenedor,PostgreSQL,16,Base para la proyección semántica,PostgreSQL,https://www.postgresql.org/about/licence/
+Contenedor,pgvector,pg16,Extensión de PostgreSQL,PostgreSQL,https://github.com/pgvector/pgvector/blob/master/LICENSE
+Contenedor,RabbitMQ,3.13-management,Intercambio de mensajes,MPL-2.0,https://github.com/rabbitmq/rabbitmq-server/blob/v3.13.x/LICENSE
+Contenedor,MinIO,RELEASE.2025-04-22T22-12-26Z,Almacén de ZIP,AGPL-3.0,https://github.com/minio/minio/blob/RELEASE.2025-04-22T22-12-26Z/LICENSE
+Contenedor,MinIO Client,RELEASE.2025-04-16T18-13-26Z,Inicialización del almacén,AGPL-3.0,https://github.com/minio/mc/blob/RELEASE.2025-04-16T18-13-26Z/LICENSE
+Contenedor,Mailpit,v1.30.0,Pruebas de correo,MIT,https://github.com/axllent/mailpit/blob/v1.30.0/LICENSE
+Contenedor,Nginx,1.30.6-alpine,Entrada web,BSD-2-Clause,https://nginx.org/LICENSE
+Contenedor,Node.js,24-alpine,Compilación del cliente,MIT y licencias de componentes incluidos,https://github.com/nodejs/node/blob/v24.x/LICENSE
+Contenedor,CPython,3.14.10-slim-bookworm,Runtime del scraper y del servicio semántico,PSF-2.0 y avisos incluidos,https://github.com/python/cpython/blob/v3.14.10/LICENSE
+Contenedor,Apache Maven,3.9.16,Compilación y pruebas de Java,Apache-2.0,https://github.com/apache/maven/blob/master/LICENSE
+Contenedor,Eclipse Temurin,25,Runtime Java,GPL-2.0 WITH Classpath-exception-2.0,https://github.com/adoptium/jdk25u/blob/master/LICENSE
+Contenedor,Alpine Linux,,Base de imágenes de cliente y proxy,Por paquete,https://pkgs.alpinelinux.org/packages
+Contenedor,Debian Bookworm,12,Base de imágenes de Python,Por paquete,https://www.debian.org/legal/licenses/
+Contenedor,Ubuntu en Temurin,,Base del runtime Java,Por paquete,https://packages.ubuntu.com/
+Nativo,Chromium,,Navegador instalado mediante Playwright,BSD-3-Clause y licencias de terceros,https://chromium.googlesource.com/chromium/src/+/main/LICENSE
+Nativo,curl,,Comprobaciones HTTP de contenedores,curl,https://curl.se/docs/copyright.html
+Nativo,fontconfig,,Selección de tipografías para tarjetas SEO,MIT,https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/COPYING
+Nativo,DejaVu Fonts,,Tipografía de tarjetas SEO,Bitstream-Vera y Arev en los glifos aplicables,https://github.com/dejavu-fonts/dejavu-fonts/blob/master/LICENSE
+Modelo,Pesos de embeddings,Revisión del manifiesto,Aprovisionamiento local por el operador,Licencia de la revisión elegida,docs/deployment/produccion.md y manifiesto de modelo
+Servicio,OpenAI API,,Redacción de descripciones,Términos del servicio,https://openai.com/policies/business-terms/
+Servicio,DeepSeek API,,Redacción de descripciones,Términos del servicio,https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html
+Servicio,Groq API,,Redacción de descripciones,Términos del servicio,https://groq.com/terms-of-use/
+Servicio,Resend,,Envío de enlaces de acceso,Términos del servicio,https://resend.com/legal/terms-of-service
+Servicio,Winstall,,Fuente del catálogo,Condiciones del proveedor y de sus datos,https://winstall.app/
+Servicio,GitHub y GHCR,,Repositorio e imágenes,Términos del servicio,https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+Servicio,Coolify,,Orquestación del VPS,Apache-2.0 para el código del proyecto,https://github.com/coollabsio/coolify/blob/v4.x/LICENSE
+Servicio,Tailscale,,Acceso administrativo al VPS,Términos del servicio y licencias de sus componentes,https://tailscale.com/terms
+Servicio,Oracle Cloud,,Alojamiento,Términos del servicio,https://www.oracle.com/cloud/cloud-services-agreements/
+Recurso,assets/BatchDownloaderI.png,,Marca propia con apoyo de IA,Recurso del autor con condiciones del generador,README del proyecto y declaración de uso de IA
+Recurso,assets/github-social-preview.png,,Marca propia con apoyo de IA,Recurso del autor con condiciones del generador,Repositorio del proyecto
+Recurso,assets/icon.ico y public/assets/icon.ico,,Icono del proyecto,Recurso del autor con condiciones del generador,Repositorio del proyecto
+Recurso,seo/cards/app.png,,Tarjeta social propia,Recurso del autor con condiciones del generador,Repositorio del proyecto
+Recurso,assets/platforms/windows.svg y seo/cards/windows.png,,Identificación de plataforma,Política de marcas de Microsoft,https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Recurso,assets/platforms/macos.svg y seo/cards/macos.png,,Identificación de plataforma,Política de marcas de Apple y condiciones del dibujo,https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html
+Recurso,assets/platforms/linux.svg y seo/cards/linux.png,,Identificación de plataforma,Atribución del dibujo y condiciones del titular,https://www.linuxfoundation.org/legal/trademark-usage
+Recurso,assets/flags/es.svg,,Selector visual de idioma,SVG geométrico incluido con el código propio bajo GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/commit/813bb9e
+Recurso,assets/flags/en.svg,,Selector visual de idioma,SVG geométrico incluido con el código propio bajo GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/commit/813bb9e
+Recurso,docs/tfg/Batch-Downloader.mp4,,Vídeo editado con Codex,Obra del autor y términos del material incorporado,https://secure.internxt.com/sh/file/hAnKrwdXRnWOq2BswyJRuQ/L5UcsV3H
+Recurso,Cabecera y escudos de la UBU,,Identificación institucional,Normas de identidad institucional,Plantilla del TFG de UBUVirtual
+Recurso,Instaladores e iconos de editores,,Recursos de software de terceros,Licencia y términos por editor,Verificación por fuente registrada como R-11

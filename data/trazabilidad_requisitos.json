@@ -1,0 +1,1326 @@
+{
+  "reviewed": "2026-11-06",
+  "applicationCommit": "ddc15929db611e494aee6747aaaaf4bc78452c6c",
+  "scope": "Evaluación local; no acredita publicación, producción, release ni conformidad integral.",
+  "statuses": {
+    "V": "Verificado en el alcance local descrito",
+    "P": "Parcial: conserva trabajo o validación pendiente",
+    "R": "Retirado o excluido por decisión expresa"
+  },
+  "pathPrefixes": {
+    "C": "services/core-api/src/main/java/es/ubu/batchdownloader/",
+    "CT": "services/core-api/src/test/java/es/ubu/batchdownloader/",
+    "W": "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/",
+    "WT": "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/",
+    "N": "services/notification-service/src/main/java/es/ubu/batchdownloader/notification/",
+    "NT": "services/notification-service/src/test/java/es/ubu/batchdownloader/notification/",
+    "T": "services/translation-service/src/main/java/es/ubu/batchdownloader/translation/",
+    "TT": "services/translation-service/src/test/java/es/ubu/batchdownloader/translation/",
+    "F": "services/webapp/src/main/resources/frontend/src/",
+    "S": "api/scraper/app/",
+    "ST": "api/scraper/tests/",
+    "E": "services/semantic-service/app/",
+    "ET": "services/semantic-service/tests/"
+  },
+  "groups": [
+    {
+      "id": "G01",
+      "title": "Catálogo, búsqueda literal y filtros",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/catalog/CatalogRepository.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/catalog/CatalogSql.java",
+        "services/webapp/src/main/resources/frontend/src/pages/catalog/CatalogPages.tsx"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/catalog/CatalogRepositoryTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/catalog/CatalogTagMinimumMySqlTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/catalog/CatalogControllerTest.java",
+        "services/webapp/src/main/resources/frontend/src/extendedCatalogFilters.test.tsx"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G02",
+      "title": "Selección y previsualización de Linux",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/downloads/application/DownloadJobService.java",
+        "services/webapp/src/main/resources/frontend/src/catalogSelection.ts",
+        "services/webapp/src/main/resources/frontend/src/downloads/LinuxTargetDialog.tsx"
+      ],
+      "tests": [
+        "services/webapp/src/main/resources/frontend/src/catalogSelection.test.ts",
+        "services/webapp/src/main/resources/frontend/src/downloads/LinuxTargetDialog.test.tsx",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/application/DownloadJobServiceTest.java"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G03",
+      "title": "Trabajos asíncronos, estados y progreso",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/downloads/application/DownloadJobService.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/downloads/infrastructure/web/DownloadJobController.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/downloads/infrastructure/web/SseDownloadJobNotifier.java"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/application/DownloadJobServiceTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/domain/DownloadJobTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/infrastructure/web/DownloadJobControllerTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/infrastructure/web/SseDownloadJobNotifierTest.java"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G04",
+      "title": "Descarga segura, ZIP y perfiles Linux",
+      "code": [
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/application/DownloadJobProcessor.java",
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/application/FilenamePolicy.java",
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/application/LinuxInstallerBundleWriter.java",
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/infrastructure/archive/ZipArchiveBuilder.java"
+      ],
+      "tests": [
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/application/DownloadJobProcessorTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/application/FilenamePolicyTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/application/LinuxInstallerBundleWriterTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/infrastructure/archive/ZipArchiveBuilderTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/infrastructure/http/RefreshingSourceRemoteDownloaderTest.java"
+      ],
+      "limit": "Las firmas y recetas se validan con datos controlados; falta demostrar instalación y GPG con un paquete real aislado."
+    },
+    {
+      "id": "G05",
+      "title": "Entrega HTTP, limpieza y reserva de espacio",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/downloads/infrastructure/storage/DownloadDeliveryService.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/downloads/application/DownloadStorageCoordinator.java",
+        "services/webapp/src/main/resources/frontend/src/downloads/delivery.ts"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/infrastructure/storage/DownloadDeliveryServiceTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/application/DownloadStorageCoordinatorMySqlTest.java",
+        "services/webapp/src/main/resources/frontend/src/downloads/delivery.test.ts",
+        "services/webapp/src/main/resources/frontend/src/downloads/DownloadJobsContext.test.tsx"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G06",
+      "title": "Identidad, sesiones y correo de acceso",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/identity/application/IdentityService.java",
+        "services/notification-service/src/main/java/es/ubu/batchdownloader/notification/infrastructure/mail/ResendNotificationSender.java"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/identity/application/IdentityServiceTokenTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/identity/api/IdentityControllerTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/identity/api/JsonLoginSessionTest.java",
+        "services/notification-service/src/test/java/es/ubu/batchdownloader/notification/infrastructure/mail/ResendNotificationSenderTest.java",
+        "services/webapp/src/main/resources/frontend/src/pages/account/AccountPages.test.tsx"
+      ],
+      "limit": "Correo con transporte simulado; no se envían mensajes a terceros en estas suites."
+    },
+    {
+      "id": "G07",
+      "title": "Bundles propios y publicación",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/bundle/UserBundleRepository.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/bundle/BundleAccessPolicy.java",
+        "services/webapp/src/main/resources/frontend/src/pages/account/BundleEditorPage.tsx"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/bundle/UserBundleRepositoryTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/bundle/BundleCatalogMySqlTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/bundle/BundleControllerRoutingTest.java",
+        "services/webapp/src/main/resources/frontend/src/pages/account/AccountPages.test.tsx"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G08",
+      "title": "Personalización y clonación",
+      "code": [
+        "services/webapp/src/main/resources/frontend/src/pages/public/BundleDraftPage.tsx"
+      ],
+      "tests": [
+        "services/webapp/src/main/resources/frontend/src/pages/public/BundleDraftPage.test.tsx"
+      ],
+      "limit": "La selección temporal conserva la composición original y la clonación crea un bundle privado propio."
+    },
+    {
+      "id": "G09",
+      "title": "Bundles públicos, estrellas y mantenimiento oficial",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/bundle/BundleCatalogRepository.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/bundle/BundleWriteRepository.java",
+        "services/webapp/src/main/resources/frontend/src/pages/admin/AdminBundlesPage.tsx"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/bundle/BundleCatalogMySqlTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/bundle/BundleStarSecurityTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/bundle/AdminBundleCustomTagControllerTest.java",
+        "services/webapp/src/main/resources/frontend/src/pages/admin/AdminBundlesPage.test.tsx",
+        "services/webapp/src/main/resources/frontend/src/pages/catalog/BundleCatalogPage.test.tsx"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G10",
+      "title": "Solicitudes de software",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/softwarerequest/SoftwareRequestController.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/softwarerequest/SoftwareRequestRepository.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/softwarerequest/SoftwareRequestInput.java",
+        "services/webapp/src/main/resources/frontend/src/pages/SoftwareRequestsPage.tsx"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/softwarerequest/SoftwareRequestInputTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/softwarerequest/SoftwareRequestSecurityTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/softwarerequest/SoftwareRequestMySqlTest.java",
+        "services/webapp/src/main/resources/frontend/src/pages/SoftwareRequestsPage.test.tsx"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G11",
+      "title": "Administración e inspección de fuentes",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminAppService.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminScraperController.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminScraperRepository.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/admin/ScraperInternalClient.java",
+        "services/webapp/src/main/resources/frontend/src/pages/admin/AdminAppsSupport.tsx"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAppSecurityTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAppControllerTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/admin/ScraperInternalClientTest.java",
+        "api/scraper/tests/test_inspection_lifecycle.py",
+        "api/scraper/tests/test_internal_routes.py",
+        "services/webapp/src/main/resources/frontend/src/pages/admin/AdminAppsSupport.test.tsx"
+      ],
+      "limit": "Las listas operativas tienen topes; no acreditan todavía paginación, filtros completos ni rendimiento con volumen representativo de RF-24."
+    },
+    {
+      "id": "G12",
+      "title": "Pipeline persistente, recuperación e iconos",
+      "code": [
+        "api/scraper/app/worker.py",
+        "api/scraper/app/repositories/pipeline.py",
+        "api/scraper/app/scraper/platform_worker.py",
+        "api/scraper/app/scraper/icon_resolver.py"
+      ],
+      "tests": [
+        "api/scraper/tests/test_pipeline_repository.py",
+        "api/scraper/tests/test_worker.py",
+        "api/scraper/tests/test_worker_recovery.py",
+        "api/scraper/tests/test_icon_resolver.py"
+      ],
+      "limit": "Fuentes y respuestas controladas; no garantiza disponibilidad futura de los editores."
+    },
+    {
+      "id": "G13",
+      "title": "Clasificación y proyección incremental",
+      "code": [
+        "api/scraper/app/repositories/catalog_projection.py",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/catalog/CatalogProjectionRepository.java"
+      ],
+      "tests": [
+        "api/scraper/tests/test_catalog_projection.py",
+        "api/scraper/tests/test_catalog_projection_mysql.py",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/catalog/CatalogProjectionRepositoryMySqlTest.java"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G14",
+      "title": "Descripciones con proveedores alternativos",
+      "code": [
+        "api/scraper/app/scraper/description_enricher.py",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminScraperController.java"
+      ],
+      "tests": [
+        "api/scraper/tests/test_description_enricher.py",
+        "api/scraper/tests/test_description_regeneration.py",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAppSecurityTest.java"
+      ],
+      "limit": "Proveedores simulados; no mide fidelidad factual ni revisión humana completa de los textos."
+    },
+    {
+      "id": "G15",
+      "title": "Búsqueda semántica y autoridad de MySQL",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/catalog/SemanticSearchClient.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/catalog/SemanticCandidateSet.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/catalog/CatalogSql.java",
+        "services/semantic-service/app/search_router.py",
+        "services/semantic-service/app/embeddings.py",
+        "services/semantic-service/app/store.py"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/catalog/SemanticSearchClientTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/catalog/CatalogRepositoryTest.java",
+        "services/semantic-service/tests/test_search.py",
+        "services/semantic-service/tests/test_embeddings.py",
+        "services/semantic-service/tests/test_store_postgres.py",
+        "services/semantic-service/tests/test_http_policies.py"
+      ],
+      "limit": "Pruebas funcionales con vectores o modelos controlados y PostgreSQL real; evaluación de relevancia del modelo real pendiente."
+    },
+    {
+      "id": "G16",
+      "title": "Feed canónico e indexación",
+      "code": [
+        "api/scraper/app/api/internal_routes.py",
+        "api/scraper/app/repositories/catalog.py",
+        "api/scraper/app/scraper/description_enricher.py",
+        "services/semantic-service/app/indexer.py",
+        "services/semantic-service/app/store.py"
+      ],
+      "tests": [
+        "api/scraper/tests/test_internal_routes.py",
+        "api/scraper/tests/test_catalog_repository.py",
+        "services/semantic-service/tests/test_indexer.py",
+        "services/semantic-service/tests/test_store_postgres.py"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G17",
+      "title": "Validación y aprovisionamiento del modelo",
+      "code": [
+        "services/semantic-service/app/model_validation.py",
+        "services/semantic-service/app/config.py"
+      ],
+      "tests": [
+        "services/semantic-service/tests/test_model_validation.py",
+        "services/semantic-service/tests/test_config.py"
+      ],
+      "limit": "Se comprueban manifiesto estricto y pesos seguros; distribución versionada y rollback real del modelo anterior pendientes."
+    },
+    {
+      "id": "G18",
+      "title": "Idioma de interfaz y catálogos",
+      "code": [
+        "services/translation-service/src/main/java/es/ubu/batchdownloader/translation/infrastructure/file/JsonFileLocaleCatalog.java",
+        "services/webapp/src/main/resources/frontend/src/services/i18n.tsx"
+      ],
+      "tests": [
+        "services/translation-service/src/test/java/es/ubu/batchdownloader/translation/infrastructure/file/JsonFileLocaleCatalogTest.java",
+        "services/translation-service/src/test/java/es/ubu/batchdownloader/translation/infrastructure/web/LocaleControllerTest.java",
+        "services/webapp/src/main/resources/frontend/src/services/i18n.test.tsx",
+        "services/webapp/src/main/resources/frontend/src/components/LanguageSelector.test.tsx"
+      ],
+      "limit": "Paridad de claves y selección ES/EN; no certifica revisión humana de todas las descripciones del catálogo."
+    },
+    {
+      "id": "G19",
+      "title": "Admisión global y réplicas en un host",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/downloads/application/DownloadStorageCoordinator.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/identity/infrastructure/persistence/JdbcAuthAttemptBudget.java",
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/infrastructure/persistence/JdbcInboxRepository.java",
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/infrastructure/persistence/FileWorkerExecutionLocks.java",
+        "docker-compose.scale.yml"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/application/DownloadStorageCoordinatorMySqlTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/identity/infrastructure/persistence/JdbcAuthAttemptBudgetMySqlTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/infrastructure/persistence/WorkerReplicaMySqlTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/infrastructure/persistence/FileWorkerExecutionLocksTest.java"
+      ],
+      "limit": "Además, ensayo Docker con dos Core y dos workers, caída de un worker ocupado y recuperación. No cubre varios servidores ni establece un SLA."
+    },
+    {
+      "id": "G20",
+      "title": "Métricas operativas",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/downloads/infrastructure/persistence/DownloadOperationalMetrics.java",
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/application/DownloadWorkerMetrics.java",
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/operations/RabbitQueueMetrics.java"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/downloads/infrastructure/persistence/DownloadOperationalMetricsMySqlTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/application/DownloadWorkerMetricsTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/operations/RabbitQueueMetricsTest.java"
+      ],
+      "limit": "Exposición y valores controlados verificados; no se declara una instalación de Prometheus o Grafana."
+    },
+    {
+      "id": "G21",
+      "title": "Auditoría administrativa",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminAuditService.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminFailureAuditInterceptor.java"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAuditServiceTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminFailureAuditInterceptorTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAppSecurityTest.java"
+      ],
+      "limit": "Los fallos anteriores al controlador, como CSRF o rutas inexistentes, quedan fuera del interceptor MVC. Un fallo de persistencia incrementa un contador y no bloquea la operación."
+    },
+    {
+      "id": "G22",
+      "title": "URL pública, redirecciones y protección de transporte",
+      "code": [
+        "api/scraper/app/scraper/validator.py",
+        "api/scraper/app/scraper/http/public_transport.py",
+        "services/download-worker/src/main/java/es/ubu/batchdownloader/downloadworker/infrastructure/http/PublicHttpsUriPolicy.java"
+      ],
+      "tests": [
+        "api/scraper/tests/test_validator.py",
+        "api/scraper/tests/test_public_transport.py",
+        "api/scraper/tests/test_safe_http_wrappers.py",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/infrastructure/http/PublicHttpsUriPolicyTest.java",
+        "services/download-worker/src/test/java/es/ubu/batchdownloader/downloadworker/infrastructure/http/JdkHttpsRemoteDownloaderTest.java"
+      ],
+      "limit": ""
+    },
+    {
+      "id": "G23",
+      "title": "Minimización, bajas y retención",
+      "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/identity/application/AccountDeletionService.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/operations/OperationalRetentionPruner.java",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/messaging/OutboxPayloadSanitizer.java",
+        "api/scraper/app/repositories/retention.py"
+      ],
+      "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/identity/application/AccountDeletionServiceTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/operations/OperationalRetentionPrunerMySqlTest.java",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/messaging/OutboxPayloadSanitizerTest.java",
+        "api/scraper/tests/test_retention_repository.py"
+      ],
+      "limit": "Hay mecanismos y pruebas locales; derechos, purga efectiva externa y bajas tras restauración necesitan verificación operativa."
+    },
+    {
+      "id": "G24",
+      "title": "Información al usuario y navegación accesible",
+      "code": [
+        "services/webapp/src/main/resources/frontend/src/components/AppDetailsPanel.tsx",
+        "services/webapp/src/main/resources/frontend/src/components/ResponsivePanel.tsx",
+        "services/webapp/src/main/resources/frontend/src/downloads/failures.ts",
+        "services/webapp/src/main/resources/frontend/src/downloads/LinuxTargetDialog.tsx"
+      ],
+      "tests": [
+        "services/webapp/src/main/resources/frontend/src/components/AppDetailsPanel.test.tsx",
+        "services/webapp/src/main/resources/frontend/src/components/ResponsivePanel.test.tsx",
+        "services/webapp/src/main/resources/frontend/src/downloads/failures.test.ts",
+        "services/webapp/src/main/resources/frontend/src/downloads/GlobalDownloadJobOverlay.test.tsx",
+        "services/webapp/src/main/resources/frontend/src/downloads/LinuxTargetDialog.test.tsx"
+      ],
+      "limit": "Recorridos de teclado en Chromium con API simulada a 1280x800 y 390x844; revisión completa con NVDA pendiente."
+    },
+    {
+      "id": "G25",
+      "title": "Contenedores y configuración reproducible",
+      "code": [
+        "docker-compose.yml",
+        "docker-compose.ghcr.yml",
+        "docker-compose.scale.yml",
+        "scripts/compose_health.py",
+        "api/scraper/scripts/verify_runtime.py",
+        "init-env.ps1",
+        "init-env.sh"
+      ],
+      "tests": [
+        "scripts/tests/test_compose_health.py",
+        "api/scraper/tests/test_config.py",
+        "services/semantic-service/tests/test_config.py"
+      ],
+      "limit": "El runtime entregado es CPython estándar. Consultar el anexo de pruebas para el alcance del arranque y las comprobaciones por plataforma."
+    },
+    {
+      "id": "G26",
+      "title": "Contratos HTTP y errores",
+      "code": [
+        "shared/contracts/openapi/batch-downloader-api.yaml",
+        "shared/contracts/openapi/batch-downloader-ai-api.json",
+        "services/core-api/src/main/java/es/ubu/batchdownloader/common/ApiExceptionHandler.java"
+      ],
+      "tests": [
+        "scripts/quality/tests/test_http_contract.py",
+        "scripts/quality/tests/test_ai_openapi.py",
+        "services/core-api/src/test/java/es/ubu/batchdownloader/common/ApiExceptionHandlerTest.java"
+      ],
+      "limit": "OpenAPI principal válido con aviso preexistente de respuesta 4xx en sitemap; contrato anónimo de IA válido sin avisos."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RF-01",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G01"
+      ],
+      "status": "V",
+      "assessment": "Consulta, metadatos y clasificación activa probados."
+    },
+    {
+      "id": "RF-02",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G01"
+      ],
+      "status": "V",
+      "assessment": "Coincidencias y desempates literales probados."
+    },
+    {
+      "id": "RF-03",
+      "useCases": [
+        "CU-01",
+        "CU-07"
+      ],
+      "groups": [
+        "G01",
+        "G15"
+      ],
+      "status": "V",
+      "assessment": "Filtros combinados, mínimo de etiquetas y facetas con MySQL real."
+    },
+    {
+      "id": "RF-04",
+      "useCases": [
+        "CU-01",
+        "CU-11"
+      ],
+      "groups": [
+        "G02",
+        "G08"
+      ],
+      "status": "V",
+      "assessment": "Selección local y revalidación antes de enviar IDs."
+    },
+    {
+      "id": "RF-05",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G02",
+        "G24"
+      ],
+      "status": "V",
+      "assessment": "Compatibilidad y dependencias en el diálogo de Linux. El recorrido general crea el trabajo sin una confirmación previa adicional."
+    },
+    {
+      "id": "RF-06",
+      "useCases": [
+        "CU-01",
+        "CU-03"
+      ],
+      "groups": [
+        "G03"
+      ],
+      "status": "V",
+      "assessment": "Creación y contadores sin esperar al worker."
+    },
+    {
+      "id": "RF-07",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G03"
+      ],
+      "status": "V",
+      "assessment": "Estados por elemento, progreso y SSE con autorización."
+    },
+    {
+      "id": "RF-08",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G03",
+        "G05"
+      ],
+      "status": "V",
+      "assessment": "Cancelación y limpieza; reserva retenida si la limpieza falla."
+    },
+    {
+      "id": "RF-09",
+      "useCases": [
+        "CU-01",
+        "CU-03"
+      ],
+      "groups": [
+        "G05"
+      ],
+      "status": "V",
+      "assessment": "Streaming, HEAD, rango único y cierre de transferencia probados."
+    },
+    {
+      "id": "RF-10",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G04"
+      ],
+      "status": "V",
+      "assessment": "ZIP parcial y errores individuales con resultados controlados."
+    },
+    {
+      "id": "RF-11",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G04"
+      ],
+      "status": "V",
+      "assessment": "Raíz del ZIP y manifiesto único comprobados."
+    },
+    {
+      "id": "RF-12",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G05",
+        "G23"
+      ],
+      "status": "V",
+      "assessment": "Limpieza y recibos mínimos verificados localmente."
+    },
+    {
+      "id": "RF-13",
+      "useCases": [
+        "CU-08"
+      ],
+      "groups": [
+        "G06"
+      ],
+      "status": "V",
+      "assessment": "Token de un uso, vencimiento, sesión y cierre; correo simulado."
+    },
+    {
+      "id": "RF-14",
+      "useCases": [
+        "CU-09"
+      ],
+      "groups": [
+        "G07"
+      ],
+      "status": "V",
+      "assessment": "Propietario, versión y CRUD protegidos."
+    },
+    {
+      "id": "RF-15",
+      "useCases": [
+        "CU-03",
+        "CU-09"
+      ],
+      "groups": [
+        "G07",
+        "G09"
+      ],
+      "status": "V",
+      "assessment": "Publicar y retirar conserva el UUID; el enlace sigue al estado persistido."
+    },
+    {
+      "id": "RF-16",
+      "useCases": [
+        "CU-11"
+      ],
+      "groups": [
+        "G08"
+      ],
+      "status": "V",
+      "assessment": "Personalización temporal y descarga sin alterar el origen."
+    },
+    {
+      "id": "RF-17",
+      "useCases": [
+        "CU-12"
+      ],
+      "groups": [
+        "G07",
+        "G08"
+      ],
+      "status": "V",
+      "assessment": "Copia privada independiente y confirmación expresa."
+    },
+    {
+      "id": "RF-18",
+      "useCases": [
+        "CU-13"
+      ],
+      "groups": [
+        "G09"
+      ],
+      "status": "V",
+      "assessment": "Estrella propia pública permitida; unicidad concurrente y privados bloqueados."
+    },
+    {
+      "id": "RF-19",
+      "useCases": [
+        "CU-03"
+      ],
+      "groups": [
+        "G09"
+      ],
+      "status": "V",
+      "assessment": "Orden en ambos sentidos, filtros, paginación y desempates probados."
+    },
+    {
+      "id": "RF-20",
+      "useCases": [
+        "CU-15"
+      ],
+      "groups": [
+        "G10",
+        "G21"
+      ],
+      "status": "V",
+      "assessment": "Historial propio, revisión motivada y ausencia de publicación automática."
+    },
+    {
+      "id": "RF-21",
+      "useCases": [
+        "CU-05"
+      ],
+      "groups": [
+        "G11",
+        "G12"
+      ],
+      "status": "V",
+      "assessment": "Mantenimiento y permisos con fuentes y peticiones controladas."
+    },
+    {
+      "id": "RF-22",
+      "useCases": [
+        "CU-05"
+      ],
+      "groups": [],
+      "status": "R",
+      "assessment": "Listas por fuente retiradas; política vigente trazada en RNF-01."
+    },
+    {
+      "id": "RF-23",
+      "useCases": [
+        "CU-05"
+      ],
+      "groups": [
+        "G11",
+        "G22"
+      ],
+      "status": "V",
+      "assessment": "Metadatos y saltos sanitizados; errores y ausencia de traza diferenciados."
+    },
+    {
+      "id": "RF-24",
+      "useCases": [
+        "CU-05",
+        "CU-15"
+      ],
+      "groups": [
+        "G10",
+        "G11",
+        "G21"
+      ],
+      "status": "P",
+      "assessment": "Vistas y permisos existentes; faltan filtros, paginación completa y prueba de volumen."
+    },
+    {
+      "id": "RF-25",
+      "useCases": [
+        "CU-05"
+      ],
+      "groups": [
+        "G12"
+      ],
+      "status": "V",
+      "assessment": "Pipeline, leases, recuperación y revisión manual con fixtures."
+    },
+    {
+      "id": "RF-26",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G15"
+      ],
+      "status": "P",
+      "assessment": "Búsqueda funcional probada; falta evaluar relevancia del modelo real frente a literal."
+    },
+    {
+      "id": "RF-27",
+      "useCases": [],
+      "groups": [],
+      "status": "R",
+      "assessment": "Propuesta automática retirada el 14 de noviembre de 2026. Continúan la búsqueda y la personalización manual."
+    },
+    {
+      "id": "RF-28",
+      "useCases": [
+        "CU-07",
+        "CU-11"
+      ],
+      "groups": [
+        "G08",
+        "G24",
+        "G26"
+      ],
+      "status": "V",
+      "assessment": "Datos del catálogo revisables y errores traducidos con código estable."
+    },
+    {
+      "id": "RF-29",
+      "useCases": [],
+      "groups": [],
+      "status": "R",
+      "assessment": "Avisos de finalización excluidos de enero; correo de acceso en RF-13."
+    },
+    {
+      "id": "RF-30",
+      "useCases": [
+        "CU-02"
+      ],
+      "groups": [
+        "G09",
+        "G21"
+      ],
+      "status": "V",
+      "assessment": "CRUD oficial, borrado confirmado y aviso de asociaciones inactivas."
+    },
+    {
+      "id": "RF-31",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G02",
+        "G04"
+      ],
+      "status": "V",
+      "assessment": "Fuente Linux elegida y perfil conservados en la solicitud y el paquete."
+    },
+    {
+      "id": "RF-32",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G04"
+      ],
+      "status": "P",
+      "assessment": "Checksums, firma y fallback manual probados; instalación/GPG reales pendientes."
+    },
+    {
+      "id": "RF-33",
+      "useCases": [
+        "CU-03"
+      ],
+      "groups": [
+        "G07",
+        "G09"
+      ],
+      "status": "V",
+      "assessment": "Lista y detalle públicos; privados ocultos al visitante ajeno."
+    },
+    {
+      "id": "RF-34",
+      "useCases": [
+        "CU-03"
+      ],
+      "groups": [
+        "G03",
+        "G07"
+      ],
+      "status": "V",
+      "assessment": "Composición resuelta en servidor; no se confía en los IDs del cliente."
+    },
+    {
+      "id": "RF-35",
+      "useCases": [
+        "CU-04"
+      ],
+      "groups": [
+        "G13"
+      ],
+      "status": "V",
+      "assessment": "Estados disjuntos comprobados con MySQL real."
+    },
+    {
+      "id": "RF-36",
+      "useCases": [
+        "CU-04"
+      ],
+      "groups": [
+        "G13"
+      ],
+      "status": "V",
+      "assessment": "Actualización incremental y singleton coherentes en transacciones."
+    },
+    {
+      "id": "RF-37",
+      "useCases": [
+        "CU-04"
+      ],
+      "groups": [
+        "G13"
+      ],
+      "status": "V",
+      "assessment": "Comprobación independiente y reparación fuera de HTTP."
+    },
+    {
+      "id": "RF-38",
+      "useCases": [
+        "CU-06"
+      ],
+      "groups": [
+        "G11",
+        "G14"
+      ],
+      "status": "V",
+      "assessment": "Encolado idempotente, alcance y autorización probados."
+    },
+    {
+      "id": "RF-39",
+      "useCases": [
+        "CU-05"
+      ],
+      "groups": [
+        "G12"
+      ],
+      "status": "V",
+      "assessment": "Iconos en la etapa de plataforma; sin cola independiente vigente."
+    },
+    {
+      "id": "RF-40",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G01",
+        "G15"
+      ],
+      "status": "V",
+      "assessment": "Modo solicitado separado del aplicado y preferencia conservada."
+    },
+    {
+      "id": "RF-41",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G16"
+      ],
+      "status": "V",
+      "assessment": "Feed interno autenticado, cursor y hash canónico probados."
+    },
+    {
+      "id": "RF-42",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G16"
+      ],
+      "status": "V",
+      "assessment": "Indexación idempotente, huérfanos y reintento sin avance falso del checkpoint."
+    },
+    {
+      "id": "RF-43",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G01",
+        "G15"
+      ],
+      "status": "V",
+      "assessment": "Candidatos limitan el conjunto; filtros, total y página proceden de MySQL."
+    },
+    {
+      "id": "RF-44",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G15"
+      ],
+      "status": "V",
+      "assessment": "Respaldo de petición completa; cobertura parcial válida sigue siendo semántica."
+    },
+    {
+      "id": "RF-45",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G17"
+      ],
+      "status": "P",
+      "assessment": "Manifiesto y formatos seguros probados; artefacto versionado y rollback pendientes."
+    },
+    {
+      "id": "RF-46",
+      "useCases": [
+        "CU-10"
+      ],
+      "groups": [
+        "G18"
+      ],
+      "status": "V",
+      "assessment": "Detección inicial, selector y persistencia ES/EN probados."
+    },
+    {
+      "id": "RF-47",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G05",
+        "G19"
+      ],
+      "status": "V",
+      "assessment": "Admisión FIFO y reserva global con concurrencia MySQL y réplicas locales."
+    },
+    {
+      "id": "RNF-01",
+      "useCases": [
+        "CU-01",
+        "CU-05"
+      ],
+      "groups": [
+        "G22"
+      ],
+      "status": "V",
+      "assessment": "HTTPS, redes no públicas y redirecciones rechazadas en casos controlados."
+    },
+    {
+      "id": "RNF-02",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G05",
+        "G23"
+      ],
+      "status": "V",
+      "assessment": "Temporales y ZIP limpiados por los mecanismos locales comprobados."
+    },
+    {
+      "id": "RNF-03",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G04"
+      ],
+      "status": "V",
+      "assessment": "Nombres reservados, rutas, escape y colisiones cubiertos."
+    },
+    {
+      "id": "RNF-04",
+      "useCases": [
+        "CU-01",
+        "CU-08"
+      ],
+      "groups": [
+        "G04",
+        "G19",
+        "G22"
+      ],
+      "status": "V",
+      "assessment": "Cuotas y límites probados; capacidad sostenida bajo carga aún sin medir."
+    },
+    {
+      "id": "RNF-05",
+      "useCases": [
+        "CU-01",
+        "CU-02",
+        "CU-05",
+        "CU-08",
+        "CU-09",
+        "CU-12",
+        "CU-13",
+        "CU-15"
+      ],
+      "groups": [
+        "G03",
+        "G06",
+        "G07",
+        "G10",
+        "G11"
+      ],
+      "status": "V",
+      "assessment": "Permisos y CSRF comprobados en rutas protegidas seleccionadas."
+    },
+    {
+      "id": "RNF-06",
+      "useCases": [
+        "CU-08"
+      ],
+      "groups": [
+        "G06"
+      ],
+      "status": "V",
+      "assessment": "Hash ADMIN y token USER de un uso con caducidad; sin token en navegación posterior."
+    },
+    {
+      "id": "RNF-07",
+      "useCases": [
+        "CU-02",
+        "CU-05",
+        "CU-15"
+      ],
+      "groups": [
+        "G21"
+      ],
+      "status": "P",
+      "assessment": "Éxitos y fallos MVC auditados; fallos previos al controlador y pérdida de auditoría requieren seguimiento."
+    },
+    {
+      "id": "RNF-08",
+      "useCases": [
+        "CU-01",
+        "CU-05",
+        "CU-07",
+        "CU-15"
+      ],
+      "groups": [
+        "G26"
+      ],
+      "status": "V",
+      "assessment": "Contratos y errores estructurados comprobados con el aviso documentado."
+    },
+    {
+      "id": "RNF-09",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G03"
+      ],
+      "status": "V",
+      "assessment": "HTTP crea el trabajo; la ejecución se delega mediante outbox."
+    },
+    {
+      "id": "RNF-10",
+      "useCases": [
+        "CU-01",
+        "CU-11",
+        "CU-15"
+      ],
+      "groups": [
+        "G24"
+      ],
+      "status": "V",
+      "assessment": "Errores y teclado verificados en recorridos controlados; sin certificación global de accesibilidad."
+    },
+    {
+      "id": "RNF-11",
+      "useCases": [
+        "CU-01",
+        "CU-07"
+      ],
+      "groups": [
+        "G25"
+      ],
+      "status": "P",
+      "assessment": "Configuración e instancias Docker locales probadas; matriz OS/arquitectura pendiente."
+    },
+    {
+      "id": "RNF-12",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G19"
+      ],
+      "status": "V",
+      "assessment": "Ensayo 2 Core/2 workers y recuperación tras SIGKILL en el mismo host."
+    },
+    {
+      "id": "RNF-13",
+      "useCases": [
+        "CU-01",
+        "CU-05"
+      ],
+      "groups": [
+        "G20"
+      ],
+      "status": "V",
+      "assessment": "Colas, espacio y tiempos por fase expuestos y comprobados por HTTP."
+    },
+    {
+      "id": "RNF-14",
+      "useCases": [
+        "CU-06"
+      ],
+      "groups": [
+        "G14"
+      ],
+      "status": "V",
+      "assessment": "Contexto, validación y fallos de proveedores simulados; catálogo disponible sin LLM."
+    },
+    {
+      "id": "RNF-15",
+      "useCases": [
+        "CU-01",
+        "CU-05",
+        "CU-08"
+      ],
+      "groups": [
+        "G04",
+        "G06",
+        "G22"
+      ],
+      "status": "V",
+      "assessment": "Suites de reglas críticas ejecutadas; no prueba ausencia de todos los defectos."
+    },
+    {
+      "id": "RNF-16",
+      "useCases": [
+        "CU-08",
+        "CU-09"
+      ],
+      "groups": [
+        "G23"
+      ],
+      "status": "P",
+      "assessment": "Mecanismos y avisos presentes; ejercicio operativo de derechos, terceros y restauración pendiente."
+    },
+    {
+      "id": "RNF-17",
+      "useCases": [
+        "CU-01",
+        "CU-03",
+        "CU-09",
+        "CU-15"
+      ],
+      "groups": [
+        "G24"
+      ],
+      "status": "P",
+      "assessment": "Recorridos revisados en dos tamaños; falta revisión manual completa de páginas principales."
+    },
+    {
+      "id": "RNF-18",
+      "useCases": [
+        "CU-01",
+        "CU-05"
+      ],
+      "groups": [
+        "G02",
+        "G11",
+        "G24"
+      ],
+      "status": "V",
+      "assessment": "Página oficial y evidencia de la fuente elegida sin inventar fecha o tamaño."
+    },
+    {
+      "id": "RNF-19",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G03",
+        "G23"
+      ],
+      "status": "V",
+      "assessment": "Propiedad por HMAC y payload saneado; sin token de propietario en AMQP."
+    },
+    {
+      "id": "RNF-20",
+      "useCases": [
+        "CU-01",
+        "CU-08"
+      ],
+      "groups": [
+        "G03",
+        "G06",
+        "G19"
+      ],
+      "status": "V",
+      "assessment": "Outbox, inbox, reintento e idempotencia; recuperación de worker ensayada."
+    },
+    {
+      "id": "RNF-21",
+      "useCases": [
+        "CU-04"
+      ],
+      "groups": [
+        "G13"
+      ],
+      "status": "V",
+      "assessment": "Estadísticas por singleton; sin agregado de tablas operativas en HTTP."
+    },
+    {
+      "id": "RNF-22",
+      "useCases": [
+        "CU-04"
+      ],
+      "groups": [
+        "G13"
+      ],
+      "status": "V",
+      "assessment": "Partición y suma de categorías verificadas con MySQL."
+    },
+    {
+      "id": "RNF-23",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G15",
+        "G17"
+      ],
+      "status": "V",
+      "assessment": "Inferencia local y carga solo de ficheros; pruebas Docker semánticas en modo offline."
+    },
+    {
+      "id": "RNF-24",
+      "useCases": [
+        "CU-07"
+      ],
+      "groups": [
+        "G15"
+      ],
+      "status": "V",
+      "assessment": "Modelo y conjunto coherentes; truncamiento degrada y cobertura parcial válida se conserva."
+    },
+    {
+      "id": "RNF-25",
+      "useCases": [
+        "CU-05"
+      ],
+      "groups": [
+        "G25"
+      ],
+      "status": "V",
+      "assessment": "CPython 3.14.10t sin GIL tras imports, Chromium y 200 parseos concurrentes."
+    },
+    {
+      "id": "RNF-26",
+      "useCases": [
+        "CU-10"
+      ],
+      "groups": [
+        "G18"
+      ],
+      "status": "V",
+      "assessment": "Claves ES/EN y preferencia comprobadas; contenido editorial bilingüe es una revisión aparte."
+    },
+    {
+      "id": "RNF-27",
+      "useCases": [
+        "CU-01"
+      ],
+      "groups": [
+        "G05"
+      ],
+      "status": "V",
+      "assessment": "Rango, actividad, recibo y liberación solo tras limpieza confirmada."
+    }
+  ]
+}

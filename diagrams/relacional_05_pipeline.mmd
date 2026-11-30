@@ -1,0 +1,32 @@
+%% Generado desde data/esquemas_2026-11-06.json; PK y FK, salvo H2 completo.
+%% Los nodos externos se repiten para mostrar las FK, sin trasladar su propiedad.
+erDiagram
+    direction LR
+    download_sources {
+        binary_16 id PK
+        binary_16 software_app_id FK
+    }
+    resolver_logs {
+        binary_16 id PK
+        binary_16 download_source_id FK
+    }
+    scrape_runs {
+        binary_16 id PK
+        binary_16 request_id FK
+    }
+    scraper_commands {
+        binary_16 id PK
+    }
+    scraper_rate_limits {
+        varchar_64 key PK
+    }
+    scraper_work_items {
+        binary_16 id PK
+        binary_16 run_id FK
+    }
+    scraper_worker_heartbeats {
+        varchar_64 role PK
+    }
+    scraper_commands |o..o| scrape_runs : "request_id"
+    scrape_runs |o..o{ scraper_work_items : "run_id"
+    download_sources |o..o{ resolver_logs : "download_source_id"
