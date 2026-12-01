@@ -40,7 +40,7 @@ El panel de administración requiere el rol \emph{ADMIN}. En la vista del scrape
 
 No existe un botón ni una cola \ruta{icon\_enrichment}. La obtención de iconos forma parte del raspado de plataforma y no constituye un flujo administrativo independiente. La cola de descripciones sí es asíncrona: encolar durante una pausa es válido, pero el supervisor espera hasta que se reanude.
 
-Tampoco existe una pantalla administrativa de entrenamiento. La indexación valida el modelo local aprovisionado y la cobertura del índice; cualquier promoción o rollback se realiza mediante el procedimiento de operación, conservando el manifiesto y la versión anterior.
+El modelo de búsqueda se instala en el servidor. El indexador comprueba el manifiesto, calcula los vectores y actualiza la cobertura. Sustituir el modelo elimina los vectores de la versión anterior. La recuperación de esa versión requeriría disponer de sus pesos y reconstruir el índice, una operación pendiente de verificación.
 
 \section{Mensajes y ayuda}
 

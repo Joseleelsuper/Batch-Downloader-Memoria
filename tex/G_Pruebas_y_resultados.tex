@@ -176,3 +176,12 @@ El árbol etiquetado tiene 497 archivos en las rutas de producción consideradas
 \subsection{Cambios de identidad y despliegue}
 
 Se comprobó Flyway V29 en MySQL 8.4.13 con el esquema aislado descrito en el anexo de diseño. La revisión de despliegue anterior de \ruta{67f38e0} verificó el acceso administrativo, su canal WebSocket y el flujo de alta mediante enlace de correo. El control de calidad de Sonar quedó fallido en esa revisión y se registra por separado. La publicación de imágenes de \ruta{v1.0.1} no generó ejecuciones del workflow de producción.
+
+\section{Prueba semántica desde main}
+\label{sec:prueba-semantica-main}
+
+El 1 de diciembre de 2026 se construyeron los servicios desde un clon limpio de \ruta{main} en la revisión \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/b4694fb81043cf3dd95e77db63ecf31ea230a53a}{\ruta{b4694fb}}. El modelo fue \emph{intfloat/multilingual-e5-base}, revisión \ruta{d1287505}~\cite{e5-tribunal}. Se verificó el SHA-256 de los pesos descargados. El catálogo aislado contenía tres fichas en español: Cofre para gestionar contraseñas, Onda para editar audio y Lente para editar fotografías. El indexador leyó las tres fichas del scraper y generó los tres vectores en PostgreSQL.
+
+Se envió «custodiar las claves de mis cuentas» a \ruta{GET} \path{/api/v1/apps} con \ruta{status=all} para incluir fichas sin instaladores. La aplicación esperada era Cofre. La búsqueda literal devolvió cero coincidencias y la búsqueda semántica devolvió únicamente \ruta{tfg-cofre}. Core informó de \ruta{requestedMode=semantic} y \ruta{appliedMode=semantic}, con la revisión de E5 indicada y el índice \ruta{c3e290575a5e0e9e939d}, sin motivo de degradación. El identificador corresponde a los datos de esta ejecución. Para evaluar la relevancia general quedan por comparar más consultas con un catálogo representativo.
+
+Durante la preparación, el alta manual mediante \ruta{POST} \path{/api/v1/admin/apps} devolvió HTTP 500. La inserción de Core omite la columna obligatoria \path{operating_systems_json}. El procedimiento reproducible del anexo D introduce las fichas con el modelo de datos del scraper en una sola transacción. A partir de esas fichas se ejecutan el indexador y la API pública de la aplicación.

@@ -46,7 +46,7 @@ Para arrancar el sistema basta Docker con Compose y contenedores Linux. JDK 25, 
 
 Desde la raíz de un clon, ejecuta \verb|.\init-env.ps1| en PowerShell o \verb|sh ./init-env.sh| en Linux y macOS. Cada script copia las ocho plantillas \ruta{.env.example} a su carpeta correspondiente y conserva los archivos \ruta{.env} existentes. Configura las credenciales de la instalación en el archivo raíz y verifica la composición antes de iniciarla.
 
-Rellena \path{CORE_API_ADMIN_PASSWORD}, \path{CORE_API_DOWNLOAD_OWNER_SECRET}, \path{SCRAPER_INTERNAL_SERVICE_TOKEN}, \path{SCRAPER_URL_PROTECTION_SECRET} y \path{NOTIFICATION_TOKEN_ENCRYPTION_KEY}. Utiliza secretos independientes. La clave de notificaciones debe contener 32 bytes codificados en Base64. El acceso por correo requiere configurar Resend. Los proveedores de descripciones y el modelo semántico se pueden habilitar después de comprobar el catálogo y las descargas.
+Rellena \path{CORE_API_ADMIN_PASSWORD}, \path{CORE_API_DOWNLOAD_OWNER_SECRET}, \path{SCRAPER_INTERNAL_SERVICE_TOKEN}, \path{SCRAPER_URL_PROTECTION_SECRET} y \path{NOTIFICATION_TOKEN_ENCRYPTION_KEY}. Utiliza secretos independientes. La contraseña administrativa exige ocho caracteres como mínimo y 72 bytes UTF-8 como máximo. Debe contener mayúscula, minúscula, dígito y carácter especial. La clave de notificaciones debe contener 32 bytes codificados en Base64. El acceso por correo requiere configurar Resend. Los proveedores de descripciones y el modelo semántico se pueden habilitar después de comprobar el catálogo y las descargas.
 
 \begin{verbatim}
 docker compose --env-file .env config --quiet
@@ -97,9 +97,9 @@ npx --yes --ignore-scripts @redocly/cli@1.34.22 lint \
 
 La prueba usa la rama \ruta{main} de la aplicación, la revisión pública \ruta{d1287505} del modelo multilingüe E5-base~\cite{e5-tribunal} y PostgreSQL con pgvector. Desde la raíz de la aplicación se inicializa la configuración como se indica arriba. Para aislar los datos se elige un proyecto Compose nuevo y se asigna a \path{SEMANTIC_MODELS_VOLUME_NAME} un volumen nuevo reservado para la prueba.
 
-En dos carpetas hermanas, los scripts del repositorio de la memoria descargan los pesos y comprueban su SHA-256, crean tres aplicaciones de ejemplo por la API administrativa e indexan el catálogo. Las instrucciones y los comandos completos figuran en la sección «Prueba de búsqueda semántica» del \ruta{README.md} de la memoria. Los servicios leen los pesos locales en \ruta{/models/current}. La primera preparación requiere acceso a Internet para las imágenes y para descargar alrededor de 1,1 GB de pesos.
+En dos carpetas hermanas, los scripts del repositorio de la memoria descargan los pesos, comprueban su SHA-256 y preparan tres fichas en MySQL con el modelo de datos del scraper. El indexador lee esas fichas mediante el servicio del scraper y genera sus vectores. Las instrucciones figuran en la sección «Prueba de búsqueda semántica» del \ruta{README.md} de la memoria. Los servicios leen los pesos locales en \ruta{/models/current}. La primera preparación requiere acceso a Internet para las imágenes y para descargar alrededor de 1,1 GB de pesos.
 
-La consulta «custodiar las claves de mis cuentas» debe recuperar \emph{Cofre}. El control literal usa la misma consulta. Se comprueban la aplicación recuperada, los campos \ruta{requestedMode} y \ruta{appliedMode}, las versiones del modelo y del índice y la ausencia de degradación.
+La consulta «custodiar las claves de mis cuentas» debe recuperar \emph{Cofre}. El control literal usa la misma consulta. Se comprueban la aplicación recuperada, los campos \ruta{requestedMode} y \ruta{appliedMode}, las versiones del modelo y del índice y la ausencia de degradación. La sección~\ref{sec:prueba-semantica-main} recoge el resultado de la ejecución.
 
 \section{Migraciones y datos}
 
