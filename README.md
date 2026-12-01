@@ -8,6 +8,7 @@ Memoria del proyecto de mi TFG Batch Downloader. Puedes encontrar el código del
 
 - [Compilar desde el código fuente](#compilar-desde-el-código-fuente)
 - [Verificación de las fuentes](#verificación-de-las-fuentes)
+- [Prueba de búsqueda semántica](#prueba-de-búsqueda-semántica)
 - [Licencia](#licencia)
 - [Personas](#personas)
 
@@ -50,7 +51,7 @@ Los resultados quedan en `build/memoria.pdf` y `build/anexos.pdf`. Si Mermaid CL
 Desde la raíz de `Batch-Downloader-Memoria`, ejecuta este bloque una vez para clonar el código de la aplicación en una carpeta hermana. Si ya tienes las dos carpetas juntas, pasa al siguiente bloque.
 
 ```console
-git clone https://github.com/Joseleelsuper/Batch-Downloader.git
+git clone --branch main https://github.com/Joseleelsuper/Batch-Downloader.git ../Batch-Downloader
 ```
 
 Con Python 3.10 o posterior, el primer comando comprueba que las referencias de los requisitos apuntan a archivos de código y pruebas existentes. El segundo comprueba que el diccionario de datos y los diagramas relacionales coinciden con el esquema guardado.
@@ -60,12 +61,32 @@ python tools/generar_trazabilidad.py --application-root ../Batch-Downloader --ch
 python tools/generar_diseno_datos.py --check
 ```
 
-Con `latexmk` instalado y las figuras disponibles en `img/`, estos comandos generan `build/memoria.pdf` y `build/anexos.pdf`.
+## Prueba de búsqueda semántica
 
-```console
-latexmk -pdf -outdir=build memoria.tex
-latexmk -pdf -outdir=build anexos.tex
-```
+Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para preparar las imágenes y el modelo. El ensayo usa la API pública de Core, MySQL y PostgreSQL/pgvector. Los pesos de E5 ocupan unos 1,1 GB. Los scripts solo requieren la biblioteca estándar de Python.
+
+1. Desde la raíz de la memoria, con el clon de la aplicación en la carpeta hermana indicada arriba, prepara el modelo en una carpeta nueva. Para repetir exactamente el código del tribunal, el commit de `main` utilizado es `b4694fb81043cf3dd95e77db63ecf31ea230a53a`.
+
+   ```console
+   git -C ../Batch-Downloader checkout --detach b4694fb81043cf3dd95e77db63ecf31ea230a53a
+   python tools/preparar_modelo_e5.py ../modelo-e5
+   cd ../Batch-Downloader
+   ```
+
+2. Ejecuta `.\init-env.ps1` en PowerShell o `sh ./init-env.sh` en Linux y macOS. En el `.env` raíz, pon valores aleatorios independientes en `CORE_API_ADMIN_PASSWORD`, `CORE_API_DOWNLOAD_OWNER_SECRET`, `SCRAPER_INTERNAL_SERVICE_TOKEN` y `SCRAPER_URL_PROTECTION_SECRET`. Para `NOTIFICATION_TOKEN_ENCRYPTION_KEY` usa 32 bytes aleatorios codificados en Base64. Puedes generar cada secreto con `python -c "import secrets; print(secrets.token_hex(32))"` y la clave Base64 con `python -c "import base64,secrets; print(base64.b64encode(secrets.token_bytes(32)).decode())"`. La prueba funciona con las credenciales de los proveedores de correo y de IA vacías.
+
+3. Usa el nombre de proyecto `tfg-tribunal` para un entorno nuevo y asigna `SEMANTIC_MODELS_VOLUME_NAME=tfg-tribunal-modelo` en el mismo `.env`. Este volumen tiene un nombre explícito en Compose y contiene el modelo de la prueba. Si algún puerto ya está ocupado, cambia el correspondiente valor `*_HOST_PORT` en el `.env` raíz. Desde la raíz de la aplicación ejecuta:
+
+   ```console
+   docker compose -p tfg-tribunal up -d --build postgres rabbitmq core-api semantic-service
+   docker compose -p tfg-tribunal cp ../modelo-e5/. semantic-service:/models/current
+   docker compose -p tfg-tribunal up -d --wait postgres rabbitmq core-api semantic-service
+   python ../Batch-Downloader-Memoria/tools/probar_busqueda_semantica.py tfg-tribunal
+   ```
+
+4. Introduce la contraseña administrativa de la instancia local cuando se solicite. El script crea tres aplicaciones en el catálogo, ejecuta el indexador una vez y consulta `GET /api/v1/apps` en los modos literal y semántico. La consulta «custodiar las claves de mis cuentas» debe recuperar `tfg-cofre` en modo semántico y dar cero resultados literales. La salida muestra las versiones del modelo y del índice y confirma `appliedMode=semantic`. Para detener el entorno conservando sus datos, ejecuta `docker compose -p tfg-tribunal down`.
+
+El modelo de la demostración es `intfloat/multilingual-e5-base`, revisión `d128750597153bb5987e10b1c3493a34e5a4502a`, con licencia MIT. [Ficha y archivos de la revisión elegida](https://huggingface.co/intfloat/multilingual-e5-base/tree/d128750597153bb5987e10b1c3493a34e5a4502a)
 
 ## Licencia
 

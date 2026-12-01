@@ -88,3 +88,91 @@ Compose & 18 & Agregación de salud, dependencias y capacidades de la composici�
 \end{tabularx}
 \caption{Pruebas focalizadas de la política de retención: 51 Java y 25 Python.}
 \end{table}
+
+\section{Revisión de preparación: 6 de noviembre de 2026}
+\label{sec:pruebas-noviembre}
+
+Este corte se registra separado de C1, C2 y la selección de octubre. El código de referencia está en \ruta{development}, revisión \ruta{ddc1592}. El archivo limpio usado por las pruebas Python y de configuración corresponde a \ruta{fc5028f}. Entre ambos solo cambian evidencias documentales. Los resultados se conservan en \path{docs/tfg/evidencias/validacion-2026-11-06.json} y describen el entorno y el código que se probaron entonces.
+
+\subsection{Pruebas automatizadas y contratos}
+
+Las suites Java se ejecutaron con Maven 3.9.16 y Temurin 25.0.5+8 en Docker, con MySQL, H2 o MinIO reales cuando lo solicita la prueba. Una última ejecución de \path{clean verify} terminó correctamente con 553 casos, incluidos los añadidos después de las primeras suites de noviembre. Las selecciones focalizadas anteriores se solapan con este resultado y no se suman. La compilación limpia elimina los informes de clases retiradas y evita inflar el recuento.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{p{0.24\textwidth}p{0.16\textwidth}X}
+\toprule
+\textbf{Suite} & \textbf{Superadas} & \textbf{Alcance y condiciones}\\
+\midrule
+Contratos Java & 5 & Contratos compartidos.\\
+Core & 361 & Suite completa actual, incluidas las ampliaciones de bundles e inspecciones.\\
+Worker & 127 & Incluye almacenamiento, ZIP, red e idempotencia.\\
+Notificaciones & 45 & Correo de acceso, reintento e inbox.\\
+Traducciones & 15 & Catálogos y contrato HTTP.\\
+Scraper & 463 & Docker, dependencias fijadas y CPython 3.14.10t sin GIL.\\
+Servicio semántico & 54 & Docker con dependencias fijadas y modo offline.\\
+Interfaz & 363 & Suite actual: 58 ficheros, Node 24.22.1 y un worker de pruebas.\\
+Contratos HTTP y CI & 15 & Nueve casos de contratos y seis del selector de suites.\\
+Salud de Compose & 18 & Agregación de estado, dependencias y tiempos de arranque.\\
+\bottomrule
+\end{tabularx}
+\caption{Ejecuciones locales de noviembre. Ninguna de las suites indicadas registra fallos ni casos omitidos.}
+\label{tabla:pruebas-noviembre}
+\end{table}
+
+En el scraper, la cobertura de líneas es 77,03\% y la de ramas 59,97\%; el indicador combinado de \emph{coverage.py} es 73,25\%. En semántica son 72,43\%, 49,46\% y 68,91\%, respectivamente. No se presenta el indicador combinado como cobertura de líneas. En la interfaz, Vitest informa de 87,78\% de líneas y 81,30\% de ramas. La cobertura no demuestra por sí sola calidad funcional ni ausencia de defectos. Ruff y MyPy pasan con las dependencias declaradas de ambos servicios Python. La imagen del scraper probada el 6 de noviembre mantenía el GIL deshabilitado después de importar sus dependencias, analizar doscientas páginas concurrentemente e iniciar Chromium.
+
+Los controles Java de JaCoCo, SpotBugs y dependencias pasan en la verificación limpia completa. El alcance de ejecución de Flyway en el worker se había corregido tras una comprobación anterior; la nueva ejecución incluye de nuevo sus 127 casos y el análisis de dependencias. No se suman las repeticiones ni las verificaciones históricas con pruebas desactivadas.
+
+El contrato OpenAPI principal es válido, con un aviso preexistente sobre la respuesta 4xx de \path{sitemap}; el perfil anónimo de IA es válido sin avisos. La comprobación de contratos acompaña a las pruebas, pero no sustituye a una integración real de todos los endpoints.
+
+\subsection{Recuperación con réplicas y configuración limpia}
+
+Se ejecutó un ensayo aislado en un único host Docker con dos réplicas de Core y dos workers. Con dos trabajos activos se terminó mediante \path{SIGKILL} un worker ocupado. La nueva entrega del mensaje permitió al superviviente completar ambos trabajos y conservar dos entradas \emph{COMPLETED} en el inbox compartido. También se comprobó la entrega autorizada de un ZIP \emph{MANUAL\_ONLY}, su manifiesto y la exposición HTTP de métricas. El ensayo usó respuestas controladas y claves de proveedores vacías; sus contenedores y volúmenes se retiraron al finalizar. No demuestra tolerancia a la pérdida del servidor, escalado entre hosts ni capacidad sostenida bajo carga.
+
+Sobre un \path{git archive} limpio se generaron los siete entornos de servicio desde sus ejemplos y se verificó su sincronización con el ejemplo raíz. Pasaron la validación de Compose local y GHCR, ambas con y sin el override de réplicas, y la paridad de salud. No se modificaron los entornos activos del autor. Docker Desktop avisó de que ignora \path{mode} de \emph{configs} fuera de Swarm; el aviso no impidió validar las composiciones.
+
+También se aplicaron las migraciones originales sobre bases vacías aisladas: Alembic hasta \path{20261012_0025}, Flyway de Core hasta V28 y del worker hasta V1 en MySQL 8.4.13, y el migrador semántico hasta 0011 en PostgreSQL 16.14 con pgvector. El esquema de notificaciones se ejecutó en memoria con su driver real H2 2.3.232. La introspección conserva 56 tablas funcionales y 499 campos, además de los historiales de migración separados, en \path{data/esquemas_2026-11-06.json} de esta memoria. Solo se exportaron metadatos; los contenedores, volúmenes y red del ensayo se eliminaron después. Esta comprobación no equivale a restaurar datos históricos o de producción.
+
+\subsection{Interfaz y límites pendientes}
+
+Se recorrieron con teclado los flujos de selección y confirmación, solicitudes de software, mantenimiento oficial, evidencia por fuente y traza del resolver en Chromium, a 1280\ensuremath{\times}800 y 390\ensuremath{\times}844 píxeles, con API simulada. Son pruebas de interacción y presentación: no sustituyen a la integración con los servicios reales ni a la revisión manual con NVDA. La compilación de producción cumple el presupuesto del proyecto para la entrada pública: 59,09 KiB gzip frente a un máximo de 112 KiB.
+
+La matriz~\ref{tabla:trazabilidad-requisitos} mantiene explícitos los pendientes: filtros y paginación operativa de RF-24, evaluación de relevancia semántica frente a literal, instalación Linux y GPG con paquetes reales, distribución y rollback del modelo, límites de la auditoría, matriz de portabilidad, verificación operativa de derechos y revisión manual completa de las páginas. También quedan por ejecutar la carga, una restauración integral aislada y el CI del corte publicado. El cierre de estas comprobaciones exige nueva evidencia; no se deduce de las pruebas unitarias ni de que una issue estuviera cerrada.
+
+\section{Validación para la release v1.0.1}
+\label{sec:pruebas-release}
+
+La \href{https://github.com/Joseleelsuper/Batch-Downloader/releases/tag/v1.0.1}{release v1.0.1} fija esta revisión del repositorio:
+
+\noindent\texttt{\small 45d96acff115a29c150e9d0d69d5c5c2c0679460}
+
+Las pruebas locales se realizaron sobre el mismo código ejecutable en las revisiones \ruta{c366149} y \ruta{8ba27a7}. El corte etiquetado incorpora la corrección de finales de línea para MinIO en Windows y la publicación de imágenes por etiqueta. El primer corte etiquetado se utilizó para verificar la distribución. La versión final actualiza dos comprobaciones del contrato para que verifiquen la autenticación en el router interno del scraper. Pasaron las 26 comprobaciones de contratos y flujos de calidad.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}X@{}}
+\toprule
+\textbf{Comprobación} & \textbf{Resultado observado}\\
+\midrule
+Java & 570 pruebas en Maven Verify, sin fallos ni omisiones. Se ejecutaron las comprobaciones de cobertura, dependencias y SpotBugs.\\
+Frontend & 357 pruebas Vitest en 57 archivos desde un clon limpio.\\
+Scraper & 463 pruebas con CPython 3.14.10 estándar. Ruff, MyPy y la ejecución de Chromium y 200 parseos concurrentes también pasaron.\\
+Semántica & 54 pruebas con proveedores externos desactivados. Ruff y MyPy superados.\\
+Windows y Docker & Los scripts prepararon ocho entornos. Se reprodujo y corrigió un error de CRLF en la inicialización de MinIO. La prueba en Chromium completó la descarga de un ZIP \emph{MANUAL\_ONLY}, su manifiesto y un enlace manual.\\
+GHCR & \href{https://github.com/Joseleelsuper/Batch-Downloader/actions/runs/46171840729}{Publicación completada}. Se comprobaron los manifiestos AMD64 y ARM64 de las siete imágenes. Con las imágenes publicadas se arrancaron Nginx, Core, scraper, traducciones y sus servicios de datos en un clon limpio. Devolvieron HTTP 200 las dos comprobaciones de salud, el catálogo, las traducciones y ambos contratos OpenAPI.\\
+\bottomrule
+\end{tabularx}
+\caption{Comprobaciones del código y del artefacto de distribución.}
+\label{tabla:release-verificacion}
+\end{table}
+
+El arranque de prueba se ejecutó en Windows con Docker Desktop y contenedores Linux AMD64. El manifiesto ARM64 acredita la disponibilidad de imágenes para esa arquitectura. El ZIP de prueba utilizó una fuente controlada. La evaluación de relevancia de embeddings, la restauración integral y la carga sostenida permanecen como comprobaciones separadas.
+
+\subsection{Tamaño y calidad del código}
+
+El árbol etiquetado tiene 497 archivos en las rutas de producción consideradas (Java, Python, TypeScript, TSX y CSS), con 72\,981 líneas no vacías. El recuento incluye comentarios y excluye las rutas y los sufijos de prueba. JaCoCo registró 7066 de 9166 líneas Java cubiertas (77,09\,\%) y 3971 unidades de complejidad ciclomática en los módulos Java evaluados. La última medición pública de SonarCloud disponible correspondía al 19 de septiembre, revisión \ruta{7aac469}. Registraba 60\,289 líneas de código, complejidad 8408 y 0,4\,\% de duplicación. Se conserva como referencia histórica, con el alcance de SonarCloud, y no se atribuye al tag de la release.
+
+\subsection{Cambios de identidad y despliegue}
+
+Se comprobó Flyway V29 en MySQL 8.4.13 con el esquema aislado descrito en el anexo de diseño. La revisión de despliegue anterior de \ruta{67f38e0} verificó el acceso administrativo, su canal WebSocket y el flujo de alta mediante enlace de correo. El control de calidad de Sonar quedó fallido en esa revisión y se registra por separado. La publicación de imágenes de \ruta{v1.0.1} no generó ejecuciones del workflow de producción.

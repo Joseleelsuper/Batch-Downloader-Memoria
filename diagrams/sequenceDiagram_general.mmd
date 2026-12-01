@@ -14,8 +14,9 @@ sequenceDiagram
     Q->>W: Comando idempotente
     W->>S: Obtener resolución con token interno
     alt resolución caducada
-        S->>S: Bloquear y revalidar JIT
-        S-->>W: URL renovada o error reintentable
+        S->>S: Leer revisión y liberar el bloqueo
+        S->>S: Validar por red y contrastar la revisión bajo un nuevo bloqueo
+        S-->>W: URL renovada, reintento o candidato inválido
     else resolución vigente
         S-->>W: URL validada desde el candidato existente
     end

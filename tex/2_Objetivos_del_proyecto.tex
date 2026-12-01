@@ -55,7 +55,7 @@ La descarga funciona tanto para selecciones como para bundles. Los trabajos anó
 	\item Utilizar MySQL para la información transaccional y su proyección incremental del catálogo; mantener PostgreSQL con pgvector como proyección semántica reconstruible.
 	\item Ejecutar el scraper sobre la versión fijada de CPython 3.14, reservar los hilos para funciones puras de CPU y ajustar el consumo del scheduler a los recursos del servidor.
 	\item Contenerizar los componentes con Docker y desplegarlos en Compose local y en el VPS de Oracle mediante Coolify, usando imágenes multi-arquitectura de GHCR y tags inmutables.
-	\item Configurar Resend/SMTP, healthchecks, métricas expuestas, copias OCI y monitorización diaria sin afirmar un servidor Prometheus central.
+	\item Configurar el envío de enlaces de acceso mediante la API HTTP de Resend, healthchecks, métricas expuestas, copias OCI y monitorización diaria sin afirmar un servidor Prometheus central.
 	\item Definir pruebas unitarias, de integración, de seguridad, de resolución de enlaces, de generación de ZIP y de extremo a extremo.
 	\item Relacionar requisitos no funcionales con características seleccionadas del modelo de calidad de producto ISO/IEC 25010:2023, siguiendo el marco de uso de modelos de ISO/IEC 25002:2024~\cite{iso25010,iso25002}.
 	\item Mantener trazabilidad mediante registros de administración, resolución, descargas y uso del asistente.

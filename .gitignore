@@ -230,6 +230,20 @@ TSWLatexianTemp*
 # *.ps
 # *.eps
 *.pdf
+# Figuras que usan los documentos al compilar desde un clon limpio.
+!/img/architecture_containers.pdf
+!/img/catalog_projection.pdf
+!/img/data_conceptual.pdf
+!/img/data_ownership.pdf
+!/img/download_job_states.pdf
+!/img/identity_notifications.pdf
+!/img/relacional_*.pdf
+!/img/scraper_pipeline.pdf
+!/img/semantic_conceptual.pdf
+!/img/sequenceDiagram_bundle.pdf
+!/img/sequenceDiagram_general.pdf
+!/img/sequenceDiagram_llmSearch.pdf
+!/img/use_cases_overview.pdf
 
 ## Generated if empty string is given at "Please type another file name for output:"
 

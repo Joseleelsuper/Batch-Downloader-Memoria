@@ -3788,7 +3788,7 @@
           "checks": [],
           "frameworkMetadata": false,
           "purpose": "Fila única que coordina la emisión de enlaces de acceso para que el último sustituya a los pendientes.",
-          "owner": "Core / Flyway V28"
+          "owner": "Core / Flyway V29"
         },
         {
           "name": "pending_magic_link_requests",

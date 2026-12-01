@@ -62,7 +62,7 @@ UBULabs resuelve un problema diferente: garantizar que una comunidad concreta pu
 
 Los bundles introducen una capa organizativa. Las rutas públicas permiten listar, consultar y descargar colecciones oficiales o públicas; la administración mantiene los oficiales y cada cuenta mantiene sus propios bundles públicos o privados bajo control de propietario. La entrega no ofrece clonación, estrellas ni personalización comunitaria, aunque el esquema conserve campos heredados que podrían apoyar una ampliación futura.
 
-La búsqueda semántica forma parte del recorrido funcional sin desplazar a MySQL. PostgreSQL, pgvector y \ruta{semantic-service} amplían la recuperación por intención, mientras que Core conserva filtros, facetas, clasificación y paginación deterministas. Groq y DeepSeek solo redactan descripciones largas; el modelo de embeddings se aprovisiona localmente, no genera recomendaciones ni crea bundles y se degrada a búsqueda literal ante cualquier incoherencia.
+La búsqueda semántica forma parte del recorrido funcional sin desplazar a MySQL. PostgreSQL, pgvector y \ruta{semantic-service} amplían la recuperación por intención, mientras que Core conserva filtros, facetas, clasificación y paginación deterministas. OpenAI, DeepSeek y Groq enriquecen descripciones largas. El modelo de embeddings se aprovisiona localmente y Core vuelve al modo literal cuando el servicio semántico no puede atender la consulta.
 
 \section{Lecciones aplicadas al diseño}
 

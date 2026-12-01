@@ -2,7 +2,7 @@
 
 \section{Enfoque de desarrollo}
 
-Las partes más importantes del proyecto se dividen en la creación y correcta funcionalidad del scraper y la IA semántica. Con respecto a la seguridad, el proyecto pide a los usuarios registrarse solo con el correo, de tal forma que no se almacenan contraseñas, no hace falta cambiarla, olvidarse de ella es imposible. Solo necesita el correo. Es el mismo sistema que siguen empresas a día de hoy, como Antrophic (Claude) o Groq INC (Groq).
+El desarrollo se centra en el scraper y en la búsqueda semántica. Los usuarios acceden mediante un enlace de un solo uso enviado por correo. La cuenta administrativa emplea una credencial independiente y Core almacena el hash de su contraseña.
 
 Las iteraciones materializadas hasta esta entrega son:
 
@@ -49,12 +49,12 @@ La solución utiliza una arquitectura de servicios con responsabilidades delimit
 	\item[Core API:] valida entradas, aplica permisos, mantiene identidad, bundles y trabajos, y publica eventos mediante outbox.
 	\item[Scraper API y scheduler:] gestionan proveedor, fuentes, resoluciones, ejecuciones, estrategias y enriquecimiento.
 	\item[Download worker:] consume trabajos idempotentes, descarga y valida archivos, genera ZIP y publica resultados.
-	\item[Notification service:] consume eventos de identidad y de trabajos, registra intentos y entrega correo SMTP sin cambiar el resultado del job.
+	\item[Notification service:] consume las solicitudes de enlace de acceso, registra los intentos en su inbox y envía el correo mediante la API HTTP de Resend.
 	\item[Translation service:] entrega los catálogos español e inglés versionados con ETag; el frontend conserva una alternativa local para el idioma de referencia.
 	\item[Semantic service e indexer:] mantienen la proyección PostgreSQL/pgvector, generan embeddings locales y enumeran candidatos exactos para Core.
 \end{description}
 
-Core y scraper comparten una instancia MySQL, pero la propiedad se delimita por tablas y herramientas de migración: Flyway administra identidad, bundles, jobs y outbox; Alembic administra aplicaciones, fuentes y pipeline. El worker y notificaciones conservan inbox idempotentes en H2; MinIO almacena resultados temporales; PostgreSQL/pgvector pertenece al servicio semántico y puede reconstruirse desde MySQL. RabbitMQ conecta los servicios mediante mensajes que contienen identificadores y correlación, nunca URL resueltas, cookies ni secretos.
+Core y scraper comparten una instancia MySQL, pero la propiedad se delimita por tablas y herramientas de migración: Flyway administra identidad, bundles, jobs y outbox; Alembic administra aplicaciones, fuentes y pipeline. Las réplicas del worker comparten un inbox en MySQL con su propio historial Flyway. Notificaciones conserva el suyo en H2. MinIO almacena resultados temporales y el índice de PostgreSQL/pgvector se puede reconstruir a partir del catálogo de MySQL. RabbitMQ conecta los servicios mediante mensajes que contienen identificadores y correlación, nunca URL resueltas, cookies ni secretos.
 
 \diagramaapaisado{architecture_containers.pdf}{Contenedores implementados y dependencias principales.}{fig:contenedores-implementados}
 
@@ -124,7 +124,7 @@ El contador de aplicaciones del bundle se mantiene junto a la entidad y se repar
 
 \section{Instaladores Linux y alternativas manuales}
 
-La descarga Linux admite perfiles para APT, DNF, Pacman y Zypper, además de una ruta portable. El usuario selecciona el gestor y la arquitectura; el sistema prioriza los formatos compatibles y conserva la versión solicitada cuando la fuente lo permite. Los bundles Linux incluyen instaladores automáticos, accesos \ruta{.url} a páginas oficiales HTTPS o una omisión explicada. El worker comprueba el hash SHA-256 y la firma GPG cuando existen y permite volver a una versión anterior del bundle publicado. La ausencia de instalador automático no se oculta: el trabajo termina como \emph{MANUAL\_ONLY} si todos sus elementos son alternativas manuales.
+La descarga Linux admite perfiles para APT, DNF, Pacman y Zypper, además de una ruta portable. El usuario selecciona el gestor y la arquitectura; el sistema prioriza los formatos compatibles y conserva la versión solicitada cuando la fuente lo permite. Los bundles Linux incluyen instaladores automáticos, accesos \ruta{.url} a páginas oficiales HTTPS o una omisión explicada. El worker comprueba el SHA-256 de las descargas que declaran una suma esperada. Al ejecutar el instalador Linux en el equipo de destino, su script comprueba la integridad de los archivos y las firmas GPG previstas por la receta. El instalador también gestiona la vuelta a la versión anterior. La ausencia de instalador automático no se oculta: el trabajo termina como \emph{MANUAL\_ONLY} si todos sus elementos son alternativas manuales.
 
 \section{Enriquecimiento de descripciones}
 
@@ -132,7 +132,7 @@ La figura~\ref{fig:secuencia-descripciones} refleja el flujo de generación de u
 
 \diagramaapaisado{sequenceDiagram_llmSearch.pdf}{Secuencia de enriquecimiento de descripciones mediante LLM.}{fig:secuencia-descripciones}
 
-El supervisor selecciona aplicaciones sin descripción larga, calcula un hash de la entrada y encola el trabajo de forma idempotente. El descriptor reúne únicamente metadatos persistidos y llama al proveedor configurado con límites de concurrencia y tiempo.
+El supervisor selecciona aplicaciones sin descripción larga, calcula un hash de la entrada y encola el trabajo de forma idempotente. El descriptor prepara el contexto con metadatos persistidos y llama al proveedor configurado. Con OpenAI, la API Responses puede usar búsqueda web para contrastar la identidad de la aplicación o corroborar un dato. La cola limita la concurrencia y el tiempo de respuesta.
 
 La respuesta se valida antes de persistirla junto con idioma, proveedor, modelo, fecha y hash. El corte final permite completar por separado la descripción en español y en inglés; la falta de una de ellas no se presenta como enriquecimiento bilingüe completo. La procedencia se guarda en \ruta{long\_description\_source}: se asigna \ruta{admin\_manual} cuando el texto revisado difiere de la propuesta de IA; si coincide, se conservan el proveedor y el modelo. Esta marca clasifica el contenido, no registra las acciones de edición, por lo que un texto idéntico a la propuesta mantiene la atribución al proveedor. La respuesta normal del catálogo no expone la procedencia, aunque la previsualización administrativa muestra el origen de las sugerencias antes de publicar. El enriquecimiento automático no sobrescribe una descripción manual. Los fallos quedan registrados y pueden reintentarse. La configuración determina qué proveedores de la cadena OpenAI, DeepSeek y Groq están disponibles.
 

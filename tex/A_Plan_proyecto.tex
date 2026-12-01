@@ -2,25 +2,29 @@
 
 \section{Introducción}
 
-Este anexo registra la planificación aplicada para transformar el diseño de Batch Downloader en la aplicación que es a día de hoy.
+Este anexo distingue el plan inicial conservado en Git, la actividad reconstruida y la replanificación para el depósito de enero de 2027. Los objetivos y las fechas previstas se separan de las funciones implementadas y de las pruebas ejecutadas.
 
-El trabajo sigue un enfoque iterativo. Cada fase concluye con pruebas automatizadas y con la actualización de la documentación. Tanto el descubrimiento automatizado de instaladores como la búsqueda semántica se revisan con la misma atención que la seguridad y la limpieza temporal.
+El trabajo ha evolucionado de forma iterativa, pero el tablero de tareas no se mantuvo con regularidad durante todo el desarrollo. No existe un registro continuo de horas ni evidencia suficiente para atribuir retrospectivamente ciclos semanales, reuniones o fechas de cierre a cada tarea. La revisión del 5 de noviembre recupera la planificación y explicita esta limitación.
 
 \section{Metodología}
 
-Se utilizará un tablero de tareas con una lista priorizada y ciclos semanales. Cada elemento deberá incluir descripción, criterios de aceptación, riesgos y pruebas. Una tarea se considerará terminada cuando:
+El seguimiento se realiza en \href{https://github.com/users/Joseleelsuper/projects/6}{GitHub Projects}, enlazado con las incidencias y los cambios de código. La vista RoadMap incorpora Inicio y Fecha objetivo; las vistas de trabajo filtran las incidencias abiertas y la tabla conserva el historial. La propuesta \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/91}{PR \#91}, cerrada sin integrar, se identifica como descartada. Una tarea terminada en desarrollo debe cumplir estos criterios:
 
 \begin{itemize}
 	\item Las pruebas relacionadas sean reproducibles.
 	\item La documentación afectada esté actualizada.
-	\item El código esté integrado en la rama principal del proyecto.
-	\item El flujo pueda demostrarse en el ambos entornos, local y producción.
+	\item El código esté integrado en \ruta{development}, con evidencia del commit o de un PR real.
+	\item El flujo pueda demostrarse en el entorno de validación y sus límites estén documentados.
 \end{itemize}
+
+La publicación de imágenes y el despliegue se acreditan por separado. Trabajar en una rama o superar pruebas locales no demuestra que producción ejecute esa revisión. Desde el 5 de noviembre, por decisión del autor, los cambios de este cierre se realizan directamente en \ruta{development}; no se inventan PR para commits incorporados de esa forma.
 
 \section{Planificación inicial}
 
+El primer commit documental, de 16 de junio de 2026, contenía el esquema vacío del anexo. El \href{https://github.com/Joseleelsuper/Batch-Downloader-Memoria/commit/8791d04}{commit 8791d04}, de 20 de junio, conserva el primer plan desarrollado: dieciocho semanas relativas, sin fecha de depósito fijada en el documento. La tabla siguiente recupera sus objetivos; no los sustituye por lo que se implementó después.
+
 \begin{longtable}{p{0.14\textwidth}p{0.25\textwidth}p{0.51\textwidth}}
-	\caption{Planificación provisional por fases.}\label{tabla:planificacion}                                                                                                        \\
+	\caption{Plan provisional conservado el 20 de junio de 2026.}\label{tabla:planificacion} \\
 	\toprule
 	\textbf{Semanas} & \textbf{Fase}             & \textbf{Resultados esperados}                                                                                                     \\
 	\midrule
@@ -33,22 +37,102 @@ Se utilizará un tablero de tareas con una lista priorizada y ciclos semanales. 
 	3--4             & Catálogo y seguridad base & Usuarios, roles, aplicaciones, fuentes, etiquetas, validación de entradas y panel administrativo mínimo.                          \\
 	5--7             & Resolución y descargas    & Playwright, validación HTTPS y de red pública, RabbitMQ, workers y estados de trabajos.                                           \\
 	8--9             & ZIP y temporales          & Descarga controlada, manifiesto, resultado parcial, MinIO temporal, cancelación y limpieza automática.                            \\
-	10--11           & Bundles y cuenta          & Bundles oficiales y propios públicos o privados, panel personal e historial de descargas; clonación y estrellas quedan diferidas. \\
-	12               & Instaladores y avisos     & Selección de versiones, perfiles Linux, accesos manuales \ruta{.url}, verificación y notificaciones configurables.                \\
-	13--14           & Búsqueda semántica        & Feed canónico, PostgreSQL/pgvector, modelo local aprovisionado, indexación y degradación segura a literal.                        \\
-	15               & Asistencia con LLM        & Enriquecimiento validado de descripciones con Groq y DeepSeek; no se implementan recomendaciones ni borradores.                   \\
-	16--17           & Pruebas y rendimiento     & Integración, seguridad y consumo de almacenamiento; la carga sostenida queda pendiente si no existe un entorno controlado.        \\
+	10--11           & Bundles y estrellas       & Bundles públicos, privados y oficiales, personalización temporal, enlaces, clonación y estrella binaria. \\
+	12               & Solicitudes y avisos      & Propuestas de nuevo software, revisión administrativa y notificaciones configurables. \\
+	13--14           & Búsqueda semántica        & Embeddings, PostgreSQL/pgvector, consultas por intención y filtros de negocio. \\
+	15               & Asistencia con LLM        & Recomendaciones explicables, borradores de bundles, validación de esquemas y resumen de errores. \\
+	16--17           & Pruebas y rendimiento     & Integración, extremo a extremo, seguridad, carga, concurrencia y almacenamiento. \\
 	18               & Despliegue y cierre       & Imágenes definitivas, demostración, documentación, manuales y preparación de defensa.                                             \\
 	\bottomrule
 \end{longtable}
 
 \section{Planificación final}
 
-TODO: Por hacer
+El calendario académico facilitado fija el depósito entre el 12 y el 14 de enero de 2027 y la defensa entre el 18 y el 22. Se adopta el 8 de enero como objetivo interno, con margen para preparar la entrega. Estas fechas son previsiones: no acreditan que se haya realizado ningún trámite.
+
+La replanificación comienza el 5 de noviembre. El campo Inicio identifica el comienzo de esa revisión en las tareas creadas entonces; no reconstruye una fecha histórica de implementación. Los vencimientos siguientes se conservan en el \href{https://github.com/users/Joseleelsuper/projects/6/views/5}{roadmap público}; el estado de las incidencias muestra el avance posterior.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\caption{Objetivos internos del cierre de enero.}\label{tabla:roadmap-enero}\\
+\toprule
+\textbf{Referencia} & \textbf{Resultado revisable} & \textbf{Objetivo} & \textbf{Dependencia}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Referencia} & \textbf{Resultado revisable} & \textbf{Objetivo} & \textbf{Dependencia}\\
+\midrule\endhead
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/109}{\#109} & CI que ejecute las comprobaciones afectadas y un corte completo. & 09/11/2026 & Cambios funcionales\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/111}{\#111} & Tablero, hitos, incidencias y PR con trazabilidad verificable. & 12/11/2026 & Revisión del historial\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/112}{\#112} & Memoria y manuales coherentes con el producto. & 23/11/2026 & Alcance confirmado\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/113}{\#113} & Estimación de esfuerzo, presupuesto y licencias. & 27/11/2026 & Fuentes e inventario\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/114}{\#114} & Modelos de datos y matriz de requisitos, código y pruebas. & 04/12/2026 & Esquemas definitivos\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/43}{\#43} & Métricas, consultas de diagnóstico y pruebas de emisión. & 11/12/2026 & Core y worker\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/115}{\#115} & Evaluación, restauración y validación final reproducibles. & 18/12/2026 & Código e instrumentación\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/116}{\#116} & Entrega Docker versionada con recursos e instrucciones. & 23/12/2026 & Corte validado\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/117}{\#117} & PDF comprobados, demostración y preparación de defensa. & 08/01/2027 & Entrega reproducible\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Iteraciones de desarrollo}
+
+Las iteraciones se reconstruyeron a partir de versiones y cambios fechados en Git. Cada una agrupa un incremento que se puede revisar. La última incluye las tareas de cierre aún abiertas.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{0.28\textwidth}p{0.23\textwidth}X@{}}
+\toprule
+\textbf{Iteración} & \textbf{Periodo} & \textbf{Incremento y evidencia}\\
+\midrule
+Catálogo y primeras descargas (I1) & 16 jun.--8 jul. 2026 & Primera integración del catálogo y de la descarga por lotes en la rama principal. \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/49}{Integración de julio}.\\
+Descargas asíncronas y despliegue (I2) & 9 jul.--19 sep. 2026 & Ampliación de la aplicación y despliegue con imágenes Docker en Oracle mediante Coolify. \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/50}{Integración de agosto} y \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/53}{despliegue en Oracle}.\\
+Identidad y búsqueda semántica (I3) & 20 sep.--22 oct. 2026 & Acceso por enlace de correo, actualización del índice tras el scraper y búsqueda por relevancia. \href{https://github.com/Joseleelsuper/Batch-Downloader/commit/a7d8833}{Acceso por correo} y \href{https://github.com/Joseleelsuper/Batch-Downloader/commit/43408c1}{orden por relevancia}.\\
+Seguridad y preparación de la entrega (I4) & 23 oct. 2026--8 ene. 2027 & Revisión de seguridad, personalización y clonación de bundles, solicitudes de software y distribución para el tribunal. \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/146}{Protección de identidad} e \href{https://github.com/Joseleelsuper/Batch-Downloader/issues/116}{incidencia de distribución}.\\
+\bottomrule
+\end{tabularx}
+\caption{Iteraciones identificadas a partir del historial del proyecto. El final de la última corresponde al objetivo interno de cierre.}
+\label{tabla:iteraciones-proyecto}
+\end{table}
+
+\subsection{Desviaciones y decisiones de alcance}
+
+El horizonte inicial de dieciocho semanas dejó de ser una referencia suficiente al incorporar el pipeline persistente, la instalación Linux, la búsqueda local y las revisiones de seguridad. No hay partes de trabajo que permitan distribuir con precisión el retraso por fase. Se conserva el plan inicial para comparar objetivos y se utiliza el roadmap para organizar el cierre, sin desplazar retrospectivamente sus fechas.
+
+El 5 de noviembre se acordó incluir personalización temporal, clonación y solicitudes de software. El 14 de noviembre se retiró la propuesta automática de bundles y se mantuvo la búsqueda semántica de aplicaciones y bundles. Las estrellas de bundles públicos propios se recogen en RF-18. El correo de acceso continúa dentro del alcance de enero. La \href{https://github.com/Joseleelsuper/Batch-Downloader/issues/29}{incidencia sobre avisos de fin de descarga} queda como no planificada.
+
+El 6 de noviembre se fija que el escalado se comprobará con varias réplicas en un mismo servidor Docker. No se extiende esa comprobación a despliegues entre varios servidores.
+
+También se mantiene la retirada de listas de dominios por fuente, ejecutada en julio mediante la migración \ruta{20260709\_0005}. RF-22 y su issue conservan el planteamiento original como histórico; la entrega de enero aplica la política vigente de HTTPS, DNS público, redirecciones y validación del instalador. La decisión no acredita una lista de dominios que el sistema ya no almacena.
+
+El alcance de RNF-07 se concreta en auditoría administrativa y protección de secretos. La aplicación utiliza sesiones para sus usuarios; no ofrece claves API de cliente. No se añade un registro de llamadas a proveedores de IA por este requisito.
+
+\subsection{Actividad y estimación de dedicación}
+\label{sec:estimacion-dedicacion}
+
+El corte de actividad termina el 5 de noviembre de 2026 a las 16:57:30 UTC, antes de iniciar esta auditoría. Se recorren los antecesores de los commits \ruta{73070ce} de la aplicación y \ruta{d3d791d} de la memoria: 420 commits sin fusiones ni autores automáticos identificados. Se revisan además 168 historiales de chats autorizados del proyecto; cinco no estaban disponibles. Tras excluir la auditoría actual, orígenes automáticos identificados y un chat mixto de mantenimiento programado, se obtienen 526 puntos de interacción depurados. No se publican sus contenidos ni identificadores.
+
+Los puntos se ordenan por día en la zona Europe/Madrid y se agrupan por separación temporal. Se añade un margen a los extremos de cada grupo, acotado al día, y un límite diario. La tabla muestra la sensibilidad a esos supuestos, redondeada a cinco horas. No se usan duración de turnos, tokens, líneas generadas ni tiempo automático del agente como horas de trabajo del autor.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Escenario} & \textbf{Separación} & \textbf{Margen/extremo} & \textbf{Tope diario} & \textbf{Actividad}\\
+\midrule
+Concentrado & 30 min & 15 min & 8 h & 205 h\\
+Central & 60 min & 30 min & 10 h & 320 h\\
+Amplio & 120 min & 45 min & 12 h & 410 h\\
+\bottomrule
+\end{tabular}
+\caption{Escenarios de dedicación reconstruida a partir de commits e interacciones.}
+\label{tabla:dedicacion-estimada}
+\end{table}
+
+El escenario central contiene actividad en 99 días. Con solo commits, el mismo criterio daría unas 180 horas, frente a 320 al incorporar interacciones. La diferencia muestra que el número de commits no basta para estimar la dedicación. El intervalo 205--410 horas es una sensibilidad metodológica, no un intervalo estadístico ni un parte certificado: puede incluir esperas y omitir lectura, diseño o trabajo sin registro. La actividad posterior al corte debe contabilizarse aparte.
 
 \section{Estado de ejecución}
 
-El corte final incluye catálogo, filtros por sistema operativo, acceso de usuarios mediante enlace de un solo uso, roles, trabajos asíncronos, almacenamiento temporal, bundles con propiedad explícita, panel personal, historial, contratos y el pipeline persistente del scraper. La clasificación del catálogo se materializa en MySQL. La búsqueda semántica utiliza un modelo local y una proyección pgvector, el cual vuelve a literal ante incoherencias. Groq y DeepSeek solo enriquecen descripciones. La interfaz dispone de catálogos español e inglés.
+La revisión de desarrollo incorpora catálogo con filtros combinados, acceso mediante enlace de un uso, trabajos asíncronos, reserva FIFO, bundles propios y oficiales, estrellas, selecciones editables, clonación y solicitudes de software con revisión. La previsualización de Linux informa de compatibilidad, dependencias y alternativas antes de crear el trabajo. La búsqueda semántica utiliza un modelo local y pgvector; admite cobertura parcial válida y aplica respaldo literal ante ausencia de vectores, fallos o truncamiento. OpenAI, DeepSeek y Groq intervienen en el enriquecimiento de descripciones. La interfaz ofrece español e inglés.
 
 Las pruebas locales focalizadas de ambos cortes se detallan en el anexo~\ref{anexo:pruebas}; incluyen MySQL real para la proyección y PostgreSQL/pgvector real para el servicio semántico.
 
@@ -158,7 +242,36 @@ En la tabla~\ref{tabla:riesgos}, \emph{producto} indica un efecto sobre el servi
 	\end{longtable}
 }
 
-Se acepta la exposición residual de R-04 porque las páginas de terceros pueden cambiar sin aviso .R-03, R-06 y R-12 siguen parcialmente mitigados, con las comprobaciones indicadas aún abiertas. Los riesgos R-07 y R-09 permanecen altos y pendientes en C2. Ninguna prueba focalizada ni observación de la web los convierte en riesgos cerrados. La tabla~\ref{tabla:respuestas-riesgos} enlaza cada respuesta con un caso del anexo~\ref{anexo:pruebas}, donde se distingue resultado ejecutado de comprobación documental o pendiente.
+Se acepta la exposición residual de R-04 porque las páginas de terceros pueden cambiar sin aviso. R-03, R-06 y R-12 siguen parcialmente mitigados, con las comprobaciones indicadas aún abiertas. Los riesgos R-07 y R-09 permanecen altos y pendientes en C2. Ninguna prueba focalizada ni observación de la web los convierte en riesgos cerrados. La tabla~\ref{tabla:respuestas-riesgos} enlaza cada respuesta con un caso del anexo~\ref{anexo:pruebas}, donde se distingue resultado ejecutado de comprobación documental o pendiente.
+
+\subsection{Vínculo entre riesgos, requisitos y comprobaciones}
+
+La tabla~\ref{tabla:trazabilidad} relaciona los riesgos con los identificadores vigentes del apéndice B y los casos CP del apéndice G. Es un mapa de revisión, no una ejecución adicional ni una nueva puntuación del riesgo. La matriz completa de requisitos, implementación y pruebas se encuentra en la tabla~\ref{tabla:trazabilidad-requisitos}.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}p{0.12\textwidth}@{}}
+\caption{Trazabilidad de riesgos con los requisitos vigentes y sus casos de comprobación.}\label{tabla:trazabilidad}\\
+\toprule
+\textbf{Riesgo} & \textbf{Requisitos relacionados} & \textbf{Caso}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Riesgo} & \textbf{Requisitos relacionados} & \textbf{Caso}\\
+\midrule\endhead
+R-01 & RF-23; RNF-01 y RNF-04. & CP-01\\
+R-02 & RF-10, RF-11 y RF-32; RNF-03 y RNF-15. & CP-03\\
+R-03 & RF-12 y RF-47; RNF-02, RNF-04, RNF-09, RNF-12, RNF-13 y RNF-27. & CP-04\\
+R-04 & RF-21, RF-23, RF-25 y RF-39; RNF-18. & CP-02\\
+R-05 & RF-08, RF-09, RF-13 a RF-15 y RF-20; RNF-05, RNF-06 y RNF-19. & CP-05\\
+R-06 & RF-35 a RF-37 y RF-42; RNF-20 a RNF-22. & CP-06\\
+R-07 & RF-12 y RF-13; RNF-02, RNF-07, RNF-16, RNF-19 y RNF-23. & CP-07\\
+R-08 & RF-26, RF-27 y RF-40 a RF-45; RNF-23 y RNF-24. & CP-08\\
+R-09 & RF-45; RNF-11, RNF-12 y RNF-16. & CP-09\\
+R-10 & RNF-08 y RNF-15; planificación, entregables y matriz completa. & CP-10\\
+R-11 & RF-21 y RF-25; revisión de licencias y condiciones por editor. & CP-11\\
+R-12 & RF-28, RF-38 y RF-46; RNF-14 y RNF-26. & CP-12\\
+\bottomrule\end{longtable}\endgroup
+
+La medida de R-08 en C2 es histórica. En la revisión actual una cobertura parcial válida mantiene los candidatos semánticos; la ausencia de modelo o vectores, las respuestas incoherentes y la enumeración truncada provocan respaldo literal de la petición completa. Esta evolución no modifica los resultados ya registrados para C2.
 
 \subsection{Actualización de seguridad: 27 de octubre de 2026}
 \label{sec:riesgos-seguridad-octubre}
@@ -276,15 +389,79 @@ S1 permanece en un commit local: no se ha publicado ni desplegado, por lo que la
 
 Las tecnologías seleccionadas disponen de documentación, bibliotecas para Java y ejecución mediante contenedores. El principal riesgo técnico no es la disponibilidad de herramientas, sino la variabilidad de las fuentes externas y el tratamiento seguro de descargas. Por este motivo se requiere un prototipo temprano con varias páginas de distinta complejidad.
 
-A difernecia de otras aplicaciones web, este proyecto utiliza muchos recursos hardware, lo que obliga a poner límites en un montón de puntos, como por ejemplo: memoria, CPU, concurrencia, tamaño de descarga, tiempo de ejecución, almacenamiento temporal y persistente, número de trabajos simultáneos y caducidad de enlaces.
+La descarga, validación y compresión de instaladores exige limitar CPU, memoria, concurrencia, tiempo, redirecciones y almacenamiento. La viabilidad se contrasta con pruebas controladas y con el presupuesto global de 10 GiB; no se deduce capacidad ilimitada de la disponibilidad de contenedores.
 
 \subsection{Viabilidad económica}
 
-A día de hoy, no hay anuncios ni cobros por el servicio. Los costos totales del desarrollo y despliegue son 20€/año, ya que solo pago por el dominio y la API de deepseek para generar las descripciones largas. El resto de servicios son gratuitos.
+Los desembolsos declarados ascienden a 22 euros. Se pagaron 12 euros por el dominio y 10 euros en total por créditos de API de OpenAI y DeepSeek. El importe de los créditos corresponde a la compra de saldo. El gasto declarado no incluye una estimación anual de alojamiento ni del consumo futuro de las API.
 
-El día de mañana, el plan es poner limitaciones a las cuentas registradas actuales, como un límite más estricto de aplicaciones por lote.
+Groq se declara gratuito. El autor comunica disponer de 100 euros mensuales de crédito API de OpenAI asociados a su suscripción; se registra como disponibilidad declarada, no como un desembolso ni como una condición general de ChatGPT. No se ha facilitado el importe de otras suscripciones ni facturas de alojamiento. La disponibilidad de niveles gratuitos no permite suponer que todo coste futuro sea cero.
 
-No sería un modelo de suscripción, sino un pago único por cuenta, para evitar almacenar datos de pago y que solo se utilicen al momento de ese pago.
+\subsubsection{Trabajo y cotizaciones}
+
+Para valorar el escenario central de 320 horas se adopta un salario bruto supuesto de 20 euros/hora, equivalente a 32\,000 euros con 1\,600 horas efectivas anuales. Es una hipótesis presupuestaria, no un salario cobrado ni una tarifa de mercado acreditada. Se supone contratación indefinida, trabajo exclusivo de oficina, bases proporcionales al salario y ausencia de bonificaciones. La cotización empresarial de referencia de 2026 se obtiene de la normativa y de la Seguridad Social~\cite{cotizacion2026,tarifaOficina2026}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Concepto empresarial} & \textbf{Tipo supuesto}\\
+\midrule
+Contingencias comunes & 23,60 \%\\
+Desempleo, contrato indefinido & 5,50 \%\\
+FOGASA & 0,20 \%\\
+Formación profesional & 0,60 \%\\
+Mecanismo de Equidad Intergeneracional & 0,75 \%\\
+Accidentes y enfermedades profesionales, oficina & 1,50 \%\\
+\midrule
+\textbf{Total de referencia} & \textbf{32,15 \%}\\
+\bottomrule
+\end{tabular}
+\caption{Tipos empresariales utilizados en el supuesto presupuestario de 2026.}
+\label{tabla:cotizaciones-presupuesto}
+\end{table}
+
+La cuota del trabajador forma parte del salario bruto y no se suma de nuevo como coste empresarial. El supuesto no sustituye un cálculo de nómina: una contratación real debe aplicar bases, topes, actividad y normativa vigentes. Tampoco se da por conocido el tipo aplicable en 2027. El coste horario equivalente utilizado es:
+\[
+C_{\mathrm{hora}}=20\,(1+0{,}3215)=26{,}43\ \text{euros/h}.
+\]
+
+\subsubsection{Equipo y energía}
+
+El equipo declarado es un HP Victus Gaming 16-r0037ns: Intel Core i7-13620H, 32 GB de RAM, SSD de 1 TB y RTX 4070 de 8 GB. La ficha comercial consultada el 5 de noviembre mostraba 1\,379 euros y falta de disponibilidad~\cite{hpVictusReferencia}. No se conoce precio ni fecha de compra; ese valor solo sirve como referencia para la amortización, no como una factura del proyecto.
+
+Se supone amortización lineal en cuatro años, valor residual cero y 1\,600 horas de uso al año. La fracción imputada a 320 horas es:
+\[
+C_{\mathrm{equipo}}=\frac{1\,379}{4\cdot1\,600}\cdot320=68{,}95\ \text{euros}.
+\]
+
+Como escenario energético, sin medición ni factura, se adoptan 150 W medios y 0,25 euros/kWh. El cálculo es \(0{,}150\cdot320\cdot0{,}25=12{,}00\) euros. Estas hipótesis pueden sustituirse cuando se disponga de datos reales; no describen consumo medido.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{Xr}
+\toprule
+\textbf{Concepto del escenario central} & \textbf{Importe}\\
+\midrule
+Trabajo equivalente: \(320\cdot20\) & 6\,400,00 €\\
+Cotización empresarial equivalente & 2\,057,60 €\\
+Amortización estimada del equipo & 68,95 €\\
+Energía supuesta & 12,00 €\\
+Dominio & 12,00 €\\
+Créditos de API de OpenAI y DeepSeek & 10,00 €\\
+\midrule
+\textbf{Total equivalente} & \textbf{8\,560,55 €}\\
+\bottomrule
+\end{tabularx}
+\caption{Valoración equivalente de la actividad reconstruida; no es el desembolso del autor.}
+\label{tabla:viabilidad-economica}
+\end{table}
+
+Con los mismos precios y criterios, los escenarios de 205 y 410 horas dan 5\,492,01 y 10\,962,02 euros. La variación del esfuerzo explica la mayor parte de la diferencia entre las estimaciones.
+
+Para el cierre se estiman 60 horas adicionales de revisión, coordinación, preparación de entrega y defensa. Con 380 horas, el coste equivalente sería de 10\,161,53 euros, incluida la energía y la amortización correspondientes. Una reserva adicional del 10 \% elevaría el presupuesto orientativo a 11\,177,68 euros.
+
+El plan del 20 de junio utilizaba 480 horas a 15 euros/hora y gastos supuestos de VPS y dominio. Los agregados y las fórmulas de la reconstrucción se conservan en \ruta{docs/tfg/evidencias/esfuerzo-presupuesto-2026-11-06.json}. Este anexo aplica el importe de los desembolsos confirmado después de aquella estimación.
 
 \subsection{Viabilidad legal}
 
@@ -313,6 +490,8 @@ La \href{https://batchdownloader.dev/terms}{página pública de condiciones} y l
 Los instaladores y sus marcas pertenecen a sus titulares. La ausencia de archivo permanente no resuelve por sí sola las condiciones de descarga, reproducción temporal o automatización de cada editor. Antes de incorporar una fuente debe revisarse su licencia y sus términos; la Ley de Propiedad Intelectual es el marco español general~\cite{propiedadIntelectual}. Esta revisión por fuente permanece abierta como R-11.
 
 El repositorio de aplicación declara GNU GPL versión 3 para el código propio. Este repositorio documental incorpora una licencia Creative Commons BY-NC-ND 4.0 para la memoria~\cite{cc-by-nc-nd}. Ninguna de las dos licencias modifica los derechos sobre los instaladores de terceros.
+
+\input{tex/licencias_entrega}
 
 \section{Criterios de seguimiento}
 

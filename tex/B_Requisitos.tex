@@ -11,15 +11,15 @@ Este documento recoge los requisitos del proyecto. Sus identificadores se relaci
 	\item[Usuario registrado:] accede mediante enlace de un solo uso enviado a su correo, consulta su panel e historial y mantiene bundles propios públicos o privados.
 	\item[Administrador:] mantiene catálogo, fuentes, resolvers, bundles oficiales y estados; revisa colas del scraper, inspecciones manuales y registros.
 	\item[Sistema externo oficial:] página o servicio del editor desde el que se resuelve y descarga un instalador.
-	\item[Proveedor LLM:] Groq o DeepSeek, utilizado exclusivamente para redactar descripciones largas.
-	\item[Servicio semántico:] componente interno que ejecuta modelos de embeddings locales y devuelve candidatos versionados; no decide filtros, permisos ni descargas.
+	\item[Proveedor LLM:] OpenAI, DeepSeek o Groq, utilizados para redactar descripciones largas. La búsqueda semántica utiliza el modelo local.
+	\item[Servicio de correo:] Resend, utilizado para entregar el enlace de acceso; no envía avisos de finalización de descargas en el alcance de enero.
 \end{description}
 
 \section{Límites y propiedad de trabajos}
 
 Un trabajo de descarga acepta exactamente una selección de \ruta{appIds} o un \ruta{bundleId}. El servidor resuelve el contenido real del bundle, aplica un máximo de cien aplicaciones y devuelve los contadores solicitadas, aceptadas y omitidas. Cuando no hay ninguna aplicación descargable responde con el error estable \ruta{no\_downloadable\_apps}.
 
-Los usuarios anónimos pueden descargar selecciones y bundles públicos u oficiales. El servidor entrega una cookie \ruta{BATCH\_DOWNLOAD\_OWNER} aleatoria, \emph{HttpOnly} y \emph{SameSite=Lax}; solo guarda su HMAC-SHA-256. El acceso al estado, SSE, cancelación y ZIP exige el usuario propietario o dicha cookie. Los límites iniciales son dos trabajos no terminales, diez creaciones por hora y navegador, treinta por hora y dirección IP anonimizada, cuatro GiB por archivo, veinte GiB por trabajo y ocho descargas paralelas por worker. Las notificaciones SMTP se reservan a usuarios autenticados.
+Los usuarios anónimos pueden descargar selecciones y bundles públicos u oficiales. El servidor entrega una cookie \ruta{BATCH\_DOWNLOAD\_OWNER} aleatoria, \emph{HttpOnly} y \emph{SameSite=Lax}; solo guarda su HMAC-SHA-256. El acceso al estado, SSE, cancelación y ZIP exige el usuario propietario o dicha cookie. Las cuotas horarias se aplican por navegador y huella HMAC de la IP. Core admite trabajos mediante una reserva global de diez GiB y FIFO estricta, sin un máximo fijo de trabajos simultáneos. La configuración de referencia permite cuatro GiB por archivo, dos transferencias por trabajo y dos empaquetados en el conjunto de workers del servidor. Los avisos de finalización por correo quedan fuera de enero; el acceso USER conserva el envío de magic links mediante Resend.
 
 \section{Objetivos generales}
 
@@ -34,8 +34,11 @@ Los usuarios anónimos pueden descargar selecciones y bundles públicos u oficia
 
 \section{Requisitos funcionales}
 
+Los identificadores RF-01 a RF-30 corresponden al registro original de requisitos de GitHub. Las extensiones RF-31 a RF-47 separan decisiones incorporadas después: perfiles Linux, proyecciones, indexación, idiomas y admisión FIFO. La revisión del 6 de noviembre recupera esa correspondencia porque el apéndice anterior había reutilizado varios números con otro significado. La tabla~\ref{tabla:correspondencia-rf} conserva la equivalencia del corte \ruta{d3d791d}. El estado de verificación se registra por separado. RF-22 conserva la retirada histórica de listas de dominios y RF-29 queda excluido de enero, por decisiones expresas del autor.
+
 {\small
-\begin{longtable}{p{0.08\textwidth}p{0.47\textwidth}p{0.14\textwidth}p{0.18\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
 \caption{Requisitos funcionales.}\label{tabla:requisitos-funcionales}\\
 \toprule
 \textbf{ID} & \textbf{Descripción} & \textbf{Prioridad} & \textbf{Actor}\\
@@ -47,9 +50,9 @@ Los usuarios anónimos pueden descargar selecciones y bundles públicos u oficia
 \endhead
 RF-01 & Mostrar las aplicaciones activas con nombre, descripción, sistemas, arquitecturas, etiquetas y estado. & Alta & Todos\\
 RF-02 & Buscar aplicaciones por coincidencia parcial de nombre. & Alta & Todos\\
-RF-03 & Filtrar por Windows, Linux y macOS mediante parámetros repetidos \ruta{os}; la semántica es OR entre plataformas y AND con búsqueda, estado, etiquetas y editor. & Alta & Todos\\
+RF-03 & Combinar sistemas operativos (OR), arquitectura, editor, etiquetas y mínimo de etiquetas coincidentes; los filtros se combinan entre sí y con la búsqueda mediante AND. & Alta & Todos\\
 RF-04 & Añadir o retirar aplicaciones de una selección temporal. & Alta & Todos\\
-RF-05 & Mostrar tamaño estimado, fuentes y advertencias antes de generar el ZIP. & Media & Todos\\
+RF-05 & Mostrar la compatibilidad y las alternativas antes de crear un trabajo Linux, y conservar como desconocido el tamaño de un instalador sin evidencia. & Media & Todos\\
 RF-06 & Crear un trabajo asíncrono con \ruta{appIds} o \ruta{bundleId}, devolver su identificador y los contadores de aceptación. & Alta & Todos\\
 RF-07 & Consultar el progreso global y el estado individual de cada aplicación. & Alta & Todos\\
 RF-08 & Permitir cancelar un trabajo que todavía no haya finalizado. & Media & Todos\\
@@ -57,41 +60,73 @@ RF-09 & Guardar el ZIP disponible desde una ruta autorizada mediante streaming y
 RF-10 & Producir un ZIP parcial cuando alguna aplicación falle y exista al menos una descarga válida. & Alta & Sistema\\
 RF-11 & Incluir los instaladores aceptados en la raíz del ZIP y un único \ruta{manifest.json} con el resultado y los errores individuales. & Alta & Sistema\\
 RF-12 & Limpiar staging y resultado tras guardar, cancelar o alcanzar los límites de inactividad, conservando recibos mínimos para la cuota. & Alta & Sistema\\
-RF-13 & Permitir seleccionar versión, arquitectura y perfil Linux (APT, DNF, Pacman o Zypper) cuando la fuente lo soporte. & Alta & Todos\\
-RF-14 & Incluir comprobaciones SHA-256/GPG, accesos manuales \ruta{.url} y estados \emph{PACKAGING} o \emph{MANUAL\_ONLY} según el resultado. & Alta & Sistema\\
-RF-15 & Solicitar y consumir un enlace de acceso de un solo uso por correo para crear o autenticar la cuenta USER, y cerrar su sesión. & Alta & Usuario\\
-RF-16 & Consultar la lista y el detalle de bundles públicos u oficiales. & Alta & Todos\\
-RF-17 & Crear un trabajo a partir de un bundle, resolviendo su composición en el servidor. & Alta & Todos\\
-RF-18 & Crear, editar y eliminar bundles oficiales desde las rutas administrativas. & Alta & Administrador\\
-RF-19 & Crear, editar y eliminar bundles propios públicos o privados desde el panel personal, con control de propietario y versión. & Alta & Registrado\\
-RF-20 & Ordenar y paginar los bundles visibles por los criterios admitidos por la API. & Media & Todos\\
+RF-13 & Solicitar y consumir un enlace de acceso de un solo uso por correo para crear o autenticar la cuenta USER, y cerrar su sesión. & Alta & Usuario\\
+RF-14 & Crear, editar y eliminar bundles propios públicos o privados desde el panel personal, con control de propietario y versión. & Alta & Registrado\\
+RF-15 & Publicar o retirar de la vista pública un bundle propio y compartir su enlace, conservando el acceso exclusivo a los privados. & Alta & Registrado\\
+RF-16 & Personalizar temporalmente las aplicaciones y su orden sin modificar el bundle de origen; permitir descargar la selección revisada. & Media & Todos\\
+RF-17 & Clonar un bundle público u oficial como copia privada de la cuenta, con revisión de la selección y confirmación expresa. & Media & Registrado\\
+RF-18 & Añadir o retirar una estrella a un bundle público, incluido uno propio; mantener una sola valoración por cuenta y bundle y excluir los privados. & Media & Registrado\\
+RF-19 & Ordenar y paginar los bundles por los criterios admitidos, con sentido ascendente o descendente, desempate estable y conservación de filtros. & Media & Todos\\
+RF-20 & Proponer nombre y página oficial de software, consultar el historial propio y permitir revisión administrativa motivada; la aceptación no publica automáticamente una aplicación. & Media & Usuario y administrador\\
 RF-21 & Añadir, editar, desactivar y reactivar aplicaciones, fuentes y etiquetas. & Alta & Administrador\\
-RF-22 & Configurar la estrategia de resolución por fuente y revisar evidencias de validación pública. & Alta & Administrador\\
+RF-22 & \textbf{Requisito histórico revisado:} listas de dominios por fuente retiradas en julio y mantenidas fuera de enero por acuerdo del autor. La política vigente valida HTTPS, DNS público, redirecciones e instaladores; véanse RNF-01 y CU-05. & Alta & Administrador\\
 RF-23 & Probar un resolver y consultar sus redirecciones, metadatos y errores. & Alta & Administrador\\
-RF-24 & Revisar trabajos, fallos de resolución, inspecciones manuales y acciones administrativas. & Alta & Administrador\\
+RF-24 & Revisar trabajos, fallos de resolución, solicitudes, inspecciones manuales y acciones administrativas. & Alta & Administrador\\
 RF-25 & Ejecutar el pipeline persistente del scraper y marcar fuentes para revisión manual cuando corresponda. & Media & Sistema\\
-RF-26 & Clasificar cada aplicación activa en exactamente uno de los estados \emph{available}, \emph{review} o \emph{missing}. & Alta & Sistema\\
-RF-27 & Mantener incrementalmente los cuatro contadores globales del catálogo mediante la proyección transaccional de MySQL. & Alta & Sistema\\
-RF-28 & Auditar o reparar la proyección mediante comandos internos fuera de las peticiones web. & Media & Administrador\\
-RF-29 & Enviar un aviso de finalización por correo cuando un usuario autenticado lo solicite y exista una dirección verificada. & Baja & Registrado\\
-RF-30 & Encolar de forma idempotente aplicaciones activas sin descripción larga desde el panel de administración. & Media & Administrador\\
-RF-31 & Obtener iconos durante la etapa de raspado de plataforma, sin una cola pública o administrativa independiente. & Media & Sistema\\
-RF-32 & Permitir elegir \ruta{searchMode=lexical|semantic} y conservar la elección del usuario sin sobrescribirla durante un fallback. & Alta & Todos\\
-RF-33 & Publicar un feed interno autenticado de documentos canónicos, paginado por aplicación y acompañado de \ruta{contentHash}. & Alta & Sistema\\
-RF-34 & Sincronizar documentos y embeddings de forma idempotente, inactivar huérfanos y activar una versión solo con cobertura completa. & Alta & Sistema\\
-RF-35 & Aplicar los candidatos semánticos solo después de mantener MySQL como autoridad de filtros, estados, facetas, desempates y paginación. & Alta & Todos\\
-RF-36 & Degradar toda la petición a literal ante timeout, 401, 5xx, índice incompleto o enumeración truncada. & Alta & Sistema\\
-RF-37 & Aprovisionar un modelo local con manifiesto de revisión y conservar la versión anterior para reconstrucción o rollback. & Media & Administrador\\
-RF-38 & Permitir cambiar entre español e inglés y conservar la elección manual tras detectar el idioma inicial del navegador. & Alta & Todos\\
-RF-39 & Reservar capacidad y atender las descargas en espera mediante una cola FIFO sin bloquear la creación HTTP. & Alta & Sistema\\
+RF-26 & Buscar aplicaciones mediante consultas en lenguaje natural usando embeddings locales y los filtros autoritativos de MySQL. & Alta & Todos\\
+RF-27 & \textbf{Retirado del alcance de enero.} Proponer una selección editable automáticamente a partir de resultados semánticos. Se conserva el identificador histórico. & Media & Todos\\
+RF-28 & Permitir revisar descripciones y etiquetas de los candidatos y mostrar errores comprensibles sin perder sus códigos; no atribuir explicaciones no calculadas al modelo. & Media & Todos\\
+RF-29 & \textbf{Excluido de enero:} avisos de finalización por correo, retirados por acuerdo del autor del 5 de noviembre. Se conserva el identificador histórico y no se confunde con el correo de acceso. & Baja & Registrado\\
+RF-30 & Crear, editar y eliminar bundles oficiales desde las rutas administrativas. & Media & Administrador\\
+RF-31 & Permitir seleccionar versión, arquitectura y perfil Linux (APT, DNF, Pacman o Zypper) cuando la fuente lo soporte. & Alta & Todos\\
+RF-32 & Incluir comprobaciones SHA-256/GPG, accesos manuales \ruta{.url} y estados \emph{PACKAGING} o \emph{MANUAL\_ONLY} según el resultado. & Alta & Sistema\\
+RF-33 & Consultar la lista y el detalle de bundles públicos u oficiales. & Alta & Todos\\
+RF-34 & Crear un trabajo a partir de un bundle, resolviendo su composición en el servidor. & Alta & Todos\\
+RF-35 & Clasificar cada aplicación activa en exactamente uno de los estados \emph{available}, \emph{review} o \emph{missing}. & Alta & Sistema\\
+RF-36 & Mantener incrementalmente los cuatro contadores globales del catálogo mediante la proyección transaccional de MySQL. & Alta & Sistema\\
+RF-37 & Auditar o reparar la proyección mediante comandos internos fuera de las peticiones web. & Media & Administrador\\
+RF-38 & Encolar de forma idempotente aplicaciones activas sin descripción larga desde el panel de administración. & Media & Administrador\\
+RF-39 & Obtener iconos durante la etapa de raspado de plataforma, sin una cola pública o administrativa independiente. & Media & Sistema\\
+RF-40 & Permitir elegir \ruta{searchMode=lexical|semantic} y conservar la elección del usuario sin sobrescribirla durante un fallback. & Alta & Todos\\
+RF-41 & Publicar un feed interno autenticado de documentos canónicos, paginado por aplicación y acompañado de \ruta{contentHash}. & Alta & Sistema\\
+RF-42 & Sincronizar documentos y embeddings idempotentemente, inactivar huérfanos e informar de versiones y cobertura; no avanzar el checkpoint si la indexación no termina. & Alta & Sistema\\
+RF-43 & Aplicar los candidatos semánticos solo después de mantener MySQL como autoridad de filtros, estados, facetas, desempates y paginación. & Alta & Todos\\
+RF-44 & Aplicar respaldo literal ante ausencia de vectores o modelo, consulta no elegible, error, timeout o enumeración truncada; una cobertura parcial válida conserva los resultados semánticos. & Alta & Sistema\\
+RF-45 & Aprovisionar un modelo local con manifiesto de revisión y conservar la versión anterior para reconstrucción o rollback. & Media & Administrador\\
+RF-46 & Permitir cambiar entre español e inglés y conservar la elección manual tras detectar el idioma inicial del navegador. & Alta & Todos\\
+RF-47 & Reservar capacidad y atender las descargas en espera mediante una cola FIFO sin bloquear la creación HTTP. & Alta & Sistema\\
 \bottomrule
 \end{longtable}
 }
 
+\begin{table}[H]
+\centering\small
+\begin{tabular}{ll@{\hspace{1.5em}}ll}
+\toprule
+\textbf{Anterior} & \textbf{Vigente} & \textbf{Anterior} & \textbf{Vigente}\\
+\midrule
+RF-13 & RF-31 & RF-30 & RF-38\\
+RF-14 & RF-32 & RF-31 & RF-39\\
+RF-15 & RF-13 & RF-32 & RF-40\\
+RF-16 & RF-33 & RF-33 & RF-41\\
+RF-17 & RF-34 & RF-34 & RF-42\\
+RF-18 & RF-30 & RF-35 & RF-43\\
+RF-19 & RF-14 & RF-36 & RF-44\\
+RF-20 & RF-19 & RF-37 & RF-45\\
+RF-26 & RF-35 & RF-38 & RF-46\\
+RF-27 & RF-36 & RF-39 & RF-47\\
+RF-28 & RF-37 &  & \\
+\bottomrule
+\end{tabular}
+\caption{Correspondencia de identificadores reutilizados en el apéndice anterior. Los no incluidos conservan su número.}
+\label{tabla:correspondencia-rf}
+\end{table}
+
 \section{Requisitos no funcionales}
 
 {\small
-\begin{longtable}{p{0.08\textwidth}p{0.59\textwidth}p{0.20\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
 \caption{Requisitos no funcionales.}\label{tabla:requisitos-no-funcionales}\\
 \toprule
 \textbf{ID} & \textbf{Descripción verificable} & \textbf{Categoría}\\
@@ -107,16 +142,16 @@ RNF-03 & Los nombres incorporados al ZIP no podrán contener rutas, secuencias d
 RNF-04 & Se aplicarán límites configurables de tamaño, aplicaciones, tiempo, redirecciones, reintentos y concurrencia. & Seguridad\\
 RNF-05 & Los permisos se comprobarán en el backend para cada operación protegida. & Seguridad\\
 RNF-06 & La contraseña ADMIN se almacenará como hash resistente; los enlaces USER serán de un uso, vigencia limitada y token no expuesto en registros. & Seguridad\\
-RNF-07 & Las operaciones administrativas y el uso de claves de API quedarán auditados. & Trazabilidad\\
+RNF-07 & Las mutaciones administrativas tendrán auditoría de actor, acción, objetivo, fecha y resultado, sin credenciales ni datos innecesarios. Las claves de cliente y el registro de llamadas a proveedores quedan fuera de este requisito por acuerdo del autor. & Trazabilidad\\
 RNF-08 & La API se documentará mediante OpenAPI y mantendrá errores estructurados. & Mantenibilidad\\
 RNF-09 & La creación de un trabajo responderá sin esperar a que terminen las descargas. & Rendimiento\\
 RNF-10 & La interfaz mostrará progreso y errores con lenguaje comprensible y será operable con teclado. & Usabilidad\\
 RNF-11 & Los componentes se ejecutarán en contenedores y podrán configurarse mediante variables y secretos externos. & Portabilidad\\
-RNF-12 & La API y los workers podrán replicarse de forma independiente. & Escalabilidad\\
+RNF-12 & Core API y los workers podrán replicarse por separado en un mismo servidor Docker, compartiendo estado durable y límites globales y recuperándose de la caída de una réplica. & Escalabilidad\\
 RNF-13 & El sistema dispondrá de métricas de trabajos, colas, errores, temporales y tiempos por fase. & Observabilidad\\
 RNF-14 & El LLM solo recibirá el contexto mínimo, su salida se validará y el sistema continuará sin él cuando falle. & Fiabilidad\\
 RNF-15 & Las pruebas automatizadas cubrirán reglas críticas de URL, dominios, permisos, ZIP y estados. & Calidad\\
-RNF-16 & Se informará de plazos y derechos, se atenderán solicitudes por el canal publicado y se definirá una purga uniforme para los registros que aún carecen de ella. & Legal\\
+RNF-16 & Se informará de finalidades, plazos y derechos, se atenderán solicitudes por el canal publicado y se purgarán los registros conforme a su política; las pruebas distinguirán mecanismos locales y verificación operativa. & Legal\\
 RNF-17 & Las páginas principales deberán adaptarse a escritorio y dispositivos móviles sin ocultar información esencial. & Usabilidad\\
 RNF-18 & La interfaz distinguirá claramente página oficial, dominio final, tamaño conocido o estimado y fecha de comprobación. & Transparencia\\
 RNF-19 & La propiedad anónima se representará mediante HMAC de una cookie; no habrá tokens de propiedad en URL, logs ni mensajes AMQP. & Seguridad\\
@@ -125,7 +160,7 @@ RNF-21 & Los contadores globales se leerán por clave primaria; ninguna petició
 RNF-22 & \ruta{available}, \ruta{review} y \ruta{missing} serán disjuntos y su suma será igual al total de aplicaciones activas visibles. & Integridad\\
 RNF-23 & Las descripciones y consultas usadas por embeddings no se enviarán a Hugging Face ni a otro servicio de inferencia externo. & Privacidad\\
 RNF-24 & Los totales y facetas semánticos solo se publicarán cuando el modelo y el índice estén disponibles; cualquier incoherencia degrada la petición completa a literal. & Integridad\\
-RNF-25 & El scraper arrancará solo con CPython 3.14.6 \emph{free-threaded}, GIL deshabilitado tras todos los imports y sin compartir recursos async entre hilos. & Portabilidad\\
+RNF-25 & El scraper arrancará con la versión fijada de CPython 3.14 estándar y mantendrá los recursos asíncronos en el bucle de su proceso. El scheduler respetará la cuota de CPU de Compose. & Portabilidad\\
 RNF-26 & Los textos de interfaz estarán disponibles en español e inglés y permitirán selector persistente. & Usabilidad\\
 RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango HTTP y liberará su reserva tras limpieza confirmada. & Fiabilidad\\
 \bottomrule
@@ -148,6 +183,15 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 
 \section{Especificación de casos de uso}
 
+La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cuentas USER y ADMIN conservan las interacciones comunes y disponen de las operaciones de su rol. El correo participa en el acceso y los proveedores LLM en las descripciones. La búsqueda semántica se ejecuta dentro del sistema con el modelo local.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{use_cases_overview.pdf}
+\caption{Diagrama general de casos de uso y actores. El administrador interviene en la revisión de CU-15.}
+\label{fig:casos-uso-general}
+\end{figure}
+
 \subsection{CU-01 Generar ZIP}
 
 \begin{table}[H]
@@ -155,11 +199,11 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Usuario anónimo o registrado\\
-\textbf{Requisitos} & RF-01 a RF-12, RF-40; RNF-01 a RNF-05 y RNF-27\\
+\textbf{Requisitos} & RF-01 a RF-12, RF-31, RF-32, RF-47. RNF-01 a RNF-05, RNF-08 a RNF-13, RNF-15, RNF-17 a RNF-20, RNF-27\\
 \textbf{Precondición} & Existe al menos una aplicación seleccionada y no se superan las cuotas iniciales.\\
 \textbf{Flujo principal} & 1. El usuario revisa selección, sistema y arquitectura.\newline
-2. El sistema estima tamaño y muestra fuentes.\newline
-3. El usuario confirma.\newline
+2. En Linux, el usuario elige un perfil y puede consultar compatibilidad, dependencias y alternativas.\newline
+3. El usuario inicia la descarga.\newline
 4. La API valida y crea el trabajo.\newline
 5. El trabajo espera capacidad en FIFO, y el worker resuelve y descarga cada aplicación.\newline
 6. El sistema genera el ZIP y notifica que está listo.\newline
@@ -179,7 +223,7 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Administrador\\
-\textbf{Requisitos} & RF-16\\
+\textbf{Requisitos} & RF-30; RNF-05 y RNF-07\\
 \textbf{Precondición} & El administrador ha iniciado sesión y dispone de una selección válida.\\
 \textbf{Flujo principal} & 1. Introduce nombre, descripción, tipo y visibilidad.\newline
 2. Revisa aplicaciones y etiquetas.\newline
@@ -201,7 +245,7 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Cualquier usuario\\
-\textbf{Requisitos} & RF-14 y RF-15\\
+\textbf{Requisitos} & RF-06, RF-09, RF-15, RF-19, RF-33, RF-34. RNF-17. CU-01\\
 \textbf{Precondición} & El bundle es público u oficial.\\
 \textbf{Flujo principal} & 1. El usuario abre el detalle.\newline
 2. La API resuelve su composición y la disponibilidad actual.\newline
@@ -221,7 +265,7 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Administrador u operador\\
-\textbf{Requisitos} & RF-26 a RF-28; RNF-21 y RNF-22\\
+\textbf{Requisitos} & RF-35 a RF-37; RNF-21 y RNF-22\\
 \textbf{Precondición} & Alembic ha aplicado la migración de proyección sobre MySQL.\\
 \textbf{Flujo principal} & Se ejecuta \ruta{catalog-projection-check}. El comando recalcula de forma independiente las contribuciones y compara aplicaciones, fuentes y la fila singleton. Si existe una discrepancia causada por una restauración manual, se ejecuta \ruta{catalog-projection-repair} y se repite la auditoría.\\
 \textbf{Excepciones} & El modo de reparación no se ejecuta dentro de una petición web y exige poder adquirir su bloqueo de mantenimiento.\\
@@ -239,14 +283,14 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Administrador\\
-\textbf{Requisitos} & RF-21 a RF-25\\
+\textbf{Requisitos} & RF-21 a RF-25, RF-39. RNF-01, RNF-05, RNF-07, RNF-08, RNF-13, RNF-15, RNF-18, RNF-25\\
 \textbf{Precondición} & El administrador está autenticado.\\
 \textbf{Flujo principal} & 1. Selecciona una aplicación.\newline
-2. Configura sistema, arquitectura, página oficial, dominios y resolver.\newline
+2. Revisa sistema, arquitectura, página oficial y la resolución admitida por el pipeline.\newline
 3. Ejecuta una prueba.\newline
 4. Revisa URL final, redirecciones y metadatos.\newline
 5. Guarda la fuente si el resultado es válido.\\
-\textbf{Excepciones} & Dominio no permitido, red privada, contenido inesperado o resolución fallida.\\
+\textbf{Excepciones} & Destino no público, URL insegura, contenido inesperado o resolución fallida.\\
 \textbf{Postcondición} & La configuración queda versionada y la acción se registra.\\
 \bottomrule
 \end{tabularx}
@@ -261,11 +305,11 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Administrador o scheduler\\
-\textbf{Requisitos} & RF-31; RNF-14\\
+\textbf{Requisitos} & RF-38; RNF-14\\
 \textbf{Precondición} & Existe una aplicación activa sin descripción larga y un proveedor configurado.\\
 \textbf{Flujo principal} & 1. Se encola la aplicación de forma idempotente.\newline
 2. El supervisor adquiere un lease.\newline
-3. Solicita una descripción a Groq y, si procede, a un modelo alternativo o DeepSeek.\newline
+3. Solicita una descripción mediante la cadena configurada OpenAI, DeepSeek y Groq, con alternativas y límites por proveedor.\newline
 4. Valida el texto y lo persiste.\newline
 5. Completa el elemento de cola.\\
 \textbf{Alternativas} & Ante cuota o fallo transitorio se aplica espera y rotación de modelo; sin proveedor, el catálogo continúa funcionando sin descripción generada.\\
@@ -283,14 +327,14 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Usuario anónimo o registrado\\
-\textbf{Requisitos} & RF-33 a RF-37; RNF-23 y RNF-24\\
+\textbf{Requisitos} & RF-03, RF-26, RF-28, RF-40 a RF-45. RNF-08, RNF-11, RNF-23, RNF-24\\
 \textbf{Precondición} & Existe una consulta no vacía y el modo solicitado es semántico. La falta de modelo se atiende como alternativa.\\
 \textbf{Flujo principal} & 1. Core solicita candidatos semánticos al servicio interno.\newline
 2. El servicio devuelve candidatos, versión de modelo y estado de cobertura.\newline
 3. Core entrega los identificadores a la consulta autoritativa de MySQL.\newline
 4. MySQL aplica filtros, estados, facetas, desempates y paginación.\newline
 5. La respuesta indica modo solicitado y aplicado, modelo e índice.\\
-\textbf{Alternativas} & Ante consulta no elegible, modelo ausente, índice incompleto, timeout o error se ejecuta toda la petición como literal y se informa del motivo.\\
+\textbf{Alternativas} & Ante consulta no elegible, ausencia de vectores o modelo, truncamiento, timeout o error se ejecuta toda la petición como literal y se informa del motivo. Una cobertura parcial válida conserva los candidatos semánticos, sin mezclarlos con coincidencias literales.\\
 \textbf{Postcondición} & La preferencia guardada no cambia por una degradación temporal.\\
 \bottomrule
 \end{tabularx}
@@ -305,7 +349,7 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Usuario que controla una dirección de correo\\
-\textbf{Requisitos} & RF-13; RNF-05 y RNF-06\\
+\textbf{Requisitos} & RF-13. RNF-04 a RNF-06, RNF-15, RNF-16, RNF-20\\
 \textbf{Precondición} & El servicio de correo está configurado y el solicitante no supera los límites de frecuencia.\\
 \textbf{Flujo principal} & 1. Introduce su correo y solicita acceso.\newline
 2. Recibe un enlace de un solo uso y lo abre antes de su caducidad.\newline
@@ -325,7 +369,7 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Usuario registrado\\
-\textbf{Requisitos} & RF-17 y RF-18; RNF-05\\
+\textbf{Requisitos} & RF-14, RF-15. RNF-05, RNF-16, RNF-17\\
 \textbf{Precondición} & Sesión USER válida y selección dentro del límite.\\
 \textbf{Flujo principal} & 1. Abre \emph{Mis bundles} y crea una colección privada.\newline
 2. Edita nombre, contenido o visibilidad y confirma la versión esperada.\newline
@@ -345,7 +389,7 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
 \toprule
 \textbf{Actor} & Cualquier visitante\\
-\textbf{Requisitos} & RF-39; RNF-26\\
+\textbf{Requisitos} & RF-46; RNF-26\\
 \textbf{Precondición} & Se abre la interfaz web.\\
 \textbf{Flujo principal} & 1. El cliente propone español o inglés según el navegador.\newline
 2. El usuario cambia el idioma con el selector.\newline
@@ -357,3 +401,100 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \caption{CU-10 Cambiar el idioma de la interfaz.}
 \label{tabla:cu-idioma}
 \end{table}
+
+\subsection{CU-11 Personalizar una selección}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
+\toprule
+\textbf{Actor} & Visitante o usuario registrado\\
+\textbf{Requisitos} & RF-04, RF-16, RF-28. RNF-10. CU-01\\
+\textbf{Precondición} & Existe un bundle público u oficial visible.\\
+\textbf{Flujo principal} & 1. Abre \emph{Personalizar selección}.\newline
+2. Añade, retira o reordena aplicaciones.\newline
+3. Revisa el resumen y confirma la descarga de los \ruta{appIds} seleccionados.\\
+\textbf{Alternativas} & Una aplicación puede dejar de estar disponible; Core vuelve a validar la selección. Cancelar la revisión permite continuar editando.\\
+\textbf{Postcondición} & El bundle de origen conserva su identidad y contenido; la edición temporal no se publica.\\
+\bottomrule
+\end{tabularx}
+\caption{CU-11 Personalizar una selección.}
+\label{tabla:cu-personalizar}
+\end{table}
+
+\subsection{CU-12 Clonar un bundle}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
+\toprule
+\textbf{Actor} & Usuario registrado\\
+\textbf{Requisitos} & RF-14 y RF-17; RNF-05\\
+\textbf{Precondición} & Sesión USER válida y bundle de origen público u oficial.\\
+\textbf{Flujo principal} & 1. Revisa la selección editable del origen.\newline
+2. Introduce un nombre y confirma \emph{Guardar como bundle privado}.\newline
+3. Core crea una nueva colección bajo su cuenta.\\
+\textbf{Alternativas} & Sin sesión se solicita acceso. Un origen privado ajeno o aplicaciones retiradas impiden crear la copia.\\
+\textbf{Postcondición} & La copia tiene identidad propia y visibilidad privada; el original no cambia.\\
+\bottomrule
+\end{tabularx}
+\caption{CU-12 Clonar un bundle.}
+\label{tabla:cu-clonar}
+\end{table}
+
+\subsection{CU-13 Valorar un bundle público}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
+\toprule
+\textbf{Actor} & Usuario registrado\\
+\textbf{Requisitos} & RF-18; RNF-05\\
+\textbf{Precondición} & Sesión USER válida y bundle público.\\
+\textbf{Flujo principal} & 1. Activa la estrella desde la tarjeta o el detalle.\newline
+2. Core conserva una valoración por cuenta y bundle y devuelve el contador.\newline
+3. Puede retirarla posteriormente.\\
+\textbf{Alternativas} & Se permite valorar un bundle público propio por acuerdo del autor. Las peticiones concurrentes no duplican la estrella; un bundle privado no admite valoración.\\
+\textbf{Postcondición} & El contador refleja valoraciones únicas y el contenido del bundle no cambia.\\
+\bottomrule
+\end{tabularx}
+\caption{CU-13 Valorar un bundle público.}
+\label{tabla:cu-estrella}
+\end{table}
+
+\subsection{CU-14 Propuesta automática de bundles (retirado)}
+
+El 14 de noviembre se retiró este caso del alcance de enero. La búsqueda semántica y la personalización manual se mantienen en sus respectivos casos de uso.
+
+\subsection{CU-15 Solicitar la incorporación de software}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
+\toprule
+\textbf{Actor} & Usuario registrado y administrador\\
+\textbf{Requisitos} & RF-20, RF-24. RNF-05, RNF-07, RNF-08, RNF-10, RNF-17\\
+\textbf{Precondición} & Sesión USER para proponer o ADMIN para revisar.\\
+\textbf{Flujo principal} & 1. El usuario envía nombre y página oficial HTTPS.\newline
+2. Core valida la sintaxis y los duplicados y conserva la solicitud pendiente.\newline
+3. El administrador acepta o rechaza con un motivo y la versión esperada.\newline
+4. El usuario consulta el resultado en su historial privado.\\
+\textbf{Alternativas} & Se rechazan direcciones no admitidas, duplicados evidentes, más de cincuenta solicitudes por cuenta y revisiones concurrentes obsoletas. La validación sintáctica no comprueba por sí sola que el dominio sea oficial.\\
+\textbf{Postcondición} & La decisión queda auditada. Aceptar no incorpora ni descarga software automáticamente; la incorporación utiliza el proceso administrativo de fuentes.\\
+\bottomrule
+\end{tabularx}
+\caption{CU-15 Solicitar la incorporación de software.}
+\label{tabla:cu-solicitar-software}
+\end{table}
+
+\input{tex/flujos_casos_uso}
+
+\section{Trazabilidad de requisitos, implementación y pruebas}
+
+Las referencias a implementación y pruebas se actualizaron frente a \ruta{c366149}, de \ruta{development}. Los grupos G01--G26 permiten localizar los ficheros sin repetir rutas largas en cada fila. La sección~\ref{sec:pruebas-noviembre} conserva las ejecuciones de la revisión del 6 de noviembre con su propio commit. Cada resultado debe leerse con el alcance y la fecha de la prueba.
+
+Se marca \textbf{V} cuando existe verificación en el alcance local descrito, \textbf{P} si queda desarrollo o validación pendiente, y \textbf{R} si el requisito se ha retirado. Las limitaciones de un grupo se aplican también a las filas que lo citan. Los números de la columna CU remiten a las fichas del anexo. Un guion indica que el requisito retirado carece de caso vigente.
+
+Los datos se conservan en \path{data/trazabilidad_requisitos.json}. El script \path{tools/generar_trazabilidad.py}, ejecutado con \path{--application-root} seguido de la ruta de la aplicación y la opción \path{--check}, comprueba los 74 identificadores, sus referencias y la correspondencia con la tabla generada. No ejecuta las suites ni calcula automáticamente los estados de cumplimiento.
+
+\input{tex/trazabilidad_requisitos}

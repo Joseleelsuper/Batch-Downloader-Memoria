@@ -1,0 +1,25 @@
+\section{Esquemas de los casos de uso vigentes}
+
+Cada esquema sigue el recorrido principal de su ficha. Las alternativas y los estados de error se detallan en las tablas anteriores.
+
+\newcommand{\flujocu}[5]{%
+  \noindent\textbf{#1}\par\nobreak
+  \noindent\begin{tabularx}{\linewidth}{@{}*{3}{>{\centering\arraybackslash}X@{\enspace\(\to\)\enspace}}>{\centering\arraybackslash}X@{}}%
+  \cellcolor{gray!12}#2 & \cellcolor{gray!12}#3 & \cellcolor{gray!12}#4 & \cellcolor{gray!12}#5
+  \end{tabularx}\par\smallskip
+}
+
+\flujocu{Generar ZIP (CU-01)}{Elegir aplicaciones}{Crear el trabajo}{Resolver y empaquetar}{Guardar y limpiar}
+\flujocu{Mantener bundle oficial (CU-02)}{Acceder como administrador}{Editar composición}{Validar aplicaciones}{Guardar y auditar}
+\flujocu{Descargar bundle público (CU-03)}{Abrir el bundle}{Solicitar descarga}{Core resuelve su composición}{Procesar el ZIP}
+\flujocu{Auditar proyección (CU-04)}{Solicitar comprobación}{Comparar catálogo y contadores}{Registrar diferencias}{Reparar si procede}
+\flujocu{Mantener fuente (CU-05)}{Seleccionar aplicación}{Inspeccionar fuente}{Revalidar evidencia}{Aplicar cambios}
+\flujocu{Enriquecer descripción (CU-06)}{Solicitar descripción}{Encolar tarea}{Generar por idioma}{Validar y guardar}
+\flujocu{Buscar en modo semántico (CU-07)}{Escribir consulta}{Obtener candidatos por similitud}{Aplicar filtros en Core}{Mostrar resultados}
+\flujocu{Acceder por correo (CU-08)}{Solicitar enlace}{Recibir correo}{Confirmar enlace vigente}{Abrir sesión}
+\flujocu{Mantener bundle propio (CU-09)}{Abrir Mis bundles}{Editar y elegir visibilidad}{Validar propietario y versión}{Guardar}
+\flujocu{Cambiar idioma (CU-10)}{Elegir idioma}{Cargar catálogo de textos}{Renderizar interfaz}{Recordar preferencia}
+\flujocu{Personalizar selección (CU-11)}{Abrir bundle}{Añadir, quitar o reordenar}{Revisar selección en la página}{Descargar selección}
+\flujocu{Clonar bundle (CU-12)}{Abrir un bundle accesible}{Revisar selección}{Confirmar nombre}{Guardar copia privada}
+\flujocu{Valorar bundle público (CU-13)}{Abrir bundle público}{Activar o quitar estrella}{Validar cuenta}{Actualizar contador}
+\flujocu{Solicitar software (CU-15)}{Enviar nombre y URL}{Validar y registrar}{Revisar como administrador}{Consultar la decisión}

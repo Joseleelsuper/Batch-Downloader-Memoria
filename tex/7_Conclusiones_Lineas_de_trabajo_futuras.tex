@@ -14,7 +14,7 @@ El corte final añade traducciones españolas e inglesas y entrega del ZIP por s
 
 \section{Limitaciones actuales y verificación}
 
-La compatibilidad con Windows, Linux y macOS depende de la disponibilidad y condiciones de las fuentes oficiales. La antigüedad de una resolución no retira por sí sola un candidato estructuralmente válido: si ha caducado, se revalida bajo bloqueo justo antes de descargar. Un fallo terminal invalida el candidato; uno transitorio conserva la categoría y permite reintentar. Cuando solo existe página oficial, el resultado puede contener un acceso \ruta{.url} y finalizar como \emph{MANUAL\_ONLY}.
+La compatibilidad con Windows, Linux y macOS depende de la disponibilidad y condiciones de las fuentes oficiales. La antigüedad de una resolución no retira por sí sola un candidato estructuralmente válido: si ha caducado, el scraper guarda su revisión, termina la transacción y realiza la comprobación de red. Después vuelve a bloquear el registro y contrasta la revisión antes de aplicar el resultado. Un fallo terminal invalida el candidato; uno transitorio conserva la categoría y permite reintentar. Cuando solo existe página oficial, el resultado puede contener un acceso \ruta{.url} y finalizar como \emph{MANUAL\_ONLY}.
 
 El repositorio describe un despliegue Oracle/Coolify con imágenes multi-arquitectura, tags inmutables, healthchecks y copias OCI. La observación del sitio confirma que la web pública responde y ofrece el flujo actual de acceso y los textos legales; no demuestra qué revisión exacta ejecuta cada servicio.
 
@@ -22,7 +22,7 @@ El repositorio describe un despliegue Oracle/Coolify con imágenes multi-arquite
 
 \subsection{Rendimiento y pruebas de extremo a extremo}
 
-La siguiente línea de trabajo es ejecutar una campaña reproducible con MySQL, RabbitMQ, MinIO, SMTP de producción y un servidor HTTP controlado. Debe cubrir el flujo visitante--bundle--job--ZIP, revalidación JIT, cancelación, resultados parciales, alternativas manuales, recuperación tras caída y los límites de admisión.
+La siguiente línea de trabajo es ejecutar una campaña reproducible con MySQL, RabbitMQ, MinIO y servidores HTTP controlados para las fuentes de descarga y la entrega de correo mediante Resend. Debe cubrir el flujo visitante--bundle--job--ZIP, revalidación JIT, cancelación, resultados parciales, alternativas manuales, recuperación tras caída y los límites de admisión.
 
 \subsection{Resolvers y salud del catálogo}
 

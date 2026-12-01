@@ -72,9 +72,9 @@ Un embedding es una representación numérica de un elemento en un espacio vecto
 
 PostgreSQL con pgvector permite almacenar vectores y realizar búsquedas de vecinos cercanos mediante distancia euclídea, producto interno o similitud coseno~\cite{pgvector}.
 
-En Batch Downloader el vector no sustituye al registro transaccional. El scraper produce un documento canónico limitado a metadatos públicos y calcula un \ruta{contentHash}; el indexador vuelve a generar el embedding cuando cambia ese hash y marca como inactivos los documentos que desaparecen del barrido. El modelo activo se aprovisiona en la imagen con un manifiesto de revisión. Además, el servicio funciona offline y no requiere entrenamiento ni actualización de pesos.
+En Batch Downloader el vector no sustituye al registro transaccional. El scraper produce un documento canónico limitado a metadatos públicos y calcula un \ruta{contentHash}; el indexador vuelve a generar el embedding cuando cambia ese hash y marca como inactivos los documentos que desaparecen del barrido. Los pesos y el manifiesto del modelo activo se suministran en el volumen que el servicio monta en \ruta{/models/current}. Además, el servicio funciona offline y no requiere entrenamiento ni actualización de pesos.
 
-La búsqueda semántica enumera candidatos mediante similitud coseno y entrega a Core una colección acotada. Si falta el modelo, el índice está incompleto, la consulta no cumple el mínimo o la respuesta no puede enumerarse de forma íntegra, Core descarta la colección y repite la petición completa en modo literal. MySQL aplica después los filtros estructurales, los estados, las facetas, los desempates y la paginación.
+La búsqueda semántica enumera candidatos mediante similitud coseno y entrega a Core una colección acotada. Una cobertura parcial permite recuperar aplicaciones con vectores vigentes. Si falta el modelo, no quedan vectores utilizables, la consulta no cumple el mínimo o la enumeración se trunca, Core ejecuta la petición completa en modo literal. MySQL aplica después los filtros estructurales, los estados, las facetas, los desempates y la paginación.
 
 \section{Modelo de lenguaje para enriquecimiento de descripciones}
 

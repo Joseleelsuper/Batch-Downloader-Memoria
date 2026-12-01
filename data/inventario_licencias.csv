@@ -4,7 +4,6 @@ Contenedor,Apache Maven,3.9.16,Compilación y pruebas de Java,Apache-2.0,https:/
 Contenedor,CPython,3.14.10-slim-bookworm,Runtime del scraper y del servicio semántico,PSF-2.0 y avisos incluidos,https://github.com/python/cpython/blob/v3.14.10/LICENSE
 Contenedor,Debian Bookworm,12,Base de imágenes de Python,Por paquete,https://www.debian.org/legal/licenses/
 Contenedor,Eclipse Temurin,25,Runtime Java,GPL-2.0 WITH Classpath-exception-2.0,https://github.com/adoptium/jdk25u/blob/master/LICENSE
-Contenedor,Mailpit,v1.30.0,Pruebas de correo,MIT,https://github.com/axllent/mailpit/blob/v1.30.0/LICENSE
 Contenedor,MinIO,RELEASE.2025-04-22T22-12-26Z,Almacén de ZIP,AGPL-3.0,https://github.com/minio/minio/blob/RELEASE.2025-04-22T22-12-26Z/LICENSE
 Contenedor,MinIO Client,RELEASE.2025-04-16T18-13-26Z,Inicialización del almacén,AGPL-3.0,https://github.com/minio/mc/blob/RELEASE.2025-04-16T18-13-26Z/LICENSE
 Contenedor,MySQL Community Server,8.4.13,Datos transaccionales,GPL-2.0,https://github.com/mysql/mysql-server/blob/mysql-8.4.13/LICENSE
@@ -542,6 +541,7 @@ Maven,org.yaml:snakeyaml,2.4,services/download-worker (compile),"Apache License,
 Maven,org.yaml:snakeyaml,2.4,services/notification-service (compile),"Apache License, Version 2.0",org\yaml\snakeyaml\2.4\snakeyaml-2.4.pom | http://www.apache.org/licenses/LICENSE-2.0.txt
 Maven,org.yaml:snakeyaml,2.4,services/translation-service (compile),"Apache License, Version 2.0",org\yaml\snakeyaml\2.4\snakeyaml-2.4.pom | http://www.apache.org/licenses/LICENSE-2.0.txt
 Modelo,Pesos de embeddings,Revisión del manifiesto,Aprovisionamiento local por el operador,Licencia de la revisión elegida,docs/deployment/produccion.md y manifiesto de modelo
+Modelo,intfloat/multilingual-e5-base,d128750597153bb5987e10b1c3493a34e5a4502a,Demostración local para el tribunal,MIT,https://huggingface.co/intfloat/multilingual-e5-base/blob/d128750597153bb5987e10b1c3493a34e5a4502a/README.md
 Nativo,Chromium,,Navegador instalado mediante Playwright,BSD-3-Clause y licencias de terceros,https://chromium.googlesource.com/chromium/src/+/main/LICENSE
 Nativo,DejaVu Fonts,,Tipografía de tarjetas SEO,Bitstream-Vera y Arev en los glifos aplicables,https://github.com/dejavu-fonts/dejavu-fonts/blob/master/LICENSE
 Nativo,curl,,Comprobaciones HTTP de contenedores,curl,https://curl.se/docs/copyright.html

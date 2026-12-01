@@ -7,7 +7,6 @@ Contenedor,pgvector,pg16,Extensión de PostgreSQL,PostgreSQL,https://github.com/
 Contenedor,RabbitMQ,3.13-management,Intercambio de mensajes,MPL-2.0,https://github.com/rabbitmq/rabbitmq-server/blob/v3.13.x/LICENSE
 Contenedor,MinIO,RELEASE.2025-04-22T22-12-26Z,Almacén de ZIP,AGPL-3.0,https://github.com/minio/minio/blob/RELEASE.2025-04-22T22-12-26Z/LICENSE
 Contenedor,MinIO Client,RELEASE.2025-04-16T18-13-26Z,Inicialización del almacén,AGPL-3.0,https://github.com/minio/mc/blob/RELEASE.2025-04-16T18-13-26Z/LICENSE
-Contenedor,Mailpit,v1.30.0,Pruebas de correo,MIT,https://github.com/axllent/mailpit/blob/v1.30.0/LICENSE
 Contenedor,Nginx,1.30.6-alpine,Entrada web,BSD-2-Clause,https://nginx.org/LICENSE
 Contenedor,Node.js,24-alpine,Compilación del cliente,MIT y licencias de componentes incluidos,https://github.com/nodejs/node/blob/v24.x/LICENSE
 Contenedor,CPython,3.14.10-slim-bookworm,Runtime del scraper y del servicio semántico,PSF-2.0 y avisos incluidos,https://github.com/python/cpython/blob/v3.14.10/LICENSE
@@ -21,6 +20,7 @@ Nativo,curl,,Comprobaciones HTTP de contenedores,curl,https://curl.se/docs/copyr
 Nativo,fontconfig,,Selección de tipografías para tarjetas SEO,MIT,https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/COPYING
 Nativo,DejaVu Fonts,,Tipografía de tarjetas SEO,Bitstream-Vera y Arev en los glifos aplicables,https://github.com/dejavu-fonts/dejavu-fonts/blob/master/LICENSE
 Modelo,Pesos de embeddings,Revisión del manifiesto,Aprovisionamiento local por el operador,Licencia de la revisión elegida,docs/deployment/produccion.md y manifiesto de modelo
+Modelo,intfloat/multilingual-e5-base,d128750597153bb5987e10b1c3493a34e5a4502a,Demostración local para el tribunal,MIT,https://huggingface.co/intfloat/multilingual-e5-base/blob/d128750597153bb5987e10b1c3493a34e5a4502a/README.md
 Servicio,OpenAI API,,Redacción de descripciones,Términos del servicio,https://openai.com/policies/business-terms/
 Servicio,DeepSeek API,,Redacción de descripciones,Términos del servicio,https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html
 Servicio,Groq API,,Redacción de descripciones,Términos del servicio,https://groq.com/terms-of-use/

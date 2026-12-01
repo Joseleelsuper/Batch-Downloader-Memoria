@@ -1,0 +1,23 @@
+\subsubsection{Inventario de licencias de la entrega}
+
+El archivo \path{data/inventario_licencias.csv} registra 1295 combinaciones de componente, versión y uso correspondientes a 818 componentes versionados o recursos distintos. El inventario de dependencias corresponde al corte de la versión 1.0.1. Los recursos de la demostración incluyen la revisión pública de E5. Se recogen las dependencias directas y transitivas de los árboles Maven resueltos, los dos lockfiles de npm y los paquetes instalados en Python para ejecución y pruebas. Se conservaron la declaración original y su evidencia. En los paquetes con más de una licencia se mantiene la expresión del fabricante. La tabla resume cómo afecta cada grupo a la distribución.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.29\textwidth}X@{}}
+\toprule
+\textbf{Grupo} & \textbf{Ejemplos y licencia} & \textbf{Tratamiento en la entrega}\\
+\midrule
+Cliente y librerías & React (MIT), TypeScript y Spring Boot (Apache 2.0), PyTorch (BSD) & Conservar los avisos y los textos de cada paquete. El inventario identifica las versiones de compilación, de ejecución y de prueba.\\
+Datos y mensajería & MySQL Community (GPLv2), PostgreSQL y pgvector (PostgreSQL), RabbitMQ (MPL 2.0), MinIO y su cliente (AGPLv3) & Compose referencia imágenes distribuidas por separado. El conector MySQL se identifica como dependencia propia del runtime y se revisa con su excepción de licencia.\\
+Almacén embebido & H2 (MPL 2.0 o EPL 1.0) & Conservar el aviso y la licencia de H2 junto al binario que utiliza la base de notificaciones.\\
+Imágenes base y navegador & Temurin (GPLv2 con excepción de classpath), CPython (PSF), Chromium (BSD y terceros) & Cada imagen mantiene las licencias de la distribución y de los binarios que contiene. El inventario documenta las imágenes y los binarios principales; sus paquetes de sistema se consultan en los avisos de origen.\\
+Servicios y pesos & OpenAI, DeepSeek, Groq, Resend y pesos de embeddings & Las API se usan bajo sus términos. Los pesos de E5 se descargan para la prueba local. La revisión utilizada se distribuye con licencia MIT.\\
+Recursos visuales & Marca propia, vídeo, iconos de plataformas, banderas y escudos institucionales & Se conserva la autoría conocida. Las marcas y los escudos siguen las condiciones de sus titulares. Los dos SVG geométricos del selector constan en el historial del repositorio.\\
+\bottomrule
+\end{tabularx}
+\caption{Licencias y condiciones de los componentes y recursos de la entrega.}
+\label{tabla:licencias-entrega}
+\end{table}
+
+El inventario cubre los componentes resueltos y los recursos conocidos en el repositorio. Los instaladores e iconos recuperados en uso pertenecen a otros editores y se revisan por fuente. Las imágenes de contenedor, los pesos opcionales y el material gráfico conservan sus propias condiciones.

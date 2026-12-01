@@ -9,7 +9,7 @@ Este anexo describe la estructura actual de Batch Downloader y los procedimiento
 \begin{description}
 	\item[\ruta{services/core-api}:] API Java de identidad, sesiones, catálogo de lectura, bundles, trabajos de descarga y outbox.
 	\item[\ruta{services/download-worker}:] consumidor Java que descarga, valida, empaqueta y publica objetos temporales.
-	\item[\ruta{services/notification-service}:] consumidor de eventos para plantillas de correo y SMTP.
+	\item[\ruta{services/notification-service}:] consumidor de solicitudes de acceso que envía el enlace mediante la API HTTP de Resend.
 	\item[\ruta{services/translation-service}:] entrega de locales español e inglés versionados y caché HTTP.
 	\item[\ruta{services/webapp}:] cliente React, TypeScript y Vite servido desde los recursos web del módulo.
 	\item[\ruta{api/scraper}:] FastAPI, SQLAlchemy, Alembic, proveedores, resolvers, scheduler y colas de enriquecimiento.
@@ -19,7 +19,7 @@ Este anexo describe la estructura actual de Batch Downloader y los procedimiento
 	\item[\ruta{docker-compose.ghcr.yml}:] composición que consume imágenes publicadas.
 \end{description}
 
-Core y scraper comparten una instancia y una base MySQL. Flyway mantiene identidad, sesiones, bundles, trabajos, outbox y proyecciones de Core; Alembic mantiene aplicaciones, fuentes, resoluciones, colas del pipeline y la proyección incremental del catálogo. El download-worker y notification-service no crean esquemas MySQL propios: cada uno conserva su \emph{inbox} idempotente en H2 sobre su volumen local.
+Core y scraper comparten una instancia y una base MySQL. Flyway mantiene identidad, sesiones, bundles, trabajos, outbox y proyecciones de Core; Alembic mantiene aplicaciones, fuentes, resoluciones, colas del pipeline y la proyección incremental del catálogo. Las réplicas del worker comparten su \emph{inbox} en MySQL con un historial Flyway separado. Notificaciones utiliza un \emph{inbox} H2 en su volumen local.
 
 \section{Inventario tecnológico verificable}
 
@@ -29,12 +29,12 @@ Core y scraper comparten una instancia y una base MySQL. Flyway mantiene identid
 	\midrule
 	\endhead
 	Frontend                  & React, React DOM, React Router, TypeScript, Vite, Lucide React, Testing Library, Vitest, jsdom, HTML, CSS y Nginx~\cite{react,typescript,vitest,nginx}.                                                                                                                                                                                                                   \\
-	Java                      & Java 25 LTS para compilación y ejecución, Temurin 25.0.5+8 con la mitigación de CVE-2026-91403, Spring Boot 3.5.16, Spring Web, WebSocket, Security, Session JDBC, Validation, Data JPA/JDBC, AMQP, Mail y Actuator; Flyway, conector MySQL, H2, MinIO SDK, JUnit, Mockito, Spring Rabbit Test, JaCoCo y ArchUnit~\cite{h2database}.                                      \\
-	Python                    & CPython 3.14.6 \emph{free-threaded}, FastAPI, Uvicorn, HTTPX, Selectolax, Playwright 1.61, SQLAlchemy, Alembic, aiomysql, aiosqlite, Pydantic Settings, Tenacity, APScheduler, tldextract, dnspython, structlog, cryptography y packaging. Pruebas con pytest, pytest-asyncio, respx y Testcontainers para MySQL~\cite{fastapi,sqlalchemy,alembic,pytest,testcontainers}. \\
-	Datos e infraestructura   & MySQL 8.4.13 compartido, triggers y columnas generadas para la clasificación; PostgreSQL 16/pgvector para documentos y embeddings; H2 para inbox locales; RabbitMQ, MinIO, Mailpit 1.30.0, Docker y Docker Compose~\cite{mysql84,mysql-triggers,h2database,rabbitmq,minio,mailpit}.                                                                                       \\
-	Proveedores               & Winstall como catálogo origen; GitHub y páginas oficiales como superficies de resolución; Groq y DeepSeek únicamente para descripciones largas; SMTP mediante Mailpit en desarrollo~\cite{deepseek,mailpit}.                                                                                                                                                              \\
-	Calidad y CI/CD           & Maven, Ruff, mypy, pytest-cov, JaCoCo, SonarQube, GitHub Actions, Docker Buildx y GHCR. Los workflows fijan Java 25.0.5, Python 3.14, Node 24, verifican una imagen 3.14t real y conservan las versiones de Redocly CLI y AsyncAPI CLI~\cite{github-actions,ghcr,sonarqube}.                                                                                              \\
-	Contratos y documentación & OpenAPI, AsyncAPI, JSON Schema, Redocly CLI, AsyncAPI CLI, Mermaid, \LaTeX{}, \ruta{latexmk} y Poppler para revisión visual.                                                                                                                                                                                                                                              \\
+	Java                      & Java 25 LTS para compilación y ejecución, Temurin 25.0.5.1+2 con la mitigación de CVE-2026-91403, Spring Boot 3.5.16, Spring Web, WebSocket, Security, Session JDBC, Validation, Data JPA/JDBC, AMQP y Actuator; Flyway, conector MySQL, H2, MinIO SDK, JUnit, Mockito, Spring Rabbit Test, JaCoCo y ArchUnit~\cite{h2database}.                                      \\
+	Python                    & CPython 3.14.10 estándar, FastAPI, Uvicorn, HTTPX, Selectolax, Playwright 1.64.1, SQLAlchemy, Alembic, aiomysql, aiosqlite, Pydantic Settings, Tenacity, APScheduler, tldextract, dnspython, structlog, cryptography y packaging. Pruebas con pytest, pytest-asyncio, respx y Testcontainers para MySQL~\cite{fastapi,sqlalchemy,alembic,pytest,testcontainers}. \\
+	Datos e infraestructura   & MySQL 8.4.13 compartido, triggers y columnas generadas para la clasificación; PostgreSQL 16/pgvector para documentos y embeddings; H2 para el inbox de notificaciones, RabbitMQ, MinIO, Docker y Docker Compose~\cite{mysql84,mysql-triggers,h2database,rabbitmq,minio}.                                                                                       \\
+	Proveedores               & Winstall como catálogo origen; GitHub y páginas oficiales como superficies de resolución; OpenAI, DeepSeek y Groq para descripciones. Resend para los enlaces de acceso~\cite{deepseek}.                                                                                                                                                              \\
+	Calidad y CI/CD           & Maven, Ruff, mypy, pytest-cov, JaCoCo, SonarQube, GitHub Actions, Docker Buildx y GHCR. Los workflows fijan Java 25.0.5, Python 3.14, Node 24, verifican Chromium y el parseo concurrente en la imagen del scraper y ejecutan Redocly CLI y el analizador de AsyncAPI con versiones fijadas~\cite{github-actions,ghcr,sonarqube}.                                                                                              \\
+	Contratos y documentación & OpenAPI, AsyncAPI, JSON Schema, Redocly CLI, el analizador de AsyncAPI, Mermaid, \LaTeX{}, \ruta{latexmk} y Poppler para revisión visual.                                                                                                                                                                                                                                              \\
 	\bottomrule
 \end{longtable}
 
@@ -42,20 +42,24 @@ Solo se muestran números de versión cuando un POM, Dockerfile, imagen, manifie
 
 \section{Preparación del entorno}
 
-Se necesitan Docker Desktop con el motor Linux disponible, JDK 25, Maven, Python 3.14 y Node.js. Se utiliza Java 25 LTS para aplicar el parche de seguridad descrito en la memoria~\cite{oracle-cve-2026-91403,oracle-emudhra-mitigation}. Los contenedores y el CI retiran las raíces afectadas. A partir de una copia limpia del repositorio se crea el archivo de configuración y se valida la composición:
+Para arrancar el sistema basta Docker con Compose y contenedores Linux. JDK 25, Maven, Python 3.14 y Node.js se utilizan en el desarrollo y las pruebas fuera de Docker. Los contenedores y el CI aplican la mitigación de certificados descrita en la memoria~\cite{oracle-cve-2026-91403,oracle-emudhra-mitigation}.
+
+Desde la raíz de un clon, ejecuta \verb|.\init-env.ps1| en PowerShell o \verb|sh ./init-env.sh| en Linux y macOS. Cada script copia las ocho plantillas \ruta{.env.example} a su carpeta correspondiente y conserva los archivos \ruta{.env} existentes. Configura las credenciales de la instalación en el archivo raíz y verifica la composición antes de iniciarla.
+
+Rellena \path{CORE_API_ADMIN_PASSWORD}, \path{CORE_API_DOWNLOAD_OWNER_SECRET}, \path{SCRAPER_INTERNAL_SERVICE_TOKEN}, \path{SCRAPER_URL_PROTECTION_SECRET} y \path{NOTIFICATION_TOKEN_ENCRYPTION_KEY}. Utiliza secretos independientes. La clave de notificaciones debe contener 32 bytes codificados en Base64. El acceso por correo requiere configurar Resend. Los proveedores de descripciones y el modelo semántico se pueden habilitar después de comprobar el catálogo y las descargas.
 
 \begin{verbatim}
-Copy-Item .env.example .env
 docker compose --env-file .env config --quiet
 docker compose --env-file .env up --build
 \end{verbatim}
 
-La variante de imágenes publicadas se inicia sustituyendo el último comando por:
+Para probar una release publicada, utiliza su etiqueta de Git. En el código de \ruta{main}, \ruta{init-env} fija \path{GHCR_IMAGE_TAG} al identificador de la revisión cuando crea el archivo raíz desde una etiqueta de release. La prueba semántica de este anexo construye los servicios desde el código del tribunal. La alternativa con imágenes publicadas se inicia con el comando siguiente.
 
 \begin{verbatim}
-docker compose --env-file .env `
-  -f docker-compose.ghcr.yml up -d
+docker compose --env-file .env -f docker-compose.ghcr.yml up -d
 \end{verbatim}
+
+La web local se abre en \url{http://localhost:3000/}. La configuración local y las imágenes de la release se pueden usar en un equipo independiente. Tailscale se utiliza para administrar SSH y Coolify del VPS, y GitHub Actions publica las imágenes. Los pasos de producción están en la \href{https://github.com/Joseleelsuper/Batch-Downloader/blob/b4694fb81043cf3dd95e77db63ecf31ea230a53a/docs/deployment/produccion.md}{guía de despliegue}.
 
 \section{Compilación y pruebas}
 
@@ -63,7 +67,7 @@ Las comprobaciones se ejecutan por componente para aislar incidencias. En el scr
 
 \begin{verbatim}
 cd api/scraper
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 playwright install chromium
 alembic upgrade head
 python -m ruff check app tests
@@ -79,25 +83,23 @@ npm run build
 
 Los servicios Java se comprueban con \ruta{mvn test} en los módulos implicados.
 
-Los contratos se validan desde la raíz:
+El flujo de calidad valida los contratos desde la raíz de la aplicación. En una terminal compatible con POSIX se ejecuta el bloque siguiente.
 
 \begin{verbatim}
-npx --yes @redocly/cli@1.34.2 lint `
-  shared/contracts/openapi/batch-downloader-api.yaml
-npx --yes @asyncapi/cli@3.4.2 validate `
-  shared/contracts/asyncapi/messaging.yaml
+npm ci --prefix scripts/quality --ignore-scripts
+npm --prefix scripts/quality run validate:asyncapi
+cd shared/contracts/openapi
+npx --yes --ignore-scripts @redocly/cli@1.34.22 lint \
+  batch-downloader-api.yaml batch-downloader-ai-api.json
 \end{verbatim}
 
-El servicio semántico se comprueba con PostgreSQL/pgvector real. El indexador valida el modelo local aprovisionado y no existe una pantalla de entrenamiento ni descarga dinámica de pesos:
+\subsection{Reproducir la búsqueda semántica del tribunal}
 
-\begin{verbatim}
-docker compose --env-file .env run --rm semantic-indexer \
-  python -m app.indexer
-docker compose --env-file .env run --rm semantic-indexer \
-  python -m app.indexer
-docker compose --env-file .env run --rm semantic-service \
-  python -m app.model_validation
-\end{verbatim}
+La prueba usa la rama \ruta{main} de la aplicación, la revisión pública \ruta{d1287505} del modelo multilingüe E5-base~\cite{e5-tribunal} y PostgreSQL con pgvector. Desde la raíz de la aplicación se inicializa la configuración como se indica arriba. Para aislar los datos se elige un proyecto Compose nuevo y se asigna a \path{SEMANTIC_MODELS_VOLUME_NAME} un volumen nuevo reservado para la prueba.
+
+En dos carpetas hermanas, los scripts del repositorio de la memoria descargan los pesos y comprueban su SHA-256, crean tres aplicaciones de ejemplo por la API administrativa e indexan el catálogo. Las instrucciones y los comandos completos figuran en la sección «Prueba de búsqueda semántica» del \ruta{README.md} de la memoria. Los servicios leen los pesos locales en \ruta{/models/current}. La primera preparación requiere acceso a Internet para las imágenes y para descargar alrededor de 1,1 GB de pesos.
+
+La consulta «custodiar las claves de mis cuentas» debe recuperar \emph{Cofre}. El control literal usa la misma consulta. Se comprueban la aplicación recuperada, los campos \ruta{requestedMode} y \ruta{appliedMode}, las versiones del modelo y del índice y la ausencia de degradación.
 
 \section{Migraciones y datos}
 
@@ -125,7 +127,7 @@ Para añadir un proveedor se implementa \ruta{CatalogProvider} y se registra en 
 
 La obtención de iconos forma parte de \ruta{PlatformScraperWorker}; no existe una cola \ruta{icon\_enrichment} ni un endpoint administrativo de backfill. El pipeline persistente enlaza \ruta{searcher\_filter}, \ruta{filter\_scraper}, \ruta{scraper\_so\_filter} y \ruta{so\_filter\_descriptor}. Cada etapa adquiere leases, respeta backpressure y permite pausa cooperativa sin perder los elementos encolados.
 
-Las descripciones se procesan tras \ruta{so\_filter\_descriptor}. El supervisor aplica pausas cooperativas, leases y límites de proveedor. Groq utiliza el modelo y la lista de respaldo configurados; DeepSeek es el último respaldo opcional. Estos proveedores solo redactan descripciones largas: no generan embeddings, no realizan búsquedas y no seleccionan instaladores. Los prompts y claves no se persisten en mensajes de cola.
+Las descripciones se procesan tras \ruta{so\_filter\_descriptor}. El supervisor aplica pausas cooperativas, leases y límites de proveedor. Se intenta OpenAI, DeepSeek y Groq en ese orden entre los proveedores configurados. Groq dispone además de su lista de modelos de respaldo. OpenAI puede usar \ruta{web\_search} en la API Responses para contrastar los datos de la descripción. Las consultas semánticas del usuario siguen el recorrido local de embeddings y la selección de instaladores corresponde al resolver. Los prompts y claves no se persisten en mensajes de cola.
 
 El documento semántico se construye en el scraper con una allowlist compartida por feed y hash. Al añadir un campo se debe actualizar simultáneamente su esquema, pruebas de determinismo y metodología del snapshot; nunca se incorporan URL completas, secretos o metadatos crudos. El servicio de embeddings usa pesos locales fijados por revisión y manifiesto, pero no descarga pesos dinámicamente ni envía textos o consultas a Hugging Face.
 
@@ -137,8 +139,8 @@ El worker aplica límites configurables: el perfil versionado admite 100 aplicac
 
 El ZIP contiene los instaladores aceptados en su raíz y un único \ruta{manifest.json}; no crea \ruta{README.txt} ni directorios de errores. Si existe al menos un éxito y algún fallo, el trabajo queda \ruta{PARTIAL}; si solo quedan accesos manuales \ruta{.url}, queda \ruta{MANUAL\_ONLY}; si fallan todos, queda \ruta{FAILED}. Después de empaquetar se elimina staging y el resultado permanece temporalmente en MinIO. La ruta de Core transmite el ZIP con respuestas 200/206, registra actividad y recibe la confirmación de bytes guardados. El coordinador limpia el resultado y libera su reserva al guardar, cancelar o superar la inactividad; un error de limpieza se registra y no libera prematuramente la reserva.
 
-Para diagnosticar una incidencia se correlacionan \ruta{correlationId}, \ruta{causationId}, \ruta{jobId} y \ruta{eventId} en logs estructurados. El panel administrativo expone estado de runs, leases, colas y snapshots; RabbitMQ muestra colas y DLQ, y Mailpit captura el SMTP local. La composición no incluye Prometheus, por lo que no se debe afirmar que existe una pila de métricas desplegada. Nunca se debe pedir un token de acceso, una cookie de propietario o una cabecera interna a un usuario para depurar una incidencia.
+Para diagnosticar una incidencia se correlacionan \ruta{correlationId}, \ruta{causationId}, \ruta{jobId} y \ruta{eventId} en logs estructurados. El panel administrativo expone estado de runs, leases, colas y snapshots; RabbitMQ muestra las colas y la DLQ. El inbox de notificaciones registra el procesamiento del enlace de acceso y el adaptador HTTP clasifica la respuesta de Resend. La composición no incluye Prometheus, por lo que no se debe afirmar que existe una pila de métricas desplegada. Nunca se debe pedir un token de acceso, una cookie de propietario o una cabecera interna a un usuario para depurar una incidencia.
 
 \section{Documentación reproducible}
 
-El proyecto de memoria contiene fuentes Mermaid en \ruta{diagrams/}. Mermaid CLI convierte cada fuente en un PDF de igual nombre base dentro de \ruta{img/}. Desde la raíz se compilan \ruta{memoria.tex} y \ruta{anexos.tex} con \ruta{latexmk -pdf -outdir=build memoria.tex anexos.tex}. Los PDF generados se guardan en \ruta{build/}; los pasos completos están en \ruta{README.md}.
+El proyecto de memoria contiene fuentes Mermaid en \ruta{diagrams/}. Mermaid CLI convierte cada fuente en un PDF de igual nombre base dentro de \ruta{img/}. Desde la raíz se compilan \ruta{memoria.tex} y \ruta{anexos.tex} con \ruta{latexmk -pdf -outdir=build memoria.tex anexos.tex}. Los PDF generados se guardan en \ruta{build/}; los pasos completos están en \ruta{README.md}. Las citas se resuelven con BibTeX en las pasadas que coordina \ruta{latexmk}.

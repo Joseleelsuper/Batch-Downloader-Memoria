@@ -1,0 +1,1197 @@
+% Generado desde data/esquemas_2026-11-06.json. No editar a mano.
+\subsection{Diccionario de datos}
+\label{sec:diccionario-datos}
+El inventario recoge los 501 campos de las 57 tablas funcionales. PK indica clave primaria, FK una restricción referencial física y U pertenencia a una clave única, que puede ser compuesta. Nulo indica si SQL admite NULL. El JSON conserva además valores predeterminados, expresiones generadas, índices y restricciones CHECK. No contiene filas de usuarios. Los cuatro historiales de migración se conservan en el JSON y se omiten aquí.
+\subsubsection{MySQL}
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{account\_\allowbreak deletion\_\allowbreak requests}}. Solicitud mínima de baja para coordinar y recuperar su procesamiento. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{account\_deletion\_requests}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{account\_\allowbreak deletion\_\allowbreak requests}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{user\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK, FK\\
+\texttt{requested\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{user\_\allowbreak id} a \texttt{core\_\allowbreak users} (\texttt{id}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{admin\_\allowbreak audit\_\allowbreak logs}}. Actor, acción, objetivo y metadatos seguros de las operaciones administrativas. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{admin\_audit\_logs}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{admin\_\allowbreak audit\_\allowbreak logs}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{actor} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & ---\\
+\texttt{action} & \texttt{varchar(\allowbreak 80)\allowbreak } & No & ---\\
+\texttt{target\_\allowbreak type} & \texttt{varchar(\allowbreak 80)\allowbreak } & No & ---\\
+\texttt{target\_\allowbreak id} & \texttt{varchar(\allowbreak 180)\allowbreak } & Sí & ---\\
+\texttt{safe\_\allowbreak metadata} & \texttt{json} & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak custom\_\allowbreak tags}}. Registro de etiquetas personalizadas mantenidas por administración. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_custom\_tags}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak custom\_\allowbreak tags}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{normalized\_\allowbreak tag} & \texttt{varchar(\allowbreak 80)\allowbreak } & No & PK\\
+\texttt{tag} & \texttt{varchar(\allowbreak 80)\allowbreak } & No & ---\\
+\texttt{created\_\allowbreak by} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & FK\\
+\texttt{created\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{created\_\allowbreak by} a \texttt{core\_\allowbreak users} (\texttt{id}); borrado SET NULL.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak items}}. Composición ordenada y sin duplicados de aplicaciones en un bundle. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_items}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak items}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{bundle\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK, U\\
+\texttt{software\_\allowbreak app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK, U\\
+\texttt{sort\_\allowbreak order} & \texttt{int} & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{software\_\allowbreak app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado NO ACTION.\par}
+{\small FK \texttt{bundle\_\allowbreak id} a \texttt{bundles} (\texttt{id}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{bundle\_\allowbreak id,\allowbreak  software\_\allowbreak app\_\allowbreak id}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak semantic\_\allowbreak source\_\allowbreak state}}. Revisión singleton que invalida la proyección semántica de bundles. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_semantic\_source\_state}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak semantic\_\allowbreak source\_\allowbreak state}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{tinyint} & No & PK\\
+\texttt{revision} & \texttt{bigint} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak stars}}. Valoraciones únicas por bundle y clave de cuenta; la cuenta se relaciona lógicamente. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_stars}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak stars}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{bundle\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK, U\\
+\texttt{user\_\allowbreak key} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & U\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{bundle\_\allowbreak id} a \texttt{bundles} (\texttt{id}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{bundle\_\allowbreak id,\allowbreak  user\_\allowbreak key}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak tags}}. Etiquetas textuales normalizadas asociadas a cada bundle. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_tags}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak tags}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{bundle\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK, U\\
+\texttt{tag} & \texttt{varchar(\allowbreak 120)\allowbreak } & No & ---\\
+\texttt{normalized\_\allowbreak tag} & \texttt{varchar(\allowbreak 120)\allowbreak } & No & U\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{bundle\_\allowbreak id} a \texttt{bundles} (\texttt{id}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{bundle\_\allowbreak id,\allowbreak  normalized\_\allowbreak tag}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundles}}. Colecciones oficiales o de usuario, con propietario, visibilidad y versión de edición. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundles}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundles}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{slug} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & U\\
+\texttt{name} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & ---\\
+\texttt{description} & \texttt{text} & Sí & ---\\
+\texttt{type} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{visibility} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{owner\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & FK\\
+\texttt{star\_\allowbreak count} & \texttt{int} & No & ---\\
+\texttt{app\_\allowbreak count} & \texttt{int} & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\texttt{download\_\allowbreak count} & \texttt{bigint unsigned} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{owner\_\allowbreak id} a \texttt{core\_\allowbreak users} (\texttt{id}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{slug}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{catalog\_\allowbreak counters}}. Cuatro contadores del catálogo, versión y singleton de identidad 1. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{catalog\_counters}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{catalog\_\allowbreak counters}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{tinyint unsigned} & No & PK\\
+\texttt{total\_\allowbreak count} & \texttt{bigint unsigned} & No & ---\\
+\texttt{available\_\allowbreak count} & \texttt{bigint unsigned} & No & ---\\
+\texttt{review\_\allowbreak count} & \texttt{bigint unsigned} & No & ---\\
+\texttt{missing\_\allowbreak count} & \texttt{bigint unsigned} & No & ---\\
+\texttt{version} & \texttt{bigint unsigned} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{core\_\allowbreak inbox\_\allowbreak messages}}. Deduplicación de eventos recibidos por Core. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{core\_inbox\_messages}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{core\_\allowbreak inbox\_\allowbreak messages}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{message\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{message\_\allowbreak type} & \texttt{varchar(\allowbreak 120)\allowbreak } & No & ---\\
+\texttt{received\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{processed\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{last\_\allowbreak error} & \texttt{varchar(\allowbreak 500)\allowbreak } & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{core\_\allowbreak outbox\_\allowbreak events}}. Eventos persistidos en la transacción de negocio y reclamados para publicar. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{core\_outbox\_events}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{core\_\allowbreak outbox\_\allowbreak events}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{aggregate\_\allowbreak type} & \texttt{varchar(\allowbreak 80)\allowbreak } & No & ---\\
+\texttt{aggregate\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & ---\\
+\texttt{event\_\allowbreak type} & \texttt{varchar(\allowbreak 120)\allowbreak } & No & ---\\
+\texttt{routing\_\allowbreak key} & \texttt{varchar(\allowbreak 160)\allowbreak } & No & ---\\
+\texttt{payload} & \texttt{json} & No & ---\\
+\texttt{occurred\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{published\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{attempts} & \texttt{int} & No & ---\\
+\texttt{next\_\allowbreak attempt\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{last\_\allowbreak error} & \texttt{varchar(\allowbreak 500)\allowbreak } & Sí & ---\\
+\texttt{claim\_\allowbreak token} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & ---\\
+\texttt{claimed\_\allowbreak at} & \texttt{timestamp(\allowbreak 6)\allowbreak } & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{core\_\allowbreak users}}. Identidad de cuenta, rol y credencial ADMIN; USER accede mediante enlace. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{core\_users}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{core\_\allowbreak users}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{username} & \texttt{varchar(\allowbreak 80)\allowbreak } & No & ---\\
+\texttt{normalized\_\allowbreak username} & \texttt{varchar(\allowbreak 80)\allowbreak } & No & U\\
+\texttt{email} & \texttt{varchar(\allowbreak 320)\allowbreak } & No & ---\\
+\texttt{normalized\_\allowbreak email} & \texttt{varchar(\allowbreak 320)\allowbreak } & No & U\\
+\texttt{password\_\allowbreak hash} & \texttt{varchar(\allowbreak 100)\allowbreak } & Sí & ---\\
+\texttt{email\_\allowbreak verified} & \texttt{tinyint(\allowbreak 1)\allowbreak } & No & ---\\
+\texttt{role} & \texttt{varchar(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{enabled} & \texttt{tinyint(\allowbreak 1)\allowbreak } & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\texttt{credentials\_\allowbreak version} & \texttt{bigint} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small Claves únicas: (\texttt{normalized\_\allowbreak email}); (\texttt{normalized\_\allowbreak username}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak inbox}}. Estado durable de mensajes y resultado pendiente compartido entre workers del host. Propiedad: Worker / Flyway V1\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_inbox}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak inbox}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{event\_\allowbreak id} & \texttt{varchar(\allowbreak 64)\allowbreak } & No & PK\\
+\texttt{status} & \texttt{varchar(\allowbreak 24)\allowbreak } & No & ---\\
+\texttt{started\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{completed\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{pending\_\allowbreak result} & \texttt{longtext} & Sí & ---\\
+\texttt{job\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak job\_\allowbreak capacity\_\allowbreak guard}}. Fila de bloqueo para serializar la admisión y la reserva global. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_job\_capacity\_guard}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak job\_\allowbreak capacity\_\allowbreak guard}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{tinyint} & No & PK\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak job\_\allowbreak items}}. Estado, progreso y resultado individual; conserva referencias lógicas a catálogo y fuente. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_job\_items}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak job\_\allowbreak items}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{job\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & FK, U\\
+\texttt{app\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & U\\
+\texttt{source\_\allowbreak ref} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & ---\\
+\texttt{app\_\allowbreak name} & \texttt{varchar(\allowbreak 180)\allowbreak } & Sí & ---\\
+\texttt{official\_\allowbreak url} & \texttt{varchar(\allowbreak 2048)\allowbreak } & Sí & ---\\
+\texttt{status} & \texttt{varchar(\allowbreak 24)\allowbreak } & No & ---\\
+\texttt{bytes\_\allowbreak downloaded} & \texttt{bigint} & No & ---\\
+\texttt{sha256} & \texttt{char(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{error\_\allowbreak code} & \texttt{varchar(\allowbreak 80)\allowbreak } & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{job\_\allowbreak id} a \texttt{download\_\allowbreak jobs} (\texttt{id}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{job\_\allowbreak id,\allowbreak  app\_\allowbreak id}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak job\_\allowbreak linux\_\allowbreak context}}. Perfil Linux, arquitectura y dependencias del trabajo. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_job\_linux\_context}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak job\_\allowbreak linux\_\allowbreak context}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{job\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK, FK\\
+\texttt{linux\_\allowbreak target} & \texttt{varchar(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{architecture} & \texttt{varchar(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{dependencies} & \texttt{text} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{job\_\allowbreak id} a \texttt{download\_\allowbreak jobs} (\texttt{id}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak job\_\allowbreak receipts}}. Recibos mínimos para cuotas y confirmación de limpieza tras retirar el trabajo. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_job\_receipts}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak job\_\allowbreak receipts}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{job\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{owner\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & ---\\
+\texttt{anonymous\_\allowbreak owner\_\allowbreak hash} & \texttt{varchar(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{anonymous\_\allowbreak ip\_\allowbreak hash} & \texttt{varchar(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{saved\_\allowbreak bytes} & \texttt{bigint} & Sí & ---\\
+\texttt{cleaned\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{bundle\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & Sí & FK\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{bundle\_\allowbreak id} a \texttt{bundles} (\texttt{id}); borrado SET NULL.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak job\_\allowbreak storage}}. Posición FIFO, reserva, fase, intento y actividad de almacenamiento de cada trabajo. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_job\_storage}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak job\_\allowbreak storage}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{queue\_\allowbreak sequence} & \texttt{bigint} & No & PK\\
+\texttt{job\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & FK, U\\
+\texttt{estimated\_\allowbreak bytes} & \texttt{bigint} & Sí & ---\\
+\texttt{required\_\allowbreak bytes} & \texttt{bigint} & No & ---\\
+\texttt{reserved\_\allowbreak bytes} & \texttt{bigint} & No & ---\\
+\texttt{phase} & \texttt{varchar(\allowbreak 24)\allowbreak } & No & ---\\
+\texttt{attempt\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & ---\\
+\texttt{last\_\allowbreak activity\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{last\_\allowbreak progress\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{last\_\allowbreak worker\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{delivery\_\allowbreak status} & \texttt{varchar(\allowbreak 24)\allowbreak } & No & ---\\
+\texttt{delivery\_\allowbreak bytes} & \texttt{bigint} & No & ---\\
+\texttt{active\_\allowbreak transfers} & \texttt{int} & No & ---\\
+\texttt{retry\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{job\_\allowbreak id} a \texttt{download\_\allowbreak jobs} (\texttt{id}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{job\_\allowbreak id}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak job\_\allowbreak transfers}}. Transferencias activas con instancia Core propietaria y latido de actividad. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_job\_transfers}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak job\_\allowbreak transfers}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{transfer\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{job\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & FK\\
+\texttt{core\_\allowbreak instance\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & ---\\
+\texttt{last\_\allowbreak seen\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{job\_\allowbreak id} a \texttt{download\_\allowbreak jobs} (\texttt{id}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak jobs}}. Propietario de la descarga, estado agregado y referencia al artefacto temporal. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_jobs}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak jobs}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{owner\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & FK\\
+\texttt{anonymous\_\allowbreak owner\_\allowbreak hash} & \texttt{char(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{anonymous\_\allowbreak ip\_\allowbreak hash} & \texttt{char(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{status} & \texttt{varchar(\allowbreak 24)\allowbreak } & No & ---\\
+\texttt{progress} & \texttt{smallint} & No & ---\\
+\texttt{object\_\allowbreak key} & \texttt{varchar(\allowbreak 512)\allowbreak } & Sí & ---\\
+\texttt{artifact\_\allowbreak size\_\allowbreak bytes} & \texttt{bigint} & Sí & ---\\
+\texttt{artifact\_\allowbreak sha256} & \texttt{char(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{failure\_\allowbreak code} & \texttt{varchar(\allowbreak 80)\allowbreak } & Sí & ---\\
+\texttt{wait\_\allowbreak reason} & \texttt{varchar(\allowbreak 80)\allowbreak } & Sí & ---\\
+\texttt{retry\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{cancellation\_\allowbreak requested} & \texttt{tinyint(\allowbreak 1)\allowbreak } & No & ---\\
+\texttt{requested\_\allowbreak count} & \texttt{int} & No & ---\\
+\texttt{accepted\_\allowbreak count} & \texttt{int} & No & ---\\
+\texttt{omitted\_\allowbreak count} & \texttt{int} & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{expires\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{owner\_\allowbreak id} a \texttt{core\_\allowbreak users} (\texttt{id}); borrado NO ACTION.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{download\_\allowbreak sources}}. Fuente, plataforma, arquitectura y política de resolución de una aplicación. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{download\_sources}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{download\_\allowbreak sources}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{software\_\allowbreak app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK\\
+\texttt{operating\_\allowbreak system} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{architecture} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{initial\_\allowbreak url} & \texttt{varchar(\allowbreak 2048)\allowbreak } & Sí & ---\\
+\texttt{resolver\_\allowbreak type} & \texttt{varchar(\allowbreak 50)\allowbreak } & No & ---\\
+\texttt{resolver\_\allowbreak config} & \texttt{json} & Sí & ---\\
+\texttt{resolution\_\allowbreak status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{validation\_\allowbreak status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{catalog\_\allowbreak downloadable\_\allowbreak count} & \texttt{int unsigned} & No & ---\\
+\texttt{catalog\_\allowbreak available} & \texttt{tinyint(\allowbreak 1)\allowbreak } & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{software\_\allowbreak app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado NO ACTION.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{identity\_\allowbreak auth\_\allowbreak attempt\_\allowbreak guard}}. Fila de bloqueo del presupuesto de intentos de autenticación. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{identity\_auth\_attempt\_guard}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{identity\_\allowbreak auth\_\allowbreak attempt\_\allowbreak guard}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{tinyint} & No & PK\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{identity\_\allowbreak auth\_\allowbreak attempts}}. Contadores compartidos por ámbito y huella HMAC con vencimiento. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{identity\_auth\_attempts}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{identity\_\allowbreak auth\_\allowbreak attempts}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{scope} & \texttt{varchar(\allowbreak 24)\allowbreak } & No & PK\\
+\texttt{fingerprint} & \texttt{char(\allowbreak 64)\allowbreak } & No & PK\\
+\texttt{attempt\_\allowbreak count} & \texttt{bigint} & No & ---\\
+\texttt{expires\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{identity\_\allowbreak tokens}}. Registro de tokens de identidad con hash, vencimiento y consumo. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{identity\_tokens}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{identity\_\allowbreak tokens}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{user\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & FK\\
+\texttt{token\_\allowbreak hash} & \texttt{char(\allowbreak 64)\allowbreak } & No & U\\
+\texttt{expires\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{consumed\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{user\_\allowbreak id} a \texttt{core\_\allowbreak users} (\texttt{id}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{token\_\allowbreak hash}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{installer\_\allowbreak absence\_\allowbreak verifications}}. Evidencia administrativa que justifica ausencia o revisión del instalador. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{installer\_absence\_verifications}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{installer\_\allowbreak absence\_\allowbreak verifications}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{software\_\allowbreak app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK\\
+\texttt{status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{reason\_\allowbreak code} & \texttt{varchar(\allowbreak 80)\allowbreak } & No & ---\\
+\texttt{notes} & \texttt{varchar(\allowbreak 2000)\allowbreak } & Sí & ---\\
+\texttt{checked\_\allowbreak urls\_\allowbreak json} & \texttt{json} & No & ---\\
+\texttt{evidence\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{verified\_\allowbreak by} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & ---\\
+\texttt{verified\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{app\_\allowbreak version} & \texttt{bigint} & No & ---\\
+\texttt{winstall\_\allowbreak latest\_\allowbreak version} & \texttt{varchar(\allowbreak 100)\allowbreak } & Sí & ---\\
+\texttt{winstall\_\allowbreak summary\_\allowbreak fingerprint} & \texttt{varchar(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{winstall\_\allowbreak detail\_\allowbreak fingerprint} & \texttt{varchar(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{official\_\allowbreak url\_\allowbreak fingerprint} & \texttt{varchar(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{invalidated\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{invalidation\_\allowbreak reason} & \texttt{varchar(\allowbreak 180)\allowbreak } & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{software\_\allowbreak app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{linux\_\allowbreak install\_\allowbreak profiles}}. Receta Linux versionada asociada a una fuente. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{linux\_install\_profiles}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{linux\_\allowbreak install\_\allowbreak profiles}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{source\_\allowbreak ref} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK, FK\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\texttt{status} & \texttt{varchar(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{profile\_\allowbreak json} & \texttt{json} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{source\_\allowbreak ref} a \texttt{resolved\_\allowbreak sources} (\texttt{id}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{manual\_\allowbreak installer\_\allowbreak inspections}}. Inspecciones de instaladores con URL cifradas, resultado y aplicación controlada. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{manual\_installer\_inspections}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{manual\_\allowbreak installer\_\allowbreak inspections}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{software\_\allowbreak app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK\\
+\texttt{status} & \texttt{varchar(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{phase} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{captured\_\allowbreak app\_\allowbreak version} & \texttt{bigint} & No & ---\\
+\texttt{input\_\allowbreak hash} & \texttt{varchar(\allowbreak 64)\allowbreak } & No & ---\\
+\texttt{installer\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & Sí & ---\\
+\texttt{source\_\allowbreak page\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & No & ---\\
+\texttt{result\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{warnings\_\allowbreak json} & \texttt{json} & No & ---\\
+\texttt{error\_\allowbreak code} & \texttt{varchar(\allowbreak 120)\allowbreak } & Sí & ---\\
+\texttt{expires\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{applied\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{applied\_\allowbreak app\_\allowbreak version} & \texttt{bigint} & Sí & ---\\
+\texttt{source\_\allowbreak ref} & \texttt{binary(\allowbreak 16)\allowbreak } & Sí & FK\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{windows\_\allowbreak installer\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & Sí & ---\\
+\texttt{macos\_\allowbreak installer\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & Sí & ---\\
+\texttt{linux\_\allowbreak installer\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{software\_\allowbreak app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado CASCADE.\par}
+{\small FK \texttt{source\_\allowbreak ref} a \texttt{resolved\_\allowbreak sources} (\texttt{id}); borrado SET NULL.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{pending\_\allowbreak magic\_\allowbreak link\_\allowbreak guard}}. Fila única que coordina la emisión de enlaces de acceso para que el último sustituya a los pendientes. Propiedad: Core / Flyway V29\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{pending\_magic\_link\_guard}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{pending\_\allowbreak magic\_\allowbreak link\_\allowbreak guard}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{tinyint} & No & PK\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{pending\_\allowbreak magic\_\allowbreak link\_\allowbreak requests}}. Solicitudes de acceso USER previas a crear la cuenta, con token hash y caducidad. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{pending\_magic\_link\_requests}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{pending\_\allowbreak magic\_\allowbreak link\_\allowbreak requests}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{email} & \texttt{varchar(\allowbreak 320)\allowbreak } & No & ---\\
+\texttt{normalized\_\allowbreak email} & \texttt{varchar(\allowbreak 320)\allowbreak } & No & U\\
+\texttt{token\_\allowbreak hash} & \texttt{char(\allowbreak 64)\allowbreak } & No & U\\
+\texttt{locale} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{expires\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{consumed\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small Claves únicas: (\texttt{normalized\_\allowbreak email}); (\texttt{token\_\allowbreak hash}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{resolved\_\allowbreak sources}}. Candidatos de una fuente, URL cifrada y evidencia técnica de la comprobación. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{resolved\_sources}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{resolved\_\allowbreak sources}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{download\_\allowbreak source\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK, U\\
+\texttt{resolved\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & No & ---\\
+\texttt{final\_\allowbreak domain} & \texttt{varchar(\allowbreak 253)\allowbreak } & No & ---\\
+\texttt{filename} & \texttt{varchar(\allowbreak 255)\allowbreak } & Sí & ---\\
+\texttt{extension} & \texttt{varchar(\allowbreak 20)\allowbreak } & Sí & ---\\
+\texttt{content\_\allowbreak type} & \texttt{varchar(\allowbreak 180)\allowbreak } & Sí & ---\\
+\texttt{size\_\allowbreak bytes} & \texttt{bigint} & Sí & ---\\
+\texttt{version} & \texttt{varchar(\allowbreak 100)\allowbreak } & Sí & ---\\
+\texttt{score} & \texttt{int} & No & ---\\
+\texttt{status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{validation\_\allowbreak status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{checked\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{expires\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{metadata\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{release\_\allowbreak rank} & \texttt{int} & Sí & ---\\
+\texttt{is\_\allowbreak latest} & \texttt{tinyint(\allowbreak 1)\allowbreak } & No & ---\\
+\texttt{version\_\allowbreak status} & \texttt{varchar(\allowbreak 32)\allowbreak } & Sí & ---\\
+\texttt{catalog\_\allowbreak downloadable} & \texttt{tinyint(\allowbreak 1)\allowbreak } & Sí & ---\\
+\texttt{artifact\_\allowbreak fingerprint} & \texttt{varchar(\allowbreak 64)\allowbreak } & No & U\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{download\_\allowbreak source\_\allowbreak id} a \texttt{download\_\allowbreak sources} (\texttt{id}); borrado NO ACTION.\par}
+{\small Claves únicas: (\texttt{download\_\allowbreak source\_\allowbreak id,\allowbreak  artifact\_\allowbreak fingerprint}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{resolver\_\allowbreak logs}}. Resultado de las fases de resolución con metadatos seguros. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{resolver\_logs}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{resolver\_\allowbreak logs}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{download\_\allowbreak source\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & Sí & FK\\
+\texttt{phase} & \texttt{varchar(\allowbreak 50)\allowbreak } & No & ---\\
+\texttt{status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{message} & \texttt{varchar(\allowbreak 2000)\allowbreak } & Sí & ---\\
+\texttt{safe\_\allowbreak metadata} & \texttt{json} & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{download\_\allowbreak source\_\allowbreak id} a \texttt{download\_\allowbreak sources} (\texttt{id}); borrado NO ACTION.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{scrape\_\allowbreak runs}}. Ejecuciones, alcance, contadores y control de pausa o parada del pipeline. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{scrape\_runs}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{scrape\_\allowbreak runs}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{started\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{heartbeat\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{finished\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{apps\_\allowbreak discovered} & \texttt{int} & No & ---\\
+\texttt{apps\_\allowbreak resolved} & \texttt{int} & No & ---\\
+\texttt{apps\_\allowbreak failed} & \texttt{int} & No & ---\\
+\texttt{worker\_\allowbreak id} & \texttt{varchar(\allowbreak 120)\allowbreak } & No & ---\\
+\texttt{error\_\allowbreak summary} & \texttt{varchar(\allowbreak 1000)\allowbreak } & Sí & ---\\
+\texttt{current\_\allowbreak package\_\allowbreak id} & \texttt{varchar(\allowbreak 180)\allowbreak } & Sí & ---\\
+\texttt{current\_\allowbreak app\_\allowbreak name} & \texttt{varchar(\allowbreak 180)\allowbreak } & Sí & ---\\
+\texttt{current\_\allowbreak phase} & \texttt{varchar(\allowbreak 80)\allowbreak } & Sí & ---\\
+\texttt{stop\_\allowbreak requested} & \texttt{tinyint(\allowbreak 1)\allowbreak } & No & ---\\
+\texttt{paused\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{apps\_\allowbreak skipped} & \texttt{int} & No & ---\\
+\texttt{active\_\allowbreak lock} & \texttt{int} & Sí & U\\
+\texttt{scope} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{request\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & Sí & FK, U\\
+\texttt{target\_\allowbreak count} & \texttt{int} & No & ---\\
+\texttt{target\_\allowbreak app\_\allowbreak ids\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{target\_\allowbreak winstall\_\allowbreak ids\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{apps\_\allowbreak confirmed\_\allowbreak missing} & \texttt{int} & No & ---\\
+\texttt{apps\_\allowbreak needs\_\allowbreak review} & \texttt{int} & No & ---\\
+\texttt{apps\_\allowbreak transient\_\allowbreak failed} & \texttt{int} & No & ---\\
+\texttt{apps\_\allowbreak skipped\_\allowbreak unchanged} & \texttt{int} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{request\_\allowbreak id} a \texttt{scraper\_\allowbreak commands} (\texttt{id}); borrado SET NULL.\par}
+{\small Claves únicas: (\texttt{active\_\allowbreak lock}); (\texttt{request\_\allowbreak id}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{scraper\_\allowbreak commands}}. Órdenes persistidas para coordinación entre API y scheduler. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{scraper\_commands}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{scraper\_\allowbreak commands}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{command} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{message} & \texttt{varchar(\allowbreak 1000)\allowbreak } & Sí & ---\\
+\texttt{created\_\allowbreak by} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{consumed\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{scope} & \texttt{varchar(\allowbreak 32)\allowbreak } & Sí & ---\\
+\texttt{app\_\allowbreak ids\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{started\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{scraper\_\allowbreak rate\_\allowbreak limits}}. Próximo instante permitido para una clave de regulación interna. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{scraper\_rate\_limits}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{scraper\_\allowbreak rate\_\allowbreak limits}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{key} & \texttt{varchar(\allowbreak 64)\allowbreak } & No & PK\\
+\texttt{next\_\allowbreak allowed\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{scraper\_\allowbreak work\_\allowbreak items}}. Elementos de cola con prioridad, reintento, disponibilidad y lease. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{scraper\_work\_items}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{scraper\_\allowbreak work\_\allowbreak items}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{run\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & Sí & FK\\
+\texttt{queue} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & U\\
+\texttt{status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{package\_\allowbreak id} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & U\\
+\texttt{app\_\allowbreak name} & \texttt{varchar(\allowbreak 180)\allowbreak } & Sí & ---\\
+\texttt{payload\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{attempts} & \texttt{int} & No & ---\\
+\texttt{lease\_\allowbreak owner} & \texttt{varchar(\allowbreak 120)\allowbreak } & Sí & ---\\
+\texttt{lease\_\allowbreak expires\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{available\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{last\_\allowbreak error} & \texttt{varchar(\allowbreak 1000)\allowbreak } & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{priority} & \texttt{int} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{run\_\allowbreak id} a \texttt{scrape\_\allowbreak runs} (\texttt{id}); borrado NO ACTION.\par}
+{\small Claves únicas: (\texttt{queue,\allowbreak  package\_\allowbreak id}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{scraper\_\allowbreak worker\_\allowbreak heartbeats}}. Vida, éxito y fallo reciente de los procesos del scraper. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{scraper\_worker\_heartbeats}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{scraper\_\allowbreak worker\_\allowbreak heartbeats}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{role} & \texttt{varchar(\allowbreak 64)\allowbreak } & No & PK\\
+\texttt{instance\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{started\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{heartbeat\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{last\_\allowbreak success\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{last\_\allowbreak error\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{last\_\allowbreak error\_\allowbreak code} & \texttt{varchar(\allowbreak 128)\allowbreak } & Sí & ---\\
+\texttt{consecutive\_\allowbreak failures} & \texttt{int} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{software\_\allowbreak app\_\allowbreak dependencies}}. Dependencias dirigidas entre aplicaciones para perfiles Linux. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{software\_app\_dependencies}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{software\_\allowbreak app\_\allowbreak dependencies}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK, FK\\
+\texttt{dependency\_\allowbreak app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK, FK\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado CASCADE.\par}
+{\small FK \texttt{dependency\_\allowbreak app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{software\_\allowbreak app\_\allowbreak dependency\_\allowbreak versions}}. Versión de edición del conjunto de dependencias de una aplicación. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{software\_app\_dependency\_versions}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{software\_\allowbreak app\_\allowbreak dependency\_\allowbreak versions}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK, FK\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{software\_\allowbreak app\_\allowbreak tags}}. Etiquetas textuales de aplicación con normalización y procedencia; no hay tabla tags compartida. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{software\_app\_tags}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{software\_\allowbreak app\_\allowbreak tags}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{software\_\allowbreak app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK, U\\
+\texttt{tag} & \texttt{varchar(\allowbreak 120)\allowbreak } & No & ---\\
+\texttt{normalized\_\allowbreak tag} & \texttt{varchar(\allowbreak 120)\allowbreak } & No & U\\
+\texttt{source} & \texttt{varchar(\allowbreak 50)\allowbreak } & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{software\_\allowbreak app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado NO ACTION.\par}
+{\small Claves únicas: (\texttt{software\_\allowbreak app\_\allowbreak id,\allowbreak  normalized\_\allowbreak tag}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{software\_\allowbreak apps}}. Catálogo autoritativo, descripciones, metadatos y clasificación materializada. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{software\_apps}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{software\_\allowbreak apps}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{winstall\_\allowbreak id} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & U\\
+\texttt{slug} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & U\\
+\texttt{name} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & ---\\
+\texttt{normalized\_\allowbreak name} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & ---\\
+\texttt{description} & \texttt{text} & Sí & ---\\
+\texttt{publisher} & \texttt{varchar(\allowbreak 180)\allowbreak } & Sí & ---\\
+\texttt{icon\_\allowbreak url} & \texttt{varchar(\allowbreak 2048)\allowbreak } & Sí & ---\\
+\texttt{official\_\allowbreak url} & \texttt{varchar(\allowbreak 2048)\allowbreak } & Sí & ---\\
+\texttt{latest\_\allowbreak version} & \texttt{varchar(\allowbreak 100)\allowbreak } & Sí & ---\\
+\texttt{app\_\allowbreak status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{metadata\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{long\_\allowbreak description} & \texttt{text} & Sí & ---\\
+\texttt{long\_\allowbreak description\_\allowbreak language} & \texttt{varchar(\allowbreak 16)\allowbreak } & Sí & ---\\
+\texttt{long\_\allowbreak description\_\allowbreak status} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{long\_\allowbreak description\_\allowbreak source} & \texttt{varchar(\allowbreak 50)\allowbreak } & Sí & ---\\
+\texttt{long\_\allowbreak description\_\allowbreak model} & \texttt{varchar(\allowbreak 120)\allowbreak } & Sí & ---\\
+\texttt{long\_\allowbreak description\_\allowbreak generated\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{long\_\allowbreak description\_\allowbreak input\_\allowbreak hash} & \texttt{varchar(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{long\_\allowbreak description\_\allowbreak error} & \texttt{varchar(\allowbreak 1000)\allowbreak } & Sí & ---\\
+\texttt{operating\_\allowbreak systems\_\allowbreak json} & \texttt{json} & No & ---\\
+\texttt{operating\_\allowbreak systems\_\allowbreak updated\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{catalog\_\allowbreak available\_\allowbreak source\_\allowbreak count} & \texttt{int unsigned} & No & ---\\
+\texttt{catalog\_\allowbreak review\_\allowbreak source\_\allowbreak count} & \texttt{int unsigned} & No & ---\\
+\texttt{download\_\allowbreak count} & \texttt{bigint unsigned} & No & ---\\
+\texttt{catalog\_\allowbreak status} & \texttt{varchar(\allowbreak 16)\allowbreak } & Sí & ---\\
+\texttt{winstall\_\allowbreak latest\_\allowbreak version} & \texttt{varchar(\allowbreak 100)\allowbreak } & Sí & ---\\
+\texttt{winstall\_\allowbreak updated\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{winstall\_\allowbreak summary\_\allowbreak fingerprint} & \texttt{varchar(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{winstall\_\allowbreak detail\_\allowbreak fingerprint} & \texttt{varchar(\allowbreak 64)\allowbreak } & Sí & ---\\
+\texttt{catalog\_\allowbreak review\_\allowbreak priority} & \texttt{tinyint(\allowbreak 1)\allowbreak } & Sí & ---\\
+\texttt{long\_\allowbreak description\_\allowbreak en} & \texttt{text} & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small Claves únicas: (\texttt{slug}); (\texttt{winstall\_\allowbreak id}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{software\_\allowbreak inclusion\_\allowbreak requests}}. Propuestas privadas USER y decisión administrativa motivada, sin alta automática. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{software\_inclusion\_requests}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{software\_\allowbreak inclusion\_\allowbreak requests}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{owner\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & FK, U\\
+\texttt{name} & \texttt{varchar(\allowbreak 160)\allowbreak } & No & ---\\
+\texttt{normalized\_\allowbreak name} & \texttt{varchar(\allowbreak 160)\allowbreak } & No & U\\
+\texttt{official\_\allowbreak url} & \texttt{varchar(\allowbreak 2048)\allowbreak } & No & ---\\
+\texttt{url\_\allowbreak key} & \texttt{binary(\allowbreak 32)\allowbreak } & No & U\\
+\texttt{status} & \texttt{varchar(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{review\_\allowbreak note} & \texttt{varchar(\allowbreak 1000)\allowbreak } & No & ---\\
+\texttt{reviewed\_\allowbreak by} & \texttt{char(\allowbreak 36)\allowbreak } & Sí & FK\\
+\texttt{created\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\texttt{reviewed\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & Sí & ---\\
+\texttt{version} & \texttt{bigint} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{owner\_\allowbreak id} a \texttt{core\_\allowbreak users} (\texttt{id}); borrado CASCADE.\par}
+{\small FK \texttt{reviewed\_\allowbreak by} a \texttt{core\_\allowbreak users} (\texttt{id}); borrado SET NULL.\par}
+{\small Claves únicas: (\texttt{owner\_\allowbreak id,\allowbreak  normalized\_\allowbreak name}); (\texttt{owner\_\allowbreak id,\allowbreak  url\_\allowbreak key}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{SPRING\_\allowbreak SESSION}}. Sesiones persistentes y vencimiento, compartidas por las réplicas de Core. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{SPRING\_SESSION}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{SPRING\_\allowbreak SESSION}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{PRIMARY\_\allowbreak ID} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{SESSION\_\allowbreak ID} & \texttt{char(\allowbreak 36)\allowbreak } & No & U\\
+\texttt{CREATION\_\allowbreak TIME} & \texttt{bigint} & No & ---\\
+\texttt{LAST\_\allowbreak ACCESS\_\allowbreak TIME} & \texttt{bigint} & No & ---\\
+\texttt{MAX\_\allowbreak INACTIVE\_\allowbreak INTERVAL} & \texttt{int} & No & ---\\
+\texttt{EXPIRY\_\allowbreak TIME} & \texttt{bigint} & No & ---\\
+\texttt{PRINCIPAL\_\allowbreak NAME} & \texttt{varchar(\allowbreak 100)\allowbreak } & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small Claves únicas: (\texttt{SESSION\_\allowbreak ID}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{SPRING\_\allowbreak SESSION\_\allowbreak ATTRIBUTES}}. Atributos serializados de cada sesión JDBC. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{SPRING\_SESSION\_ATTRIBUTES}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{SPRING\_\allowbreak SESSION\_\allowbreak ATTRIBUTES}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{SESSION\_\allowbreak PRIMARY\_\allowbreak ID} & \texttt{char(\allowbreak 36)\allowbreak } & No & PK, FK\\
+\texttt{ATTRIBUTE\_\allowbreak NAME} & \texttt{varchar(\allowbreak 200)\allowbreak } & No & PK\\
+\texttt{ATTRIBUTE\_\allowbreak BYTES} & \texttt{blob} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{SESSION\_\allowbreak PRIMARY\_\allowbreak ID} a \texttt{SPRING\_\allowbreak SESSION} (\texttt{PRIMARY\_\allowbreak ID}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{user\_\allowbreak download\_\allowbreak history}}. Historial mínimo de aplicaciones descargadas por una cuenta. Propiedad: Core / Flyway V28\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{user\_download\_history}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{user\_\allowbreak download\_\allowbreak history}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{user\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & FK, U\\
+\texttt{job\_\allowbreak id} & \texttt{char(\allowbreak 36)\allowbreak } & No & U\\
+\texttt{app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & U\\
+\texttt{app\_\allowbreak name} & \texttt{varchar(\allowbreak 180)\allowbreak } & No & ---\\
+\texttt{downloaded\_\allowbreak at} & \texttt{datetime(\allowbreak 6)\allowbreak } & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{user\_\allowbreak id} a \texttt{core\_\allowbreak users} (\texttt{id}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{user\_\allowbreak id,\allowbreak  job\_\allowbreak id,\allowbreak  app\_\allowbreak id}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{website\_\allowbreak app\_\allowbreak discoveries}}. Descubrimientos desde página oficial con URL cifradas y aplicación controlada. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{website\_app\_discoveries}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{website\_\allowbreak app\_\allowbreak discoveries}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{status} & \texttt{varchar(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{phase} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{input\_\allowbreak hash} & \texttt{varchar(\allowbreak 64)\allowbreak } & No & ---\\
+\texttt{official\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & No & ---\\
+\texttt{result\_\allowbreak json} & \texttt{json} & Sí & ---\\
+\texttt{warnings\_\allowbreak json} & \texttt{json} & No & ---\\
+\texttt{error\_\allowbreak code} & \texttt{varchar(\allowbreak 120)\allowbreak } & Sí & ---\\
+\texttt{expires\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{applied\_\allowbreak at} & \texttt{datetime} & Sí & ---\\
+\texttt{applied\_\allowbreak app\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & Sí & FK\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{windows\_\allowbreak installer\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & Sí & ---\\
+\texttt{macos\_\allowbreak installer\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & Sí & ---\\
+\texttt{linux\_\allowbreak installer\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{applied\_\allowbreak app\_\allowbreak id} a \texttt{software\_\allowbreak apps} (\texttt{id}); borrado SET NULL.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{website\_\allowbreak app\_\allowbreak discovery\_\allowbreak installers}}. Candidatos técnicos encontrados durante un descubrimiento. Propiedad: Scraper / Alembic 0025\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{website\_app\_discovery\_installers}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{website\_\allowbreak app\_\allowbreak discovery\_\allowbreak installers}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & PK\\
+\texttt{discovery\_\allowbreak id} & \texttt{binary(\allowbreak 16)\allowbreak } & No & FK\\
+\texttt{installer\_\allowbreak url\_\allowbreak encrypted} & \texttt{text} & No & ---\\
+\texttt{final\_\allowbreak domain} & \texttt{varchar(\allowbreak 255)\allowbreak } & Sí & ---\\
+\texttt{filename} & \texttt{varchar(\allowbreak 255)\allowbreak } & Sí & ---\\
+\texttt{extension} & \texttt{varchar(\allowbreak 32)\allowbreak } & Sí & ---\\
+\texttt{content\_\allowbreak type} & \texttt{varchar(\allowbreak 255)\allowbreak } & Sí & ---\\
+\texttt{size\_\allowbreak bytes} & \texttt{bigint} & Sí & ---\\
+\texttt{version} & \texttt{varchar(\allowbreak 100)\allowbreak } & Sí & ---\\
+\texttt{operating\_\allowbreak system} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{architecture} & \texttt{varchar(\allowbreak 32)\allowbreak } & No & ---\\
+\texttt{score} & \texttt{int} & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{datetime} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{discovery\_\allowbreak id} a \texttt{website\_\allowbreak app\_\allowbreak discoveries} (\texttt{id}); borrado CASCADE.\par}
+\medskip
+\subsubsection{PostgreSQL}
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak embedding\_\allowbreak jobs}}. Trabajos de generación de embeddings para bundles públicos. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_embedding\_jobs}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak embedding\_\allowbreak jobs}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{bigint} & No & PK\\
+\texttt{bundle\_\allowbreak id} & \texttt{uuid} & No & FK, U\\
+\texttt{model\_\allowbreak version} & \texttt{text} & No & FK, U\\
+\texttt{content\_\allowbreak hash} & \texttt{character(\allowbreak 64)\allowbreak } & No & U\\
+\texttt{status} & \texttt{text} & No & ---\\
+\texttt{attempts} & \texttt{integer} & No & ---\\
+\texttt{available\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{lease\_\allowbreak until} & \texttt{timestamp with time zone} & Sí & ---\\
+\texttt{last\_\allowbreak error} & \texttt{text} & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{bundle\_\allowbreak id} a \texttt{bundle\_\allowbreak semantic\_\allowbreak documents} (\texttt{bundle\_\allowbreak id}); borrado CASCADE.\par}
+{\small FK \texttt{model\_\allowbreak version} a \texttt{embedding\_\allowbreak models} (\texttt{model\_\allowbreak version}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{bundle\_\allowbreak id,\allowbreak  model\_\allowbreak version,\allowbreak  content\_\allowbreak hash}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak embeddings}}. Vectores de bundles por identidad, modelo y hash de contenido. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_embeddings}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak embeddings}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{bundle\_\allowbreak id} & \texttt{uuid} & No & PK, FK\\
+\texttt{model\_\allowbreak version} & \texttt{text} & No & PK, FK\\
+\texttt{content\_\allowbreak hash} & \texttt{character(\allowbreak 64)\allowbreak } & No & ---\\
+\texttt{embedding} & \texttt{vector} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{bundle\_\allowbreak id} a \texttt{bundle\_\allowbreak semantic\_\allowbreak documents} (\texttt{bundle\_\allowbreak id}); borrado CASCADE.\par}
+{\small FK \texttt{model\_\allowbreak version} a \texttt{embedding\_\allowbreak models} (\texttt{model\_\allowbreak version}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak index\_\allowbreak state}}. Revisión de origen y cobertura del índice de bundles por modelo. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_index\_state}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak index\_\allowbreak state}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{model\_\allowbreak version} & \texttt{text} & No & PK, FK\\
+\texttt{source\_\allowbreak revision} & \texttt{bigint} & No & ---\\
+\texttt{index\_\allowbreak version} & \texttt{text} & No & ---\\
+\texttt{expected\_\allowbreak documents} & \texttt{integer} & No & ---\\
+\texttt{indexed\_\allowbreak documents} & \texttt{integer} & No & ---\\
+\texttt{built\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{model\_\allowbreak version} a \texttt{embedding\_\allowbreak models} (\texttt{model\_\allowbreak version}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{bundle\_\allowbreak semantic\_\allowbreak documents}}. Texto canónico de bundles visibles reconstruible desde MySQL. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{bundle\_semantic\_documents}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{bundle\_\allowbreak semantic\_\allowbreak documents}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{bundle\_\allowbreak id} & \texttt{uuid} & No & PK\\
+\texttt{content\_\allowbreak hash} & \texttt{character(\allowbreak 64)\allowbreak } & No & ---\\
+\texttt{content} & \texttt{text} & No & ---\\
+\texttt{seen\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{embedding\_\allowbreak jobs}}. Cola de embeddings de aplicaciones con reintento y lease. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{embedding\_jobs}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{embedding\_\allowbreak jobs}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{id} & \texttt{bigint} & No & PK\\
+\texttt{app\_\allowbreak id} & \texttt{uuid} & No & FK, U\\
+\texttt{model\_\allowbreak version} & \texttt{text} & No & FK, U\\
+\texttt{content\_\allowbreak hash} & \texttt{character(\allowbreak 64)\allowbreak } & No & U\\
+\texttt{status} & \texttt{text} & No & ---\\
+\texttt{attempts} & \texttt{integer} & No & ---\\
+\texttt{available\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{lease\_\allowbreak owner} & \texttt{text} & Sí & ---\\
+\texttt{lease\_\allowbreak until} & \texttt{timestamp with time zone} & Sí & ---\\
+\texttt{last\_\allowbreak error} & \texttt{text} & Sí & ---\\
+\texttt{created\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{app\_\allowbreak id} a \texttt{semantic\_\allowbreak documents} (\texttt{app\_\allowbreak id}); borrado CASCADE.\par}
+{\small FK \texttt{model\_\allowbreak version} a \texttt{embedding\_\allowbreak models} (\texttt{model\_\allowbreak version}); borrado CASCADE.\par}
+{\small Claves únicas: (\texttt{app\_\allowbreak id,\allowbreak  model\_\allowbreak version,\allowbreak  content\_\allowbreak hash}).\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{embedding\_\allowbreak models}}. Dimensión, prefijos, umbral y activación del modelo local declarado en el manifiesto. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{embedding\_models}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{embedding\_\allowbreak models}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{model\_\allowbreak version} & \texttt{text} & No & PK\\
+\texttt{dimensions} & \texttt{integer} & No & ---\\
+\texttt{query\_\allowbreak prefix} & \texttt{text} & No & ---\\
+\texttt{passage\_\allowbreak prefix} & \texttt{text} & No & ---\\
+\texttt{active} & \texttt{boolean} & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{activated\_\allowbreak at} & \texttt{timestamp with time zone} & Sí & ---\\
+\texttt{minimum\_\allowbreak similarity} & \texttt{double precision} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{semantic\_\allowbreak documents}}. Texto canónico, metadatos permitidos, hash y presencia de aplicaciones. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{semantic\_documents}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{semantic\_\allowbreak documents}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{app\_\allowbreak id} & \texttt{uuid} & No & PK\\
+\texttt{content\_\allowbreak hash} & \texttt{character(\allowbreak 64)\allowbreak } & No & ---\\
+\texttt{content} & \texttt{text} & No & ---\\
+\texttt{metadata} & \texttt{jsonb} & No & ---\\
+\texttt{active} & \texttt{boolean} & No & ---\\
+\texttt{seen\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{created\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{updated\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{semantic\_\allowbreak index\_\allowbreak state}}. Versión, cobertura, hash de snapshot y checkpoint del último barrido. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{semantic\_index\_state}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{semantic\_\allowbreak index\_\allowbreak state}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{model\_\allowbreak version} & \texttt{text} & No & PK, FK\\
+\texttt{index\_\allowbreak version} & \texttt{text} & No & ---\\
+\texttt{snapshot\_\allowbreak hash} & \texttt{character(\allowbreak 64)\allowbreak } & No & ---\\
+\texttt{expected\_\allowbreak documents} & \texttt{integer} & No & ---\\
+\texttt{indexed\_\allowbreak documents} & \texttt{integer} & No & ---\\
+\texttt{complete} & \texttt{boolean} & No & ---\\
+\texttt{built\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{activated\_\allowbreak at} & \texttt{timestamp with time zone} & Sí & ---\\
+\texttt{last\_\allowbreak scrape\_\allowbreak run\_\allowbreak id} & \texttt{uuid} & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{model\_\allowbreak version} a \texttt{embedding\_\allowbreak models} (\texttt{model\_\allowbreak version}); borrado CASCADE.\par}
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{semantic\_\allowbreak worker\_\allowbreak heartbeats}}. Vida y resultado reciente de los procesos semánticos. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{semantic\_worker\_heartbeats}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{semantic\_\allowbreak worker\_\allowbreak heartbeats}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{role} & \texttt{text} & No & PK\\
+\texttt{instance\_\allowbreak id} & \texttt{uuid} & No & ---\\
+\texttt{started\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{heartbeat\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\texttt{last\_\allowbreak success\_\allowbreak at} & \texttt{timestamp with time zone} & Sí & ---\\
+\texttt{last\_\allowbreak error\_\allowbreak at} & \texttt{timestamp with time zone} & Sí & ---\\
+\texttt{last\_\allowbreak error\_\allowbreak code} & \texttt{character varying(\allowbreak 128)\allowbreak } & Sí & ---\\
+\texttt{consecutive\_\allowbreak failures} & \texttt{integer} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{software\_\allowbreak embeddings}}. Vectores de aplicaciones por modelo y hash del documento. Propiedad: Semantic / migrador 0011\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{software\_embeddings}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{software\_\allowbreak embeddings}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{app\_\allowbreak id} & \texttt{uuid} & No & PK, FK\\
+\texttt{model\_\allowbreak version} & \texttt{text} & No & PK, FK\\
+\texttt{content\_\allowbreak hash} & \texttt{character(\allowbreak 64)\allowbreak } & No & ---\\
+\texttt{embedding} & \texttt{vector} & No & ---\\
+\texttt{generated\_\allowbreak at} & \texttt{timestamp with time zone} & No & ---\\
+\bottomrule\end{longtable}\endgroup
+{\small FK \texttt{app\_\allowbreak id} a \texttt{semantic\_\allowbreak documents} (\texttt{app\_\allowbreak id}); borrado CASCADE.\par}
+{\small FK \texttt{model\_\allowbreak version} a \texttt{embedding\_\allowbreak models} (\texttt{model\_\allowbreak version}); borrado CASCADE.\par}
+\medskip
+\subsubsection{H2}
+\Needspace{10\baselineskip}
+\noindent\textbf{\texttt{notification\_\allowbreak inbox}}. Idempotencia, intentos, lease y error seguro de la entrega del correo de acceso. Propiedad: Notification / schema.sql\par\nobreak
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\caption{Diccionario de \texttt{notification\_inbox}.}\\
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead
+\toprule\multicolumn{4}{@{}l}{\texttt{notification\_\allowbreak inbox}\ (continuación)}\\
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead
+\texttt{event\_\allowbreak id} & \texttt{VARCHAR(\allowbreak 36)\allowbreak } & No & PK\\
+\texttt{event\_\allowbreak type} & \texttt{VARCHAR(\allowbreak 80)\allowbreak } & No & ---\\
+\texttt{status} & \texttt{VARCHAR(\allowbreak 16)\allowbreak } & No & ---\\
+\texttt{attempt\_\allowbreak count} & \texttt{INTEGER} & No & ---\\
+\texttt{received\_\allowbreak at\_\allowbreak epoch\_\allowbreak ms} & \texttt{BIGINT} & No & ---\\
+\texttt{lease\_\allowbreak until\_\allowbreak epoch\_\allowbreak ms} & \texttt{BIGINT} & Sí & ---\\
+\texttt{processed\_\allowbreak at\_\allowbreak epoch\_\allowbreak ms} & \texttt{BIGINT} & Sí & ---\\
+\texttt{last\_\allowbreak error} & \texttt{VARCHAR(\allowbreak 1000)\allowbreak } & Sí & ---\\
+\bottomrule\end{longtable}\endgroup
+\medskip

@@ -1,0 +1,244 @@
+% Generado desde data/trazabilidad_requisitos.json. No editar a mano.
+\subsection{Referencias de implementación y pruebas}
+Las rutas son relativas al repositorio de la aplicación. Las abreviaturas de la tabla siguiente se aplican únicamente a este inventario. Una referencia localiza la evidencia; su existencia por sí sola no demuestra una ejecución.
+\begin{description}\small
+\item[C] \texttt{services/\allowbreak core-\allowbreak api/\allowbreak src/\allowbreak main/\allowbreak java/\allowbreak }\newline \texttt{es/\allowbreak ubu/\allowbreak batchdownloader/\allowbreak }
+\item[W] \texttt{services/\allowbreak download-\allowbreak worker/\allowbreak src/\allowbreak main/\allowbreak java/\allowbreak }\newline \texttt{es/\allowbreak ubu/\allowbreak batchdownloader/\allowbreak downloadworker/\allowbreak }
+\item[N] \texttt{services/\allowbreak notification-\allowbreak service/\allowbreak src/\allowbreak main/\allowbreak java/\allowbreak }\newline \texttt{es/\allowbreak ubu/\allowbreak batchdownloader/\allowbreak notification/\allowbreak }
+\item[T] \texttt{services/\allowbreak translation-\allowbreak service/\allowbreak src/\allowbreak main/\allowbreak java/\allowbreak }\newline \texttt{es/\allowbreak ubu/\allowbreak batchdownloader/\allowbreak translation/\allowbreak }
+\item[F] \texttt{services/\allowbreak webapp/\allowbreak src/\allowbreak main/\allowbreak resources/\allowbreak frontend/\allowbreak src/\allowbreak }
+\item[S] \texttt{api/\allowbreak scraper/\allowbreak app/\allowbreak }
+\item[ST] \texttt{api/\allowbreak scraper/\allowbreak tests/\allowbreak }
+\item[E] \texttt{services/\allowbreak semantic-\allowbreak service/\allowbreak app/\allowbreak }
+\item[ET] \texttt{services/\allowbreak semantic-\allowbreak service/\allowbreak tests/\allowbreak }
+\item[Pruebas Java] CT, WT, NT y TT usan las rutas de C, W, N y T, respectivamente, sustituyendo \texttt{src/main/java/} por \texttt{src/test/java/}.
+\end{description}
+\noindent\hypertarget{traza-G01}{\textbf{G01. Catálogo, búsqueda literal y filtros}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak catalog/\allowbreak Catalog\allowbreak Repository.\allowbreak java}; \texttt{C/\allowbreak catalog/\allowbreak Catalog\allowbreak Sql.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak catalog/\allowbreak Catalog\allowbreak Pages.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak catalog/\allowbreak Catalog\allowbreak Repository\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak catalog/\allowbreak Catalog\allowbreak Tag\allowbreak Minimum\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak catalog/\allowbreak Catalog\allowbreak Controller\allowbreak Test.\allowbreak java}; \texttt{F/\allowbreak extended\allowbreak Catalog\allowbreak Filters.\allowbreak test.\allowbreak tsx}.\par}
+\medskip
+\noindent\hypertarget{traza-G02}{\textbf{G02. Selección y previsualización de Linux}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak downloads/\allowbreak application/\allowbreak Download\allowbreak Job\allowbreak Service.\allowbreak java}; \texttt{F/\allowbreak catalog\allowbreak Selection.\allowbreak ts}; \texttt{F/\allowbreak downloads/\allowbreak Linux\allowbreak Target\allowbreak Dialog.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{F/\allowbreak catalog\allowbreak Selection.\allowbreak test.\allowbreak ts}; \texttt{F/\allowbreak downloads/\allowbreak Linux\allowbreak Target\allowbreak Dialog.\allowbreak test.\allowbreak tsx}; \texttt{CT/\allowbreak downloads/\allowbreak application/\allowbreak Download\allowbreak Job\allowbreak Service\allowbreak Test.\allowbreak java}.\par}
+\medskip
+\noindent\hypertarget{traza-G03}{\textbf{G03. Trabajos asíncronos, estados y progreso}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak downloads/\allowbreak application/\allowbreak Download\allowbreak Job\allowbreak Service.\allowbreak java}; \texttt{C/\allowbreak downloads/\allowbreak infrastructure/\allowbreak web/\allowbreak Download\allowbreak Job\allowbreak Controller.\allowbreak java}; \texttt{C/\allowbreak downloads/\allowbreak infrastructure/\allowbreak web/\allowbreak Sse\allowbreak Download\allowbreak Job\allowbreak Notifier.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak downloads/\allowbreak application/\allowbreak Download\allowbreak Job\allowbreak Service\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak downloads/\allowbreak domain/\allowbreak Download\allowbreak Job\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak downloads/\allowbreak infrastructure/\allowbreak web/\allowbreak Download\allowbreak Job\allowbreak Controller\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak downloads/\allowbreak infrastructure/\allowbreak web/\allowbreak Sse\allowbreak Download\allowbreak Job\allowbreak Notifier\allowbreak Test.\allowbreak java}.\par}
+\medskip
+\noindent\hypertarget{traza-G04}{\textbf{G04. Descarga segura, ZIP y perfiles Linux}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{W/\allowbreak application/\allowbreak Download\allowbreak Job\allowbreak Processor.\allowbreak java}; \texttt{W/\allowbreak application/\allowbreak Filename\allowbreak Policy.\allowbreak java}; \texttt{W/\allowbreak application/\allowbreak Linux\allowbreak Installer\allowbreak Bundle\allowbreak Writer.\allowbreak java}; \texttt{W/\allowbreak infrastructure/\allowbreak archive/\allowbreak Zip\allowbreak Archive\allowbreak Builder.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{WT/\allowbreak application/\allowbreak Download\allowbreak Job\allowbreak Processor\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak application/\allowbreak Filename\allowbreak Policy\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak application/\allowbreak Linux\allowbreak Installer\allowbreak Bundle\allowbreak Writer\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak infrastructure/\allowbreak archive/\allowbreak Zip\allowbreak Archive\allowbreak Builder\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak infrastructure/\allowbreak http/\allowbreak Refreshing\allowbreak Source\allowbreak Remote\allowbreak Downloader\allowbreak Test.\allowbreak java}.\par}
+{\small\noindent Alcance: Las firmas y recetas se validan con datos controlados; falta demostrar instalación y GPG con un paquete real aislado.\par}
+\medskip
+\noindent\hypertarget{traza-G05}{\textbf{G05. Entrega HTTP, limpieza y reserva de espacio}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak downloads/\allowbreak infrastructure/\allowbreak storage/\allowbreak Download\allowbreak Delivery\allowbreak Service.\allowbreak java}; \texttt{C/\allowbreak downloads/\allowbreak application/\allowbreak Download\allowbreak Storage\allowbreak Coordinator.\allowbreak java}; \texttt{F/\allowbreak downloads/\allowbreak delivery.\allowbreak ts}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak downloads/\allowbreak infrastructure/\allowbreak storage/\allowbreak Download\allowbreak Delivery\allowbreak Service\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak downloads/\allowbreak application/\allowbreak Download\allowbreak Storage\allowbreak Coordinator\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{F/\allowbreak downloads/\allowbreak delivery.\allowbreak test.\allowbreak ts}; \texttt{F/\allowbreak downloads/\allowbreak Download\allowbreak Jobs\allowbreak Context.\allowbreak test.\allowbreak tsx}.\par}
+\medskip
+\noindent\hypertarget{traza-G06}{\textbf{G06. Identidad, sesiones y correo de acceso}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak identity/\allowbreak application/\allowbreak Identity\allowbreak Service.\allowbreak java}; \texttt{N/\allowbreak infrastructure/\allowbreak mail/\allowbreak Resend\allowbreak Notification\allowbreak Sender.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak identity/\allowbreak application/\allowbreak Identity\allowbreak Service\allowbreak Token\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak identity/\allowbreak api/\allowbreak Identity\allowbreak Controller\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak identity/\allowbreak api/\allowbreak Json\allowbreak Login\allowbreak Session\allowbreak Test.\allowbreak java}; \texttt{NT/\allowbreak infrastructure/\allowbreak mail/\allowbreak Resend\allowbreak Notification\allowbreak Sender\allowbreak Test.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak account/\allowbreak Account\allowbreak Pages.\allowbreak test.\allowbreak tsx}.\par}
+{\small\noindent Alcance: Correo con transporte simulado; no se envían mensajes a terceros en estas suites.\par}
+\medskip
+\noindent\hypertarget{traza-G07}{\textbf{G07. Bundles propios y publicación}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak bundle/\allowbreak User\allowbreak Bundle\allowbreak Repository.\allowbreak java}; \texttt{C/\allowbreak bundle/\allowbreak Bundle\allowbreak Access\allowbreak Policy.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak account/\allowbreak Bundle\allowbreak Editor\allowbreak Page.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak bundle/\allowbreak User\allowbreak Bundle\allowbreak Repository\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak bundle/\allowbreak Bundle\allowbreak Catalog\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak bundle/\allowbreak Bundle\allowbreak Controller\allowbreak Routing\allowbreak Test.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak account/\allowbreak Account\allowbreak Pages.\allowbreak test.\allowbreak tsx}.\par}
+\medskip
+\noindent\hypertarget{traza-G08}{\textbf{G08. Personalización y clonación}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{F/\allowbreak pages/\allowbreak public/\allowbreak Bundle\allowbreak Draft\allowbreak Page.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{F/\allowbreak pages/\allowbreak public/\allowbreak Bundle\allowbreak Draft\allowbreak Page.\allowbreak test.\allowbreak tsx}.\par}
+{\small\noindent Alcance: La selección temporal conserva la composición original y la clonación crea un bundle privado propio.\par}
+\medskip
+\noindent\hypertarget{traza-G09}{\textbf{G09. Bundles públicos, estrellas y mantenimiento oficial}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak bundle/\allowbreak Bundle\allowbreak Catalog\allowbreak Repository.\allowbreak java}; \texttt{C/\allowbreak bundle/\allowbreak Bundle\allowbreak Write\allowbreak Repository.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak admin/\allowbreak Admin\allowbreak Bundles\allowbreak Page.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak bundle/\allowbreak Bundle\allowbreak Catalog\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak bundle/\allowbreak Bundle\allowbreak Star\allowbreak Security\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak bundle/\allowbreak Admin\allowbreak Bundle\allowbreak Custom\allowbreak Tag\allowbreak Controller\allowbreak Test.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak admin/\allowbreak Admin\allowbreak Bundles\allowbreak Page.\allowbreak test.\allowbreak tsx}; \texttt{F/\allowbreak pages/\allowbreak catalog/\allowbreak Bundle\allowbreak Catalog\allowbreak Page.\allowbreak test.\allowbreak tsx}.\par}
+\medskip
+\noindent\hypertarget{traza-G10}{\textbf{G10. Solicitudes de software}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak softwarerequest/\allowbreak Software\allowbreak Request\allowbreak Controller.\allowbreak java}; \texttt{C/\allowbreak softwarerequest/\allowbreak Software\allowbreak Request\allowbreak Repository.\allowbreak java}; \texttt{C/\allowbreak softwarerequest/\allowbreak Software\allowbreak Request\allowbreak Input.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak Software\allowbreak Requests\allowbreak Page.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak softwarerequest/\allowbreak Software\allowbreak Request\allowbreak Input\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak softwarerequest/\allowbreak Software\allowbreak Request\allowbreak Security\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak softwarerequest/\allowbreak Software\allowbreak Request\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak Software\allowbreak Requests\allowbreak Page.\allowbreak test.\allowbreak tsx}.\par}
+\medskip
+\noindent\hypertarget{traza-G11}{\textbf{G11. Administración e inspección de fuentes}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak admin/\allowbreak Admin\allowbreak App\allowbreak Service.\allowbreak java}; \texttt{C/\allowbreak admin/\allowbreak Admin\allowbreak Scraper\allowbreak Controller.\allowbreak java}; \texttt{C/\allowbreak admin/\allowbreak Admin\allowbreak Scraper\allowbreak Repository.\allowbreak java}; \texttt{C/\allowbreak admin/\allowbreak Scraper\allowbreak Internal\allowbreak Client.\allowbreak java}; \texttt{F/\allowbreak pages/\allowbreak admin/\allowbreak Admin\allowbreak Apps\allowbreak Support.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak admin/\allowbreak Admin\allowbreak App\allowbreak Security\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak admin/\allowbreak Admin\allowbreak App\allowbreak Controller\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak admin/\allowbreak Scraper\allowbreak Internal\allowbreak Client\allowbreak Test.\allowbreak java}; \texttt{ST/\allowbreak test\_\allowbreak inspection\_\allowbreak lifecycle.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak internal\_\allowbreak routes.\allowbreak py}; \texttt{F/\allowbreak pages/\allowbreak admin/\allowbreak Admin\allowbreak Apps\allowbreak Support.\allowbreak test.\allowbreak tsx}.\par}
+{\small\noindent Alcance: Las listas operativas tienen topes; no acreditan todavía paginación, filtros completos ni rendimiento con volumen representativo de RF-24.\par}
+\medskip
+\noindent\hypertarget{traza-G12}{\textbf{G12. Pipeline persistente, recuperación e iconos}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{S/\allowbreak worker.\allowbreak py}; \texttt{S/\allowbreak repositories/\allowbreak pipeline.\allowbreak py}; \texttt{S/\allowbreak scraper/\allowbreak platform\_\allowbreak worker.\allowbreak py}; \texttt{S/\allowbreak scraper/\allowbreak icon\_\allowbreak resolver.\allowbreak py}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{ST/\allowbreak test\_\allowbreak pipeline\_\allowbreak repository.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak worker.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak worker\_\allowbreak recovery.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak icon\_\allowbreak resolver.\allowbreak py}.\par}
+{\small\noindent Alcance: Fuentes y respuestas controladas; no garantiza disponibilidad futura de los editores.\par}
+\medskip
+\noindent\hypertarget{traza-G13}{\textbf{G13. Clasificación y proyección incremental}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{S/\allowbreak repositories/\allowbreak catalog\_\allowbreak projection.\allowbreak py}; \texttt{C/\allowbreak catalog/\allowbreak Catalog\allowbreak Projection\allowbreak Repository.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{ST/\allowbreak test\_\allowbreak catalog\_\allowbreak projection.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak catalog\_\allowbreak projection\_\allowbreak mysql.\allowbreak py}; \texttt{CT/\allowbreak catalog/\allowbreak Catalog\allowbreak Projection\allowbreak Repository\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}.\par}
+\medskip
+\noindent\hypertarget{traza-G14}{\textbf{G14. Descripciones con proveedores alternativos}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{S/\allowbreak scraper/\allowbreak description\_\allowbreak enricher.\allowbreak py}; \texttt{C/\allowbreak admin/\allowbreak Admin\allowbreak Scraper\allowbreak Controller.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{ST/\allowbreak test\_\allowbreak description\_\allowbreak enricher.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak description\_\allowbreak regeneration.\allowbreak py}; \texttt{CT/\allowbreak admin/\allowbreak Admin\allowbreak App\allowbreak Security\allowbreak Test.\allowbreak java}.\par}
+{\small\noindent Alcance: Proveedores simulados; no mide fidelidad factual ni revisión humana completa de los textos.\par}
+\medskip
+\noindent\hypertarget{traza-G15}{\textbf{G15. Búsqueda semántica y autoridad de MySQL}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak catalog/\allowbreak Semantic\allowbreak Search\allowbreak Client.\allowbreak java}; \texttt{C/\allowbreak catalog/\allowbreak Semantic\allowbreak Candidate\allowbreak Set.\allowbreak java}; \texttt{C/\allowbreak catalog/\allowbreak Catalog\allowbreak Sql.\allowbreak java}; \texttt{E/\allowbreak search\_\allowbreak router.\allowbreak py}; \texttt{E/\allowbreak embeddings.\allowbreak py}; \texttt{E/\allowbreak store.\allowbreak py}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak catalog/\allowbreak Semantic\allowbreak Search\allowbreak Client\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak catalog/\allowbreak Catalog\allowbreak Repository\allowbreak Test.\allowbreak java}; \texttt{ET/\allowbreak test\_\allowbreak search.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak embeddings.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak store\_\allowbreak postgres.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak http\_\allowbreak policies.\allowbreak py}.\par}
+{\small\noindent Alcance: Pruebas funcionales con vectores o modelos controlados y PostgreSQL real; evaluación de relevancia del modelo real pendiente.\par}
+\medskip
+\noindent\hypertarget{traza-G16}{\textbf{G16. Feed canónico e indexación}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{S/\allowbreak api/\allowbreak internal\_\allowbreak routes.\allowbreak py}; \texttt{S/\allowbreak repositories/\allowbreak catalog.\allowbreak py}; \texttt{S/\allowbreak scraper/\allowbreak description\_\allowbreak enricher.\allowbreak py}; \texttt{E/\allowbreak indexer.\allowbreak py}; \texttt{E/\allowbreak store.\allowbreak py}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{ST/\allowbreak test\_\allowbreak internal\_\allowbreak routes.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak catalog\_\allowbreak repository.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak indexer.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak store\_\allowbreak postgres.\allowbreak py}.\par}
+\medskip
+\noindent\hypertarget{traza-G17}{\textbf{G17. Validación y aprovisionamiento del modelo}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{E/\allowbreak model\_\allowbreak validation.\allowbreak py}; \texttt{E/\allowbreak config.\allowbreak py}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{ET/\allowbreak test\_\allowbreak model\_\allowbreak validation.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak config.\allowbreak py}.\par}
+{\small\noindent Alcance: Se comprueban manifiesto estricto y pesos seguros; distribución versionada y rollback real del modelo anterior pendientes.\par}
+\medskip
+\noindent\hypertarget{traza-G18}{\textbf{G18. Idioma de interfaz y catálogos}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{T/\allowbreak infrastructure/\allowbreak file/\allowbreak Json\allowbreak File\allowbreak Locale\allowbreak Catalog.\allowbreak java}; \texttt{F/\allowbreak services/\allowbreak i18n.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{TT/\allowbreak infrastructure/\allowbreak file/\allowbreak Json\allowbreak File\allowbreak Locale\allowbreak Catalog\allowbreak Test.\allowbreak java}; \texttt{TT/\allowbreak infrastructure/\allowbreak web/\allowbreak Locale\allowbreak Controller\allowbreak Test.\allowbreak java}; \texttt{F/\allowbreak services/\allowbreak i18n.\allowbreak test.\allowbreak tsx}; \texttt{F/\allowbreak components/\allowbreak Language\allowbreak Selector.\allowbreak test.\allowbreak tsx}.\par}
+{\small\noindent Alcance: Paridad de claves y selección ES/EN; no certifica revisión humana de todas las descripciones del catálogo.\par}
+\medskip
+\noindent\hypertarget{traza-G19}{\textbf{G19. Admisión global y réplicas en un host}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak downloads/\allowbreak application/\allowbreak Download\allowbreak Storage\allowbreak Coordinator.\allowbreak java}; \texttt{C/\allowbreak identity/\allowbreak infrastructure/\allowbreak persistence/\allowbreak Jdbc\allowbreak Auth\allowbreak Attempt\allowbreak Budget.\allowbreak java}; \texttt{W/\allowbreak infrastructure/\allowbreak persistence/\allowbreak Jdbc\allowbreak Inbox\allowbreak Repository.\allowbreak java}; \texttt{W/\allowbreak infrastructure/\allowbreak persistence/\allowbreak File\allowbreak Worker\allowbreak Execution\allowbreak Locks.\allowbreak java}; \texttt{docker-\allowbreak compose.\allowbreak scale.\allowbreak yml}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak downloads/\allowbreak application/\allowbreak Download\allowbreak Storage\allowbreak Coordinator\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak identity/\allowbreak infrastructure/\allowbreak persistence/\allowbreak Jdbc\allowbreak Auth\allowbreak Attempt\allowbreak Budget\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak infrastructure/\allowbreak persistence/\allowbreak Worker\allowbreak Replica\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak infrastructure/\allowbreak persistence/\allowbreak File\allowbreak Worker\allowbreak Execution\allowbreak Locks\allowbreak Test.\allowbreak java}.\par}
+{\small\noindent Alcance: Además, ensayo Docker con dos Core y dos workers, caída de un worker ocupado y recuperación. No cubre varios servidores ni establece un SLA.\par}
+\medskip
+\noindent\hypertarget{traza-G20}{\textbf{G20. Métricas operativas}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak downloads/\allowbreak infrastructure/\allowbreak persistence/\allowbreak Download\allowbreak Operational\allowbreak Metrics.\allowbreak java}; \texttt{W/\allowbreak application/\allowbreak Download\allowbreak Worker\allowbreak Metrics.\allowbreak java}; \texttt{W/\allowbreak operations/\allowbreak Rabbit\allowbreak Queue\allowbreak Metrics.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak downloads/\allowbreak infrastructure/\allowbreak persistence/\allowbreak Download\allowbreak Operational\allowbreak Metrics\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak application/\allowbreak Download\allowbreak Worker\allowbreak Metrics\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak operations/\allowbreak Rabbit\allowbreak Queue\allowbreak Metrics\allowbreak Test.\allowbreak java}.\par}
+{\small\noindent Alcance: Exposición y valores controlados verificados; no se declara una instalación de Prometheus o Grafana.\par}
+\medskip
+\noindent\hypertarget{traza-G21}{\textbf{G21. Auditoría administrativa}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak admin/\allowbreak Admin\allowbreak Audit\allowbreak Service.\allowbreak java}; \texttt{C/\allowbreak admin/\allowbreak Admin\allowbreak Failure\allowbreak Audit\allowbreak Interceptor.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak admin/\allowbreak Admin\allowbreak Audit\allowbreak Service\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak admin/\allowbreak Admin\allowbreak Failure\allowbreak Audit\allowbreak Interceptor\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak admin/\allowbreak Admin\allowbreak App\allowbreak Security\allowbreak Test.\allowbreak java}.\par}
+{\small\noindent Alcance: Los fallos anteriores al controlador, como CSRF o rutas inexistentes, quedan fuera del interceptor MVC. Un fallo de persistencia incrementa un contador y no bloquea la operación.\par}
+\medskip
+\noindent\hypertarget{traza-G22}{\textbf{G22. URL pública, redirecciones y protección de transporte}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{S/\allowbreak scraper/\allowbreak validator.\allowbreak py}; \texttt{S/\allowbreak scraper/\allowbreak http/\allowbreak public\_\allowbreak transport.\allowbreak py}; \texttt{W/\allowbreak infrastructure/\allowbreak http/\allowbreak Public\allowbreak Https\allowbreak Uri\allowbreak Policy.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{ST/\allowbreak test\_\allowbreak validator.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak public\_\allowbreak transport.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak safe\_\allowbreak http\_\allowbreak wrappers.\allowbreak py}; \texttt{WT/\allowbreak infrastructure/\allowbreak http/\allowbreak Public\allowbreak Https\allowbreak Uri\allowbreak Policy\allowbreak Test.\allowbreak java}; \texttt{WT/\allowbreak infrastructure/\allowbreak http/\allowbreak Jdk\allowbreak Https\allowbreak Remote\allowbreak Downloader\allowbreak Test.\allowbreak java}.\par}
+\medskip
+\noindent\hypertarget{traza-G23}{\textbf{G23. Minimización, bajas y retención}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{C/\allowbreak identity/\allowbreak application/\allowbreak Account\allowbreak Deletion\allowbreak Service.\allowbreak java}; \texttt{C/\allowbreak operations/\allowbreak Operational\allowbreak Retention\allowbreak Pruner.\allowbreak java}; \texttt{C/\allowbreak messaging/\allowbreak Outbox\allowbreak Payload\allowbreak Sanitizer.\allowbreak java}; \texttt{S/\allowbreak repositories/\allowbreak retention.\allowbreak py}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak identity/\allowbreak application/\allowbreak Account\allowbreak Deletion\allowbreak Service\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak operations/\allowbreak Operational\allowbreak Retention\allowbreak Pruner\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak messaging/\allowbreak Outbox\allowbreak Payload\allowbreak Sanitizer\allowbreak Test.\allowbreak java}; \texttt{ST/\allowbreak test\_\allowbreak retention\_\allowbreak repository.\allowbreak py}.\par}
+{\small\noindent Alcance: Hay mecanismos y pruebas locales; derechos, purga efectiva externa y bajas tras restauración necesitan verificación operativa.\par}
+\medskip
+\noindent\hypertarget{traza-G24}{\textbf{G24. Información al usuario y navegación accesible}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{F/\allowbreak components/\allowbreak App\allowbreak Details\allowbreak Panel.\allowbreak tsx}; \texttt{F/\allowbreak components/\allowbreak Responsive\allowbreak Panel.\allowbreak tsx}; \texttt{F/\allowbreak downloads/\allowbreak failures.\allowbreak ts}; \texttt{F/\allowbreak downloads/\allowbreak Linux\allowbreak Target\allowbreak Dialog.\allowbreak tsx}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{F/\allowbreak components/\allowbreak App\allowbreak Details\allowbreak Panel.\allowbreak test.\allowbreak tsx}; \texttt{F/\allowbreak components/\allowbreak Responsive\allowbreak Panel.\allowbreak test.\allowbreak tsx}; \texttt{F/\allowbreak downloads/\allowbreak failures.\allowbreak test.\allowbreak ts}; \texttt{F/\allowbreak downloads/\allowbreak Global\allowbreak Download\allowbreak Job\allowbreak Overlay.\allowbreak test.\allowbreak tsx}; \texttt{F/\allowbreak downloads/\allowbreak Linux\allowbreak Target\allowbreak Dialog.\allowbreak test.\allowbreak tsx}.\par}
+{\small\noindent Alcance: Recorridos de teclado en Chromium con API simulada a 1280x800 y 390x844; revisión completa con NVDA pendiente.\par}
+\medskip
+\noindent\hypertarget{traza-G25}{\textbf{G25. Contenedores y configuración reproducible}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{docker-\allowbreak compose.\allowbreak yml}; \texttt{docker-\allowbreak compose.\allowbreak ghcr.\allowbreak yml}; \texttt{docker-\allowbreak compose.\allowbreak scale.\allowbreak yml}; \texttt{scripts/\allowbreak compose\_\allowbreak health.\allowbreak py}; \texttt{api/\allowbreak scraper/\allowbreak scripts/\allowbreak verify\_\allowbreak runtime.\allowbreak py}; \texttt{init-\allowbreak env.\allowbreak ps1}; \texttt{init-\allowbreak env.\allowbreak sh}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{scripts/\allowbreak tests/\allowbreak test\_\allowbreak compose\_\allowbreak health.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak config.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak config.\allowbreak py}.\par}
+{\small\noindent Alcance: El runtime entregado es CPython estándar. Consultar el anexo de pruebas para el alcance del arranque y las comprobaciones por plataforma.\par}
+\medskip
+\noindent\hypertarget{traza-G26}{\textbf{G26. Contratos HTTP y errores}}\par\nobreak
+
+{\small\raggedright\noindent Implementación: \texttt{shared/\allowbreak contracts/\allowbreak openapi/\allowbreak batch-\allowbreak downloader-\allowbreak api.\allowbreak yaml}; \texttt{shared/\allowbreak contracts/\allowbreak openapi/\allowbreak batch-\allowbreak downloader-\allowbreak ai-\allowbreak api.\allowbreak json}; \texttt{C/\allowbreak common/\allowbreak Api\allowbreak Exception\allowbreak Handler.\allowbreak java}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{scripts/\allowbreak quality/\allowbreak tests/\allowbreak test\_\allowbreak http\_\allowbreak contract.\allowbreak py}; \texttt{scripts/\allowbreak quality/\allowbreak tests/\allowbreak test\_\allowbreak ai\_\allowbreak openapi.\allowbreak py}; \texttt{CT/\allowbreak common/\allowbreak Api\allowbreak Exception\allowbreak Handler\allowbreak Test.\allowbreak java}.\par}
+{\small\noindent Alcance: OpenAPI principal válido con aviso preexistente de respuesta 4xx en sitemap; contrato anónimo de IA válido sin avisos.\par}
+\medskip
+\subsection{Matriz completa}
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.14\textwidth}p{0.14\textwidth}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\caption{Trazabilidad de los 47 RF y 27 RNF con referencias actualizadas para la entrega.}\label{tabla:trazabilidad-requisitos}\\
+\toprule\textbf{Requisito} & \textbf{CU} & \textbf{Grupo} & \textbf{Estado y alcance comprobado}\\\midrule
+\endfirsthead
+\toprule\textbf{Requisito} & \textbf{CU} & \textbf{Grupo} & \textbf{Estado y alcance comprobado}\\\midrule
+\endhead
+RF-01 & 01 & \hyperlink{traza-G01}{G01} & \textbf{V}. Consulta, metadatos y clasificación activa probados.\\
+RF-02 & 01 & \hyperlink{traza-G01}{G01} & \textbf{V}. Coincidencias y desempates literales probados.\\
+RF-03 & 01, 07 & \hyperlink{traza-G01}{G01}, \hyperlink{traza-G15}{G15} & \textbf{V}. Filtros combinados, mínimo de etiquetas y facetas con MySQL real.\\
+RF-04 & 01, 11 & \hyperlink{traza-G02}{G02}, \hyperlink{traza-G08}{G08} & \textbf{V}. Selección local y revalidación antes de enviar IDs.\\
+RF-05 & 01 & \hyperlink{traza-G02}{G02}, \hyperlink{traza-G24}{G24} & \textbf{V}. Compatibilidad y dependencias en el diálogo de Linux. El recorrido general crea el trabajo sin una confirmación previa adicional.\\
+RF-06 & 01, 03 & \hyperlink{traza-G03}{G03} & \textbf{V}. Creación y contadores sin esperar al worker.\\
+RF-07 & 01 & \hyperlink{traza-G03}{G03} & \textbf{V}. Estados por elemento, progreso y SSE con autorización.\\
+RF-08 & 01 & \hyperlink{traza-G03}{G03}, \hyperlink{traza-G05}{G05} & \textbf{V}. Cancelación y limpieza; reserva retenida si la limpieza falla.\\
+RF-09 & 01, 03 & \hyperlink{traza-G05}{G05} & \textbf{V}. Streaming, HEAD, rango único y cierre de transferencia probados.\\
+RF-10 & 01 & \hyperlink{traza-G04}{G04} & \textbf{V}. ZIP parcial y errores individuales con resultados controlados.\\
+RF-11 & 01 & \hyperlink{traza-G04}{G04} & \textbf{V}. Raíz del ZIP y manifiesto único comprobados.\\
+RF-12 & 01 & \hyperlink{traza-G05}{G05}, \hyperlink{traza-G23}{G23} & \textbf{V}. Limpieza y recibos mínimos verificados localmente.\\
+RF-13 & 08 & \hyperlink{traza-G06}{G06} & \textbf{V}. Token de un uso, vencimiento, sesión y cierre; correo simulado.\\
+RF-14 & 09, 12 & \hyperlink{traza-G07}{G07} & \textbf{V}. Propietario, versión y CRUD protegidos.\\
+RF-15 & 03, 09 & \hyperlink{traza-G07}{G07}, \hyperlink{traza-G09}{G09} & \textbf{V}. Publicar y retirar conserva el UUID; el enlace sigue al estado persistido.\\
+RF-16 & 11 & \hyperlink{traza-G08}{G08} & \textbf{V}. Personalización temporal y descarga sin alterar el origen.\\
+RF-17 & 12 & \hyperlink{traza-G07}{G07}, \hyperlink{traza-G08}{G08} & \textbf{V}. Copia privada independiente y confirmación expresa.\\
+RF-18 & 13 & \hyperlink{traza-G09}{G09} & \textbf{V}. Estrella propia pública permitida; unicidad concurrente y privados bloqueados.\\
+RF-19 & 03 & \hyperlink{traza-G09}{G09} & \textbf{V}. Orden en ambos sentidos, filtros, paginación y desempates probados.\\
+RF-20 & 15 & \hyperlink{traza-G10}{G10}, \hyperlink{traza-G21}{G21} & \textbf{V}. Historial propio, revisión motivada y ausencia de publicación automática.\\
+RF-21 & 05 & \hyperlink{traza-G11}{G11}, \hyperlink{traza-G12}{G12} & \textbf{V}. Mantenimiento y permisos con fuentes y peticiones controladas.\\
+RF-22 & 05 & --- & \textbf{R}. Listas por fuente retiradas; política vigente trazada en RNF-01.\\
+RF-23 & 05 & \hyperlink{traza-G11}{G11}, \hyperlink{traza-G22}{G22} & \textbf{V}. Metadatos y saltos sanitizados; errores y ausencia de traza diferenciados.\\
+RF-24 & 05, 15 & \hyperlink{traza-G10}{G10}, \hyperlink{traza-G11}{G11}, \hyperlink{traza-G21}{G21} & \textbf{P}. Vistas y permisos existentes; faltan filtros, paginación completa y prueba de volumen.\\
+RF-25 & 05 & \hyperlink{traza-G12}{G12} & \textbf{V}. Pipeline, leases, recuperación y revisión manual con fixtures.\\
+RF-26 & 07 & \hyperlink{traza-G15}{G15} & \textbf{P}. Búsqueda funcional probada; falta evaluar relevancia del modelo real frente a literal.\\
+RF-27 & --- & --- & \textbf{R}. Propuesta automática retirada el 14 de noviembre de 2026. Continúan la búsqueda y la personalización manual.\\
+RF-28 & 07, 11 & \hyperlink{traza-G08}{G08}, \hyperlink{traza-G24}{G24}, \hyperlink{traza-G26}{G26} & \textbf{V}. Datos del catálogo revisables y errores traducidos con código estable.\\
+RF-29 & --- & --- & \textbf{R}. Avisos de finalización excluidos de enero; correo de acceso en RF-13.\\
+RF-30 & 02 & \hyperlink{traza-G09}{G09}, \hyperlink{traza-G21}{G21} & \textbf{V}. CRUD oficial, borrado confirmado y aviso de asociaciones inactivas.\\
+RF-31 & 01 & \hyperlink{traza-G02}{G02}, \hyperlink{traza-G04}{G04} & \textbf{V}. Fuente Linux elegida y perfil conservados en la solicitud y el paquete.\\
+RF-32 & 01 & \hyperlink{traza-G04}{G04} & \textbf{P}. Checksums, firma y fallback manual probados; instalación/GPG reales pendientes.\\
+RF-33 & 03 & \hyperlink{traza-G07}{G07}, \hyperlink{traza-G09}{G09} & \textbf{V}. Lista y detalle públicos; privados ocultos al visitante ajeno.\\
+RF-34 & 03 & \hyperlink{traza-G03}{G03}, \hyperlink{traza-G07}{G07} & \textbf{V}. Composición resuelta en servidor; no se confía en los IDs del cliente.\\
+RF-35 & 04 & \hyperlink{traza-G13}{G13} & \textbf{V}. Estados disjuntos comprobados con MySQL real.\\
+RF-36 & 04 & \hyperlink{traza-G13}{G13} & \textbf{V}. Actualización incremental y singleton coherentes en transacciones.\\
+RF-37 & 04 & \hyperlink{traza-G13}{G13} & \textbf{V}. Comprobación independiente y reparación fuera de HTTP.\\
+RF-38 & 06 & \hyperlink{traza-G11}{G11}, \hyperlink{traza-G14}{G14} & \textbf{V}. Encolado idempotente, alcance y autorización probados.\\
+RF-39 & 05 & \hyperlink{traza-G12}{G12} & \textbf{V}. Iconos en la etapa de plataforma; sin cola independiente vigente.\\
+RF-40 & 07 & \hyperlink{traza-G01}{G01}, \hyperlink{traza-G15}{G15} & \textbf{V}. Modo solicitado separado del aplicado y preferencia conservada.\\
+RF-41 & 07 & \hyperlink{traza-G16}{G16} & \textbf{V}. Feed interno autenticado, cursor y hash canónico probados.\\
+RF-42 & 07 & \hyperlink{traza-G16}{G16} & \textbf{V}. Indexación idempotente, huérfanos y reintento sin avance falso del checkpoint.\\
+RF-43 & 07 & \hyperlink{traza-G01}{G01}, \hyperlink{traza-G15}{G15} & \textbf{V}. Candidatos limitan el conjunto; filtros, total y página proceden de MySQL.\\
+RF-44 & 07 & \hyperlink{traza-G15}{G15} & \textbf{V}. Respaldo de petición completa; cobertura parcial válida sigue siendo semántica.\\
+RF-45 & 07 & \hyperlink{traza-G17}{G17} & \textbf{P}. Manifiesto y formatos seguros probados; artefacto versionado y rollback pendientes.\\
+RF-46 & 10 & \hyperlink{traza-G18}{G18} & \textbf{V}. Detección inicial, selector y persistencia ES/EN probados.\\
+RF-47 & 01 & \hyperlink{traza-G05}{G05}, \hyperlink{traza-G19}{G19} & \textbf{V}. Admisión FIFO y reserva global con concurrencia MySQL y réplicas locales.\\
+RNF-01 & 01, 05 & \hyperlink{traza-G22}{G22} & \textbf{V}. HTTPS, redes no públicas y redirecciones rechazadas en casos controlados.\\
+RNF-02 & 01 & \hyperlink{traza-G05}{G05}, \hyperlink{traza-G23}{G23} & \textbf{V}. Temporales y ZIP limpiados por los mecanismos locales comprobados.\\
+RNF-03 & 01 & \hyperlink{traza-G04}{G04} & \textbf{V}. Nombres reservados, rutas, escape y colisiones cubiertos.\\
+RNF-04 & 01, 08 & \hyperlink{traza-G04}{G04}, \hyperlink{traza-G19}{G19}, \hyperlink{traza-G22}{G22} & \textbf{V}. Cuotas y límites probados; capacidad sostenida bajo carga aún sin medir.\\
+RNF-05 & 01, 02, 05, 08, 09, 12, 13, 15 & \hyperlink{traza-G03}{G03}, \hyperlink{traza-G06}{G06}, \hyperlink{traza-G07}{G07}, \hyperlink{traza-G10}{G10}, \hyperlink{traza-G11}{G11} & \textbf{V}. Permisos y CSRF comprobados en rutas protegidas seleccionadas.\\
+RNF-06 & 08 & \hyperlink{traza-G06}{G06} & \textbf{V}. Hash ADMIN y token USER de un uso con caducidad; sin token en navegación posterior.\\
+RNF-07 & 02, 05, 15 & \hyperlink{traza-G21}{G21} & \textbf{P}. Éxitos y fallos MVC auditados; fallos previos al controlador y pérdida de auditoría requieren seguimiento.\\
+RNF-08 & 01, 05, 07, 15 & \hyperlink{traza-G26}{G26} & \textbf{V}. Contratos y errores estructurados comprobados con el aviso documentado.\\
+RNF-09 & 01 & \hyperlink{traza-G03}{G03} & \textbf{V}. HTTP crea el trabajo; la ejecución se delega mediante outbox.\\
+RNF-10 & 01, 11, 15 & \hyperlink{traza-G24}{G24} & \textbf{V}. Errores y teclado verificados en recorridos controlados; sin certificación global de accesibilidad.\\
+RNF-11 & 01, 07 & \hyperlink{traza-G25}{G25} & \textbf{P}. Configuración e instancias Docker locales probadas; matriz OS/arquitectura pendiente.\\
+RNF-12 & 01 & \hyperlink{traza-G19}{G19} & \textbf{V}. Ensayo 2 Core/2 workers y recuperación tras SIGKILL en el mismo host.\\
+RNF-13 & 01, 05 & \hyperlink{traza-G20}{G20} & \textbf{V}. Colas, espacio y tiempos por fase expuestos y comprobados por HTTP.\\
+RNF-14 & 06 & \hyperlink{traza-G14}{G14} & \textbf{V}. Contexto, validación y fallos de proveedores simulados; catálogo disponible sin LLM.\\
+RNF-15 & 01, 05, 08 & \hyperlink{traza-G04}{G04}, \hyperlink{traza-G06}{G06}, \hyperlink{traza-G22}{G22} & \textbf{V}. Suites de reglas críticas ejecutadas; no prueba ausencia de todos los defectos.\\
+RNF-16 & 08, 09 & \hyperlink{traza-G23}{G23} & \textbf{P}. Mecanismos y avisos presentes; ejercicio operativo de derechos, terceros y restauración pendiente.\\
+RNF-17 & 01, 03, 09, 15 & \hyperlink{traza-G24}{G24} & \textbf{P}. Recorridos revisados en dos tamaños; falta revisión manual completa de páginas principales.\\
+RNF-18 & 01, 05 & \hyperlink{traza-G02}{G02}, \hyperlink{traza-G11}{G11}, \hyperlink{traza-G24}{G24} & \textbf{V}. Página oficial y evidencia de la fuente elegida sin inventar fecha o tamaño.\\
+RNF-19 & 01 & \hyperlink{traza-G03}{G03}, \hyperlink{traza-G23}{G23} & \textbf{V}. Propiedad por HMAC y payload saneado; sin token de propietario en AMQP.\\
+RNF-20 & 01, 08 & \hyperlink{traza-G03}{G03}, \hyperlink{traza-G06}{G06}, \hyperlink{traza-G19}{G19} & \textbf{V}. Outbox, inbox, reintento e idempotencia; recuperación de worker ensayada.\\
+RNF-21 & 04 & \hyperlink{traza-G13}{G13} & \textbf{V}. Estadísticas por singleton; sin agregado de tablas operativas en HTTP.\\
+RNF-22 & 04 & \hyperlink{traza-G13}{G13} & \textbf{V}. Partición y suma de categorías verificadas con MySQL.\\
+RNF-23 & 07 & \hyperlink{traza-G15}{G15}, \hyperlink{traza-G17}{G17} & \textbf{V}. Inferencia local y carga solo de ficheros; pruebas Docker semánticas en modo offline.\\
+RNF-24 & 07 & \hyperlink{traza-G15}{G15} & \textbf{V}. Modelo y conjunto coherentes; truncamiento degrada y cobertura parcial válida se conserva.\\
+RNF-25 & 05 & \hyperlink{traza-G25}{G25} & \textbf{V}. CPython 3.14.10t sin GIL tras imports, Chromium y 200 parseos concurrentes.\\
+RNF-26 & 10 & \hyperlink{traza-G18}{G18} & \textbf{V}. Claves ES/EN y preferencia comprobadas; contenido editorial bilingüe es una revisión aparte.\\
+RNF-27 & 01 & \hyperlink{traza-G05}{G05} & \textbf{V}. Rango, actividad, recibo y liberación solo tras limpieza confirmada.\\
+\bottomrule\end{longtable}\endgroup
