@@ -2,35 +2,31 @@
 
 \section{Ninite}
 
-Ninite es la referencia más cercana a la idea central del proyecto. Su página permite marcar aplicaciones y obtener un instalador personalizado que automatiza el proceso. El servicio declara que descarga las aplicaciones desde el sitio de cada editor, selecciona versiones adecuadas, omite programas ya actualizados y verifica firmas digitales o resúmenes antes de ejecutar~\cite{ninite}.
+Ninite es la referencia más cercana al recorrido de selección. El usuario marca varias aplicaciones en la web y obtiene un instalador personalizado. Según el servicio, ese ejecutable descarga los archivos desde el sitio de cada editor, selecciona las versiones adecuadas, omite programas ya actualizados y comprueba firmas digitales o resúmenes antes de instalar~\cite{ninite}.
 
-Su propuesta destaca por la sencillez: el usuario elige programas, descarga un ejecutable y lo inicia. También dispone de una oferta profesional orientada a la administración y actualización de equipos.
+La selección se hace en el navegador y la instalación se ejecuta en el equipo de destino. El ejecutable puede comprobar qué programas ya están al día antes de descargar una actualización. En un servicio que prepara un ZIP en el servidor, esa decisión queda en manos de quien instala el software.
 
 \section{Patch My PC Home Updater}
 
-Patch My PC Home Updater es una aplicación gratuita para Windows orientada a instalar, actualizar y desinstalar software de uso habitual. La herramienta mantiene un catálogo de más de 500 aplicaciones y permite ejecutar instalaciones y actualizaciones silenciosas, programar comprobaciones automáticas y excluir aquellos programas que el usuario no desee actualizar. También ofrece una versión portable y una función de desinstalación múltiple~\cite{patchmypc-home-updater}.
+Patch My PC Home Updater se centra en el mantenimiento continuo del equipo. Permite instalar, actualizar y desinstalar programas de Windows, programar comprobaciones y excluir aplicaciones. También ofrece una versión portable y desinstalación múltiple~\cite{patchmypc-home-updater}.
 
-Su propuesta está especialmente centrada en el mantenimiento continuo del equipo. Las actualizaciones se prueban para comprobar su detección e instalación y, según el proveedor, los archivos se verifican mediante VirusTotal. Además, la aplicación evita incluir software adicional no solicitado y puede impedir reinicios durante el proceso de actualización~\cite{patchmypc-home-updater}.
-
-La principal diferencia respecto a Batch Downloader es la necesidad de ejecutar un agente local. Patch My PC administra directamente el software instalado en el equipo y automatiza operaciones que pueden requerir el cierre de aplicaciones o permisos de instalación. Batch Downloader, por el contrario, se limita a localizar y agrupar instaladores oficiales en un archivo ZIP, sin instalar, actualizar ni desinstalar programas.
+El proveedor indica que prueba la detección e instalación de las actualizaciones y verifica los archivos mediante VirusTotal. Las operaciones pueden requerir el cierre de aplicaciones o permisos de instalación. Para un puesto que ya está en uso, resultan relevantes la selección de programas que se deben actualizar y la posibilidad de impedir un reinicio durante el proceso~\cite{patchmypc-home-updater}.
 
 \section{Windows Toolbox}
 
-Windows Toolbox se presenta como una herramienta para Windows que instala varios programas con un clic, aplica ajustes de optimización automáticamente y genera una ISO MicroWin personalizada para instalaciones limpias~\cite{windows-toolbox}. Su alcance combina la instalación de software con la configuración del sistema; Batch Downloader se limita a reunir instaladores oficiales en un ZIP y deja su ejecución al usuario.
+Windows Toolbox amplía el alcance de la preparación de un equipo. Además de instalar varios programas con un clic, permite aplicar ajustes de Windows y generar una ISO MicroWin personalizada para una instalación limpia~\cite{windows-toolbox}.
 
-\section{UBULabs}
+\section{Acceso institucional con UBULabs}
 
-UBULabs es un servicio de la Universidad de Burgos que proporciona a la comunidad universitaria acceso a las aplicaciones necesarias para prácticas docentes y laboratorios. El usuario accede al portal mediante sus credenciales institucionales y el catálogo disponible depende de su cuenta, del sistema operativo y de la red desde la que se conecta~\cite{ubulabs}. Algunas aplicaciones solo están disponibles desde la red de la Universidad debido a las condiciones de sus licencias.
+UBULabs proporciona a la comunidad de la Universidad de Burgos acceso a aplicaciones para prácticas y laboratorios. El catálogo depende de las credenciales del usuario, el sistema operativo y la red desde la que se conecta. Algunas licencias limitan el acceso a la red universitaria~\cite{ubulabs}.
 
-La plataforma utiliza dos mecanismos de entrega. Mediante el \emph{streaming} de aplicaciones se despliegan programas preconfigurados desde los servidores de la Universidad para que se ejecuten en el equipo del usuario. Cuando una licencia está restringida a la red universitaria o el acceso se realiza desde el exterior, se recurre a la virtualización: la aplicación se ejecuta en un servidor y el usuario interactúa con ella mediante un cliente remoto~\cite{ubulabs}.
-
-UBULabs comparte con Batch Downloader la idea de ofrecer un punto de acceso centralizado a un catálogo de software, pero responde a un contexto institucional. Su catálogo y sus permisos están condicionados por acuerdos de licencia, asignaturas y pertenencia a la Universidad. Batch Downloader plantea, en cambio, un catálogo público de instaladores obtenidos desde los sitios oficiales, bundles compartibles y descargas temporales, sin proporcionar licencias ni ejecutar las aplicaciones en infraestructura propia.
+El servicio puede desplegar una aplicación preconfigurada para ejecutarla en el equipo del usuario mediante \emph{streaming}. También ofrece virtualización, en cuyo caso el programa se ejecuta en un servidor y el usuario interactúa con él a distancia. Esta distinción entre acceso y entrega de un instalador resulta especialmente relevante para el software sujeto a licencias institucionales~\cite{ubulabs}.
 
 \section{Comparación funcional}
 
-En la tabla, «No indicado» significa que la ficha consultada no permite confirmar esa capacidad.
+La tabla~\ref{tabla:comparacion-trabajos-relacionados} compara qué recibe el usuario y quién ejecuta el software. «No indicado» identifica capacidades que la ficha consultada no permite confirmar.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.17\textwidth}XXXX}
@@ -42,7 +38,7 @@ Selección múltiple & Sí & Sí; varios programas con un clic & No & Sí\\
 Forma de entrega & Instalador o agente local & Herramienta para Windows e ISO MicroWin personalizada & \emph{Streaming}, descarga o escritorio virtual & ZIP temporal con instaladores y manifiesto\\
 Ejecución automática & Sí & Instala programas y aplica ajustes automáticamente & Sí, local o remota según la aplicación & No; el usuario decide qué ejecutar\\
 Control de acceso & Servicio general, con oferta profesional & No indicado & Credenciales, permisos y condiciones de red & Catálogo público y funciones asociadas a cuentas\\
-Persistencia de binarios & Gestionada por cada servicio & No indicado & Aplicaciones alojadas o desplegadas por la Universidad & Prohibida por diseño para instaladores\\
+Persistencia de binarios & Gestionada por cada servicio & No indicado & Aplicaciones alojadas o desplegadas por la Universidad & Temporales hasta el guardado o la caducidad\\
 Colecciones compartibles & Selección de aplicaciones & No indicado & No es su objetivo & Bundles oficiales y públicos consultables y descargables\\
 Participación comunitaria & Sugerencia de aplicaciones & No indicado & Catálogo institucional mantenido & Bundles propios públicos o privados y mantenimiento de bundles oficiales\\
 Sistemas operativos & Principalmente Windows & Windows & Depende de la aplicación y del método de acceso & Windows, Linux y macOS cuando exista instalador validado\\
@@ -53,23 +49,12 @@ Uso de LLM & No es central & No indicado & No & Solo enriquecimiento de descripc
 \caption{Comparación conceptual de las soluciones relacionadas con Batch Downloader.}
 \label{tabla:comparacion-trabajos-relacionados}
 \end{table}
+\FloatBarrier
 
-\section{Diferencias de enfoque}
+\section{Decisiones derivadas de la comparación}
 
-Ninite y Patch My PC buscan que la instalación o actualización sea automática y silenciosa. Windows Toolbox añade optimización de Windows y creación de una ISO MicroWin. Batch Downloader reúne archivos y conserva trazabilidad, sin ejecutar software en el equipo del usuario. Esta decisión reduce el alcance y evita desarrollar un agente local con privilegios de instalación, aunque traslada al usuario la ejecución posterior.
+De Ninite y Patch My PC se tomó la idea de reunir varias aplicaciones en una sola selección. En Batch Downloader el resultado es un ZIP y el usuario decide qué ejecutar. El manifiesto permite revisar cada archivo antes de instalarlo y explica las omisiones. La interfaz mantiene un recorrido breve, desde la selección hasta la descarga, mientras el servidor resuelve y valida las fuentes.
 
-UBULabs resuelve un problema diferente: garantizar que una comunidad concreta pueda utilizar software sujeto a licencias institucionales. Su combinación de despliegue y virtualización permite ejecutar aplicaciones incluso cuando no pueden instalarse libremente en el equipo del usuario. Batch Downloader no cubre este escenario: incorpora software cuyos instaladores pueden obtenerse desde fuentes oficiales y no gestiona licencias de uso.
+UBULabs ilustra por qué la presencia de una aplicación en un catálogo no garantiza que pueda utilizarse en cualquier equipo. Batch Downloader publica los sistemas compatibles y distingue los estados \emph{Disponible}, \emph{En revisión} y \emph{Sin instalador}. La comprobación previa a la descarga permite detectar si el editor ha cambiado un enlace desde que se clasificó la fuente.
 
-Los bundles introducen una capa organizativa. Las rutas públicas permiten listar, consultar y descargar colecciones oficiales o públicas; la administración mantiene los oficiales y cada cuenta mantiene sus propios bundles públicos o privados bajo control de propietario. La entrega no ofrece clonación, estrellas ni personalización comunitaria, aunque el esquema conserve campos heredados que podrían apoyar una ampliación futura.
-
-La búsqueda semántica forma parte del recorrido funcional sin desplazar a MySQL. PostgreSQL, pgvector y \ruta{semantic-service} amplían la recuperación por intención, mientras que Core conserva filtros, facetas, clasificación y paginación deterministas. OpenAI, DeepSeek y Groq enriquecen descripciones largas. El modelo de embeddings se aprovisiona localmente y Core vuelve al modo literal cuando el servicio semántico no puede atender la consulta.
-
-\section{Lecciones aplicadas al diseño}
-
-La simplicidad de Ninite y Patch My PC demuestra la importancia de reducir pasos y explicar claramente qué ocurrirá. Batch Downloader evita que la complejidad interna de colas, workers y resolvers se traslade a la interfaz. El flujo principal es seleccionar, revisar y generar.
-
-También resulta relevante la confianza. Ninite destaca el origen oficial y la verificación de los archivos~\cite{ninite}, mientras que Patch My PC añade pruebas previas de las actualizaciones~\cite{patchmypc-home-updater}. En Batch Downloader estas garantías se materializan mediante validación HTTPS y de red pública tras las redirecciones, manifiesto, fechas de comprobación y mensajes explícitos.
-
-UBULabs muestra, además, que la disponibilidad de una aplicación puede depender del usuario, la plataforma, la ubicación de red y la licencia. Aunque Batch Downloader no gestiona licencias institucionales, su catálogo representa los sistemas compatibles y distingue de forma exhaustiva \emph{Disponible}, \emph{Revisión} y \emph{Sin instalador}. La antigüedad de una resolución no cambia por sí sola esa categoría: la revalidación se realiza justo antes de descargar.
-
-Por último, la comparación ayuda a delimitar el proyecto. Batch Downloader no pretende sustituir un gestor de paquetes del sistema operativo ni automatizar instalaciones con privilegios. Su aportación se sitúa en la preparación de una descarga conjunta, los bundles administrados y un catálogo controlado con clasificación transaccional y recuperación semántica degradable.
+Los bundles permiten reutilizar una selección y compartirla por enlace. Un visitante puede personalizar temporalmente una colección pública y una cuenta puede guardar su propia copia privada o marcar la colección con una estrella. La búsqueda por intención ayuda a descubrir aplicaciones por su función cuando el usuario desconoce el nombre. En ambos recorridos, Core aplica la visibilidad y los filtros vigentes del catálogo.

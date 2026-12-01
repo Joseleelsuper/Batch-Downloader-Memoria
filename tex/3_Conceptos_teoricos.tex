@@ -52,7 +52,8 @@ Los estados previstos para un trabajo son:
 		\emph{DOWNLOADING} & Descarga temporal y validación de instaladores.      \\
 		\emph{PACKAGING}   & Construcción del ZIP y del manifiesto.               \\
 		\emph{READY}       & Archivo completo preparado para su entrega.          \\
-		\emph{PARTIAL}     & Archivo preparado con al menos un instalador válido. \\
+		\emph{PARTIAL}     & ZIP con instaladores válidos y elementos fallidos.   \\
+		\emph{MANUAL\_ONLY} & Solo hay accesos a páginas oficiales.               \\
 		\emph{FAILED}      & No se ha podido producir un resultado válido.        \\
 		\emph{CANCELLED}   & Trabajo cancelado de forma idempotente.              \\
 		\emph{EXPIRED}     & Resultado y objetos temporales eliminados.           \\
@@ -62,9 +63,9 @@ Los estados previstos para un trabajo son:
 
 \section{Generación temporal del ZIP}
 
-Cada trabajo utiliza un espacio aislado identificado por su código. Los instaladores no se incorporan a un almacenamiento permanente del catálogo. MinIO almacena temporalmente staging, el manifiesto y el ZIP para compartir artefactos entre workers. Core reserva capacidad, transmite el resultado desde MinIO y coordina la limpieza según los recibos de guardado, la cancelación y la inactividad.
+Cada trabajo dispone de un directorio para los instaladores en el volumen temporal compartido por los workers. El worker los incorpora al ZIP, que escribe en MinIO, y guarda allí una copia del manifiesto. Core reserva capacidad, entrega el resultado y coordina su limpieza tras el guardado, la cancelación o la inactividad.
 
-El ZIP incluye los instaladores disponibles en su raíz y un fichero \ruta{manifest.json}. El manifiesto registra la aplicación, el sistema operativo, la arquitectura, el nombre del archivo y el resultado del elemento. Si alguna descarga falla, el trabajo puede terminar como \emph{PARTIAL} y conservar el ZIP con los archivos restantes; si no se obtiene ninguno, finaliza como \emph{FAILED}.
+El ZIP contiene los instaladores disponibles en su raíz y un fichero \ruta{manifest.json} que identifica la aplicación, la plataforma, el nombre del archivo y el resultado de cada elemento. Si un editor exige una descarga manual, el ZIP puede incluir un acceso a su página oficial. El trabajo falla cuando no hay instaladores ni alternativas manuales.
 
 \section{Embeddings y búsqueda semántica}
 

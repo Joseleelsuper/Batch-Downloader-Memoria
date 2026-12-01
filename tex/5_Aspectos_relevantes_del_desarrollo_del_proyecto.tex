@@ -51,7 +51,7 @@ La solución utiliza una arquitectura de servicios con responsabilidades delimit
 	\item[Download worker:] consume trabajos idempotentes, descarga y valida archivos, genera ZIP y publica resultados.
 	\item[Notification service:] consume las solicitudes de enlace de acceso, registra los intentos en su inbox y envía el correo mediante la API HTTP de Resend.
 	\item[Translation service:] entrega los catálogos español e inglés versionados con ETag; el frontend conserva una alternativa local para el idioma de referencia.
-	\item[Semantic service e indexer:] mantienen la proyección PostgreSQL/pgvector, generan embeddings locales y enumeran candidatos exactos para Core.
+	\item[Búsqueda semántica:] el indexador guarda los vectores en pgvector y el servicio devuelve a Core los candidatos por similitud.
 \end{description}
 
 Core y scraper comparten una instancia MySQL, pero la propiedad se delimita por tablas y herramientas de migración: Flyway administra identidad, bundles, jobs y outbox; Alembic administra aplicaciones, fuentes y pipeline. Las réplicas del worker comparten un inbox en MySQL con su propio historial Flyway. Notificaciones conserva el suyo en H2. MinIO almacena resultados temporales y el índice de PostgreSQL/pgvector se puede reconstruir a partir del catálogo de MySQL. RabbitMQ conecta los servicios mediante mensajes que contienen identificadores y correlación, nunca URL resueltas, cookies ni secretos.
@@ -74,7 +74,7 @@ La figura~\ref{fig:secuencia-general} resume el recorrido desde la selección de
 
 El backend no devuelve el ZIP en la misma petición que crea el trabajo. Tras validar la selección y las cuotas, persiste el estado inicial, sus elementos y un evento outbox. La respuesta inmediata contiene un identificador que el frontend utiliza para consultar el progreso por SSE, con sondeo como alternativa.
 
-El worker procesa cada aplicación de forma aislada. Una incidencia no oculta el estado de las demás. Cuando hay al menos un archivo válido, el trabajo produce un ZIP parcial acompañado de errores legibles. Si no se incluye ningún archivo ni alternativa manual, el estado es \emph{FAILED}. La cancelación es idempotente y la limpieza elimina staging al terminar o fallar una fase. Core reserva almacenamiento antes de despachar el trabajo; cuando no cabe, lo mantiene en una cola FIFO sin bloquear la petición HTTP.
+El worker procesa cada aplicación de forma aislada. Una incidencia no oculta el estado de las demás. Si hay archivos válidos y otros que han fallado, el ZIP se entrega como parcial y el manifiesto identifica los errores. Si no se incluye ningún archivo ni alternativa manual, el estado es \emph{FAILED}. La cancelación es idempotente y la limpieza elimina staging al terminar o fallar una fase. Core reserva almacenamiento antes de despachar el trabajo; cuando no cabe, lo mantiene en una cola FIFO sin bloquear la petición HTTP.
 
 \imagen{download_job_states.pdf}{Máquina de estados de un trabajo de descarga.}{0.80}
 
@@ -116,11 +116,7 @@ La figura~\ref{fig:secuencia-bundles} muestra la consulta pública, el mantenimi
 
 \diagramaapaisado{sequenceDiagram_bundle.pdf}{Secuencia de consulta, mantenimiento administrativo y descarga de un bundle.}{fig:secuencia-bundles}
 
-La API pública lista bundles activos, consulta su detalle y crea un trabajo de descarga a partir de su composición completa. La administración crea, actualiza y borra bundles oficiales; una cuenta autenticada crea, actualiza y borra sus propios bundles públicos o privados desde el panel personal, con comprobación de propietario y versión esperada. La clonación, personalización de bundles ajenos y las estrellas no forman parte de la entrega.
-
-Los bundles descargables no superan cien aplicaciones.
-
-El contador de aplicaciones del bundle se mantiene junto a la entidad y se repara después de cambios autorizados. La descarga vuelve a consultar las aplicaciones, aplica el máximo y omite de forma explícita cualquier elemento no seleccionable.
+Core toma la composición del bundle, aplica el máximo de cien aplicaciones e identifica las omitidas por falta de instalador. La administración mantiene los bundles oficiales y cada cuenta gestiona los propios. Las ediciones de un bundle propio comprueban el propietario y la versión. Un visitante puede personalizar temporalmente una colección pública y un usuario autenticado puede guardar una copia privada o marcarla con una estrella. El contador de aplicaciones se actualiza al cambiar la composición.
 
 \section{Instaladores Linux y alternativas manuales}
 
@@ -142,7 +138,7 @@ Este flujo no genera embeddings, no consulta pgvector y no interviene en la clas
 
 El scraper publica un feed interno autenticado ordenado por identificador. Para cada aplicación activa construye el mismo texto canónico y el mismo \ruta{contentHash}; no incluye URL completas, secretos ni metadatos crudos. El indexador realiza barridos completos, actualiza únicamente documentos modificados, inactiva huérfanos y procesa embeddings mediante una cola PostgreSQL con leases.
 
-El endpoint semántico carga solo la versión activa y enumera mediante similitud coseno. Core limita la colección y comprueba cobertura, modelo e índice: si falta alguno, si la consulta no es elegible o si aparece un error de autenticación, red o tiempo, crea un contexto literal para toda la petición. Por tanto, lista, conteo o facetas nunca mezclan un conjunto semántico parcial.
+El servicio compara la consulta con los vectores vigentes del modelo activo mediante similitud coseno. Core admite una cobertura parcial del catálogo cuando hay vectores utilizables. Si la colección de candidatos se trunca, la consulta no es elegible o el servicio falla, toda la petición pasa a modo literal, incluidas las facetas y el recuento.
 
 Cuando el alcance es válido, Core entrega la colección de candidatos a MySQL mediante \ruta{JSON\_TABLE}. La consulta incorpora estado, sistemas, etiquetas, editor, desempates, límite y desplazamiento sobre la tabla autoritativa. Los IDs semánticos huérfanos no producen filas porque la unión conserva la aplicación MySQL como requisito.
 

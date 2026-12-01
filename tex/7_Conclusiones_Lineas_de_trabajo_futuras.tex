@@ -2,40 +2,22 @@
 
 \section{Conclusiones de la implementación}
 
-Batch Downloader es más que una página con enlaces. La generación conjunta de instaladores exige resolver fuentes cambiantes, validar destinos, procesar archivos grandes de forma asíncrona, comunicar progreso y eliminar temporales. Estos requisitos justifican la separación entre API, workers, resolvers y almacenamiento temporal.
+Batch Downloader permite reunir instaladores oficiales de distintas aplicaciones en un ZIP. Cada fuente puede cambiar entre la consulta del catálogo y la descarga. Por ello, el catálogo conserva los metadatos y el worker comprueba los enlaces cuando los necesita. La separación entre selección y ejecución permite seguir el progreso, cancelar el trabajo y conocer qué archivos se han obtenido.
 
-La decisión de no conservar instaladores permanentemente se mantiene como principio central. El catálogo almacena conocimiento sobre las aplicaciones y sus fuentes, pero cada archivo se obtiene en el contexto de un trabajo. MinIO conserva temporalmente el staging y el ZIP; las cuotas y la admisión por capacidad impiden aceptar trabajos que no puedan ejecutarse con el espacio disponible.
+La admisión reserva espacio antes de despachar el trabajo. Los workers preparan los archivos en un volumen compartido y publican el ZIP en MinIO. Core autoriza su descarga, admite la reanudación por rangos y coordina la limpieza. Los bundles permiten reutilizar una selección sin conservar los ejecutables. Cada cuenta decide qué colecciones publica y cuáles mantiene privadas.
 
-Los bundles aportan reutilización sin perder control sobre su composición. Las rutas públicas permiten consultar y descargar bundles oficiales y propios públicos; cada cuenta gestiona sus bundles públicos o privados desde el panel personal y consulta su historial de descargas. El acceso ordinario usa enlaces de un solo uso por correo, mientras que la administración mantiene una credencial separada.
+La búsqueda semántica amplía el catálogo a consultas que describen para qué sirve una aplicación. Los vectores se calculan localmente y el índice se puede reconstruir a partir de los metadatos. MySQL sigue determinando qué resultados cumplen los filtros. Si el índice carece de vectores vigentes o la enumeración se trunca, la petición completa pasa al modo literal y la interfaz comunica el cambio.
 
-La búsqueda semántica se incorpora sin convertir el modelo en autoridad del catálogo. El modelo se aprovisiona localmente y el índice de PostgreSQL/pgvector se reconstruye desde el feed canónico. Core conserva los resultados semánticos cuando la cobertura parcial es válida. Ante una consulta no elegible, un modelo ausente, falta de vectores utilizables, truncamiento o error del servicio, aplica búsqueda literal.
+\section{Limitaciones y verificación}
 
-El corte final añade traducciones españolas e inglesas y entrega del ZIP por streaming con reanudación y reserva de capacidad. Estas decisiones reducen fricción y riesgo operativo, sin garantizar que todas las fuentes externas estén disponibles.
+La compatibilidad con Windows, Linux y macOS depende de las fuentes del editor. Una resolución caducada se vuelve a comprobar antes de descargar. Una respuesta terminal invalida el candidato y un error transitorio permite reintentar. Cuando solo existe una página oficial accesible, el ZIP puede contener un acceso \ruta{.url} y finalizar como \emph{MANUAL\_ONLY}.
 
-\section{Limitaciones actuales y verificación}
-
-La compatibilidad con Windows, Linux y macOS depende de la disponibilidad y condiciones de las fuentes oficiales. La antigüedad de una resolución no retira por sí sola un candidato estructuralmente válido: si ha caducado, el scraper guarda su revisión, termina la transacción y realiza la comprobación de red. Después vuelve a bloquear el registro y contrasta la revisión antes de aplicar el resultado. Un fallo terminal invalida el candidato; uno transitorio conserva la categoría y permite reintentar. Cuando solo existe página oficial, el resultado puede contener un acceso \ruta{.url} y finalizar como \emph{MANUAL\_ONLY}.
-
-El repositorio describe un despliegue Oracle/Coolify con imágenes multi-arquitectura, tags inmutables, healthchecks y copias OCI. La observación del sitio confirma que la web pública responde y ofrece el flujo actual de acceso y los textos legales; no demuestra qué revisión exacta ejecuta cada servicio.
+Los ensayos del anexo G documentan el código y las condiciones utilizados. La observación de la web pública confirmó el flujo de acceso y la disponibilidad de los textos legales. La revisión de cada servicio desplegado y su capacidad bajo carga requieren comprobaciones específicas.
 
 \section{Líneas de trabajo futuras}
 
-\subsection{Rendimiento y pruebas de extremo a extremo}
+La siguiente campaña debería medir disco, memoria y tiempos de respuesta durante descargas concurrentes, cancelaciones y caídas de un worker. A partir de esas medidas podré valorar si conviene añadir archivos al ZIP conforme llegan. Esa decisión debe tener en cuenta qué recibe el usuario si una fuente falla después de iniciar el empaquetado.
 
-La siguiente línea de trabajo es ejecutar una campaña reproducible con MySQL, RabbitMQ, MinIO y servidores HTTP controlados para las fuentes de descarga y la entrega de correo mediante Resend. Debe cubrir el flujo visitante--bundle--job--ZIP, revalidación JIT, cancelación, resultados parciales, alternativas manuales, recuperación tras caída y los límites de admisión.
+En el catálogo quedan por priorizar las fuentes que requieren intervención y ampliar los resolvers de los editores más frecuentes. En búsqueda interesa comparar E5 con el modo literal sobre consultas representativas, con aplicaciones relevantes identificadas de antemano.
 
-\subsection{Resolvers y salud del catálogo}
-
-Se podrán desarrollar resolvers específicos para proveedores frecuentes y mejorar el panel que prioriza aplicaciones rotas. El estado público continuará dependiendo de invalidaciones explícitas.
-
-\subsection{Rendimiento y streaming}
-
-Tras medir el uso de disco y memoria tengo pensado añadir archivos al ZIP mediante streaming. Esta técnica reduciría almacenamiento temporal, pero requiere resolver cuidadosamente los fallos parciales, la cancelación y la imposibilidad de conocer el tamaño final.
-
-\subsection{Accesibilidad y calidad de la localización}
-
-La interfaz ya publica catálogos en español e inglés, al igual que descripciones largas en ambos idiomas para cada ejecutable.
-
-\section{Cierre}
-
-Batch Downloader reúne en una experiencia sencilla un conjunto complejo de responsabilidades: catálogo, seguridad, procesamiento asíncrono, bundles con propiedad explícita, enriquecimiento de descripciones, instaladores Linux y recuperación semántica degradable.
+La interfaz ofrece textos en español e inglés. Queda por completar y revisar la cobertura bilingüe de las descripciones del catálogo y comprobar con un lector de pantalla el recorrido desde la selección hasta la descarga.
