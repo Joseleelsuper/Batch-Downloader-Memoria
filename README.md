@@ -2,10 +2,39 @@
 
 Memoria del proyecto de mi TFG Batch Downloader. Puedes encontrar el código del proyecto [aquí](https://github.com/joseleelsuper/batch-downloader).
 
+[Descargar la memoria en PDF](memoria.pdf)
+
 ## Índice
 
+- [Compilar desde el código fuente](#compilar-desde-el-código-fuente)
 - [Licencia](#licencia)
 - [Personas](#personas)
+
+## Compilar desde el código fuente
+
+Necesitas Node.js 22.13 o posterior con npm, y una instalación de LaTeX con `latexmk`, `pdflatex`, BibTeX, Latin Modern y el paquete de español de Babel (`babel-spanish`). En Debian o Ubuntu puedes instalar las dependencias de LaTeX con `sudo apt install latexmk texlive-latex-extra texlive-lang-spanish lmodern`.
+
+Clona la rama principal y ejecuta estos comandos desde la raíz del repositorio. Usa Bash (Git Bash en Windows):
+
+```bash
+git clone https://github.com/Joseleelsuper/Batch-Downloader-Memoria.git
+cd Batch-Downloader-Memoria
+npm install --no-save --no-package-lock @mermaid-js/mermaid-cli@12.2.0 @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons
+
+# 1. Generar los PDF de los diagramas Mermaid.
+for fichero in diagrams/*.mmd; do
+  nombre=$(basename "$fichero" .mmd)
+  npx --no-install mmdc -i "$fichero" -o "img/$nombre.pdf" \
+    -c assets/mermaid-config.json \
+    --iconPacks @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons || exit 1
+done
+
+# 2. Compilar la memoria, los anexos y la guía de despliegue.
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build \
+  memoria.tex anexos.tex coolify-oracle.tex
+```
+
+Los resultados quedan en `build/memoria.pdf`, `build/anexos.pdf` y `build/coolify-oracle.pdf`. Si Mermaid CLI no encuentra Chrome, ejecuta `npx --no-install puppeteer browsers install chrome` y repite el paso 1. Si da un error de paquete o de idioma en LaTeX, instala la dependencia indicada en el mensaje y vuelve a compilar.
 
 ## Licencia
 
