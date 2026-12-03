@@ -141,4 +141,4 @@ Para diagnosticar una incidencia se correlacionan \ruta{correlationId}, \ruta{ca
 
 \section{Documentación reproducible}
 
-El proyecto de memoria contiene fuentes Mermaid en \ruta{diagrams/}. Mermaid CLI convierte cada fuente en un PDF de igual nombre base dentro de \ruta{img/}; también puede producir SVG. Desde este directorio se compilan los tres maestros con \ruta{latexmk -pdf -outdir=build} y, respectivamente, \ruta{memoria.tex}, \ruta{anexos.tex} y \ruta{coolify-oracle.tex}. Tras compilar se renderizan las páginas con Poppler para revisión visual. Los tres PDF permanecen juntos en \ruta{build/}; no se copia nada al repositorio principal ni se recrea \ruta{docs/memorie}.
+El proyecto de memoria contiene fuentes Mermaid en \ruta{diagrams/}. Mermaid CLI convierte cada fuente en un PDF de igual nombre base dentro de \ruta{img/}. Desde la raíz se compilan \ruta{memoria.tex} y \ruta{anexos.tex} con \ruta{latexmk -pdf -outdir=build memoria.tex anexos.tex}. Los PDF generados se guardan en \ruta{build/}; los pasos completos están en \ruta{README.md}.
