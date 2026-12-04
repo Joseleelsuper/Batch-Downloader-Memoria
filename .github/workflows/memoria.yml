@@ -1,0 +1,36 @@
+name: Validar memoria
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-memoria:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Comprobar la estructura de la plantilla UBU
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://raw.githubusercontent.com/Joseleelsuper/plantillaLatex/8e137d56d263844fa70f94592658e62260d088a3/memoria.tex \
+            --output "$RUNNER_TEMP/plantilla-memoria.tex"
+          python3 tools/comprobar_memoria.py estructura "$RUNNER_TEMP/plantilla-memoria.tex"
+
+      - name: Instalar LaTeX y Poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-latex-extra texlive-lang-spanish lmodern poppler-utils
+
+      - name: Comprobar que los capítulos no superan las 40 páginas
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build memoria.tex
+          python3 tools/comprobar_memoria.py paginas build/memoria.pdf
