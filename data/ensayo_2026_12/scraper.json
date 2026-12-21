@@ -1,0 +1,1934 @@
+{
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "entorno": "Windows x64, CPython 3.14.5, pytest 9.2.0, MySQL 8.4.13.1 (Testcontainers)",
+  "inicioLocal": "2026-12-21T18:04:23.440532+01:00",
+  "segundos": 93.266,
+  "total": 476,
+  "fallos": 0,
+  "errores": 0,
+  "omitidas": 0,
+  "aviso": "DeprecationWarning de opentelemetry._logs en FastAPI",
+  "navegacionAdicional": {
+    "python": "3.14.10",
+    "playwright": "1.64.1",
+    "chromium": "156.0.8078.4",
+    "paginas": [
+      "/producto",
+      "/plataforma",
+      "/version"
+    ],
+    "candidato": "https://editor.test/Programa-x64-2.0.exe",
+    "fuente": "href"
+  },
+  "superadas": [
+    {
+      "test": "tests.test_app_mapper.test_details_exposes_download_options_and_primary_candidate",
+      "segundos": 0.019
+    },
+    {
+      "test": "tests.test_app_mapper.test_expired_valid_sources_remain_downloadable_candidates",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_app_mapper.test_mapper_fails_closed_when_projection_marks_candidate_unavailable",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_app_mapper.test_query_expression_does_not_add_generated_column_to_sqlite_metadata",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_artifacts.test_default_registry_centralizes_extension_platform_and_signature_rules",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_artifacts.test_registry_can_be_extended_without_changing_candidate_or_validator_code",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_artifacts.test_registry_exposes_unknown_architecture_instead_of_forcing_a_cpu_family",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_artifacts.test_extension_detection_bounds_nested_queries_and_preserves_normal_redirects",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_browser_proxy.test_proxy_preserves_public_http_and_rejects_private_redirects_and_connect",
+      "segundos": 0.438
+    },
+    {
+      "test": "tests.test_candidates.test_long_button_without_installer_does_not_restart_matching_at_every_character",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_candidates.test_extract_candidates_from_links_and_scripts",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_script_extraction_ignores_non_url_javascript_fragments",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_candidates.test_extract_candidates_reads_dynamic_download_routes_and_skips_javascript_href",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_extract_candidates_skips_malformed_ipv6_urls",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_candidates.test_score_prefers_windows_installer_over_docs",
+      "segundos": 0.34
+    },
+    {
+      "test": "tests.test_candidates.test_score_does_not_prefer_one_desktop_operating_system",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_score_rejects_github_source_archive_candidate",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_score_prefers_geogebra_matching_variant",
+      "segundos": 0.007
+    },
+    {
+      "test": "tests.test_candidates.test_infers_platform_architecture_and_version_for_multios_assets",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_arch_package_path_is_not_truncated_or_scored_below_other_native_packages",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_candidates.test_infer_architecture_ignores_svg_path_fragments",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_sourceforge_download_path_keeps_installer_extension_and_score",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_http_candidate_gets_https_variant_without_changing_the_original",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_candidates.test_github_raw_branch_binary_is_not_misclassified_as_source_archive",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_winstall_github_raw_zip_is_scored_as_declared_binary",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_github_generated_source_zip_remains_rejected",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_extensionless_winstall_download_is_eligible_for_final_url_validation",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_candidates.test_winstall_portable_distribution_is_not_scored_out",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_msixbundle_is_recognized_as_a_windows_installer",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_candidates.test_s3_legacy_bucket_uses_secure_path_style_variant",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_candidates.test_elcomsoft_download_uses_the_canonical_tls_valid_cdn",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_candidates.test_sourceforge_manifest_placeholder_uses_public_router",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_candidates.test_winstall_declared_beta_and_opaque_endpoint_reach_validation",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_current_declared_version_is_prioritized_before_history",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_candidates.test_version_extraction_does_not_treat_ip_host_as_version",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_database_pool_contention_is_retried_without_becoming_app_failure",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_mysql_deadlock_is_retried_in_a_fresh_operation",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_non_transient_mysql_error_is_not_retried",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_stable_provider_absence_is_not_a_transient_failure",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_incremental_scope_selects_new_unresolved_and_changed_apps",
+      "segundos": 0.027
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_selected_scope_resolves_local_ids_without_remote_catalog",
+      "segundos": 0.03
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_fallback_candidates_include_winstall_api_and_page_links",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_rank_installers_marks_latest_per_platform_architecture",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_rank_installers_prefers_direct_over_fallback_for_same_version",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_rank_installers_prefers_expected_version_over_unrelated_newer_version",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_installer_compatibility_rejects_other_product_and_version_branch",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_installer_compatibility_accepts_declared_opaque_winstall_endpoint",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_persisted_installer_compatibility_expires_wrong_version_branch",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_persisted_installer_compatibility_preserves_winstall_provenance",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_installer_compatibility_accepts_named_compact_vendor_version",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_dedupes_redirect_variants_that_only_change_query_parameters",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_validated_version_prefers_the_final_binary_name",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_winstall_version_context_identifies_an_unversioned_binary",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_validated_filename_version_wins_over_provider_context",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_public_version_advances_only_when_the_new_artifact_was_validated",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_validated_operating_system_uses_validation_extension_first",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_validated_tar_gz_uses_filename_tokens_before_defaulting_to_linux",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_winstall_zip_defaults_to_windows_when_platform_is_not_in_filename",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_matching_official_zip_defaults_to_windows_for_winstall_catalog",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_winstall_parent_index_uses_directory_containing_versioned_file",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_includes_parent_index_fallback",
+      "segundos": 0.009
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_retries_winstall_asset_with_same_site_official_referer",
+      "segundos": 0.008
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_expands_same_site_winstall_download_page",
+      "segundos": 0.203
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_resolves_sourceforge_signed_url_with_playwright",
+      "segundos": 0.009
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 1]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 2]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 3]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 4]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 5]",
+      "segundos": 0.015
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 6]",
+      "segundos": 0.016
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 7]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 8]",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 9]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 10]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 11]",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 12]",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 13]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 14]",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 15]",
+      "segundos": 0.015
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 16]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 17]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_uses_filter_and_winstall_for_every_package[caso 18]",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_javascript_download_control_does_not_suppress_browser_fallback",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_malformed_candidate_does_not_abort_candidate_group",
+      "segundos": 0.009
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_mysql_deadlocks_and_lock_timeouts_are_transient",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_task_group_error_is_unwrapped_to_its_actionable_cause",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_run_failure_summary_keeps_database_cause_without_sql_or_secrets",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_run_failure_summary_redacts_urls_and_tokens_from_other_errors",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_direct_and_fallback_candidates_are_validated_concurrently",
+      "segundos": 0.178
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_winstall_github_asset_refreshes_from_release_api",
+      "segundos": 0.009
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_winstall_github_refresh_queries_each_repository_once",
+      "segundos": 0.009
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_filter_validates_current_winstall_asset_before_refreshing_github",
+      "segundos": 0.01
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_filter_uses_refreshed_winstall_github_release_before_discarding",
+      "segundos": 0.01
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_stale_control_command_rejects_only_old_control_commands",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_searcher_backpressure_waits_until_queue_depth_drops",
+      "segundos": 0.011
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_catalog_fetcher_starts_configured_scraper_workers",
+      "segundos": 0.01
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_retries_transient_claim_failure",
+      "segundos": 0.01
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_filter_worker_requeues_database_pool_timeout",
+      "segundos": 0.009
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_platform_worker_requeues_app_timeout",
+      "segundos": 0.01
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_attested_candidates_do_not_exhaust_publishable_budget",
+      "segundos": 0.011
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_only_fully_validated_installers_are_publishable",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_fetcher.test_catalog_keeps_github_release_url_instead_of_temporary_cdn",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_fetcher_session.test_coordinator_releases_preparation_transaction[caso 1]",
+      "segundos": 0.122
+    },
+    {
+      "test": "tests.test_catalog_fetcher_session.test_coordinator_releases_preparation_transaction[caso 2]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_catalog_fetcher_session.test_coordinator_releases_preparation_transaction[caso 3]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_catalog_fetcher_session.test_coordinator_releases_preparation_transaction[caso 4]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_catalog_projection.test_projection_report_detects_every_kind_of_drift",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_projection.test_projection_repair_uses_transactional_singleton_lock",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_projection_mysql.test_mysql_binary_parameters_round_trip[caso 1]",
+      "segundos": 18.16
+    },
+    {
+      "test": "tests.test_catalog_projection_mysql.test_mysql_binary_parameters_round_trip[caso 2]",
+      "segundos": 0.025
+    },
+    {
+      "test": "tests.test_catalog_projection_mysql.test_mysql_binary_parameters_round_trip[caso 3]",
+      "segundos": 0.023
+    },
+    {
+      "test": "tests.test_catalog_projection_mysql.test_mysql_binary_parameters_round_trip[caso 4]",
+      "segundos": 0.022
+    },
+    {
+      "test": "tests.test_catalog_projection_mysql.test_mysql_binary_parameters_round_trip[caso 5]",
+      "segundos": 0.018
+    },
+    {
+      "test": "tests.test_catalog_projection_mysql.test_mysql_binary_parameters_round_trip[caso 6]",
+      "segundos": 0.022
+    },
+    {
+      "test": "tests.test_catalog_projection_mysql.test_mysql_projection_backfill_triggers_rollback_and_repair",
+      "segundos": 16.214
+    },
+    {
+      "test": "tests.test_catalog_projection_mysql.test_mysql_shared_migrations_preserve_incompatible_history_and_apply_valid_contract",
+      "segundos": 9.249
+    },
+    {
+      "test": "tests.test_catalog_repository.test_available_installer_requires_structurally_valid_resolved_source",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_repository.test_available_installer_keeps_stale_valid_source_selectable",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_repository.test_current_available_installer_rejects_review_or_missing_statuses",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_catalog_repository.test_public_load_reads_database_catalog_downloadable_projection",
+      "segundos": 0.132
+    },
+    {
+      "test": "tests.test_catalog_repository.test_search_apps_matches_english_long_description",
+      "segundos": 0.117
+    },
+    {
+      "test": "tests.test_catalog_repository.test_platform_repair_keeps_macos_tar_gz_out_of_linux",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_catalog_repository.test_should_scrape_retries_review_apps_but_skips_resolved_apps",
+      "segundos": 0.095
+    },
+    {
+      "test": "tests.test_catalog_repository.test_new_winstall_source_starts_in_review_not_missing",
+      "segundos": 0.107
+    },
+    {
+      "test": "tests.test_catalog_repository.test_winstall_refresh_updates_provider_fields_but_preserves_manual_values",
+      "segundos": 0.144
+    },
+    {
+      "test": "tests.test_catalog_repository.test_resolved_artifact_fingerprint_deduplicates_revalidation",
+      "segundos": 0.161
+    },
+    {
+      "test": "tests.test_catalog_repository.test_available_app_promotes_new_version_only_after_validation",
+      "segundos": 0.134
+    },
+    {
+      "test": "tests.test_catalog_repository.test_absence_evidence_persists_until_provider_fingerprints_change",
+      "segundos": 0.237
+    },
+    {
+      "test": "tests.test_catalog_repository.test_description_enrichment_prioritizes_completed_apps_missing_long_description",
+      "segundos": 0.085
+    },
+    {
+      "test": "tests.test_catalog_repository.test_public_details_never_return_disabled_apps",
+      "segundos": 0.088
+    },
+    {
+      "test": "tests.test_catalog_repository.test_repair_resolved_source_platforms_moves_cross_platform_installers",
+      "segundos": 0.152
+    },
+    {
+      "test": "tests.test_catalog_repository.test_repair_resolved_source_platforms_skips_existing_target_fingerprint",
+      "segundos": 0.114
+    },
+    {
+      "test": "tests.test_catalog_repository.test_refresh_source_status_uses_latest_direct_candidate",
+      "segundos": 0.11
+    },
+    {
+      "test": "tests.test_catalog_repository.test_expire_resolved_sources_only_demotes_affected_platform",
+      "segundos": 0.11
+    },
+    {
+      "test": "tests.test_catalog_repository.test_so_filter_projects_platforms_with_verified_binary_history",
+      "segundos": 0.089
+    },
+    {
+      "test": "tests.test_catalog_stats_schema.test_catalog_stats_response_exposes_counts_and_generated_at_only",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_config.test_database_url_is_built_from_components_without_parsing_password",
+      "segundos": 0.019
+    },
+    {
+      "test": "tests.test_config.test_database_url_override_is_limited_to_explicit_test_configuration",
+      "segundos": 0.011
+    },
+    {
+      "test": "tests.test_config.test_database_pool_reserves_capacity_for_pipeline_and_catalog",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_config.test_rejects_removed_scrapper_environment_prefix",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_config.test_description_settings_use_openai",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_description_enricher.test_description_input_hash_changes_when_core_evidence_changes",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_description_enricher.test_english_description_is_indexed_for_semantic_search",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_responses_supports_web_search",
+      "segundos": 0.268
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_omits_web_search_by_default_or_when_disabled[caso 1]",
+      "segundos": 0.266
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_omits_web_search_by_default_or_when_disabled[caso 2]",
+      "segundos": 0.238
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 1]",
+      "segundos": 0.31
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 2]",
+      "segundos": 0.301
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 3]",
+      "segundos": 0.291
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 4]",
+      "segundos": 0.286
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 5]",
+      "segundos": 0.242
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 6]",
+      "segundos": 0.257
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 7]",
+      "segundos": 0.324
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 8]",
+      "segundos": 0.269
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 9]",
+      "segundos": 0.263
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 10]",
+      "segundos": 0.28
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 11]",
+      "segundos": 0.3
+    },
+    {
+      "test": "tests.test_description_enricher.test_openai_failures_do_not_trigger_other_requests[caso 12]",
+      "segundos": 0.282
+    },
+    {
+      "test": "tests.test_description_enricher.test_missing_key_and_openai_cooldown",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_description_enricher.test_parse_description_payload_rejects_insufficient_evidence",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_description_enricher.test_parse_description_payload_accepts_json_wrapped_in_provider_text",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_description_enricher.test_parse_description_payload_rejects_missing_english_version",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_description_enricher.test_rate_limited_model_is_not_retried_until_its_cooldown_expires",
+      "segundos": 0.496
+    },
+    {
+      "test": "tests.test_description_enricher.test_reset_header_duration_supports_compound_units",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_description_enricher.test_enricher_marks_invalid_llm_response_as_failed",
+      "segundos": 0.015
+    },
+    {
+      "test": "tests.test_description_enricher.test_enricher_treats_zero_max_apps_as_unlimited",
+      "segundos": 0.02
+    },
+    {
+      "test": "tests.test_description_enricher.test_enrich_app_releases_database_before_calling_llm",
+      "segundos": 0.02
+    },
+    {
+      "test": "tests.test_description_regeneration.test_descriptor_waits_for_openai_without_failing_the_queue",
+      "segundos": 0.624
+    },
+    {
+      "test": "tests.test_description_regeneration.test_regeneration_never_overwrites_later_edits_or_loses_text_on_failure[caso 1]",
+      "segundos": 0.079
+    },
+    {
+      "test": "tests.test_description_regeneration.test_regeneration_never_overwrites_later_edits_or_loses_text_on_failure[caso 2]",
+      "segundos": 0.099
+    },
+    {
+      "test": "tests.test_description_regeneration.test_regeneration_never_overwrites_later_edits_or_loses_text_on_failure[caso 3]",
+      "segundos": 0.081
+    },
+    {
+      "test": "tests.test_description_regeneration.test_regeneration_never_overwrites_later_edits_or_loses_text_on_failure[caso 4]",
+      "segundos": 0.106
+    },
+    {
+      "test": "tests.test_description_regeneration.test_regeneration_never_overwrites_later_edits_or_loses_text_on_failure[caso 5]",
+      "segundos": 0.106
+    },
+    {
+      "test": "tests.test_description_regeneration.test_regeneration_never_overwrites_later_edits_or_loses_text_on_failure[caso 6]",
+      "segundos": 0.124
+    },
+    {
+      "test": "tests.test_github_asset_urls.test_keeps_exact_release_link_but_not_a_spoofed_host",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_github_asset_urls.test_recovers_only_a_matching_immutable_cdn_path[caso 1]",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_github_asset_urls.test_recovers_only_a_matching_immutable_cdn_path[caso 2]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_github_asset_urls.test_ignores_unknown_cdn_shapes_without_network",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_github_asset_urls.test_recovers_from_original_metadata_without_using_the_github_api",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_github_resolver.test_parse_github_repo",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_github_resolver.test_release_tags_include_url_tag_version_and_v_prefixed_version",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_github_resolver.test_github_resolver_uses_release_assets_and_skips_source_zips",
+      "segundos": 0.391
+    },
+    {
+      "test": "tests.test_github_resolver.test_github_resolver_prefers_winstall_version_tag_over_latest",
+      "segundos": 0.379
+    },
+    {
+      "test": "tests.test_github_resolver.test_github_resolver_falls_back_to_expanded_assets_when_api_is_rate_limited",
+      "segundos": 0.35
+    },
+    {
+      "test": "tests.test_health.test_health_liveness_does_not_require_database",
+      "segundos": 0.026
+    },
+    {
+      "test": "tests.test_health.test_health_readiness_reflects_database[caso 1]",
+      "segundos": 0.006
+    },
+    {
+      "test": "tests.test_health.test_health_readiness_reflects_database[caso 2]",
+      "segundos": 0.006
+    },
+    {
+      "test": "tests.test_heartbeat_repository.test_heartbeat_degrades_after_three_failures_and_recovers",
+      "segundos": 0.087
+    },
+    {
+      "test": "tests.test_heartbeat_repository.test_heartbeat_detects_staleness_and_resets_on_new_instance",
+      "segundos": 0.086
+    },
+    {
+      "test": "tests.test_icon_resolver.test_icon_resolver_extracts_official_favicon",
+      "segundos": 0.347
+    },
+    {
+      "test": "tests.test_icon_resolver.test_icon_resolver_uses_github_readme_image_and_ignores_badges",
+      "segundos": 0.281
+    },
+    {
+      "test": "tests.test_icon_resolver.test_icon_resolver_uses_custom_github_social_image_after_readme",
+      "segundos": 0.277
+    },
+    {
+      "test": "tests.test_icon_resolver.test_icon_resolver_falls_back_to_github_owner_avatar",
+      "segundos": 0.281
+    },
+    {
+      "test": "tests.test_icon_resolver.test_icon_resolver_uses_official_image_for_non_github_page",
+      "segundos": 0.312
+    },
+    {
+      "test": "tests.test_icon_resolver.test_icon_resolver_uses_github_avatar_after_broken_readme_image",
+      "segundos": 0.326
+    },
+    {
+      "test": "tests.test_icon_resolver.test_github_avatar_owner_supports_repos_profiles_and_github_pages[caso 1]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_icon_resolver.test_github_avatar_owner_supports_repos_profiles_and_github_pages[caso 2]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_icon_resolver.test_github_avatar_owner_supports_repos_profiles_and_github_pages[caso 3]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_inspection_http_errors.test_preserves_status_code_and_original_cause[caso 1]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_inspection_http_errors.test_preserves_status_code_and_original_cause[caso 2]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_inspection_http_errors.test_preserves_status_code_and_original_cause[caso 3]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_inspection_http_errors.test_preserves_status_code_and_original_cause[caso 4]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_inspection_http_errors.test_preserves_status_code_and_original_cause[caso 5]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_inspection_http_errors.test_preserves_status_code_and_original_cause[caso 6]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_inspection_http_errors.test_preserves_status_code_and_original_cause[caso 7]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_inspection_http_errors.test_only_translates_the_error_types_selected_by_the_route",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 1]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 2]",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 3]",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 4]",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 5]",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 6]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 7]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 8]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 9]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 10]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 11]",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_reserved_record_retains_each_rejection_code[caso 12]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_retry_budget_and_exponential_delay[caso 1]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_retry_budget_and_exponential_delay[caso 2]",
+      "segundos": 0.01
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_retry_budget_and_exponential_delay[caso 3]",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_retry_budget_and_exponential_delay[caso 4]",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_inspection_lifecycle.test_result_and_queue_completion_share_the_callers_commit",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_internal_auth_dependency.test_rejects_missing_or_wrong_internal_tokens",
+      "segundos": 0.011
+    },
+    {
+      "test": "tests.test_internal_auth_dependency.test_accepts_the_shared_internal_token",
+      "segundos": 0.015
+    },
+    {
+      "test": "tests.test_internal_auth_dependency.test_public_router_exposes_only_healthchecks",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_internal_routes.test_enqueue_missing_descriptions_commits_bounded_pages_and_skips_active_items",
+      "segundos": 0.194
+    },
+    {
+      "test": "tests.test_internal_routes.test_semantic_source_status_requires_auth_and_returns_latest_terminal_run[caso 1]",
+      "segundos": 0.126
+    },
+    {
+      "test": "tests.test_internal_routes.test_semantic_source_status_requires_auth_and_returns_latest_terminal_run[caso 2]",
+      "segundos": 0.139
+    },
+    {
+      "test": "tests.test_internal_routes.test_semantic_source_status_requires_auth_and_returns_latest_terminal_run[caso 3]",
+      "segundos": 0.152
+    },
+    {
+      "test": "tests.test_internal_routes.test_current_manual_inspection_returns_null_when_none_is_open",
+      "segundos": 0.151
+    },
+    {
+      "test": "tests.test_internal_routes.test_source_size_releases_transaction_before_probe[caso 1]",
+      "segundos": 0.181
+    },
+    {
+      "test": "tests.test_internal_routes.test_source_size_releases_transaction_before_probe[caso 2]",
+      "segundos": 0.223
+    },
+    {
+      "test": "tests.test_internal_routes.test_source_size_releases_transaction_before_probe[caso 3]",
+      "segundos": 0.136
+    },
+    {
+      "test": "tests.test_internal_routes.test_source_size_does_not_overwrite_a_concurrent_source_revision",
+      "segundos": 0.134
+    },
+    {
+      "test": "tests.test_internal_routes.test_source_size_timeout_keeps_unknown_estimate_without_transaction",
+      "segundos": 0.103
+    },
+    {
+      "test": "tests.test_internal_routes.test_source_size_requires_token_and_existing_reference",
+      "segundos": 0.087
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_requires_constant_time_service_token",
+      "segundos": 0.098
+    },
+    {
+      "test": "tests.test_internal_routes.test_manual_inspection_is_idempotent_encrypted_and_never_echoes_installer_url",
+      "segundos": 0.154
+    },
+    {
+      "test": "tests.test_internal_routes.test_manual_inspection_get_keeps_the_safe_redirect_trace",
+      "segundos": 0.121
+    },
+    {
+      "test": "tests.test_internal_routes.test_manual_inspection_requires_fresh_analysis_after_the_app_changes",
+      "segundos": 0.105
+    },
+    {
+      "test": "tests.test_internal_routes.test_manual_inspection_encrypts_optional_platform_urls_and_requires_one",
+      "segundos": 0.113
+    },
+    {
+      "test": "tests.test_internal_routes.test_manual_apply_revalidates_and_persists_multiple_encrypted_candidates[caso 1]",
+      "segundos": 0.18
+    },
+    {
+      "test": "tests.test_internal_routes.test_manual_apply_revalidates_and_persists_multiple_encrypted_candidates[caso 2]",
+      "segundos": 0.188
+    },
+    {
+      "test": "tests.test_internal_routes.test_website_discovery_is_idempotent_encrypted_and_url_free",
+      "segundos": 0.106
+    },
+    {
+      "test": "tests.test_internal_routes.test_website_discovery_apply_creates_a_missing_app_when_no_installer_is_valid",
+      "segundos": 0.11
+    },
+    {
+      "test": "tests.test_internal_routes.test_website_discovery_apply_revalidates_and_encrypts_found_installers",
+      "segundos": 0.149
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_returns_verified_source_without_logging_secrets",
+      "segundos": 0.109
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_rejects_non_verified_sources",
+      "segundos": 0.096
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_revalidates_expired_candidate_before_revealing_url",
+      "segundos": 0.129
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_recovers_manual_github_links_without_reusing_signed_urls[caso 1]",
+      "segundos": 0.137
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_recovers_manual_github_links_without_reusing_signed_urls[caso 2]",
+      "segundos": 0.165
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_recovers_manual_github_links_without_reusing_signed_urls[caso 3]",
+      "segundos": 0.198
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_recovers_manual_github_links_without_reusing_signed_urls[caso 4]",
+      "segundos": 0.207
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_recovers_manual_github_links_without_reusing_signed_urls[caso 5]",
+      "segundos": 0.183
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_recovers_manual_github_links_without_reusing_signed_urls[caso 6]",
+      "segundos": 0.17
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_only_recovers_the_applied_manual_github_input[caso 1]",
+      "segundos": 0.146
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_only_recovers_the_applied_manual_github_input[caso 2]",
+      "segundos": 0.159
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_only_recovers_the_applied_manual_github_input[caso 3]",
+      "segundos": 0.141
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_only_recovers_the_applied_manual_github_input[caso 4]",
+      "segundos": 0.141
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_only_recovers_the_applied_manual_github_input[caso 5]",
+      "segundos": 0.123
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_only_recovers_the_applied_manual_github_input[caso 6]",
+      "segundos": 0.115
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_only_recovers_the_applied_manual_github_input[caso 7]",
+      "segundos": 0.107
+    },
+    {
+      "test": "tests.test_internal_routes.test_expired_resolution_never_overwrites_changes_during_network_validation[caso 1]",
+      "segundos": 0.104
+    },
+    {
+      "test": "tests.test_internal_routes.test_expired_resolution_never_overwrites_changes_during_network_validation[caso 2]",
+      "segundos": 0.125
+    },
+    {
+      "test": "tests.test_internal_routes.test_expired_resolution_never_overwrites_changes_during_network_validation[caso 3]",
+      "segundos": 0.128
+    },
+    {
+      "test": "tests.test_internal_routes.test_expired_resolution_never_overwrites_changes_during_network_validation[caso 4]",
+      "segundos": 0.152
+    },
+    {
+      "test": "tests.test_internal_routes.test_expired_resolution_never_overwrites_changes_during_network_validation[caso 5]",
+      "segundos": 0.163
+    },
+    {
+      "test": "tests.test_internal_routes.test_expired_resolution_never_overwrites_changes_during_network_validation[caso 6]",
+      "segundos": 0.244
+    },
+    {
+      "test": "tests.test_internal_routes.test_expired_resolution_never_overwrites_changes_during_network_validation[caso 7]",
+      "segundos": 0.132
+    },
+    {
+      "test": "tests.test_internal_routes.test_expired_resolution_never_overwrites_changes_during_network_validation[caso 8]",
+      "segundos": 0.119
+    },
+    {
+      "test": "tests.test_internal_routes.test_linux_signature_does_not_keep_the_resolution_transaction_open",
+      "segundos": 0.096
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_keeps_failed_revalidation_secret",
+      "segundos": 0.106
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_does_not_invalidate_on_transient_revalidation_failure",
+      "segundos": 0.118
+    },
+    {
+      "test": "tests.test_internal_routes.test_resolution_only_exposes_safe_failure_reasons[caso 1]",
+      "segundos": 0.104
+    },
+    {
+      "test": "tests.test_internal_routes.test_resolution_only_exposes_safe_failure_reasons[caso 2]",
+      "segundos": 0.127
+    },
+    {
+      "test": "tests.test_internal_routes.test_resolution_only_exposes_safe_failure_reasons[caso 3]",
+      "segundos": 0.108
+    },
+    {
+      "test": "tests.test_internal_routes.test_resolution_only_exposes_safe_failure_reasons[caso 4]",
+      "segundos": 0.095
+    },
+    {
+      "test": "tests.test_internal_routes.test_resolution_only_exposes_safe_failure_reasons[caso 5]",
+      "segundos": 0.115
+    },
+    {
+      "test": "tests.test_internal_routes.test_resolution_reports_transport_failure_without_exception_text[caso 1]",
+      "segundos": 0.093
+    },
+    {
+      "test": "tests.test_internal_routes.test_resolution_reports_transport_failure_without_exception_text[caso 2]",
+      "segundos": 0.107
+    },
+    {
+      "test": "tests.test_internal_routes.test_revalidation_does_not_substitute_a_package_specific_url",
+      "segundos": 0.108
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_rechecks_candidate_after_acquiring_lock",
+      "segundos": 0.089
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_never_reveals_http_url",
+      "segundos": 0.121
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_invalidates_unreadable_encrypted_url",
+      "segundos": 0.097
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_rejects_http_attested_candidate",
+      "segundos": 0.088
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_rechecks_parent_source_state",
+      "segundos": 0.124
+    },
+    {
+      "test": "tests.test_internal_routes.test_internal_resolution_returns_not_found_for_unknown_reference",
+      "segundos": 0.097
+    },
+    {
+      "test": "tests.test_internal_routes.test_semantic_feed_is_authenticated_canonical_and_paginated",
+      "segundos": 0.14
+    },
+    {
+      "test": "tests.test_internal_routes.test_regeneration_selects_origin_and_keeps_active_jobs[caso 1]",
+      "segundos": 0.181
+    },
+    {
+      "test": "tests.test_internal_routes.test_regeneration_selects_origin_and_keeps_active_jobs[caso 2]",
+      "segundos": 0.2
+    },
+    {
+      "test": "tests.test_internal_routes.test_regeneration_selects_origin_and_keeps_active_jobs[caso 3]",
+      "segundos": 0.212
+    },
+    {
+      "test": "tests.test_internal_routes.test_regeneration_validates_scope_and_paginates",
+      "segundos": 0.185
+    },
+    {
+      "test": "tests.test_internal_routes.test_recovers_legacy_github_source_without_changing_reference[caso 1]",
+      "segundos": 0.153
+    },
+    {
+      "test": "tests.test_internal_routes.test_recovers_legacy_github_source_without_changing_reference[caso 2]",
+      "segundos": 0.151
+    },
+    {
+      "test": "tests.test_internal_routes.test_legacy_recovery_does_not_overwrite_a_concurrent_editorial_change",
+      "segundos": 0.149
+    },
+    {
+      "test": "tests.test_linux_install.test_rejects_executable_or_unsafe_recipes[caso 1]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_linux_install.test_rejects_executable_or_unsafe_recipes[caso 2]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_linux_install.test_rejects_executable_or_unsafe_recipes[caso 3]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_linux_install.test_rejects_executable_or_unsafe_recipes[caso 4]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_linux_install.test_rejects_executable_or_unsafe_recipes[caso 5]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_linux_install.test_rejects_executable_or_unsafe_recipes[caso 6]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_linux_install.test_profile_is_source_bound_versioned_and_only_approved_is_resolved",
+      "segundos": 0.173
+    },
+    {
+      "test": "tests.test_linux_install.test_dependency_graph_rejects_cycles_and_stale_versions",
+      "segundos": 0.154
+    },
+    {
+      "test": "tests.test_manual_installer.test_inspection_publishes_safe_redirects_without_resolved_urls[caso 1]",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_manual_installer.test_inspection_publishes_safe_redirects_without_resolved_urls[caso 2]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_manual_installer.test_inspection_publishes_safe_redirects_without_resolved_urls[caso 3]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_manual_installer.test_manual_timeout_is_a_retryable_code_without_transport_details",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_manual_installer.test_page_evidence_prefers_allowlisted_software_application_json_ld",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_page_evidence_rejects_cross_site_or_secret_canonical_urls",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_page_evidence_records_open_graph_name_provenance",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_page_evidence_uses_title_site_name_and_linked_icon_as_safe_fallbacks",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_sensitive_query_detects_provider_specific_secret_keys[caso 1]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_sensitive_query_detects_provider_specific_secret_keys[caso 2]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_sensitive_query_detects_provider_specific_secret_keys[caso 3]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_sensitive_query_detects_provider_specific_secret_keys[caso 4]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_suggested_version_only_advances_a_deterministic_version",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_manual_installer.test_description_provenance_distinguishes_generated_and_manual_content",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_manual_installer.test_reviewed_field_sources_marks_only_changed_values_as_manual",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_manual_installer.test_manual_installer_rejects_a_deterministic_platform_mismatch",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_manual_installer.test_manual_installer_assigns_an_explicit_slot_to_a_neutral_archive",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_manual_installer.test_public_url_syntax_rejects_unsafe_inputs[caso 1]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_public_url_syntax_rejects_unsafe_inputs[caso 2]",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_manual_installer.test_public_url_syntax_rejects_unsafe_inputs[caso 3]",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_manual_installer.test_english_only_description_edit_has_manual_provenance",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_mysql_shared_refactor.test_companion_entrypoints_apply_latest_migrations_without_manual_targets",
+      "segundos": 0.02
+    },
+    {
+      "test": "tests.test_mysql_shared_refactor.test_models_publish_new_relationship_and_access_paths",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_recover_stuck_requeues_expired_and_null_leases",
+      "segundos": 0.067
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_recover_orphaned_run_items_releases_fresh_leases_after_restart",
+      "segundos": 0.072
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_retry_failed_does_not_touch_terminal_or_queued",
+      "segundos": 0.063
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_terminal_filter_payloads_are_cleared_but_failures_keep_retry_input",
+      "segundos": 0.073
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_requeue_releases_lease_and_delays_next_attempt",
+      "segundos": 0.066
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_completed_catalog_stages_requeue_for_a_new_scrape_run",
+      "segundos": 0.05
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_queue_states_expose_so_filter_pipeline_tail",
+      "segundos": 0.062
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_so_filter_backfill_does_not_mask_a_later_scrape_result",
+      "segundos": 0.061
+    },
+    {
+      "test": "tests.test_pipeline_repository.test_active_package_ids_detects_only_live_upstream_work",
+      "segundos": 0.073
+    },
+    {
+      "test": "tests.test_playwright_fallback.test_sourceforge_signed_release_url_keeps_stable_referer",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_public_transport.test_socket_rejects_private_dns_answer_before_connecting[caso 1]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_public_transport.test_socket_rejects_private_dns_answer_before_connecting[caso 2]",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_public_transport.test_socket_rejects_private_dns_answer_before_connecting[caso 3]",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_public_transport.test_socket_rejects_private_dns_answer_before_connecting[caso 4]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_public_transport.test_socket_rejects_private_dns_answer_before_connecting[caso 5]",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_public_transport.test_socket_rejects_private_dns_answer_before_connecting[caso 6]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_public_transport.test_socket_uses_the_approved_ip_without_re_resolving_the_hostname",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_public_transport.test_metadata_deadline_closes_a_slow_body_that_keeps_producing_chunks",
+      "segundos": 0.047
+    },
+    {
+      "test": "tests.test_public_transport.test_metadata_rejects_oversized_or_encoded_bodies[caso 1]",
+      "segundos": 0.004
+    },
+    {
+      "test": "tests.test_public_transport.test_metadata_rejects_oversized_or_encoded_bodies[caso 2]",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_public_transport.test_metadata_preserves_relative_redirects_and_legitimate_html",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_public_transport.test_factory_keeps_private_dns_rejection_on_real_httpx_requests",
+      "segundos": 0.267
+    },
+    {
+      "test": "tests.test_public_transport.test_factory_leaves_redirects_to_the_bounded_reader_and_keeps_headers",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_queue_items.test_claim_retry_preserves_each_stage_delay[caso 1]",
+      "segundos": 0.019
+    },
+    {
+      "test": "tests.test_queue_items.test_claim_retry_preserves_each_stage_delay[caso 2]",
+      "segundos": 0.015
+    },
+    {
+      "test": "tests.test_queue_items.test_claim_retry_preserves_each_stage_delay[caso 3]",
+      "segundos": 0.011
+    },
+    {
+      "test": "tests.test_queue_items.test_claim_retry_preserves_each_stage_delay[caso 4]",
+      "segundos": 0.011
+    },
+    {
+      "test": "tests.test_queue_items.test_claim_retry_preserves_each_stage_delay[caso 5]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_queue_items.test_claim_retry_preserves_each_stage_delay[caso 6]",
+      "segundos": 0.015
+    },
+    {
+      "test": "tests.test_queue_items.test_drain_waits_for_upstream_and_active_work",
+      "segundos": 0.022
+    },
+    {
+      "test": "tests.test_queue_items.test_cooperative_stop_prevents_a_new_claim",
+      "segundos": 0.018
+    },
+    {
+      "test": "tests.test_resolver_github_flow.test_github_official_url_does_not_fall_back_to_generic_page_parser",
+      "segundos": 3.132
+    },
+    {
+      "test": "tests.test_resolver_github_flow.test_winstall_github_asset_404_retries_latest_release",
+      "segundos": 0.012
+    },
+    {
+      "test": "tests.test_resolver_github_flow.test_official_page_playwright_error_does_not_fail_app",
+      "segundos": 0.035
+    },
+    {
+      "test": "tests.test_retention_repository.test_pruner_respects_boundaries_leases_and_per_table_batches",
+      "segundos": 0.138
+    },
+    {
+      "test": "tests.test_runs_repository.test_latest_finished_ignores_active_runs_and_projects_no_large_json",
+      "segundos": 0.07
+    },
+    {
+      "test": "tests.test_runs_repository.test_only_one_fresh_run_can_hold_the_active_lock",
+      "segundos": 0.113
+    },
+    {
+      "test": "tests.test_runs_repository.test_acquire_recovers_an_expired_coordinator_lease",
+      "segundos": 0.093
+    },
+    {
+      "test": "tests.test_runs_repository.test_recovery_keeps_a_recent_heartbeat_and_its_lock",
+      "segundos": 0.075
+    },
+    {
+      "test": "tests.test_runs_repository.test_stale_recovery_fails_its_request_and_keeps_pending_requests_fifo",
+      "segundos": 0.092
+    },
+    {
+      "test": "tests.test_runs_repository.test_pending_request_poll_preserves_a_recent_active_run",
+      "segundos": 0.063
+    },
+    {
+      "test": "tests.test_runs_repository.test_stopped_request_releases_its_active_run",
+      "segundos": 0.073
+    },
+    {
+      "test": "tests.test_runs_repository.test_durable_run_request_is_not_consumed_as_control_command",
+      "segundos": 0.096
+    },
+    {
+      "test": "tests.test_runtime_memory_migration.test_migration_prunes_only_transient_data",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_validates_every_redirect_immediately_before_network_access",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_rejects_stream_when_actual_body_crosses_the_limit",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_size_probe_checks_each_head_destination_without_reading_body[caso 1]",
+      "segundos": 0.293
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_size_probe_checks_each_head_destination_without_reading_body[caso 2]",
+      "segundos": 0.277
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_size_probe_checks_each_head_destination_without_reading_body[caso 3]",
+      "segundos": 0.27
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_size_probe_leaves_unannounced_or_invalid_size_unknown[caso 1]",
+      "segundos": 0.326
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_size_probe_leaves_unannounced_or_invalid_size_unknown[caso 2]",
+      "segundos": 0.3
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_size_probe_leaves_unannounced_or_invalid_size_unknown[caso 3]",
+      "segundos": 0.279
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_size_probe_leaves_unannounced_or_invalid_size_unknown[caso 4]",
+      "segundos": 0.286
+    },
+    {
+      "test": "tests.test_safe_http_wrappers.test_size_probe_leaves_unannounced_or_invalid_size_unknown[caso 5]",
+      "segundos": 0.288
+    },
+    {
+      "test": "tests.test_strategies.test_resolver_registry_selects_first_supporting_strategy",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_strategies.test_resolver_registry_rejects_duplicate_names",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_strategies.test_winstall_client_implements_catalog_provider_port",
+      "segundos": 0.017
+    },
+    {
+      "test": "tests.test_strategies.test_platform_worker_uses_injected_candidate_resolver_strategy",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_validator.test_redirect_trace_contains_only_ordered_domains_and_http_statuses",
+      "segundos": 0.282
+    },
+    {
+      "test": "tests.test_validator.test_direct_response_has_an_observed_empty_redirect_trace",
+      "segundos": 0.27
+    },
+    {
+      "test": "tests.test_validator.test_redirect_limit_stops_before_requesting_the_next_destination",
+      "segundos": 0.284
+    },
+    {
+      "test": "tests.test_validator.test_plaintext_hop_cannot_become_verified_after_redirecting_to_https",
+      "segundos": 0.278
+    },
+    {
+      "test": "tests.test_validator.test_validator_uses_a_browser_compatible_user_agent",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_validator.test_store_pages_and_winstall_wrappers_are_not_installers",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_validator.test_domain_has_public_dns_rejects_loopback_literal",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_validator.test_domain_dns_resolution_retries_transient_failure",
+      "segundos": 0.154
+    },
+    {
+      "test": "tests.test_validator.test_private_ips_are_not_public",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_validator.test_cross_site_winstall_referer_is_not_sent_to_download_host",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_validator.test_validator_rejects_github_source_archives_before_network",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_github_release_asset_redirect",
+      "segundos": 0.312
+    },
+    {
+      "test": "tests.test_validator.test_validator_blocks_a_public_to_private_redirect",
+      "segundos": 0.274
+    },
+    {
+      "test": "tests.test_validator.test_validator_rejects_redirect_credentials_before_following",
+      "segundos": 0.299
+    },
+    {
+      "test": "tests.test_validator.test_manual_validator_requires_a_signature_even_for_binary_content_type",
+      "segundos": 0.345
+    },
+    {
+      "test": "tests.test_validator.test_manual_validator_accepts_a_matching_signature",
+      "segundos": 0.387
+    },
+    {
+      "test": "tests.test_validator.test_validator_preserves_candidate_filename_when_redirect_hides_it",
+      "segundos": 0.331
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_public_cross_domain_redirect_without_allowlist",
+      "segundos": 0.359
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_common_windows_executable_mime_alias",
+      "segundos": 0.287
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_mislabeled_msi_after_partial_signature_probe",
+      "segundos": 0.33
+    },
+    {
+      "test": "tests.test_validator.test_validator_uses_actual_zip_signature_for_winstall_mislabeled_exe",
+      "segundos": 0.3
+    },
+    {
+      "test": "tests.test_validator.test_validator_follows_redirect_revealed_only_by_partial_get",
+      "segundos": 0.306
+    },
+    {
+      "test": "tests.test_validator.test_validator_rejects_mislabeled_text_without_binary_signature",
+      "segundos": 0.275
+    },
+    {
+      "test": "tests.test_validator.test_validator_rejects_malformed_url_without_aborting",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_validator.test_validator_rejects_extensionless_octet_stream",
+      "segundos": 0.266
+    },
+    {
+      "test": "tests.test_validator.test_validator_infers_extensionless_winstall_pe_executable",
+      "segundos": 0.315
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_winstall_distribution_zip_outside_github_releases",
+      "segundos": 0.36
+    },
+    {
+      "test": "tests.test_validator.test_validator_still_rejects_generic_github_zip_outside_releases",
+      "segundos": 0.016
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_public_ip_host_for_winstall_download",
+      "segundos": 0.359
+    },
+    {
+      "test": "tests.test_validator.test_validator_rejects_known_non_desktop_binary_extensions",
+      "segundos": 0.344
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_msixbundle",
+      "segundos": 0.404
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_verified_winstall_http_installer",
+      "segundos": 0.346
+    },
+    {
+      "test": "tests.test_validator.test_validator_allows_verified_winstall_redirect_to_public_cdn",
+      "segundos": 0.321
+    },
+    {
+      "test": "tests.test_validator.test_validator_accepts_visible_winstall_installer_blocked_by_cloudflare",
+      "segundos": 0.31
+    },
+    {
+      "test": "tests.test_validator.test_sourceforge_download_hosts_use_the_provider_specific_flow",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_validator.test_sourceforge_partial_download_uses_non_browser_user_agent",
+      "segundos": 0.302
+    },
+    {
+      "test": "tests.test_validator.test_validator_attests_siteground_challenge_with_winstall_declared_extension",
+      "segundos": 0.283
+    },
+    {
+      "test": "tests.test_validator.test_validator_attests_tencent_edgeone_challenge",
+      "segundos": 0.303
+    },
+    {
+      "test": "tests.test_validator.test_validator_attests_akamai_edge_denial_for_winstall_binary",
+      "segundos": 0.274
+    },
+    {
+      "test": "tests.test_validator.test_validator_does_not_attest_generic_cloudflare_candidate",
+      "segundos": 0.268
+    },
+    {
+      "test": "tests.test_validator.test_validator_rejects_non_winstall_http_before_network",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_validator.test_validator_retries_verified_winstall_tls_failure_over_http",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_website_discovery.test_website_discovery_input_hash_is_keyed_and_url_free",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_website_discovery.test_best_installer_version_ignores_nulls_and_normalizes_once",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_website_discovery.test_discovery_retries_queryless_page_after_safe_http_403",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_website_discovery.test_query_fallback_never_strips_sensitive_parameters",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_website_discovery.test_optional_installer_uri_binds_a_neutral_artifact_to_its_os_slot",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_website_discovery.test_optional_installer_uri_rejects_a_deterministic_os_mismatch",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_website_discovery.test_discovery_extracts_metadata_and_keeps_only_validated_installers",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_winstall_client.test_complete_catalog_rejects_provider_total_before_retaining_rows",
+      "segundos": 0.271
+    },
+    {
+      "test": "tests.test_winstall_client.test_settings_use_the_current_winstall_api_host",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_winstall_client.test_extract_next_data_app_payload",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_winstall_client.test_parse_winstall_app_versions",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_winstall_client.test_parse_reduced_winstall_html_is_not_authoritative",
+      "segundos": 0.0
+    },
+    {
+      "test": "tests.test_winstall_client.test_get_app_uses_exact_search_fallback",
+      "segundos": 0.298
+    },
+    {
+      "test": "tests.test_winstall_client.test_get_app_rejects_reduced_html_as_negative_evidence",
+      "segundos": 0.261
+    },
+    {
+      "test": "tests.test_winstall_client.test_catalog_snapshot_requires_two_identical_passes",
+      "segundos": 0.281
+    },
+    {
+      "test": "tests.test_winstall_client.test_catalog_snapshot_fails_when_catalog_never_stabilizes",
+      "segundos": 0.282
+    },
+    {
+      "test": "tests.test_winstall_client.test_complete_catalog_accepts_short_final_page",
+      "segundos": 0.315
+    },
+    {
+      "test": "tests.test_winstall_client.test_complete_catalog_rejects_duplicate_ids",
+      "segundos": 0.267
+    },
+    {
+      "test": "tests.test_winstall_client.test_extract_winstall_download_links_from_app_page",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_winstall_client.test_extract_winstall_page_links_finds_view_site_and_download",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_winstall_client.test_winstall_version_link_ending_in_appx_is_not_a_download",
+      "segundos": 0.001
+    },
+    {
+      "test": "tests.test_worker.test_paused_or_stopping_queries_active_control_and_returns_its_state[caso 1]",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_worker.test_paused_or_stopping_queries_active_control_and_returns_its_state[caso 2]",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_worker.test_paused_or_stopping_queries_active_control_and_returns_its_state[caso 3]",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_worker.test_paused_or_stopping_queries_active_control_and_returns_its_state[caso 4]",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_worker.test_startup_scrape_recovers_runs_and_enqueues_incremental",
+      "segundos": 0.002
+    },
+    {
+      "test": "tests.test_worker.test_scheduler_uses_requested_schedule_and_exits_on_supervisor_failure",
+      "segundos": 0.053
+    },
+    {
+      "test": "tests.test_worker.test_stale_scrape_is_cancelled_before_its_lock_is_released",
+      "segundos": 0.005
+    },
+    {
+      "test": "tests.test_worker.test_cancelling_watchdog_stops_scrape_and_propagates",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_worker.test_scrape_failure_before_workers_persists_its_cause",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_worker.test_enrichment_consumer_retries_pool_timeout",
+      "segundos": 1.018
+    },
+    {
+      "test": "tests.test_worker.test_enrichment_consumer_restarts_after_mysql_deadlock",
+      "segundos": 1.014
+    },
+    {
+      "test": "tests.test_worker.test_description_consumer_runs_while_scrape_is_active",
+      "segundos": 0.003
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 1]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 2]",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 3]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 4]",
+      "segundos": 0.015
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 5]",
+      "segundos": 0.014
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 6]",
+      "segundos": 0.013
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 7]",
+      "segundos": 0.017
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 8]",
+      "segundos": 0.024
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 9]",
+      "segundos": 0.019
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 10]",
+      "segundos": 0.02
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 11]",
+      "segundos": 0.02
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 12]",
+      "segundos": 0.016
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 13]",
+      "segundos": 0.019
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 14]",
+      "segundos": 0.016
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 15]",
+      "segundos": 0.023
+    },
+    {
+      "test": "tests.test_worker_recovery.test_retry_classification_delay_and_terminal_counters[caso 16]",
+      "segundos": 0.02
+    }
+  ],
+  "verify_runtime.py": {
+    "python": "3.14.10 (main, Nov 24 2026, 05:00:53) [GCC 12.2.0]",
+    "concurrentParses": 200,
+    "chromium": "ok"
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "inicioUTC": "2026-12-21T17:41:07.049226+00:00",
+  "ruta": "services/semantic-service",
+  "ejecucion": "python -m pytest -q",
+  "entorno": {
+    "python": "3.14.10",
+    "pytest": "9.2.0",
+    "pytest-asyncio": "1.4.1",
+    "testcontainers": "4.15.0",
+    "PostgreSQL": "16.14",
+    "pgvector": "0.8.3",
+    "bd": "Contenedor vacío de prueba, independiente del ensayo de consultas."
+  },
+  "superadas": 75,
+  "omitidas": 0,
+  "fallidas": 0,
+  "duracionJUnit_s": 2.886,
+  "avisoPytest": "Aviso de obsolescencia de OpenTelemetry en FastAPI.",
+  "observaciones": "Siete casos de test_store_postgres.py emplean la base de prueba. Se omiten los valores de parametrización.",
+  "casos": [
+    {
+      "prueba": "test_bundle_indexer.py::test_failed_source_page_keeps_previous_projection",
+      "s": 0.002
+    },
+    {
+      "prueba": "test_bundle_indexer.py::test_changed_source_does_not_purge_or_acknowledge",
+      "s": 0.002
+    },
+    {
+      "prueba": "test_bundle_indexer.py::test_same_revision_skips_embedding_work",
+      "s": 0.003
+    },
+    {
+      "prueba": "test_bundle_indexer.py::test_completed_sweep_acknowledges_only_stable_source",
+      "s": 0.002
+    },
+    {
+      "prueba": "test_config.py::test_role_specific_pool_limits",
+      "s": 0.002
+    },
+    {
+      "prueba": "test_config.py::test_model_slot_defaults_to_current_folder",
+      "s": 0.001
+    },
+    {
+      "prueba": "test_config.py::test_background_work_only_starts_inside_configured_window",
+      "s": 0.003
+    },
+    {
+      "prueba": "test_embeddings.py::test_registered_model_defaults_and_vector_literal",
+      "s": 0.0
+    },
+    {
+      "prueba": "test_embeddings.py::test_runtime_loads_warms_and_encodes",
+      "s": 0.006
+    },
+    {
+      "prueba": "test_embeddings.py::test_runtime_rejects_invalid_or_mismatched_dimension",
+      "s": 0.003,
+      "caso": 1
+    },
+    {
+      "prueba": "test_embeddings.py::test_runtime_rejects_invalid_or_mismatched_dimension",
+      "s": 0.002,
+      "caso": 2
+    },
+    {
+      "prueba": "test_embeddings.py::test_runtime_rejects_invalid_or_mismatched_dimension",
+      "s": 0.002,
+      "caso": 3
+    },
+    {
+      "prueba": "test_embeddings.py::test_runtime_requires_a_local_model_directory",
+      "s": 0.001
+    },
+    {
+      "prueba": "test_health.py::test_health_liveness_does_not_require_database",
+      "s": 0.001
+    },
+    {
+      "prueba": "test_health.py::test_health_keeps_index_contract_when_database_is_unavailable",
+      "s": 0.005
+    },
+    {
+      "prueba": "test_health.py::test_health_reports_ready_model_without_warming_runtime",
+      "s": 0.003,
+      "caso": 1
+    },
+    {
+      "prueba": "test_health.py::test_health_reports_ready_model_without_warming_runtime",
+      "s": 0.004,
+      "caso": 2
+    },
+    {
+      "prueba": "test_health.py::test_health_readiness_reflects_database",
+      "s": 0.003,
+      "caso": 1
+    },
+    {
+      "prueba": "test_health.py::test_health_readiness_reflects_database",
+      "s": 0.004,
+      "caso": 2
+    },
+    {
+      "prueba": "test_health.py::test_health_readiness_requires_writable_model_cache",
+      "s": 0.003
+    },
+    {
+      "prueba": "test_health.py::test_optional_model_does_not_prevent_api_readiness",
+      "s": 0.004
+    },
+    {
+      "prueba": "test_http_context.py::test_startup_migrates_before_serving",
+      "s": 0.011,
+      "caso": 1
+    },
+    {
+      "prueba": "test_http_context.py::test_startup_migrates_before_serving",
+      "s": 0.006,
+      "caso": 2
+    },
+    {
+      "prueba": "test_http_context.py::test_startup_migrates_before_serving",
+      "s": 0.005,
+      "caso": 3
+    },
+    {
+      "prueba": "test_http_context.py::test_schema_failure_stops_startup_and_closes_pool",
+      "s": 0.003,
+      "caso": 1
+    },
+    {
+      "prueba": "test_http_context.py::test_schema_failure_stops_startup_and_closes_pool",
+      "s": 0.003,
+      "caso": 2
+    },
+    {
+      "prueba": "test_http_policies.py::test_internal_token_guard_rejects_missing_token_and_accepts_exact_match",
+      "s": 0.001
+    },
+    {
+      "prueba": "test_http_policies.py::test_capacity_guard_times_out_and_releases_its_slot_in_finally",
+      "s": 0.012
+    },
+    {
+      "prueba": "test_indexer.py::test_indexer_waits_for_model_before_starting_any_index",
+      "s": 0.004,
+      "caso": 1
+    },
+    {
+      "prueba": "test_indexer.py::test_indexer_waits_for_model_before_starting_any_index",
+      "s": 0.004,
+      "caso": 2
+    },
+    {
+      "prueba": "test_indexer.py::test_finished_run_bypasses_window_and_duplicates_wait",
+      "s": 0.002,
+      "caso": 1
+    },
+    {
+      "prueba": "test_indexer.py::test_finished_run_bypasses_window_and_duplicates_wait",
+      "s": 0.002,
+      "caso": 2
+    },
+    {
+      "prueba": "test_indexer.py::test_finished_run_bypasses_window_and_duplicates_wait",
+      "s": 0.002,
+      "caso": 3
+    },
+    {
+      "prueba": "test_indexer.py::test_finished_run_bypasses_window_and_duplicates_wait",
+      "s": 0.002,
+      "caso": 4
+    },
+    {
+      "prueba": "test_indexer.py::test_finished_run_bypasses_window_and_duplicates_wait",
+      "s": 0.002,
+      "caso": 5
+    },
+    {
+      "prueba": "test_indexer.py::test_completion_during_indexing_and_failure_are_retried",
+      "s": 0.002
+    },
+    {
+      "prueba": "test_indexer.py::test_source_status_uses_internal_auth_and_propagates_failure",
+      "s": 0.039
+    },
+    {
+      "prueba": "test_model_library.py::test_upload_generates_manifest_without_activation",
+      "s": 0.075,
+      "caso": 1
+    },
+    {
+      "prueba": "test_model_library.py::test_upload_generates_manifest_without_activation",
+      "s": 0.026,
+      "caso": 2
+    },
+    {
+      "prueba": "test_model_library.py::test_bad_files_leave_no_model",
+      "s": 0.011,
+      "caso": 1
+    },
+    {
+      "prueba": "test_model_library.py::test_bad_files_leave_no_model",
+      "s": 0.009,
+      "caso": 2
+    },
+    {
+      "prueba": "test_model_library.py::test_bad_files_leave_no_model",
+      "s": 0.01,
+      "caso": 3
+    },
+    {
+      "prueba": "test_model_library.py::test_bad_files_leave_no_model",
+      "s": 0.009,
+      "caso": 4
+    },
+    {
+      "prueba": "test_model_library.py::test_bad_files_leave_no_model",
+      "s": 0.015,
+      "caso": 5
+    },
+    {
+      "prueba": "test_model_library.py::test_bad_files_leave_no_model",
+      "s": 0.012,
+      "caso": 6
+    },
+    {
+      "prueba": "test_model_library.py::test_bad_files_leave_no_model",
+      "s": 0.014,
+      "caso": 7
+    },
+    {
+      "prueba": "test_model_library.py::test_bad_files_leave_no_model",
+      "s": 0.01,
+      "caso": 8
+    },
+    {
+      "prueba": "test_model_library.py::test_no_links_custom_classes_or_external_modules",
+      "s": 0.023
+    },
+    {
+      "prueba": "test_model_library.py::test_invalid_archive_and_nonlocal_weight_references",
+      "s": 0.037
+    },
+    {
+      "prueba": "test_model_library.py::test_rejects_bad_dimensions_nonfinite_probe_and_large_files",
+      "s": 0.041
+    },
+    {
+      "prueba": "test_model_library.py::test_access_and_confirmation",
+      "s": 0.032
+    },
+    {
+      "prueba": "test_model_library.py::test_activation_reindexes_both_collections_and_supports_retry",
+      "s": 0.014,
+      "caso": 1
+    },
+    {
+      "prueba": "test_model_library.py::test_activation_reindexes_both_collections_and_supports_retry",
+      "s": 0.016,
+      "caso": 2
+    },
+    {
+      "prueba": "test_model_library.py::test_runtime_switches_only_when_index_matches_selection",
+      "s": 0.023
+    },
+    {
+      "prueba": "test_model_validation.py::test_manifest_is_strict_and_model_directory_requires_safetensors",
+      "s": 0.002
+    },
+    {
+      "prueba": "test_model_validation.py::test_manifest_rejects_invalid_values",
+      "s": 0.0,
+      "caso": 1
+    },
+    {
+      "prueba": "test_model_validation.py::test_manifest_rejects_invalid_values",
+      "s": 0.001,
+      "caso": 2
+    },
+    {
+      "prueba": "test_model_validation.py::test_manifest_rejects_invalid_values",
+      "s": 0.0,
+      "caso": 3
+    },
+    {
+      "prueba": "test_schemas.py::test_runtime_request_can_enumerate_the_complete_public_catalog",
+      "s": 0.0
+    },
+    {
+      "prueba": "test_schemas.py::test_runtime_request_rejects_candidates_beyond_the_functional_ceiling",
+      "s": 0.0
+    },
+    {
+      "prueba": "test_search.py::test_bundle_search_returns_bundle_ids_and_snapshot",
+      "s": 0.002
+    },
+    {
+      "prueba": "test_search.py::test_unavailable_bundle_index_does_not_use_app_candidates",
+      "s": 0.002
+    },
+    {
+      "prueba": "test_search.py::test_search_uses_available_snapshot_version",
+      "s": 0.003
+    },
+    {
+      "prueba": "test_search.py::test_search_without_valid_vectors_remains_unavailable",
+      "s": 0.003
+    },
+    {
+      "prueba": "test_search.py::test_each_collection_preserves_limit_threshold_and_candidate_identity",
+      "s": 0.003,
+      "caso": 1
+    },
+    {
+      "prueba": "test_search.py::test_each_collection_preserves_limit_threshold_and_candidate_identity",
+      "s": 0.003,
+      "caso": 2
+    },
+    {
+      "prueba": "test_search.py::test_collection_timeout_keeps_its_existing_error_code",
+      "s": 0.003,
+      "caso": 1
+    },
+    {
+      "prueba": "test_search.py::test_collection_timeout_keeps_its_existing_error_code",
+      "s": 0.003,
+      "caso": 2
+    },
+    {
+      "prueba": "test_store_postgres.py::test_bundle_collection_isolated_from_apps_and_retry_safe",
+      "s": 0.215
+    },
+    {
+      "prueba": "test_store_postgres.py::test_api_startup_applies_pending_migration_only_once",
+      "s": 0.105
+    },
+    {
+      "prueba": "test_store_postgres.py::test_schema_removes_lifecycle_history_and_static_hnsw",
+      "s": 0.04
+    },
+    {
+      "prueba": "test_store_postgres.py::test_index_and_search_work_and_model_swap_purges_old_vectors",
+      "s": 0.061
+    },
+    {
+      "prueba": "test_store_postgres.py::test_partial_index_survives_add_update_remove_and_content_reversion",
+      "s": 0.12
+    },
+    {
+      "prueba": "test_store_postgres.py::test_failed_embedding_batch_keeps_committed_partial_index",
+      "s": 0.052
+    },
+    {
+      "prueba": "test_store_postgres.py::test_search_version_and_candidates_share_snapshot_during_publication",
+      "s": 0.058
+    }
+  ]
+}
