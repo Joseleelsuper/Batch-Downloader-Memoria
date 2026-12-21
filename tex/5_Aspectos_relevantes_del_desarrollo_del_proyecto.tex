@@ -190,12 +190,12 @@ El usuario recibirá una explicación comprensible y un identificador de inciden
 
 Cuando una ficha deja de estar disponible, el administrador puede empezar por el resumen del catálogo. El panel muestra cuántas aplicaciones están disponibles, en revisión o sin fuente. Desde la vista del scraper se puede seguir la evolución de sus colas y la actividad de los trabajadores. Los cambios llegan por WebSocket. En la vista de búsqueda semántica se comprueban el modelo activo, la disponibilidad de la búsqueda, el estado del indexador y la proporción de fichas indexadas.
 
-La salud de un servicio se comprueba por separado. La figura~\ref{fig:actuator-core} recoge la respuesta de Spring Boot Actuator~\cite{actuator} en Core. El estado \ruta{UP} resume las comprobaciones realizadas en ese instante. Los grupos \ruta{liveness} y \ruta{readiness} permiten consultar si la aplicación sigue activa y si está preparada para atender peticiones. Para acreditar que un proveedor entrega un instalador hay que comprobar además el contenido del ZIP.
+Spring Boot Actuator~\cite{actuator} permite comprobar si Core está activo (\ruta{liveness}) y preparado para atender peticiones (\ruta{readiness}). El 21 de diciembre de 2026, ambas comprobaciones devolvieron \ruta{UP} en producción. La figura~\ref{fig:actuator-core} recoge la respuesta general y cuatro métricas de ese instante. Ningún trabajo esperaba espacio y la reserva de disco era de cero bytes.
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.55\linewidth]{actuator_core.png}
-\caption{Respuesta de Core a \ruta{GET /actuator/health} en desarrollo.}
+\includegraphics[width=\linewidth]{actuator_core.pdf}
+\caption{Core en producción el 21 de diciembre de 2026 a las 20:16 UTC.}
 \label{fig:actuator-core}
 \end{figure}
 
