@@ -25,7 +25,7 @@ La petición web debe devolver un identificador de trabajo para que el usuario s
 
 El buscador debe recuperar una aplicación a partir de su función, incluso cuando el usuario desconozca su nombre. Para ello se construye un texto por aplicación con los metadatos públicos que describen su uso y compatibilidad. Un modelo local de revisión conocida convierte esos textos en vectores. La huella del contenido permite actualizar los que han cambiado.
 
-La similitud coseno proporciona candidatos y MySQL aplica después los mismos filtros y reglas de visibilidad que en la búsqueda literal. El índice debe poder reconstruirse a partir del catálogo. Si no quedan vectores vigentes, se trunca la lista de candidatos o falla el servicio, Core debe responder en modo literal e indicar al cliente qué modo ha aplicado.
+La similitud coseno proporciona candidatos y MySQL aplica después los mismos filtros y reglas de visibilidad que en la búsqueda literal. El índice debe poder reconstruirse a partir del catálogo. Si no quedan vectores vigentes, se trunca la lista de candidatos o falla el servicio, Core, el servicio principal de la aplicación, debe responder en modo literal e indicar al cliente qué modo ha aplicado.
 
 \section{Objetivos de calidad y sostenibilidad}
 
@@ -33,7 +33,7 @@ La separación entre la API, el scraper y los workers permite adaptar cada proce
 
 La protección de los trabajos exige controlar la propiedad y las cuotas, impedir conexiones a redes privadas y comprobar los nombres de los archivos del ZIP. La eliminación de ejecutables temporales y la reutilización de metadatos vigentes limitan el almacenamiento y el tráfico. La interfaz en español e inglés debe explicar los errores y permitir acceder a las funciones básicas sin cuenta.
 
-\section{Estado de consecución}
+\section{Criterios de evaluación de los objetivos}
 \label{sec:objetivos-evidencias}
 
 Cada objetivo se evalúa mediante una acción observable. Por ejemplo, una ficha disponible cuenta con un enlace de descarga, pero el editor puede haber retirado el archivo. Para considerar recuperado el instalador hay que localizarlo en el ZIP y contrastarlo con el manifiesto.
@@ -52,7 +52,7 @@ La tabla~\ref{tab:objetivos-evidencia} resume qué evidencias permiten evaluar l
 \addlinespace[3pt]
 2.4. Búsqueda & Posición de la primera aplicación pertinente en cada modo (RF-26). & Depende del catálogo, el modelo y la consulta.\\
 \addlinespace[3pt]
-2.5. Calidad y sostenibilidad & Control de acceso y limpieza de archivos temporales (RF-12). & No se ha medido el consumo energético.\\
+2.5. Calidad y sostenibilidad & Control de acceso y limpieza de archivos temporales (RF-12). & No se puede medir el consumo energético con estas pruebas.\\
 \bottomrule
 \end{tabularx}
 \caption{Evidencias y alcance de la evaluación por objetivo.}
