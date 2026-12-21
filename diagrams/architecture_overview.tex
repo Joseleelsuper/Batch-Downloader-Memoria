@@ -49,7 +49,7 @@
   -| node[nota,pos=.25] {Lectura y limpieza del ZIP} (minio.north);
 % Servicios externos y resolución de instaladores.
 \node[externo] (resend) at (0,-5.89) {\componente{Resend}{Envío de correo}};
-\node[externo] (openai) at (3.74,-5.89) {\componente{OpenAI}{Texto opcional}};
+\node[externo] (openai) at (3.74,-5.89) {\componente{OpenAI}{Descripciones}};
 \node[servicio] (scraper) at (7.48,-5.89) {\componente{Scraper}{API y planificador}};
 \node[externo] (fuentes) at (11.22,-5.89) {\componente{Fuentes}{Winstall y editores}};
 \draw[paso] (correo) -- (resend);
