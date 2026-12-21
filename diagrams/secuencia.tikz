@@ -1,0 +1,27 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{tinta}{HTML}{182E45}
+\definecolor{mar}{HTML}{006969}
+\definecolor{fondo}{HTML}{EDF7F6}
+\definecolor{linea}{HTML}{526F83}
+\definecolor{aviso}{HTML}{FFF1B8}
+\definecolor{borde}{HTML}{A36B00}
+\definecolor{nota}{HTML}{493308}
+\newcommand{\paso}[5][]{%
+  \draw[flecha,#1] (#2,-#4) -- node[mensaje] {#5} (#3,-#4);}
+\tikzset{secuencia/.style={
+  x=3.64cm,y=.61cm,font=\sffamily,
+  actor/.style={minimum width=3.03cm,minimum height=.76cm,rounded corners=3pt,
+    draw=mar,fill=fondo,text=tinta,font=\sffamily\bfseries\large,line width=.9pt},
+  clave/.style={actor,draw=tinta,fill=tinta,text=white},
+  flecha/.style={draw=linea,line width=.9pt,-{Stealth[length=2.2mm,width=1.6mm]}},
+  mensaje/.style={above,text=tinta,fill=white,inner xsep=2.5pt,inner ysep=1.6pt},
+  vuelta/.style={dash pattern=on 3pt off 2pt},
+  interno/.style={fill=fondo,text=mar,font=\sffamily\bfseries,rounded corners=2pt,
+    inner xsep=6pt,inner ysep=2pt},
+  aclaracion/.style={align=center,draw=borde,fill=aviso,rounded corners=3pt,text=nota,
+    line width=.9pt,inner xsep=12pt,inner ysep=5pt},
+  guia/.style={draw=linea!65,line width=.56pt,dash pattern=on 3pt off 3pt}
+}}

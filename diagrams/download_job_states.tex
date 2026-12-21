@@ -1,0 +1,51 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{tinta}{HTML}{182E45}
+\definecolor{verde}{HTML}{126A38}
+\definecolor{suave}{HTML}{E7F5E9}
+\definecolor{linea}{HTML}{526F83}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\bfseries,
+  estado/.style={align=center,minimum height=.72cm,minimum width=3.12cm,
+    text=tinta,draw=linea,fill=black!3,line width=.6pt,rounded corners=2pt},
+  bien/.style={estado,fill=suave,draw=verde,text=verde,line width=1.15pt},
+  paso/.style={draw=linea,line width=.62pt,-{Stealth[length=2mm]}},
+  normal/.style={draw=verde,line width=1.35pt,-{Stealth[length=2.7mm]}},
+  texto/.style={text=tinta,font=\sffamily\small,align=center,inner sep=1pt}
+]
+\node[bien] (q) at (0,0) {QUEUED};
+\node[bien] (r) at (0,-1.34) {RESOLVING};
+\node[bien] (d) at (0,-2.68) {DOWNLOADING};
+\node[bien] (p) at (0,-4.02) {PACKAGING};
+\node[bien] (ok) at (0,-5.52) {READY};
+\draw[normal] (q) -- (r);
+\draw[normal] (r) -- (d);
+\draw[normal] (d) -- (p);
+\draw[normal] (p) -- (ok);
+\node[estado] (c) at (-4.65,-2.01) {CANCELLED};
+\foreach \x in {q,r,d,p} \draw[draw=linea,line width=.62pt] (\x.west) -- (-2.32,0|-\x.west);
+\draw[draw=linea,line width=.62pt] (-2.32,0) -- (-2.32,-4.02);
+\draw[paso] (-2.32,-2.01) -- (c);
+\node[texto] at (-4.65,-2.78) {Cancelación durante\\la preparación};
+\node[estado] (f) at (4.65,-2.68) {FAILED};
+\draw[paso] (d) -- (f);
+\draw[draw=linea,line width=.62pt] (r.east) -- (2.31,-1.34) -- (2.31,-3.84) -- ([yshift=1.8mm]p.east);
+\node[texto] at (4.65,-1.94) {Sin resultado utilizable};
+\node[estado] (par) at (4.65,-4.2) {PARTIAL};
+\node[estado] (man) at (4.65,-5.52) {MANUAL\_ONLY};
+\draw[paso] ([yshift=-1.8mm]p.east) -- (par.west);
+\draw[paso] (2.31,-4.2) |- (man.west);
+\node[estado] (e) at (0,-7) {EXPIRED};
+\draw[paso] (ok) -- (e);
+\draw[paso] (man.south) |- (e.east);
+\draw[draw=linea,line width=.62pt] (par.east) -- ++(.37,0) |- (4.65,-7);
+\foreach \x/\y in {-2.32/-1.34,-2.32/-2.01,-2.32/-2.68,2.31/-2.68,2.31/-4.2,4.65/-7}
+  \fill[linea] (\x,\y) circle (1.3pt);
+\node[texto] at (-4.65,-5.52) {\textbf{\textcolor{verde}{Flujo ideal}}\\[4pt]
+  El trazo grueso une\\los estados del lote\\que incluye todos\\los instaladores.};
+\end{tikzpicture}
+\end{document}

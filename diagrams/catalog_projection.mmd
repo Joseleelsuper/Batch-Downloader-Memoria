@@ -1,15 +1,15 @@
 flowchart TB
-    RS["resolved_sources\ncatalog_downloadable"] -->|"trigger +1 / -1"| DS["download_sources\ncatalog_downloadable_count"]
-    DS --> GA["catalog_available\ngenerada"]
-    GA -->|"trigger disponible +1 / -1"| APP["software_apps\ncontadores por fuente"]
+    RS["resolved_sources<br/>catalog_downloadable"] -->|"trigger +1 / -1"| DS["download_sources<br/>catalog_downloadable_count"]
+    DS --> GA["catalog_available<br/>generada"]
+    GA -->|"trigger disponible +1 / -1"| APP["software_apps<br/>contadores por fuente"]
     DS -->|"trigger revisión +1 / -1"| APP
-    APP --> GS["catalog_status generado\navailable > review > missing"]
-    GS -->|"trigger de transición"| CC[("catalog_counters, id=1\ntotal / available / review / missing\nversion + updated_at")]
+    APP --> GS["catalog_status generado<br/>available > review > missing"]
+    GS -->|"trigger de transición"| CC[("catalog_counters, id=1<br/>total / available / review / missing<br/>version + updated_at")]
 
-    INV["Invariante:\ntotal = available + review + missing"] -.-> CC
-    CHECK["catalog-projection-check\ncatalog-projection-repair"] -. "auditoría offline" .-> CC
+    INV["Invariante<br/>total = available + review + missing"] -.-> CC
+    CHECK["catalog-projection-check<br/>catalog-projection-repair"] -. "auditoría offline" .-> CC
 
-    classDef table fill:#fff4d6,stroke:#b7791f,color:#423;
-    classDef generated fill:#e6f6f8,stroke:#007f86,color:#123;
+    classDef table fill:#F3F6F9,stroke:#526F83,color:#182E45;
+    classDef generated fill:#EDF7F6,stroke:#006969,color:#182E45;
     class RS,DS,APP,CC table;
     class GA,GS generated;

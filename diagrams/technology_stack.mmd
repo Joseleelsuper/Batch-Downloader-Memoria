@@ -1,4 +1,4 @@
-%%{init: {"theme": "default", "themeVariables": {"fontFamily": "Arial, sans-serif", "fontSize": "22px"}, "themeCSS": ".cluster-label { font-family: Arial, sans-serif !important; font-size: 26px !important; font-weight: 700 !important; } .nodeLabel { font-family: Arial, sans-serif !important; }", "flowchart": {"subGraphTitleMargin": {"top": 14, "bottom": 16}}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, sans-serif", "fontSize": "22px"}, "themeCSS": ".cluster-label { font-family: Arial, sans-serif !important; font-size: 26px !important; font-weight: 700 !important; } .nodeLabel { font-family: Arial, sans-serif !important; }", "flowchart": {"subGraphTitleMargin": {"top": 14, "bottom": 16}}}}%%
 flowchart TB
     %% Inventario complementario: nombre de cada tecnología bajo su logotipo.
     %% Iconos de @iconify-json/logos@1.2.16 y @iconify-json/simple-icons@1.2.100.
@@ -42,9 +42,8 @@ flowchart TB
         PYTORCH@{ icon: "logos:pytorch-icon", label: "PyTorch", pos: "b", h: 76 }
         HUGGINGFACE@{ icon: "logos:hugging-face-icon", label: "Transformers", pos: "b", h: 76 }
         GITHUB@{ icon: "logos:github-icon", label: "GitHub Releases", pos: "b", h: 76 }
-        GROQ@{ icon: "logos:groq", label: "Groq", pos: "b", h: 76 }
-        DEEPSEEK@{ icon: "logos:deepseek-icon", label: "DeepSeek", pos: "b", h: 76 }
-        PLAYWRIGHT ~~~ NUMPY ~~~ PYTORCH ~~~ HUGGINGFACE ~~~ GITHUB ~~~ GROQ ~~~ DEEPSEEK
+        OPENAI@{ icon: "simple-icons:openai", label: "OpenAI", pos: "b", h: 76 }
+        PLAYWRIGHT ~~~ NUMPY ~~~ PYTORCH ~~~ HUGGINGFACE ~~~ GITHUB ~~~ OPENAI
     end
 
     %% Bases de datos, colas, objetos y servicios externos.
@@ -91,9 +90,9 @@ flowchart TB
 
     WEB ~~~ SERVICES ~~~ ENRICHMENT ~~~ INTEGRATIONS ~~~ QUALITY ~~~ DELIVERY
 
-    style WEB fill:#e8f3fb,stroke:#4d81aa,stroke-width:2px
-    style SERVICES fill:#eaf4ef,stroke:#538a70,stroke-width:2px
-    style ENRICHMENT fill:#e9f7f7,stroke:#4f9294,stroke-width:2px
-    style INTEGRATIONS fill:#fff0e8,stroke:#b87659,stroke-width:2px
-    style QUALITY fill:#f2ecfa,stroke:#8770ab,stroke-width:2px,stroke-dasharray:5 3
-    style DELIVERY fill:#fff5df,stroke:#ac8b43,stroke-width:2px,stroke-dasharray:5 3
+    style WEB fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style SERVICES fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style ENRICHMENT fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style INTEGRATIONS fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style QUALITY fill:#F3F6F9,stroke:#526F83,stroke-width:2px,stroke-dasharray:5 3
+    style DELIVERY fill:#F3F6F9,stroke:#526F83,stroke-width:2px,stroke-dasharray:5 3

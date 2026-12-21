@@ -1,0 +1,37 @@
+\documentclass[tikz,border=3pt]{standalone}
+\input{diagrams/secuencia.tikz}
+\begin{document}
+\begin{tikzpicture}[secuencia]
+\foreach \x in {0,...,5}
+  \draw[guia] (\x,0) -- (\x,-20.9);
+\node[clave] at (0,0) {Navegador};
+\node[clave] at (1,0) {Core API};
+\node[actor] at (2,0) {RabbitMQ};
+\node[actor] at (3,0) {Trabajador};
+\node[actor] at (4,0) {Scraper};
+\node[actor] at (5,0) {MinIO};
+
+\paso{0}{1}{1.70}{Solicitar un lote}
+\node[interno] at (1,-2.27) {Validar y registrar};
+\paso[vuelta]{1}{0}{3.32}{202 e identificador}
+\paso{0}{1}{4.28}{Seguir progreso (SSE)}
+\paso{1}{2}{5.24}{Publicar tras la reserva}
+\node[aclaracion] at (2.5,-6.52)
+  {\textbf{La cola desacopla la aceptación del trabajo de su ejecución.}\\[2pt]
+   El mensaje puede esperar hasta que haya un trabajador libre.};
+\paso{2}{3}{8.41}{Entregar el encargo}
+\paso{3}{4}{9.37}{Resolver las fuentes}
+\paso[vuelta]{4}{3}{10.33}{Enlaces validados}
+\node[interno] at (3,-10.90) {Descargar y validar};
+\paso{3}{5}{11.95}{Guardar ZIP y manifiesto}
+\paso{3}{2}{12.91}{Publicar READY}
+\paso{2}{1}{13.87}{Entregar el evento}
+\paso[vuelta]{1}{0}{14.83}{Avisar al navegador}
+\paso{0}{1}{15.79}{Solicitar el ZIP}
+\paso{1}{5}{16.75}{Leer el archivo autorizado}
+\paso[vuelta]{5}{1}{17.71}{Transferir el contenido}
+\paso[vuelta]{1}{0}{18.67}{Entregar el ZIP}
+\paso{0}{1}{19.63}{Confirmar el guardado}
+\paso{1}{5}{20.59}{Retirar los objetos temporales}
+\end{tikzpicture}
+\end{document}

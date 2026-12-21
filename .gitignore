@@ -121,6 +121,7 @@ acs-*.bib
 *-concordance.tex
 # TODO Comment the next line if you want to keep your tikz graphics files
 *.tikz
+!/diagrams/secuencia.tikz
 *-tikzDictionary
 
 # listings
@@ -236,6 +237,7 @@ TSWLatexianTemp*
 !/img/data_conceptual.pdf
 !/img/data_ownership.pdf
 !/img/download_job_states.pdf
+!/img/e5_nordpass.pdf
 !/img/identity_notifications.pdf
 !/img/relacional_*.pdf
 !/img/scraper_pipeline.pdf

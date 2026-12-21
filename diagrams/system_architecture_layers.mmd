@@ -1,12 +1,12 @@
 ---
 config:
   layout: dagre
-  theme: default
+  theme: base
   themeVariables:
     fontFamily: Arial, sans-serif
     fontSize: 22px
-    lineColor: "#536579"
-    primaryTextColor: "#172b42"
+    lineColor: "#526F83"
+    primaryTextColor: "#182E45"
   themeCSS: ".cluster-label { font-size: 24px !important; font-weight: 700 !important; } .nodeLabel, .edgeLabel { font-family: Arial, sans-serif !important; background-color: transparent !important; }"
   flowchart:
     nodeSpacing: 32
@@ -75,8 +75,7 @@ flowchart TB
     subgraph EXT["Externos"]
         direction LR
         SOURCES@{ icon: "lucide:globe", label: "Winstall / GitHub<br/>Proveedores", pos: "b", h: 64 }
-        LLM@{ icon: "logos:groq", label: "Groq", pos: "b", h: 64 }
-        DEEPSEEK@{ icon: "logos:deepseek-icon", label: "DeepSeek", pos: "b", h: 64 }
+        LLM@{ icon: "simple-icons:openai", label: "OpenAI", pos: "b", h: 64 }
         MAIL@{ icon: "logos:resend-icon", label: "Resend", pos: "b", h: 64 }
     end
 
@@ -97,21 +96,21 @@ flowchart TB
     SEM -->|"HTTP"| SCRAPER
     L4 -->|"HTTP"| L5
     MYSQL ~~~ PG ~~~ H2 ~~~ MINIO
-    SOURCES ~~~ LLM ~~~ DEEPSEEK ~~~ MAIL
+    SOURCES ~~~ LLM ~~~ MAIL
     ACCESS -->|"HTTP · AMQP"| PROCESS
     ACCESS -->|"SQL · S3"| L6
     PROCESS -->|"SQL · S3"| L6
     PROCESS -->|"HTTPS"| EXT
     L6 ~~~ L7
 
-    style L1 fill:#e8f3fb,stroke:#4d81aa,stroke-width:2px
-    style L2 fill:#fff2dd,stroke:#b18139,stroke-width:2px
-    style L3 fill:#e9f3e8,stroke:#52815c,stroke-width:2px
-    style L4 fill:#eceafa,stroke:#8173a8,stroke-width:2px
-    style L5 fill:#e6f4f3,stroke:#44898a,stroke-width:2px
-    style L6 fill:#f7ece6,stroke:#ad7960,stroke-width:2px
-    style L7 fill:#edf1f5,stroke:#78899d,stroke-width:2px
-    style EXT fill:#fff8ed,stroke:#af9670,stroke-width:2px,stroke-dasharray:5 3
+    style L1 fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style L2 fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style L3 fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style L4 fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style L5 fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style L6 fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style L7 fill:#EDF7F6,stroke:#006969,stroke-width:2px
+    style EXT fill:#F3F6F9,stroke:#526F83,stroke-width:2px,stroke-dasharray:5 3
 
     style ACCESS fill:#ffffff,stroke:#d4dde6,stroke-width:1px
     style PROCESS fill:#ffffff,stroke:#d4dde6,stroke-width:1px

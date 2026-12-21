@@ -1,0 +1,45 @@
+% NordPass aparece en segundo lugar en la observación pública del 21 de diciembre de 2026.
+% Se resume su función. El umbral de similitud se representa mediante tau.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{tinta}{HTML}{182E45}
+\definecolor{mar}{HTML}{006969}
+\definecolor{fondo}{HTML}{EDF7F6}
+\definecolor{linea}{HTML}{526F83}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{10}{12}\selectfont,
+  every node/.style={text=tinta,inner sep=0pt},
+  ficha/.style={align=left,text width=3.56cm,inner xsep=5pt,minimum height=1.57cm,
+    fill=black!3,draw=linea!65,line width=.55pt,rounded corners=2pt},
+  modelo/.style={align=center,minimum width=2.04cm,minimum height=1.13cm,
+    fill=fondo,draw=mar,rounded corners=2pt,line width=.7pt},
+  paso/.style={draw=linea,line width=.75pt,-{Stealth[length=2.1mm,width=1.5mm]}},
+  etiqueta/.style={font=\sffamily\bfseries\fontsize{9}{11}\selectfont,text=mar}
+]
+\node[ficha] (ficha) at (0,1.00)
+  {\textbf{NordPass}\\Gestor de\\contraseñas};
+\node[ficha] (consulta) at (0,-1.00)
+  {\textbf{Consulta}\\«custodiar las claves\\de mis cuentas»};
+\node[modelo] (doc) at (3.53,1.00) {\textbf{E5 local}\\\texttt{passage:}};
+\node[modelo] (preg) at (3.53,-1.00) {\textbf{E5 local}\\\texttt{query:}};
+\draw[paso] (ficha) -- (doc);
+\draw[paso] (consulta) -- (preg);
+\node[align=center,minimum width=2.78cm,minimum height=1.60cm,
+  fill=tinta,rounded corners=2pt,text=white] (cos) at (7.02,0)
+  {\textbf{pgvector}\\[3pt]$\cos(q,d)\geq \tau$};
+\draw[paso] (doc.east) -- ++(.54,0) node[midway,above=3pt] {$d$}
+  |- ([yshift=9pt]cos.west);
+\draw[paso] (preg.east) -- ++(.54,0) node[midway,below=3pt] {$q$}
+  |- ([yshift=-9pt]cos.west);
+\node[modelo,minimum height=1.60cm,minimum width=2.40cm] (sql) at (10.18,0)
+  {\textbf{MySQL}\\Filtros\\y orden};
+\draw[paso] (cos) -- (sql);
+\draw[paso] (sql.south) -- ++(0,-.45);
+\node[anchor=north,etiqueta,font=\sffamily\bfseries\fontsize{11}{13}\selectfont]
+  at (10.18,-1.36) {NordPass};
+\end{tikzpicture}
+\end{document}

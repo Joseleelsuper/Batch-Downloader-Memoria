@@ -1,21 +1,21 @@
 flowchart LR
     MYSQL[("MySQL 8.4 compartido")]
-    C["Core API\nFlyway V28"] --> CORE["identidad, sesiones, bundles,\ndescargas, auditoría y outbox"]
-    S["Scraper API y scheduler\nmigraciones Alembic"] --> CAT["apps, fuentes, resoluciones,\npipeline y catalog_counters"]
+    C["Core API<br/>Flyway V29"] --> CORE["identidad, sesiones, bundles,<br/>descargas, auditoría y outbox"]
+    S["Scraper API y scheduler<br/>migraciones Alembic"] --> CAT["apps, fuentes, resoluciones,<br/>pipeline y catalog_counters"]
     CORE --> MYSQL
     CAT --> MYSQL
 
-    W["Download worker\nFlyway propio V1"] --> INBOX["download_inbox\nhistorial de migración separado"]
+    W["Download worker<br/>Flyway propio V1"] --> INBOX["download_inbox<br/>historial de migración separado"]
     INBOX --> MYSQL
-    W --> TMP["Temporales y bloqueos\ncompartidos en el mismo host"]
-    W --> M[("MinIO: ZIP y\nmanifest temporal")]
+    W --> TMP["Temporales y bloqueos<br/>compartidos en el mismo host"]
+    W --> M[("MinIO<br/>ZIP y manifiesto")]
     N["Notification service"] --> H2N[("H2: inbox idempotente")]
-    T["Translation service"] --> L["Locales JSON versionados"]
+    T["Translation service"] --> L["Traducciones en JSON"]
 
-    SEM["semantic-service\nmodelo local"] --> PG[("PostgreSQL + pgvector\nproyección reconstruible")]
+    SEM["semantic-service<br/>modelo local"] --> PG[("PostgreSQL + pgvector<br/>proyección reconstruible")]
 
-    classDef owner fill:#e6f6f8,stroke:#007f86,color:#123;
-    classDef data fill:#fff4d6,stroke:#b7791f,color:#423;
+    classDef owner fill:#EDF7F6,stroke:#006969,color:#182E45;
+    classDef data fill:#F3F6F9,stroke:#526F83,color:#182E45;
     class C,S,W,N,T owner;
     class MYSQL,CORE,CAT,INBOX,TMP,H2N,M,L,PG data;
     class SEM owner;
