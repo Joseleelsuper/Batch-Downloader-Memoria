@@ -25,6 +25,7 @@
 	linkcolor = {blue!45!black},
 	citecolor = {blue!45!black},
 	urlcolor = {blue!55!black},
+	filecolor = {blue!55!black},
 	pdftitle = {Aplicación web de descarga centralizada de software con gestión de bundles y búsqueda semántica mediante embeddings},
 	pdfauthor = {José Gallardo Caballero}
 }
@@ -43,6 +44,7 @@
 \widowpenalty100000
 \clubpenalty100000
 \setlength{\headheight}{16pt}
+\setpnumwidth{2em} % Espacio para los números romanos y las páginas de tres cifras.
 \nouppercaseheads
 
 % Imágenes
@@ -348,16 +350,15 @@
 \noindent\includegraphics[width=\textwidth]{cabecera}\vspace{1cm}%
   \vfill
   % Título proyecto y escudo informática ----------------
-  \colorbox{cpardoBox}{%
-    \begin{minipage}{.8\textwidth}
+  \noindent\colorbox{cpardoBox}{%
+    \begin{minipage}{\dimexpr.8\textwidth-2\fboxsep\relax}
       \vspace{.5cm}\Large
       \begin{center}
       \textbf{TFG del Grado en Ingeniería Informática}\vspace{.6cm}\\
       \textbf{\LARGE\@title{}}
       \end{center}
       \vspace{.2cm}
-    \end{minipage}
-
+    \end{minipage}%
   }%
   \hfill\begin{minipage}{.20\textwidth}
     \includegraphics[width=\textwidth]{escudoInfor}
@@ -447,11 +448,13 @@ En Burgos, {\large \today}
 % Abstract en castellano
 \renewcommand*\abstractname{Resumen}
 \begin{abstract}
-La instalación inicial de un equipo obliga habitualmente a localizar y descargar cada aplicación desde una página distinta. Este Trabajo de Fin de Grado presenta \emph{Batch Downloader}, una plataforma web que centraliza un catálogo de software y permite seleccionar varias aplicaciones para obtener sus instaladores oficiales agrupados en un único archivo ZIP.
+Al preparar un equipo suele ser necesario localizar los instaladores en las páginas de distintos editores. Este Trabajo de Fin de Grado presenta \emph{Batch Downloader}, una aplicación web que permite buscar programas por su nombre o por la tarea que se quiere realizar, reunirlos en una selección y descargar los instaladores obtenidos en un único ZIP.
 
-La plataforma no mantiene ejecutables de forma permanente. Cada solicitud crea un trabajo asíncrono que resuelve y valida fuentes externas, descarga temporalmente los archivos y prepara un ZIP que Core entrega mediante streaming y limpia según el estado de guardado y la actividad. El scraper y la búsqueda semántica constituyen dos partes centrales del proyecto. El sistema admite descargas anónimas, bundles oficiales y personales, acceso de usuarios mediante enlaces de un solo uso por correo y una interfaz en español e inglés.
+El catálogo conserva información sobre las fuentes. Al recibir una solicitud, un proceso asíncrono resuelve los enlaces, verifica los destinos, transfiere los archivos y prepara el ZIP. El manifiesto identifica los elementos incluidos y las incidencias. La plataforma permite descargar sin cuenta y reutilizar selecciones mediante colecciones públicas o privadas. Los ejecutables se conservan solo durante el procesamiento y la entrega.
 
-La búsqueda ofrece modos literal y semántico. El servicio semántico usa un modelo local aprovisionado en la imagen o en el volumen persistente, sin descargar pesos dinámicamente; PostgreSQL con pgvector mantiene una proyección reconstruible, mientras MySQL conserva la autoridad sobre filtros, estados, facetas y paginación. Una cobertura parcial válida conserva los resultados semánticos. Si faltan vectores utilizables, se truncan los candidatos o falla el servicio, Core ejecuta la búsqueda en modo literal. Esta ampliación no introduce recomendaciones generativas ni creación automática de bundles.
+La búsqueda semántica utiliza un modelo E5 local para representar las consultas y las fichas mediante vectores. PostgreSQL y pgvector permiten comparar su similitud. MySQL aplica los filtros del catálogo y la paginación. Si el servicio semántico falla o no puede enumerar los candidatos, se recurre a la búsqueda literal.
+
+En un catálogo de desarrollo con 14\,711 fichas, la búsqueda semántica situó una aplicación de referencia entre las cinco primeras en 16 de 30 consultas y la literal en 10. En tres rondas con dieciséis aplicaciones de Windows se verificaron 45 de los 48 instaladores solicitados.
 \end{abstract}
 
 \renewcommand*\abstractname{Descriptores}
@@ -464,11 +467,13 @@ descarga de software, bundles, Spring Boot, Playwright, procesamiento asíncrono
 % Abstract en inglés
 \renewcommand*\abstractname{Abstract}
 \begin{abstract}
-Setting up a computer usually requires locating and downloading every application from a different website. This Bachelor's Degree Final Project presents \emph{Batch Downloader}, a web platform that provides a centralized software catalogue and allows users to select several applications and obtain their official installers grouped into a single ZIP archive.
+Setting up a computer often involves finding installers on several publishers' websites. This final degree project presents \emph{Batch Downloader}, a web application that lets users find software by name or by describing a task, select multiple applications and download the available installers in a single ZIP archive.
 
-The platform does not store executable files permanently. Each request creates an asynchronous job that resolves and validates external sources, temporarily downloads the files, and prepares a ZIP archive. Core streams the archive to the user and cleans up storage according to save and activity state. Source scraping and semantic search are both central to the project. The system supports anonymous downloads, official and user-owned bundles, single-use email links for user sign-in, and a Spanish and English interface.
+The catalogue stores information about software sources. When a user submits a request, an asynchronous job resolves the links, checks the destinations, transfers the files and builds the archive. A manifest lists the files and reports any issues. Users can download software without an account and reuse selections through public or private collections. The platform retains executables only during processing and delivery.
 
-Search supports lexical and semantic modes. A locally provisioned embedding model runs without dynamic weight downloads; PostgreSQL with pgvector stores a rebuildable projection, while MySQL remains authoritative for filters, status, facets, and pagination. Valid partial coverage can still produce semantic results. Core falls back to lexical search when usable vectors are unavailable, the candidate set is truncated, or the service fails. This extension does not add generative recommendations or automatic bundle creation.
+Semantic search uses a local E5 model to encode queries and catalogue entries as vectors. PostgreSQL and pgvector support similarity comparisons. MySQL applies catalogue filters and pagination. If the semantic service fails or cannot enumerate the candidates, the application falls back to lexical search.
+
+On a development catalogue of 14,711 applications, semantic search returned a predefined relevant application in the top five for 16 of 30 queries, compared with 10 for lexical search. Across three rounds with sixteen Windows applications, 45 of the 48 requested installers were verified.
 \end{abstract}
 
 \renewcommand*\abstractname{Keywords}

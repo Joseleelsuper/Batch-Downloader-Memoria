@@ -1,23 +1,113 @@
 \capitulo{7}{Conclusiones y líneas de trabajo futuras}
 
-\section{Conclusiones de la implementación}
+\section{Resultados frente a los objetivos}
 
-Batch Downloader permite reunir instaladores oficiales de distintas aplicaciones en un ZIP. Cada fuente puede cambiar entre la consulta del catálogo y la descarga. Por ello, el catálogo conserva los metadatos y el worker comprueba los enlaces cuando los necesita. La separación entre selección y ejecución permite seguir el progreso, cancelar el trabajo y conocer qué archivos se han obtenido.
+El objetivo general era reunir en un ZIP instaladores de distintos editores sin conservar un repositorio permanente de ejecutables. En los nueve trabajos de prueba se pudo descargar un ZIP e identificar el resultado de cada elemento. La tabla~\ref{tab:objetivos-evidencia} permite valorar por separado la selección, la entrega y la búsqueda.
 
-La admisión reserva espacio antes de despachar el trabajo. Los workers preparan los archivos en un volumen compartido y publican el ZIP en MinIO. Core autoriza su descarga, admite la reanudación por rangos y coordina la limpieza. Los bundles permiten reutilizar una selección sin conservar los ejecutables. Cada cuenta decide qué colecciones publica y cuáles mantiene privadas.
+\subsection{Consulta y selección de aplicaciones (objetivo 2.2)}
 
-La búsqueda semántica amplía el catálogo a consultas que describen para qué sirve una aplicación. Los vectores se calculan localmente y el índice se puede reconstruir a partir de los metadatos. MySQL sigue determinando qué resultados cumplen los filtros. Si el índice carece de vectores vigentes o la enumeración se trunca, la petición completa pasa al modo literal y la interfaz comunica el cambio.
+El 21 de diciembre de 2026 la web pública clasificaba como disponibles 17\,115 de sus 17\,577 aplicaciones. Ese 97,37\,\% indica qué fichas contaban con una fuente de descarga en ese momento. El editor aún puede retirar el archivo antes de que alguien lo solicite.
 
-\section{Limitaciones y verificación}
+En la instancia de desarrollo se comprobó el filtrado por plataforma, la selección de varias aplicaciones y la consulta de colecciones tanto privadas como públicas. La vista previa de Linux indicó qué programas eran compatibles con el perfil elegido. El manual de usuario ilustra estos recorridos. También se verificó la actualización de los contadores del catálogo. Queda por comprobar cómo se manejan grandes volúmenes de registros en la vista administrativa.
 
-La compatibilidad con Windows, Linux y macOS depende de las fuentes del editor. Una resolución caducada se vuelve a comprobar antes de descargar. Una respuesta terminal invalida el candidato y un error transitorio permite reintentar. Cuando solo existe una página oficial accesible, el ZIP puede contener un acceso \ruta{.url} y finalizar como \emph{MANUAL\_ONLY}.
+\subsection{Recuperación de instaladores (objetivo 2.3)}
 
-Los ensayos del anexo G documentan el código y las condiciones utilizados. La observación de la web pública confirmó el flujo de acceso y la disponibilidad de los textos legales. La revisión de cada servicio desplegado y su capacidad bajo carga requieren comprobaciones específicas.
+En desarrollo se eligieron dieciséis aplicaciones de Windows y se repitieron tres veces los mismos lotes. Se recibieron y verificaron 45 de los 48 instaladores solicitados (93,75\,\%). Quince aplicaciones se recuperaron en las tres rondas. En las tres solicitudes de Audacity falló la revalidación de la fuente y el ZIP incluyó un acceso manual. El manifiesto permitió distinguirlo de los archivos recibidos.
+
+Core respondió con un identificador en un tiempo de entre 29,4 y 80,1~ms. La tabla~\ref{tab:lotes-memoria} distingue el tiempo hasta observar que el ZIP estaba preparado de la entrega al cliente. El total se midió desde la solicitud hasta recibir el último byte.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
+\toprule
+\textbf{Lote} & \textbf{Verificados} & \textbf{Preparación} & \textbf{Entrega} & \textbf{Total} & \textbf{Mín.--máx.}\\
+\midrule
+1 & 3/3 & 4,18 & 0,05 & 4,25 & 4,21--5,08\\
+5 & 15/15 & 5,35 & 0,13 & 5,52 & 5,21--7,58\\
+10 & 27/30 & 15,82 & 0,76 & 16,59 & 16,45--17,10\\
+\bottomrule
+\end{tabularx}
+\caption{Instaladores verificados y medianas en segundos de tres trabajos por lote. El intervalo corresponde al tiempo total.}
+\label{tab:lotes-memoria}
+\end{table}
+
+En el lote de diez, preparar el ZIP llevó 15,82~s de mediana y entregarlo al cliente, 0,76~s. El \href{anexos.pdf\#descargas-diciembre}{apartado F.10} desglosa las fases. El cliente compartía equipo con los servicios y los lotes diferían en tamaño y procedencia. Por ello, estos tiempos y el porcentaje de recuperación solo describen el ensayo.
+
+\subsection{Búsqueda por nombre y por función (objetivo 2.4)}
+
+En la copia de desarrollo se indexaron las 14\,711 fichas con E5. Cada una de las treinta consultas se envió en modo literal y en modo semántico. Se consideró acierto encontrar alguna de las aplicaciones previstas entre las cinco primeras. La tabla~\ref{tab:aciertos-modos} compara las dos respuestas a cada tipo de consulta.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+\textbf{Consulta} & \textbf{Literal} & \textbf{Semántica} & \textbf{Pos. literal} & \textbf{Pos. semántica}\\
+\midrule
+Nombre & 10/10 & 10/10 & 1,0 & 1,0\\
+Tarea & 0/10 & 5/10 & -- & 3,0\\
+Sinónimos & 0/10 & 1/10 & -- & 1,0\\
+\midrule
+Total & 10/30 & 16/30 & 1,0 & 1,0\\
+\bottomrule
+\end{tabularx}
+\caption{Consultas con acierto entre las cinco primeras fichas y mediana de la primera posición pertinente cuando hubo acierto.}
+\label{tab:aciertos-modos}
+\end{table}
+
+Ambos modos acertaron en las diez búsquedas por nombre. La diferencia se concentró en las otras veinte. En cinco descripciones de tareas y una reformulación, solo el modo semántico recuperó una aplicación de la lista de referencia. Por ejemplo, al pedir «preparar un pendrive para iniciar el equipo», Rufus fue el primer resultado. La consulta literal quedó vacía.
+
+En conjunto, la proporción de aciertos pasó del 33,33\,\% al 53,33\,\%. En las catorce consultas restantes, el modo semántico ofreció resultados sin situar ninguna de las aplicaciones previstas entre las cinco primeras. El \href{anexos.pdf\#comparacion-busqueda}{apartado F.9} muestra por qué la lista de referencia puede dejar fuera alternativas útiles y cómo intervino el umbral en el caso de NordPass.
+
+Para localizar un programa conocido, la búsqueda literal bastó en los diez casos. Cuando se desconoce el nombre, describir la tarea puede ayudar, aunque el resultado depende de la formulación y de los textos indexados. En otra prueba, Core respondió en modo literal durante una interrupción del servicio semántico y volvió a aplicar E5 al recuperarlo.
+
+\section{Calidad, verificación y límites}
+\label{sec:calidad-verificacion}
+
+El objetivo~2.5 incluye mantener el servicio ante fallos y limitar el uso de recursos. Se comprobó que la interrupción de un trabajador permitía a otra réplica atender el mensaje pendiente. También se ensayaron el rechazo de destinos privados y la conservación de la parte ya indexada cuando falla el cálculo de un lote de vectores. La prueba de reentrega utilizó una fuente controlada y se contabilizó por separado.
+
+La \href{anexos.pdf\#matriz-trazabilidad}{matriz de trazabilidad de B.10} recoge 64 requisitos verificados en su alcance local, siete parciales y tres retirados o excluidos. Entre los aspectos abiertos están la restauración de los datos y la revisión de accesibilidad. También quedan por medir la capacidad bajo carga sostenida y el consumo energético.
+
+\section{Sostenibilidad y responsabilidad del proyecto}
+\label{sec:sostenibilidad}
+
+La CRUE propone cuatro competencias para valorar las consecuencias ambientales, sociales y económicas de un proyecto~\cite{crue2012}. En Batch Downloader se pueden examinar a partir de una decisión cotidiana, la de descargar varios programas para preparar un equipo.
+
+\subsection{SOS1. Contextualización crítica}
+
+Reunir los instaladores en un catálogo puede ahorrar búsquedas y reducir el riesgo de acabar en una página ajena al editor. A cambio, el servicio concentra la responsabilidad de elegir las fuentes y explicar qué se entrega. Una descarga puede fallar por una restricción regional, un cambio comercial del editor o una barrera de accesibilidad. La persona que prepara el equipo necesita poder distinguir estos casos y decidir si continúa por su cuenta. Por eso se indica la procedencia de los archivos y se ofrece el enlace oficial cuando la descarga exige intervención.
+
+La búsqueda semántica se limita a las fichas del catálogo. El lector puede revisar el editor, la plataforma y el estado de cada resultado, cambiar los filtros y repetir la consulta en modo literal. Una buena posición en la lista expresa afinidad con el texto de la consulta y deja en manos del usuario la decisión de instalar el programa.
+
+\subsection{SOS2. Uso sostenible de los recursos}
+
+Mantener una copia de cada versión consumiría espacio incluso si nadie volviese a pedirla. La plataforma guarda los metadatos y obtiene los ejecutables al preparar un lote. Después libera los archivos temporales y retira el ZIP tras la confirmación del guardado, la cancelación o la caducidad que corresponda.
+
+La contrapartida es el tráfico. Si dos personas piden el mismo instalador, puede ser necesario transferirlo dos veces desde el editor. Además, una colección preparada de antemano puede incluir programas innecesarios. Revisar la selección antes de confirmar permite reducir ese coste. La revalidación de las fuentes caducadas se aplaza hasta que se solicitan.
+
+El cálculo local de vectores también consume recursos. Comparar la huella de cada ficha evita repetir el cálculo cuando el contenido sigue igual. Las llamadas opcionales a OpenAI se reservan para las descripciones y tienen límites de concurrencia. El catálogo y la búsqueda literal siguen disponibles sin esos cálculos.
+
+\subsection{SOS3. Participación y accesibilidad}
+
+Los usuarios pueden proponer aplicaciones y seguir la revisión de sus solicitudes. También pueden compartir colecciones, valorar las de otras personas o adaptar una selección a sus necesidades. La incorporación de fuentes queda en manos de la administración. Así se mantiene un responsable de revisar el origen del software.
+
+La posibilidad de participar depende de que se pueda completar el recorrido. La navegación por teclado, los estados ARIA de los filtros y los avisos de progreso ayudan a seguir una descarga. Para evaluar su utilidad queda por observar a personas que utilicen tecnologías de apoyo e incorporar sus dificultades y las incidencias comunicadas a la priorización de mejoras.
+
+\subsection{SOS4. Principios éticos y protección de datos}
+
+La descarga básica está disponible sin crear una cuenta. El servicio identifica los trabajos anónimos y aplica cuotas mediante huellas HMAC de la cookie y de la dirección IP. Conviene revisar cómo afectan esos límites a quienes comparten una conexión o disponen de poco ancho de banda. Los archivos proceden de terceros, se procesan temporalmente y se entregan sin ejecutarlos. El manifiesto permite comprobar qué se incluyó y qué quedó pendiente.
+
+La minimización de datos exige revisar las cuentas, los correos y los registros. La política pública señala que algunos registros carecen de purga automática uniforme y que puede haber tratamientos fuera del Espacio Económico Europeo. El contexto enviado al proveedor de descripciones se limita a metadatos de la ficha. Las consultas semánticas se procesan localmente y la validación de enlaces sigue a cargo del software de descarga.
+
+\subsection{Reflexión personal}
+
+Al diseñar el proyecto pude comprobar qué archivos se retiran y en qué casos se reutiliza el trabajo de indexación. Me resulta más difícil valorar el balance entre el espacio que se ahorra y el tráfico que supone volver a pedir un instalador. Para sostener que la plataforma reduce el impacto ambiental tendría que medir las transferencias y el consumo energético con una carga representativa. Las comprobaciones de esta memoria permiten describir las medidas adoptadas, pero dejan abierta esa comparación.
 
 \section{Líneas de trabajo futuras}
 
 La siguiente campaña debería medir disco, memoria y tiempos de respuesta durante descargas concurrentes, cancelaciones y caídas de un worker. A partir de esas medidas podré valorar si conviene añadir archivos al ZIP conforme llegan. Esa decisión debe tener en cuenta qué recibe el usuario si una fuente falla después de iniciar el empaquetado.
 
-En el catálogo quedan por priorizar las fuentes que requieren intervención y ampliar los resolvers de los editores más frecuentes. En búsqueda interesa comparar E5 con el modo literal sobre consultas representativas, con aplicaciones relevantes identificadas de antemano.
+En el catálogo quedan por priorizar las fuentes que requieren intervención y ampliar los resolvers de los editores más frecuentes. En búsqueda interesa ampliar la evaluación a consultas de usuarios independientes y comparar varios modelos con los mismos criterios de pertinencia.
 
 La interfaz ofrece textos en español e inglés. Queda por completar y revisar la cobertura bilingüe de las descripciones del catálogo y comprobar con un lector de pantalla el recorrido desde la selección hasta la descarga.

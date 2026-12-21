@@ -2,13 +2,16 @@
 
 Memoria del proyecto de mi TFG Batch Downloader. Puedes encontrar el código del proyecto [aquí](https://github.com/joseleelsuper/batch-downloader).
 
-[Descargar la memoria en PDF](memoria.pdf)
+Los PDF de la memoria y de los anexos se generan en `build/`. Para conservar los enlaces entre ambos documentos, guárdalos juntos con los nombres `memoria.pdf` y `anexos.pdf`.
+
+En el paquete de entrega, las carpetas `Batch-Downloader` y `Batch-Downloader-Memoria` contienen las fuentes de la aplicación y de los documentos. Al descomprimirlo, ya se dispone de las figuras en PDF. Para recompilar sin modificarlas basta con el paso 3 desde el directorio de la memoria. Los dos primeros pasos permiten regenerarlas si se modifican los archivos de `diagrams/`. Los antiguos bocetos de secuencia de `assets/` quedan fuera de la compilación.
 
 ## Índice
 
 - [Compilar desde el código fuente](#compilar-desde-el-código-fuente)
 - [Verificación de las fuentes](#verificación-de-las-fuentes)
-- [Prueba de búsqueda semántica](#prueba-de-búsqueda-semántica)
+- [Ensayos del 21 de diciembre de 2026](#ensayos-del-21-de-diciembre-de-2026)
+- [Demostración histórica de tres fichas](#demostración-histórica-de-tres-fichas)
 - [Licencia](#licencia)
 - [Personas](#personas)
 
@@ -20,13 +23,15 @@ Ejecuta estos tres pasos en Bash (Git Bash en Windows). Mantén abierta la misma
 
 ### 1. Clonar el repositorio e instalar las dependencias de Mermaid
 
+Si ya has descomprimido el paquete, omite la orden de clonado y sitúate en el directorio que contiene ambas carpetas.
+
 ```bash
 git clone https://github.com/Joseleelsuper/Batch-Downloader-Memoria.git
 cd Batch-Downloader-Memoria
 npm install --no-save --no-package-lock @mermaid-js/mermaid-cli@12.2.0 @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons
 ```
 
-### 2. Generar los PDF de los diagramas Mermaid
+### 2. Generar los PDF de Mermaid y TikZ
 
 ```bash
 for fichero in diagrams/*.mmd; do
@@ -34,6 +39,13 @@ for fichero in diagrams/*.mmd; do
   npx --no-install mmdc -i "$fichero" -o "img/$nombre.pdf" \
     -c assets/mermaid-config.json \
     --iconPacks @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons || exit 1
+done
+
+mkdir -p build
+for fichero in diagrams/*.tex; do
+  nombre=$(basename "$fichero" .tex)
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build "$fichero" || exit 1
+  cp "build/$nombre.pdf" "img/$nombre.pdf"
 done
 ```
 
@@ -44,28 +56,79 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build \
   memoria.tex anexos.tex
 ```
 
-Los resultados quedan en `build/memoria.pdf` y `build/anexos.pdf`. Si Mermaid CLI no encuentra Chrome, ejecuta `npx --no-install puppeteer browsers install chrome` y repite el paso 2. Si da un error de paquete o de idioma en LaTeX, instala la dependencia indicada en el mensaje y vuelve a compilar.
+Los resultados quedan en `build/memoria.pdf` y `build/anexos.pdf`. Los diagramas de secuencia comparten `diagrams/secuencia.tikz`. Los SVG de `img/` son copias para consulta, mientras que LaTeX incluye los PDF. Para actualizar un SVG de Mermaid, cambia la extensión de salida de `mmdc`. Para un diagrama en TikZ puedes utilizar `pdftocairo -svg img/nombre.pdf img/nombre.svg`.
+
+Si Mermaid CLI no encuentra Chrome, ejecuta `npx --no-install puppeteer browsers install chrome` y repite el paso 2. Si da un error de paquete o de idioma en LaTeX, instala la dependencia indicada en el mensaje y vuelve a compilar.
 
 ## Verificación de las fuentes
 
-Desde la raíz de `Batch-Downloader-Memoria`, ejecuta este bloque una vez para clonar el código de la aplicación en una carpeta hermana. Si ya tienes las dos carpetas juntas, pasa al siguiente bloque.
+La matriz B.10 recoge también el generador de entornos de la revisión local `f7264978`. Usa una carpeta con esa revisión o una que la incluya al ejecutar `generar_trazabilidad.py`. Mientras el cambio siga siendo local, un clon de la rama pública por sí solo carece de esas rutas. Si tienes los repositorios en directorios distintos, sustituye `../Batch-Downloader` por la ruta de la aplicación.
+
+La copia de la aplicación incluida en el paquete permite ejecutar las verificaciones sin clonar ningún repositorio. Cuando el cambio del generador esté disponible en la rama pública, también se podrá obtener desde la raíz de la memoria con este comando.
 
 ```console
 git clone --branch main https://github.com/Joseleelsuper/Batch-Downloader.git ../Batch-Downloader
 ```
 
-Con Python 3.10 o posterior, el primer comando comprueba que las referencias de los requisitos apuntan a archivos de código y pruebas existentes. El segundo comprueba que el diccionario de datos y los diagramas relacionales coinciden con el esquema guardado.
+Con Python 3.10 o posterior y Poppler, el primer comando comprueba que las referencias de los requisitos apuntan a archivos de código y pruebas existentes. El segundo comprueba que el diccionario de datos y los diagramas relacionales coinciden con el esquema guardado. El tercero usa los destinos del PDF para contar las páginas de los siete capítulos. La guía y las preguntas frecuentes recomiendan 40 páginas. El control de la memoria avisa a partir de 41 y rechaza más de 45.
 
 ```console
 python tools/generar_trazabilidad.py --application-root ../Batch-Downloader --check
 python tools/generar_diseno_datos.py --check
+python tools/comprobar_memoria.py paginas build/memoria.pdf
 ```
 
-## Prueba de búsqueda semántica
+## Ensayos del 21 de diciembre de 2026
+
+Los registros de [data/ensayo_2026_12](data/ensayo_2026_12) separan la observación de la web pública, la búsqueda sobre un índice local, nueve lotes de Windows y las pruebas de componentes. La revisión de la aplicación fue `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de las mediciones. El cambio del generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en D.4 y F.11.
+
+### Comprobar los resultados sin conexión
+
+Desde la raíz de la memoria, con Python 3.10 o posterior, ejecuta el siguiente comando. Solo usa la biblioteca estándar.
+
+```console
+python tools/resumir_ensayos.py
+```
+
+El programa coteja los identificadores, las primeras posiciones, las revisiones, la cobertura y las fuentes de las tres rondas. Calcula aciertos por grupo y modo, respuestas vacías, errores y respaldos, recuperaciones por aplicación y los tiempos de cada fase. Conserva los valores ausentes. Los JSON incluyen las huellas de los archivos verificados. Los ZIP, los instaladores, las direcciones firmadas y los datos de sesión quedan fuera de la entrega.
+
+### Repetir las mediciones en una instancia de prueba
+
+Para crear registros nuevos hacen falta el catálogo, las mismas fuentes identificadas en `muestra.json` y una copia aislada de la aplicación. La entrega permite recalcular los resultados sin una copia de las bases de datos. Una nueva importación del catálogo puede cambiar los identificadores, las versiones de los archivos y los resultados de la búsqueda. No se debe mezclar con las rondas originales.
+
+1. Prepara un clon de Git independiente y limpio en la revisión `22d160b1`. Los programas de medición comprueban la revisión con Git, de modo que necesitan ese clon para iniciar una nueva prueba. Utiliza los iniciadores de esa revisión en `scripts/`, define credenciales propias y asigna puertos libres en la interfaz local y un nombre de volumen de modelos exclusivo en `SEMANTIC_MODELS_VOLUME_NAME`. Usa un nombre de proyecto nuevo con prefijo `tfg-` en todas las llamadas a Compose. Mantén detenido el planificador del scraper.
+2. Prepara E5 con `python tools/preparar_modelo_e5.py ../modelo-e5` desde la carpeta de la memoria. Inicializa los servicios de la aplicación, importa solo el catálogo de prueba y copia el modelo en `/models/current`. Sigue D.5 para preparar los servicios. El paso siguiente genera el índice y comprueba su cobertura. La web y el servicio semántico deben pertenecer al mismo proyecto.
+3. Desde el clon de la aplicación, con la memoria en la carpeta hermana y una carpeta de salida nueva, ejecuta la comparación. El script excluye de la comparación las cuatro solicitudes de control. Para evaluar el ejemplo de NordPass consulta después el servicio interno dentro de su contenedor.
+
+   ```console
+   mkdir ../mediciones
+   docker compose -p tfg-pruebas run --rm --no-deps -T semantic-indexer python -m app.indexer
+   python ../Batch-Downloader-Memoria/tools/medir_busqueda.py tfg-pruebas ../mediciones/busqueda.json
+   python ../Batch-Downloader-Memoria/tools/diagnostico_nordpass.py tfg-pruebas ../mediciones/busqueda.json
+   ```
+
+   El segundo programa genera `nordpass.json` al lado de los resultados. Para las tres formulaciones de la primera necesidad compara la posición de NordPass antes y después de aplicar el umbral del modelo. El valor alternativo afecta solo a las peticiones de diagnóstico. El control de respaldo que se describe al final de F.9 se hizo por separado tras las tres rondas de descargas.
+
+4. Para repetir las descargas se requiere un único trabajador sin otros encargos, acceso a las webs de los editores y las tres colecciones oficiales `tfg-windows-1`, `tfg-windows-5` y `tfg-windows-10` con las aplicaciones de cada lote. El script comprueba la composición y fija la fuente de cada solicitud. Guarda una instantánea de los metadatos de las fuentes antes de la primera ronda. Ejecuta el siguiente comando una vez para cada ronda, cambiando el segundo argumento por `2` y `3` después de reponer el estado de la muestra según F.10. Cada ronda genera tráfico de descarga real.
+
+   ```console
+   python ../Batch-Downloader-Memoria/tools/medir_descargas.py tfg-pruebas 1 ../mediciones/descargas
+   ```
+
+5. Copia `consultas.json` y `muestra.json` en la carpeta del nuevo ensayo. Desde la memoria, utiliza `python tools/resumir_ensayos.py --datos ../mediciones`. Conserva por separado los resultados de cada ejecución.
+
+Para repetir la navegación controlada de F.8, desde la raíz de la aplicación en Bash y con la imagen del scraper construida, ejecuta el siguiente bloque. El navegador recibe tres páginas de prueba sin acceso a Internet.
+
+```bash
+imagen=$(docker compose -p tfg-pruebas images -q scraper-api)
+docker run --rm --network none --entrypoint python -i "$imagen" - < ../Batch-Downloader-Memoria/tools/probar_navegacion_scraper.py
+```
+
+## Demostración histórica de tres fichas
 
 Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para preparar las imágenes y el modelo. El ensayo usa la API pública de Core, MySQL y PostgreSQL/pgvector. Los pesos de E5 ocupan unos 1,1 GB. Los scripts solo requieren la biblioteca estándar de Python.
 
-1. Desde la raíz de la memoria, con el clon de la aplicación en la carpeta hermana indicada arriba, prepara el modelo en una carpeta nueva. Para repetir exactamente el código del tribunal, el commit de `main` utilizado es `b4694fb81043cf3dd95e77db63ecf31ea230a53a`.
+1. Desde la raíz de la memoria, con un clon de Git independiente de la aplicación en la carpeta hermana indicada arriba, prepara el modelo en una carpeta nueva. Para repetir exactamente el código del tribunal, el commit de `main` utilizado es `b4694fb81043cf3dd95e77db63ecf31ea230a53a`.
 
    ```console
    git -C ../Batch-Downloader checkout --detach b4694fb81043cf3dd95e77db63ecf31ea230a53a
@@ -73,7 +136,7 @@ Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para prepara
    cd ../Batch-Downloader
    ```
 
-2. Ejecuta `.\init-env.ps1` en PowerShell o `sh ./init-env.sh` en Linux y macOS. En el `.env` raíz, pon valores aleatorios independientes en `CORE_API_ADMIN_PASSWORD`, `CORE_API_DOWNLOAD_OWNER_SECRET`, `SCRAPER_INTERNAL_SERVICE_TOKEN` y `SCRAPER_URL_PROTECTION_SECRET`. Para `NOTIFICATION_TOKEN_ENCRYPTION_KEY` usa 32 bytes aleatorios codificados en Base64. La contraseña administrativa exige al menos ocho caracteres, un máximo de 72 bytes UTF-8 y una mayúscula, una minúscula, un dígito y un símbolo. Para una contraseña local válida puedes usar `python -c "import secrets; print('Tf7-' + secrets.token_hex(24))"`. Genera los otros tres secretos por separado con `python -c "import secrets; print(secrets.token_hex(32))"` y la clave Base64 con `python -c "import base64,secrets; print(base64.b64encode(secrets.token_bytes(32)).decode())"`. La prueba funciona con las credenciales de los proveedores de correo y de IA vacías.
+2. Ejecuta `.\init-env.ps1` en PowerShell o `sh ./init-env.sh` en Linux y macOS. En el `.env` raíz, pon valores aleatorios independientes en `CORE_API_ADMIN_PASSWORD`, `CORE_API_DOWNLOAD_OWNER_SECRET`, `SCRAPER_INTERNAL_SERVICE_TOKEN` y `SCRAPER_URL_PROTECTION_SECRET`. Para `NOTIFICATION_TOKEN_ENCRYPTION_KEY` usa 32 bytes aleatorios codificados en Base64. La contraseña administrativa exige al menos ocho caracteres, un máximo de 72 bytes UTF-8 y una mayúscula, una minúscula, un dígito y un símbolo. Utiliza un generador local y guarda los valores directamente en ese entorno aislado, sin mostrarlos por consola ni copiarlos a archivos de evidencia. La prueba funciona con las credenciales de los proveedores de correo y de IA vacías.
 
 3. Usa el nombre de proyecto `tfg-tribunal` para un entorno nuevo y asigna `SEMANTIC_MODELS_VOLUME_NAME=tfg-tribunal-modelo` en el mismo `.env`. Este volumen tiene un nombre explícito en Compose y contiene el modelo de la prueba. Si algún puerto ya está ocupado, cambia el correspondiente valor `*_HOST_PORT` en el `.env` raíz. Desde la raíz de la aplicación ejecuta:
 

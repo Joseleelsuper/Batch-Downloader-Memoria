@@ -42,6 +42,7 @@
 \widowpenalty100000
 \clubpenalty100000
 \setlength{\headheight}{16pt}
+\setpnumwidth{2em} % Espacio para los números romanos y las páginas de tres cifras.
 
 % Evitar solapes en el header
 \nouppercaseheads
@@ -332,16 +333,15 @@
 \noindent\includegraphics[width=\textwidth]{cabecera}\vspace{1cm}%
   \vfill
   % Título proyecto y escudo informática ----------------
-  \colorbox{cpardoBox}{%
-    \begin{minipage}{.8\textwidth}
+  \noindent\colorbox{cpardoBox}{%
+    \begin{minipage}{\dimexpr.8\textwidth-2\fboxsep\relax}
       \vspace{.5cm}\Large
       \begin{center}
       \textbf{TFG del Grado en Ingeniería Informática}\vspace{.6cm}\\
       \textbf{\LARGE\@title{}}
       \end{center}
       \vspace{.2cm}
-    \end{minipage}
-
+    \end{minipage}%
   }%
   \hfill\begin{minipage}{.20\textwidth}
     \includegraphics[width=\textwidth]{escudoInfor}
@@ -414,8 +414,7 @@
 \include{./tex/C_Diseno}
 \include{./tex/D_Manual_programador}
 \include{./tex/E_Manual_usuario}
-\include{./tex/F_ODS}
-\include{./tex/G_Pruebas_y_resultados}
+\include{./tex/F_Pruebas_y_resultados}
 
 
 \bibliographystyle{plain}
