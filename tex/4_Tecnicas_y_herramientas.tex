@@ -2,7 +2,9 @@
 
 \section{Criterios de selección}
 
-Java concentra las reglas transaccionales y Python la resolución de fuentes y el cálculo de embeddings. El catálogo debe seguir disponible mientras el scraper revisa una página o el indexador actualiza los vectores. Esta condición explica la separación de procesos y el reparto de tecnologías de la tabla~\ref{tabla:tecnologias-responsabilidad}. El anexo D recoge las versiones y los comandos para construir cada servicio.
+Cuando alguien busca una aplicación, el navegador envía la consulta a través de Nginx a Core, el servicio que coordina las peticiones. Core consulta el catálogo y, si se solicita una búsqueda semántica, pide al servicio de búsqueda los identificadores de las fichas relacionadas. Al confirmar una descarga intervienen otros dos componentes. El scraper localiza la fuente y el trabajador obtiene el archivo y prepara el ZIP.
+
+Esta división permite seguir consultando el catálogo mientras se revisa una página o se actualizan los vectores. La tabla~\ref{tabla:tecnologias-responsabilidad} asocia cada necesidad con las herramientas elegidas. La figura~\ref{fig:contenedores-implementados} detalla las conexiones entre servicios y el anexo D recoge las versiones y los pasos de instalación.
 
 \begin{table}[htbp]
 	\centering
@@ -19,11 +21,11 @@ Java concentra las reglas transaccionales y Python la resolución de fuentes y e
 		Trabajos asíncronos     & RabbitMQ y Spring AMQP                                                       \\
 		Scraping dinámico       & CPython 3.14 estándar, FastAPI, HTTPX, selectolax y Playwright 				\\
 		Objetos temporales      & MinIO y volumen local con limpieza coordinada                               \\
-		Descripciones largas    & OpenAI, DeepSeek y Groq mediante una interfaz desacoplada                    \\
+		Descripciones largas    & API de OpenAI para texto en español e inglés                    \\
 		Búsqueda semántica      & PostgreSQL 16, pgvector, runtime de embeddings y modelo local aprovisionado  \\
 		Pruebas                 & JUnit, Testcontainers, pytest, Vitest, ArchUnit y Testing Library                      \\
 		Portabilidad y entrega  & Docker Compose, GitHub Actions y GHCR                                        \\
-		Documentación           & \LaTeX{}, BibTeX, Mermaid, PowerShell y Poppler                              \\
+		Documentación           & \LaTeX{}, BibTeX, TikZ, Mermaid, PowerShell y Poppler                              \\
 		\bottomrule
 	\end{tabularx}
 	\caption{Tecnologías empleadas por responsabilidad.}
@@ -40,7 +42,9 @@ OpenAPI describe las operaciones bajo \ruta{/api/v1}~\cite{openapi}. AsyncAPI do
 
 \section{Resolución de fuentes}
 
-El coste de localizar un instalador depende de cómo publique sus enlaces el editor. El scraper consulta datos estructurados de Winstall y GitHub Releases o analiza el HTML mediante HTTPX y selectolax. Reserva Playwright para las páginas que necesitan JavaScript o interacción. Un cambio en una de esas páginas puede corregirse en su resolver específico~\cite{playwright}.
+Un enlace con el texto «Descargar» puede llevar a otra página. Por ejemplo, el editor puede presentar primero el producto, pedir después que se elija un sistema operativo y, en una tercera página, ofrecer varias versiones para distintas arquitecturas. El scraper tiene que reconocer qué enlace acerca al instalador solicitado y cuándo ha encontrado el archivo.
+
+Si Winstall o GitHub Releases proporcionan datos estructurados, el scraper puede identificar directamente los candidatos. En una página estática obtiene el HTML con HTTPX y examina los enlaces con selectolax. Cuando la página construye los botones mediante JavaScript, Playwright permite observar la navegación y las peticiones que desencadena cada interacción~\cite{playwright}. En los tres casos se valida por separado el recurso obtenido.
 
 La imagen del scraper utiliza CPython~3.14.10 estándar. FastAPI y Uvicorn sirven su API~\cite{fastapi}. El proceso mantiene un único bucle de eventos para la red y las sesiones de base de datos. Un grupo acotado de hilos se ocupa del parseo de HTML, la normalización y la deduplicación, que pueden operar sobre datos independientes. El capítulo~5 compara los dos runtimes de Python ensayados con estas cargas.
 
@@ -48,27 +52,29 @@ El planificador persiste cada tarea y la asigna a un trabajador por un tiempo li
 
 \section{Persistencia y búsqueda semántica}
 
-MySQL~8.4.13 reúne las aplicaciones, sus fuentes, las cuentas, los bundles y los trabajos. Alembic mantiene las tablas del scraper y Flyway las de Core y las del worker con historiales distintos~\cite{sqlalchemy,alembic}. Un cambio en una fuente actualiza los contadores del catálogo dentro de la misma transacción. De este modo, la página de estadísticas puede leer una sola fila.
+\textbf{Dónde se guarda la ficha.} El nombre, las fuentes y el estado de cada aplicación deben coincidir en la lista de resultados y en la página de detalle. MySQL~8.4.13.1 conserva esos datos junto con las cuentas, las colecciones y los trabajos. Al modificar una fuente se actualizan los contadores en la misma transacción. Alembic mantiene las tablas del scraper y Flyway las de Core y del trabajador, cada uno con su historial~\cite{sqlalchemy,alembic}.
 
-PostgreSQL~16 y pgvector almacenan una proyección reconstruible. El indexador lee del scraper el texto canónico y su huella, y calcula de nuevo el vector cuando cambia el contenido. El modelo se aprovisiona en un volumen local. Su manifiesto fija la revisión, la dimensión, los prefijos de consulta y pasaje y el umbral de similitud. El anexo D explica cómo reproducir la búsqueda con la revisión pública de E5~\cite{e5-tribunal}.
+\textbf{Cómo se mantiene el índice.} Recalcular todos los vectores tras una edición resultaría costoso. El indexador compara la huella del texto de cada ficha con la almacenada y procesa los cambios. PostgreSQL~16 y pgvector conservan el índice resultante. Si se pierde, se puede reconstruir a partir del catálogo.
 
-Una consulta por intención obtiene candidatos por similitud coseno. Core aplica a esos identificadores los filtros de MySQL, incluso si solo una parte del catálogo tiene vectores vigentes. Cuando la enumeración se trunca o el servicio falla, Core repite la petición en modo literal. El cliente recibe el modo aplicado y las versiones de modelo e índice cuando se utilizó la búsqueda semántica.
+\textbf{Qué ocurre al cambiar de modelo.} Dos modelos pueden asignar coordenadas distintas al mismo texto, incluso con igual número de componentes. La biblioteca local permite conservar varias revisiones, con una sola activa para comparar consultas y fichas. El manifiesto de cada modelo fija la dimensión, los prefijos y el umbral. Al cambiarlo se reconstruyen los vectores de aplicaciones y colecciones. Volver a una revisión anterior exige conservar sus pesos y repetir la indexación. La prueba completa de esa vuelta queda pendiente en RF-45. El anexo D explica cómo preparar E5~\cite{e5-tribunal}.
 
-La revisión del modelo afecta tanto al texto de la consulta como al de cada aplicación. El servicio carga los pesos \emph{safetensors} desde el volumen local y comprueba la dimensión antes de utilizarlos. Al cambiar el manifiesto, el registro sustituye el modelo anterior y elimina sus vectores. Para poder volver a esa revisión haría falta conservar sus pesos y reconstruir el índice. Esa recuperación queda pendiente de prueba en RF-45.
-
-Los modelos de lenguaje cumplen otra función. OpenAI, DeepSeek y Groq generan descripciones largas en español e inglés, en ese orden entre los proveedores configurados. OpenAI puede consultar la web para contrastar datos de una aplicación. El sistema guarda la procedencia del texto y respeta las ediciones manuales.
+\textbf{De dónde salen las descripciones.} Una ficha breve puede omitir la función que el usuario quiere encontrar. Si se configura la API de OpenAI, el scraper puede ampliar el texto en español e inglés. La consulta web es opcional y está desactivada por defecto. El sistema valida el resultado, registra su procedencia y conserva las ediciones manuales. Una vez guardado, el texto puede formar parte del índice local.
 
 \section{Mensajería, archivos y despliegue}
 
-RabbitMQ y Spring AMQP desacoplan la creación del trabajo de su ejecución~\cite{rabbitmq,springamqp}. El mensaje lleva identificadores. El worker obtiene la resolución por el canal interno autenticado y registra los eventos procesados en un inbox de MySQL compartido por sus réplicas. Notificaciones conserva su propio inbox en H2 y envía el enlace de acceso mediante la API HTTP de Resend~\cite{resend-api}.
+Una cola de RabbitMQ conserva mensajes hasta que un consumidor puede atenderlos~\cite{rabbitmq}. En una descarga, Core publica un mensaje que identifica el trabajo. RabbitMQ lo dirige a la cola y un trabajador lo recoge cuando tiene capacidad. El mensaje permite localizar el encargo sin transportar los instaladores. Spring AMQP gestiona el envío y el consumo~\cite{springamqp}.
 
-Los workers guardan los instaladores en un volumen local compartido y escriben el ZIP en MinIO mientras los comprimen. El bucket privado conserva el ZIP y una copia de su manifiesto~\cite{minio}. Core controla quién puede descargarlo, admite la reanudación por rangos y coordina la limpieza.
+El trabajo también puede esperar antes de llegar a RabbitMQ. Si falta espacio para los temporales, Core aplaza el envío hasta que pueda reservarlo. Por su parte, las tareas del scraper, como revisar una fuente, se guardan en MySQL y las distribuye su propio planificador.
+
+Las réplicas del trabajador registran en MySQL los mensajes ya procesados para evitar duplicados. El servicio de notificaciones conserva ese registro en H2 y envía los enlaces de acceso mediante la API de Resend~\cite{resend-api}.
+
+Los trabajadores guardan los instaladores en un volumen local compartido y escriben el ZIP en MinIO mientras los comprimen. El bucket privado conserva el ZIP y una copia de su manifiesto~\cite{minio}. Core controla quién puede descargarlo, admite la reanudación por rangos y coordina la limpieza.
 
 Docker Compose permite construir los servicios desde sus fuentes o arrancar las imágenes publicadas en GHCR~\cite{docker}. GitHub Actions ejecuta las verificaciones y el análisis de SonarQube~\cite{sonarqube}. Testcontainers se usa en los casos que dependen del comportamiento de MySQL, ArchUnit comprueba la separación de capas y Playwright recorre el flujo de descarga en un navegador~\cite{testcontainers,archunit}. Las versiones de las dependencias están fijadas en el reactor Maven, los requisitos de Python y el archivo de bloqueo del cliente.
 
 \section{Uso de inteligencia artificial durante el desarrollo}
 
-Utilicé Codex (OpenAI) durante todo el desarrollo del proyecto para generar y revisar código y pruebas, estudiar la estructura del repositorio y unificar el formato de las incidencias y las solicitudes de integración en GitHub. También lo utilicé para generar imágenes de marca, editar el vídeo promocional, contrastar esta memoria con el código y condensar apartados repetidos.
+Utilicé Codex (OpenAI) durante todo el desarrollo del proyecto para generar y revisar código y pruebas, estudiar la estructura del repositorio y unificar el formato de las incidencias y las solicitudes de integración en GitHub. También lo utilicé para generar imágenes de marca, editar el vídeo promocional, contrastar esta memoria con el código, preparar diagramas y capturas, automatizar los ensayos y revisar la redacción a partir de las indicaciones de los tutores.
 
 Lo empleé como apoyo para aprender cómo funcionan los modelos de embeddings, interpretar los criterios de accesibilidad WCAG~2.2~\cite{wcag22}, redactar la política de seguridad y entender las correcciones de vulnerabilidades. También me ayudó a estudiar el posicionamiento web (SEO), los contratos OpenAPI y la configuración de Coolify y de la publicación automática de imágenes con GitHub Actions. Contrasté las propuestas técnicas con la documentación de referencia y con el comportamiento del proyecto.
 

@@ -1,5 +1,5 @@
 % NordPass aparece en segundo lugar en la observación pública del 21 de diciembre de 2026.
-% Se resume su función. El umbral de similitud se representa mediante tau.
+% La consulta S01 del ensayo local obtuvo 0,818322 y quedó bajo el umbral de 0,82.
 \documentclass[tikz,border=2pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -7,6 +7,7 @@
 \usetikzlibrary{arrows.meta}
 \definecolor{tinta}{HTML}{182E45}
 \definecolor{mar}{HTML}{006969}
+\definecolor{verde}{HTML}{126A38}
 \definecolor{fondo}{HTML}{EDF7F6}
 \definecolor{linea}{HTML}{526F83}
 \begin{document}
@@ -28,18 +29,22 @@
 \node[modelo] (preg) at (3.53,-1.00) {\textbf{E5 local}\\\texttt{query:}};
 \draw[paso] (ficha) -- (doc);
 \draw[paso] (consulta) -- (preg);
-\node[align=center,minimum width=2.78cm,minimum height=1.60cm,
-  fill=tinta,rounded corners=2pt,text=white] (cos) at (7.02,0)
-  {\textbf{pgvector}\\[3pt]$\cos(q,d)\geq \tau$};
+\node[align=center,minimum width=2.91cm,minimum height=1.60cm,
+  fill=tinta,rounded corners=2pt,text=white] (cos) at (7.08,0)
+  {\textbf{pgvector}\\[3pt]¿$\cos(q,d)\geq \tau$?};
 \draw[paso] (doc.east) -- ++(.54,0) node[midway,above=3pt] {$d$}
   |- ([yshift=9pt]cos.west);
 \draw[paso] (preg.east) -- ++(.54,0) node[midway,below=3pt] {$q$}
   |- ([yshift=-9pt]cos.west);
-\node[modelo,minimum height=1.60cm,minimum width=2.40cm] (sql) at (10.18,0)
+\node[modelo,minimum height=1.60cm,minimum width=2.40cm] (sql) at (10.60,0)
   {\textbf{MySQL}\\Filtros\\y orden};
-\draw[paso] (cos) -- (sql);
-\draw[paso] (sql.south) -- ++(0,-.45);
-\node[anchor=north,etiqueta,font=\sffamily\bfseries\fontsize{11}{13}\selectfont]
-  at (10.18,-1.36) {NordPass};
+\draw[paso,draw=verde,line width=1.1pt] (cos) --
+  node[midway,above=3pt,etiqueta,text=verde] {Sí} (sql);
+\draw[paso,draw=verde,line width=1.1pt] (sql.south) -- ++(0,-.50);
+\draw[paso] (cos.south) -- node[midway,left=4pt,etiqueta,text=linea] {No} ++(0,-.50);
+\node[anchor=north,align=center] at (7.08,-1.43)
+  {\textbf{Ensayo local}\\[-1pt]$0{,}8183<0{,}82$};
+\node[anchor=north,align=center,text=verde] at (10.60,-1.43)
+  {\textbf{Web pública}\\[-1pt]2.ª posición};
 \end{tikzpicture}
 \end{document}

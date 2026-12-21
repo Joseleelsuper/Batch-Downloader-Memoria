@@ -25,7 +25,7 @@ La petición web debe devolver un identificador de trabajo para que el usuario s
 
 El buscador debe recuperar una aplicación a partir de su función, incluso cuando el usuario desconozca su nombre. Para ello se construye un texto por aplicación con los metadatos públicos que describen su uso y compatibilidad. Un modelo local de revisión conocida convierte esos textos en vectores. La huella del contenido permite actualizar los que han cambiado.
 
-La similitud coseno proporciona candidatos y MySQL aplica después los mismos filtros y reglas de visibilidad que en la búsqueda literal. El índice debe poder reconstruirse a partir del catálogo. Si faltan vectores vigentes, se trunca la lista de candidatos o falla el servicio, Core debe responder en modo literal e indicar al cliente qué modo ha aplicado.
+La similitud coseno proporciona candidatos y MySQL aplica después los mismos filtros y reglas de visibilidad que en la búsqueda literal. El índice debe poder reconstruirse a partir del catálogo. Si no quedan vectores vigentes, se trunca la lista de candidatos o falla el servicio, Core debe responder en modo literal e indicar al cliente qué modo ha aplicado.
 
 \section{Objetivos de calidad y sostenibilidad}
 
@@ -34,5 +34,29 @@ La separación entre la API, el scraper y los workers permite adaptar cada proce
 La protección de los trabajos exige controlar la propiedad y las cuotas, impedir conexiones a redes privadas y comprobar los nombres de los archivos del ZIP. La eliminación de ejecutables temporales y la reutilización de metadatos vigentes limitan el almacenamiento y el tráfico. La interfaz en español e inglés debe explicar los errores y permitir acceder a las funciones básicas sin cuenta.
 
 \section{Estado de consecución}
+\label{sec:objetivos-evidencias}
 
-El anexo G recoge pruebas del recorrido desde la selección hasta la descarga del ZIP y del comportamiento ante resultados parciales o manuales. En el ensayo con E5, una consulta sobre cómo custodiar claves recuperó el gestor de contraseñas esperado entre tres fichas. Para valorar la relevancia general quedan por comparar más consultas sobre un catálogo representativo.
+Cada objetivo se evalúa mediante una acción observable. Por ejemplo, una ficha disponible cuenta con un enlace de descarga, pero el editor puede haber retirado el archivo. Para considerar recuperado el instalador hay que localizarlo en el ZIP y contrastarlo con el manifiesto.
+
+La tabla~\ref{tab:objetivos-evidencia} resume qué evidencias permiten evaluar los cuatro grupos de objetivos. El anexo B relaciona cada requisito con su implementación y el anexo de pruebas detalla las condiciones de los ensayos.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.225\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.30\textwidth}@{}}
+\toprule
+\textbf{Objetivo} & \textbf{Evidencia} & \textbf{Alcance}\\
+\midrule
+2.2. Funciones & Filtrado del catálogo y personalización de colecciones (RF-03 y RF-16). & La compatibilidad depende de la fuente elegida.\\
+\addlinespace[3pt]
+2.3. Descargas & Contenido del ZIP y resultado de cada elemento (RF-10 y RF-11). & Un acceso manual requiere intervención.\\
+\addlinespace[3pt]
+2.4. Búsqueda & Posición de la primera aplicación pertinente en cada modo (RF-26). & Depende del catálogo, el modelo y la consulta.\\
+\addlinespace[3pt]
+2.5. Calidad y sostenibilidad & Control de acceso y limpieza de archivos temporales (RF-12). & No se ha medido el consumo energético.\\
+\bottomrule
+\end{tabularx}
+\caption{Evidencias y alcance de la evaluación por objetivo.}
+\label{tab:objetivos-evidencia}
+\end{table}
+
+El capítulo~7 muestra qué consultas dieron un resultado pertinente y qué instaladores recibió el usuario. Queda por ampliar la muestra y medir el comportamiento bajo carga.
