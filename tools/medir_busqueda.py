@@ -65,16 +65,21 @@ def buscar(web: Servicio, consulta: dict, filtros: dict, modo: str) -> dict:
     return fila
 
 
-def ejemplo_nordpass(web: Servicio, proyecto: str, consulta: dict) -> dict:
+def ejemplo_nordpass(
+    web: Servicio, proyecto: str, consulta: dict, minimo: float | None = None,
+) -> dict:
     """Lectura didáctica posterior. El token del servicio permanece en su contenedor."""
     ficha = web.leer("/api/v1/apps/nordsecurity-nordpass")
     resumen = compose(proyecto, "exec", "-T", "semantic-service", "python", "-c", """
 import json, os, sys
 from urllib.request import build_opener, ProxyHandler, Request
 
-texto, identificador = sys.argv[1:]
+texto, identificador, minimo = sys.argv[1:]
+parametros = {"query": texto}
+if minimo:
+    parametros["minimumSimilarity"] = float(minimo)
 peticion = Request("http://127.0.0.1:8000/internal/v1/semantic/search",
-    data=json.dumps({"query": texto}).encode(),
+    data=json.dumps(parametros).encode(),
     headers={"Content-Type": "application/json",
              "X-Internal-Service-Token": os.environ["SEMANTIC_INTERNAL_SERVICE_TOKEN"]})
 with build_opener(ProxyHandler({})).open(peticion, timeout=15) as respuesta:
@@ -84,7 +89,7 @@ ficha = next((x for x in candidatos if x["appId"] == identificador), {})
 print(json.dumps({"similitud": ficha.get("similarity"), "posicion": ficha.get("rank"),
                   "candidatos": len(candidatos), "truncado": datos["truncated"],
                   "modelo": datos["modelVersion"], "indice": datos["indexVersion"]}))
-""", consulta["consulta"], ficha["id"])
+""", consulta["consulta"], ficha["id"], "" if minimo is None else str(minimo))
     return {"id": consulta["id"], "slug": ficha["slug"], **json.loads(resumen)}
 
 

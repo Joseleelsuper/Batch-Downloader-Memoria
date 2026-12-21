@@ -1,0 +1,200 @@
+{
+  "lote": 10,
+  "inicioUTC": "2026-12-21T18:17:00.796+00:00",
+  "s": {
+    "aceptacion": 0.040056,
+    "preparacion": 16.356415,
+    "cliente": 0.714781,
+    "total": 17.095388
+  },
+  "elementos": [
+    {
+      "slug": "rarlab-winrar",
+      "appId": "8c274596-b377-4328-89eb-dc962f06a31c",
+      "sourceRef": "b08796c0-4c47-45e9-8939-d32e4d4b049b",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 3849112,
+      "sha256": "f435b24d4c2c5342c4f7c0143ef358f0f425b7b8a0972dd34d9dcf94789e9c4d",
+      "formato": ".exe"
+    },
+    {
+      "slug": "greenshot-greenshot",
+      "appId": "9f3cbccd-b941-40bc-9700-2b0edc96ed53",
+      "sourceRef": "2ca1a2a7-77e3-4d5d-be79-c32f77a151c7",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 3967064,
+      "sha256": "9bb4971e729a2ad1612e8aa2fa490b69c33af7f42515f9b642c7d0f80f8c0fd3",
+      "formato": ".exe"
+    },
+    {
+      "slug": "giorgiotani-peazip",
+      "appId": "94d85b25-38b5-40f9-a95e-09ec826bc95d",
+      "sourceRef": "88736c45-932c-4503-9e1e-95696f4daa2d",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 7484518,
+      "sha256": "f61b919c805c37b9375b9840952a607086017c9af0418343e18f5839f10bfa42",
+      "formato": ".exe"
+    },
+    {
+      "slug": "bleachbit-bleachbit",
+      "appId": "fd90e4bf-4807-4646-9cb3-4d84a61bd98d",
+      "sourceRef": "c7c54f77-8812-41ae-bdba-d69842756ac0",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 17484904,
+      "sha256": "16532bc640315f87bd66e04f78b137e1ec90db2d0b7357bfcc47af8873e0076e",
+      "formato": ".exe"
+    },
+    {
+      "slug": "crystaldewworld-crystaldiskinfo",
+      "appId": "f92fdfd7-1c71-4e95-80d7-c8eee616d093",
+      "sourceRef": "bc72c019-9b5a-40d0-bc27-0fc2af1d5393",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 6203224,
+      "sha256": "45be8def3ec8876dcd1e5d299bd049140bc5d692413883aae1049f7d24a41abe",
+      "formato": ".exe"
+    },
+    {
+      "slug": "jamsoftware-treesize-free",
+      "appId": "8e08cd1b-dc3e-4e05-8c5d-94585067c5ca",
+      "sourceRef": "befa40fd-eb43-41d2-ae66-b103eb08aff4",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 5963008,
+      "sha256": "31d64d165cb9643ef94b6eb99e1d70363374652ac3f557c08a66338771ea7353",
+      "formato": ".exe"
+    },
+    {
+      "slug": "irfanskiljan-irfanview",
+      "appId": "4cd8643c-0ebb-4ecc-95cd-3276907f9a92",
+      "sourceRef": "4b69813d-d457-4136-9215-532e541c17ff",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 4466304,
+      "sha256": "724e0a7aa97d10ad76843552ddf648521f60f2809398f7ca9ad4ae4726010e08",
+      "formato": ".exe"
+    },
+    {
+      "slug": "keepassxcteam-keepassxc",
+      "appId": "a6509a50-4fa0-4cdb-9e94-30dfd6e51293",
+      "sourceRef": "36f32318-772d-41a2-839c-045db6630b21",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 35901440,
+      "sha256": "feee096c1d5d0d7bb7b36b18174818f7bac889be7668c550ff0e5ef9206ea9a5",
+      "formato": ".msi"
+    },
+    {
+      "slug": "audacity-audacity",
+      "appId": "face1134-66f3-4d4c-86d5-b1f38f30de8d",
+      "sourceRef": "683185c3-3e83-4a2a-b9b1-5b6a75ddb806",
+      "manual": true,
+      "verificado": false,
+      "estado": "FAILED",
+      "error": "source_revalidation_http_618"
+    },
+    {
+      "slug": "videolan-vlc",
+      "appId": "5659a1a2-fb4a-4057-a77c-40fc89127dc1",
+      "sourceRef": "3025b813-d1f2-412b-b3ce-dd4148cd9e6c",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 56742912,
+      "sha256": "76c7a962a9afa77830684afc3b94211e8bacc1e6e70c4be3d5e3807c32b19c60",
+      "formato": ".msi"
+    }
+  ],
+  "http": 202,
+  "estado": "PARTIAL",
+  "admitidas": 10,
+  "omitidas": 0,
+  "error": null,
+  "finUTC": "2026-12-21T18:17:17.892+00:00",
+  "zip": {
+    "bytes": 142092376,
+    "sha256": "03f255502990cfd7d820a955534a05101b2b88ba049d245adab0dd7855f30c28",
+    "versionManifiesto": 3
+  },
+  "confirmacion": 204,
+  "fases": {
+    "queue_wait": {
+      "n": 1,
+      "s": 1.0276228,
+      "resultados": {
+        "total": {
+          "n": 1,
+          "s": 1.0276228
+        }
+      }
+    },
+    "resolution": {
+      "n": 10,
+      "s": 5.041226553,
+      "resultados": {
+        "rejected": {
+          "n": 1,
+          "s": 0.848107697
+        },
+        "success": {
+          "n": 9,
+          "s": 4.193118856
+        }
+      }
+    },
+    "transfer": {
+      "n": 9,
+      "s": 17.410575304,
+      "resultados": {
+        "success": {
+          "n": 9,
+          "s": 17.410575304
+        }
+      }
+    },
+    "packaging_wait": {
+      "n": 1,
+      "s": 3.7704e-05,
+      "resultados": {
+        "total": {
+          "n": 1,
+          "s": 3.7704e-05
+        }
+      }
+    },
+    "packaging": {
+      "n": 1,
+      "s": 0.958167994,
+      "resultados": {
+        "success": {
+          "n": 1,
+          "s": 0.958167994
+        }
+      }
+    }
+  },
+  "ronda": 3,
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "huellaFuentes": "39d126f53b44bd91c36d00f874d8af9ddba252c6bc262de70d7fff3e1c9d669d"
+}

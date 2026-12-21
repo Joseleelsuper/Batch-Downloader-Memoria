@@ -1,0 +1,1194 @@
+{
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "inicioUTC": "2026-12-21T18:13:50.351+00:00",
+  "filtros": {
+    "status": "all",
+    "page": 1,
+    "pageSize": 5,
+    "sort": "relevance"
+  },
+  "antes": {
+    "catalogo": {
+      "all": 14711,
+      "available": 14127,
+      "review": 584,
+      "missing": 0
+    },
+    "modelo": {
+      "version": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimensions": 768,
+      "artifactReady": true
+    },
+    "indice": {
+      "indexVersion": "c2946a7c8debd8a995e3",
+      "expected": 14711,
+      "indexed": 14711,
+      "complete": true,
+      "builtAt": "2026-12-21T18:13:40.917014Z"
+    },
+    "umbral": 0.82,
+    "huellaDocumentos": "7b5d3bbae1fb4026bbb4c4efed2690432d6b333f6f016d612f3a3e9e14e6e737"
+  },
+  "consultaControl": "diseñar diagramas de flujo",
+  "control": [
+    {
+      "id": "calentamiento",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:50.806+00:00",
+      "http": 200,
+      "ms": 432.782,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 2,
+      "cincoPrimeros": [
+        "gadwin-diagramstudio",
+        "worldofworkflows-worldofworkflowspe"
+      ]
+    },
+    {
+      "id": "repeticion",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:51.239+00:00",
+      "http": 200,
+      "ms": 4.148,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 2,
+      "cincoPrimeros": [
+        "gadwin-diagramstudio",
+        "worldofworkflows-worldofworkflowspe"
+      ]
+    },
+    {
+      "id": "calentamiento",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:51.243+00:00",
+      "http": 200,
+      "ms": 157.643,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 217,
+      "cincoPrimeros": [
+        "novacura-flowconnectdesigner",
+        "jgraph-draw",
+        "devincook-flowgorithm",
+        "gadwin-diagramstudio",
+        "gnome-dia"
+      ]
+    },
+    {
+      "id": "repeticion",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:51.401+00:00",
+      "http": 200,
+      "ms": 18.743,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 217,
+      "cincoPrimeros": [
+        "novacura-flowconnectdesigner",
+        "jgraph-draw",
+        "devincook-flowgorithm",
+        "gadwin-diagramstudio",
+        "gnome-dia"
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "id": "N01",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:51.420+00:00",
+      "http": 200,
+      "ms": 433.686,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 1,
+      "cincoPrimeros": [
+        "nordsecurity-nordpass"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N01",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:51.854+00:00",
+      "http": 200,
+      "ms": 92.188,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 1,
+      "cincoPrimeros": [
+        "nordsecurity-nordpass"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N02",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:51.946+00:00",
+      "http": 200,
+      "ms": 92.242,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 4,
+      "cincoPrimeros": [
+        "7zip-7zip",
+        "ozone10-7zip-dark",
+        "mcmilk-7zip-zstd",
+        "m2team-nanazip"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N02",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:52.039+00:00",
+      "http": 200,
+      "ms": 325.68,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 7,
+      "cincoPrimeros": [
+        "7zip-7zip",
+        "mcmilk-7zip-zstd",
+        "mcmilk-7zip-zstd-ndm",
+        "ozone10-7zip-dark",
+        "7zip-7zr"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N03",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:52.364+00:00",
+      "http": 200,
+      "ms": 379.622,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 4,
+      "cincoPrimeros": [
+        "audacity-audacity",
+        "sartoxonlygnu-audacium",
+        "btbn-ffmpeg-gpl-shared-7-1",
+        "btbn-ffmpeg-lgpl-shared-7-1"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N03",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:52.744+00:00",
+      "http": 200,
+      "ms": 103.564,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 4,
+      "cincoPrimeros": [
+        "audacity-audacity",
+        "sartoxonlygnu-audacium",
+        "audacious-mediaplayer",
+        "tenacityteam-tenacity"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N04",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:52.848+00:00",
+      "http": 200,
+      "ms": 87.038,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 6,
+      "cincoPrimeros": [
+        "gimp-gimp-2",
+        "gimp-gimp",
+        "gimp-gimp-3",
+        "gimp-gimp-nightly",
+        "greyclab-gmic-qt-gimp"
+      ],
+      "posicion": 2
+    },
+    {
+      "id": "N04",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:52.935+00:00",
+      "http": 200,
+      "ms": 319.171,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 7,
+      "cincoPrimeros": [
+        "gimp-gimp-2",
+        "gimp-gimp",
+        "gimp-gimp-3",
+        "gimp-gimp-nightly",
+        "gimp-help-3"
+      ],
+      "posicion": 2
+    },
+    {
+      "id": "N05",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:53.255+00:00",
+      "http": 200,
+      "ms": 349.723,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 3,
+      "cincoPrimeros": [
+        "videolan-vlc",
+        "videolan-vlc-nightly",
+        "cryser66-jellyfinvlcbridge"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N05",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:53.605+00:00",
+      "http": 200,
+      "ms": 92.505,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 6,
+      "cincoPrimeros": [
+        "videolan-vlc",
+        "videolan-vlc-nightly",
+        "accessibletechlabsindia-mediadownloader",
+        "cryser66-jellyfinvlcbridge",
+        "wisdomsoftware-freemediaplayer"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N06",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:53.697+00:00",
+      "http": 200,
+      "ms": 103.655,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 17,
+      "cincoPrimeros": [
+        "obsproject-obsstudio",
+        "obsproject-obsstudio-pre-release",
+        "dev47apps-droidcamobsplugin",
+        "andersama-obs-asio",
+        "fenrirthviti-obs-virtual-cam"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N06",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:53.800+00:00",
+      "http": 200,
+      "ms": 371.698,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 20,
+      "cincoPrimeros": [
+        "obsproject-obsstudio",
+        "obsproject-obsstudio-pre-release",
+        "obsproject-obs-amd-encoder",
+        "dev47apps-droidcamobsplugin",
+        "exeldro-obsaudiomonitor"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N07",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:54.173+00:00",
+      "http": 200,
+      "ms": 357.361,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 1,
+      "cincoPrimeros": [
+        "rufus-rufus"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N07",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:54.530+00:00",
+      "http": 200,
+      "ms": 97.165,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 1,
+      "cincoPrimeros": [
+        "rufus-rufus"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N08",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:54.627+00:00",
+      "http": 200,
+      "ms": 130.461,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 15,
+      "cincoPrimeros": [
+        "windirstat-windirstat",
+        "windirstat-windirstat-beta",
+        "oo-software-diskstat",
+        "antibodysoftware-wiztree",
+        "codeby-rigstats"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N08",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:54.758+00:00",
+      "http": 200,
+      "ms": 346.819,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 3,
+      "cincoPrimeros": [
+        "windirstat-windirstat",
+        "windirstat-windirstat-beta",
+        "antibodysoftware-wiztree"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N09",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:55.105+00:00",
+      "http": 200,
+      "ms": 384.367,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 3,
+      "cincoPrimeros": [
+        "inkscape-inkscape",
+        "thinkscape-zeedrive",
+        "inkstitch-inkstitch"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N09",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:55.490+00:00",
+      "http": 200,
+      "ms": 77.487,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 2,
+      "cincoPrimeros": [
+        "inkscape-inkscape",
+        "inkstitch-inkstitch"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N10",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:55.567+00:00",
+      "http": 200,
+      "ms": 110.725,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 2,
+      "cincoPrimeros": [
+        "greenshot-greenshot",
+        "greenshot-greenshot-preview"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "N10",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:55.678+00:00",
+      "http": 200,
+      "ms": 345.978,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 2,
+      "cincoPrimeros": [
+        "greenshot-greenshot",
+        "greenshot-greenshot-preview"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "T01",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:56.024+00:00",
+      "http": 200,
+      "ms": 368.181,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "T01",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:56.392+00:00",
+      "http": 200,
+      "ms": 129.957,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 297,
+      "cincoPrimeros": [
+        "jlbbarco-passwordsmanager",
+        "itop-dualsafepasswordmanager",
+        "keepersecurity-keeperdesktop",
+        "ronyshapiro-passwordsafe",
+        "agilebits-1password"
+      ],
+      "posicion": 5
+    },
+    {
+      "id": "T02",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:56.522+00:00",
+      "http": 200,
+      "ms": 159.888,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 537,
+      "cincoPrimeros": [
+        "bandisoft-bandizip",
+        "izarc-izarc",
+        "rarlab-winrar",
+        "ohrudi-s3pr",
+        "giorgiotani-peazip"
+      ],
+      "posicion": 3
+    },
+    {
+      "id": "T02",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:56.682+00:00",
+      "http": 200,
+      "ms": 449.877,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 6,
+      "cincoPrimeros": [
+        "360-360zip",
+        "bandisoft-bandizip",
+        "cubesoft-cubeice",
+        "somepythonthings-zipmanager",
+        "winix-squeeze"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "T03",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:57.133+00:00",
+      "http": 200,
+      "ms": 334.423,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "T03",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:57.466+00:00",
+      "http": 200,
+      "ms": 97.085,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 446,
+      "cincoPrimeros": [
+        "audacity-audacity",
+        "japplis-dictaphone",
+        "ascensio-avsaudioeditor",
+        "techsmith-audiate",
+        "esheepdev-voxarchive"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "T04",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:57.564+00:00",
+      "http": 200,
+      "ms": 116.771,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 219,
+      "cincoPrimeros": [
+        "binarymark-batchimageresizer",
+        "fotor-fotor",
+        "davidthoiron-fotosketcher",
+        "bricelambson-imageresizerforwindows",
+        "stellardatarecovery-stellarrepairforphoto"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "T04",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:57.681+00:00",
+      "http": 200,
+      "ms": 381.571,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "T05",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:58.062+00:00",
+      "http": 200,
+      "ms": 375.616,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "T05",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:58.439+00:00",
+      "http": 200,
+      "ms": 123.601,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 528,
+      "cincoPrimeros": [
+        "shooter-splayer",
+        "maxrave-dev-simpmusic",
+        "headsetapp-headset",
+        "harshjha-ytuff",
+        "ascensio-avsmediaplayer"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "T06",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:58.562+00:00",
+      "http": 200,
+      "ms": 98.879,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 106,
+      "cincoPrimeros": [
+        "daltonmenezes-electron-screen-recorder",
+        "iobit-ifunscreenrecorder",
+        "kimhwan-screenrecorder",
+        "microsoft-screenrecorder",
+        "itop-itopscreenrecorder"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "T06",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:58.661+00:00",
+      "http": 200,
+      "ms": 337.923,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "T07",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:58.999+00:00",
+      "http": 200,
+      "ms": 373.898,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "T07",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:59.373+00:00",
+      "http": 200,
+      "ms": 94.914,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 44,
+      "cincoPrimeros": [
+        "yumiusb-uefi",
+        "yumiusb-legacy",
+        "rufus-rufus",
+        "limetechnology-unraidusbcreator",
+        "unetbootin-unetbootin"
+      ],
+      "posicion": 3
+    },
+    {
+      "id": "T08",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:13:59.468+00:00",
+      "http": 200,
+      "ms": 112.159,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 161,
+      "cincoPrimeros": [
+        "byron-dua-cli",
+        "flexense-disksavvy",
+        "flexense-disksavvypro",
+        "gitrasheed-mathom",
+        "oo-software-diskstat"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "T08",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:59.581+00:00",
+      "http": 200,
+      "ms": 370.603,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 1,
+      "cincoPrimeros": [
+        "gitrasheed-mathom"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "T09",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:13:59.951+00:00",
+      "http": 200,
+      "ms": 334.387,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "T09",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:00.286+00:00",
+      "http": 200,
+      "ms": 104.55,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 51,
+      "cincoPrimeros": [
+        "amyxun-axglyph",
+        "numericpath-vectorstyler",
+        "kde-glaxnimate-appx",
+        "kde-glaxnimate",
+        "inkscape-inkscape"
+      ],
+      "posicion": 5
+    },
+    {
+      "id": "T10",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:00.391+00:00",
+      "http": 200,
+      "ms": 88.943,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 154,
+      "cincoPrimeros": [
+        "captura-captura",
+        "japplis-screenshotcrop",
+        "donationcoder-screenshotcaptor",
+        "softsea-pcscreencapture",
+        "tweakingtechnologies-tweakshotscreencapture"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "T10",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:00.480+00:00",
+      "http": 200,
+      "ms": 342.761,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S01",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:00.823+00:00",
+      "http": 200,
+      "ms": 343.404,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S01",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:01.165+00:00",
+      "http": 200,
+      "ms": 91.814,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 58,
+      "cincoPrimeros": [
+        "keepersecurity-keeperdesktop",
+        "jlbbarco-passwordsmanager",
+        "99designs-aws-vault",
+        "ther7angelo-myexpenses",
+        "ilpianista-winaskpass"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S02",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:01.258+00:00",
+      "http": 200,
+      "ms": 104.725,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 254,
+      "cincoPrimeros": [
+        "samarth-agrawal-shrinkit",
+        "enbraining-ncpnuke",
+        "ohrudi-s3pr",
+        "jonasjohn-red-beta",
+        "nikkho-fileoptimizer"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S02",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:01.363+00:00",
+      "http": 200,
+      "ms": 357.383,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S03",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:01.720+00:00",
+      "http": 200,
+      "ms": 408.847,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S03",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:02.129+00:00",
+      "http": 200,
+      "ms": 144.988,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 95,
+      "cincoPrimeros": [
+        "vovsoft-soundrecorder",
+        "japplis-dictaphone",
+        "sdercolin-recstar",
+        "jitbit-macrorecorder",
+        "esheepdev-voxarchive"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S04",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:02.274+00:00",
+      "http": 200,
+      "ms": 128.886,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 32,
+      "cincoPrimeros": [
+        "wondershare-fotophire-focus",
+        "wisecleaner-wiseimagex",
+        "stellardatarecovery-stellarrepairforphoto",
+        "marcinz606-negpy",
+        "fleetingclaritystudios-quickfixmypic"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S04",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:02.403+00:00",
+      "http": 200,
+      "ms": 443.905,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S05",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:02.848+00:00",
+      "http": 200,
+      "ms": 344.729,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S05",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:03.192+00:00",
+      "http": 200,
+      "ms": 90.44,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 16,
+      "cincoPrimeros": [
+        "yandex-music",
+        "lyswhut-anylisten",
+        "abelssoft-youtubesongdownloader",
+        "apple-itunes",
+        "zadjii-tmdbsearch"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S06",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:03.281+00:00",
+      "http": 200,
+      "ms": 107.153,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 199,
+      "cincoPrimeros": [
+        "captura-captura",
+        "octonove-capturastudio",
+        "m336-videorecorder",
+        "nickemanarin-screentogif",
+        "openscreen-openscreen"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S06",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:03.390+00:00",
+      "http": 200,
+      "ms": 357.093,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S07",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:03.747+00:00",
+      "http": 200,
+      "ms": 340.095,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S07",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:04.088+00:00",
+      "http": 200,
+      "ms": 88.606,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 17,
+      "cincoPrimeros": [
+        "rufus-rufus",
+        "unetbootin-unetbootin",
+        "softsea-isotousb",
+        "yumiusb-uefi",
+        "teamdrivesystems-teamdrive"
+      ],
+      "posicion": 1
+    },
+    {
+      "id": "S08",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:04.176+00:00",
+      "http": 200,
+      "ms": 106.631,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 101,
+      "cincoPrimeros": [
+        "bazwise-foldersizeexplorer",
+        "brio-foldersize",
+        "flexense-disksavvyultimate",
+        "flexense-disksavvypro",
+        "flexense-disksavvy"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S08",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:04.283+00:00",
+      "http": 200,
+      "ms": 360.375,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S09",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:04.643+00:00",
+      "http": 200,
+      "ms": 351.807,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    },
+    {
+      "id": "S09",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:04.995+00:00",
+      "http": 200,
+      "ms": 108.2,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 123,
+      "cincoPrimeros": [
+        "allusion-allusion",
+        "iconscout-iconscout",
+        "sparkol-videoscribe",
+        "binarymark-batchimageenhancer",
+        "otfriedcheong-ipe"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S10",
+      "solicitado": "semantic",
+      "inicioUTC": "2026-12-21T18:14:05.104+00:00",
+      "http": 200,
+      "ms": 106.363,
+      "aplicado": "semantic",
+      "motivo": null,
+      "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indice": "c2946a7c8debd8a995e3",
+      "total": 43,
+      "cincoPrimeros": [
+        "spicebrains-instant-eyedropper",
+        "zophie-sticker",
+        "softsea-pcscreencapture",
+        "ragnarsir-ragsnip",
+        "josephfinney-text-grab"
+      ],
+      "posicion": null
+    },
+    {
+      "id": "S10",
+      "solicitado": "lexical",
+      "inicioUTC": "2026-12-21T18:14:05.210+00:00",
+      "http": 200,
+      "ms": 346.757,
+      "aplicado": "lexical",
+      "motivo": null,
+      "modelo": null,
+      "indice": null,
+      "total": 0,
+      "cincoPrimeros": [],
+      "posicion": null
+    }
+  ],
+  "finUTC": "2026-12-21T18:14:05.557+00:00",
+  "despues": {
+    "catalogo": {
+      "all": 14711,
+      "available": 14127,
+      "review": 584,
+      "missing": 0
+    },
+    "modelo": {
+      "version": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimensions": 768,
+      "artifactReady": true
+    },
+    "indice": {
+      "indexVersion": "c2946a7c8debd8a995e3",
+      "expected": 14711,
+      "indexed": 14711,
+      "complete": true,
+      "builtAt": "2026-12-21T18:13:40.917014Z"
+    },
+    "umbral": 0.82,
+    "huellaDocumentos": "7b5d3bbae1fb4026bbb4c4efed2690432d6b333f6f016d612f3a3e9e14e6e737"
+  },
+  "ejemploPosterior": {
+    "id": "S01",
+    "slug": "nordsecurity-nordpass",
+    "similitud": null,
+    "posicion": null,
+    "candidatos": 58,
+    "truncado": false,
+    "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+    "indice": "c2946a7c8debd8a995e3"
+  }
+}

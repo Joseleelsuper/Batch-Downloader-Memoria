@@ -1,0 +1,75 @@
+{
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "inicioUTC": "2026-12-21T18:15:06.211+00:00",
+  "umbral": 0.82,
+  "huellaDocumentos": "7b5d3bbae1fb4026bbb4c4efed2690432d6b333f6f016d612f3a3e9e14e6e737",
+  "resultados": [
+    {
+      "configurado": {
+        "id": "N01",
+        "slug": "nordsecurity-nordpass",
+        "similitud": 0.8475974383834138,
+        "posicion": 1,
+        "candidatos": 1,
+        "truncado": false,
+        "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+        "indice": "c2946a7c8debd8a995e3"
+      },
+      "minimoMenosUno": {
+        "id": "N01",
+        "slug": "nordsecurity-nordpass",
+        "similitud": 0.8475974383834138,
+        "posicion": 1,
+        "candidatos": 14711,
+        "truncado": false,
+        "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+        "indice": "c2946a7c8debd8a995e3"
+      }
+    },
+    {
+      "configurado": {
+        "id": "T01",
+        "slug": "nordsecurity-nordpass",
+        "similitud": 0.8471266031265259,
+        "posicion": 26,
+        "candidatos": 297,
+        "truncado": false,
+        "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+        "indice": "c2946a7c8debd8a995e3"
+      },
+      "minimoMenosUno": {
+        "id": "T01",
+        "slug": "nordsecurity-nordpass",
+        "similitud": 0.8471266031265259,
+        "posicion": 26,
+        "candidatos": 14711,
+        "truncado": false,
+        "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+        "indice": "c2946a7c8debd8a995e3"
+      }
+    },
+    {
+      "configurado": {
+        "id": "S01",
+        "slug": "nordsecurity-nordpass",
+        "similitud": null,
+        "posicion": null,
+        "candidatos": 58,
+        "truncado": false,
+        "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+        "indice": "c2946a7c8debd8a995e3"
+      },
+      "minimoMenosUno": {
+        "id": "S01",
+        "slug": "nordsecurity-nordpass",
+        "similitud": 0.8183223252988558,
+        "posicion": 74,
+        "candidatos": 14711,
+        "truncado": false,
+        "modelo": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+        "indice": "c2946a7c8debd8a995e3"
+      }
+    }
+  ],
+  "finUTC": "2026-12-21T18:15:10.126+00:00"
+}
