@@ -83,17 +83,17 @@ Las rutas son relativas al repositorio de la aplicación. Las abreviaturas de la
 {\small\raggedright\noindent Implementación: \texttt{S/\allowbreak repositories/\allowbreak catalog\_\allowbreak projection.\allowbreak py}; \texttt{C/\allowbreak catalog/\allowbreak Catalog\allowbreak Projection\allowbreak Repository.\allowbreak java}.\par}
 {\small\raggedright\noindent Pruebas: \texttt{ST/\allowbreak test\_\allowbreak catalog\_\allowbreak projection.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak catalog\_\allowbreak projection\_\allowbreak mysql.\allowbreak py}; \texttt{CT/\allowbreak catalog/\allowbreak Catalog\allowbreak Projection\allowbreak Repository\allowbreak My\allowbreak Sql\allowbreak Test.\allowbreak java}.\par}
 \medskip
-\noindent\hypertarget{traza-G14}{\textbf{G14. Descripciones con proveedores alternativos}}\par\nobreak
+\noindent\hypertarget{traza-G14}{\textbf{G14. Enriquecimiento de descripciones mediante OpenAI}}\par\nobreak
 
 {\small\raggedright\noindent Implementación: \texttt{S/\allowbreak scraper/\allowbreak description\_\allowbreak enricher.\allowbreak py}; \texttt{C/\allowbreak admin/\allowbreak Admin\allowbreak Scraper\allowbreak Controller.\allowbreak java}.\par}
 {\small\raggedright\noindent Pruebas: \texttt{ST/\allowbreak test\_\allowbreak description\_\allowbreak enricher.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak description\_\allowbreak regeneration.\allowbreak py}; \texttt{CT/\allowbreak admin/\allowbreak Admin\allowbreak App\allowbreak Security\allowbreak Test.\allowbreak java}.\par}
-{\small\noindent Alcance: Proveedores simulados; no mide fidelidad factual ni revisión humana completa de los textos.\par}
+{\small\noindent Alcance: Respuestas simuladas de OpenAI. La prueba de formato deja pendiente la revisión factual de las descripciones.\par}
 \medskip
 \noindent\hypertarget{traza-G15}{\textbf{G15. Búsqueda semántica y autoridad de MySQL}}\par\nobreak
 
 {\small\raggedright\noindent Implementación: \texttt{C/\allowbreak catalog/\allowbreak Semantic\allowbreak Search\allowbreak Client.\allowbreak java}; \texttt{C/\allowbreak catalog/\allowbreak Semantic\allowbreak Candidate\allowbreak Set.\allowbreak java}; \texttt{C/\allowbreak catalog/\allowbreak Catalog\allowbreak Sql.\allowbreak java}; \texttt{E/\allowbreak search\_\allowbreak router.\allowbreak py}; \texttt{E/\allowbreak embeddings.\allowbreak py}; \texttt{E/\allowbreak store.\allowbreak py}.\par}
 {\small\raggedright\noindent Pruebas: \texttt{CT/\allowbreak catalog/\allowbreak Semantic\allowbreak Search\allowbreak Client\allowbreak Test.\allowbreak java}; \texttt{CT/\allowbreak catalog/\allowbreak Catalog\allowbreak Repository\allowbreak Test.\allowbreak java}; \texttt{ET/\allowbreak test\_\allowbreak search.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak embeddings.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak store\_\allowbreak postgres.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak http\_\allowbreak policies.\allowbreak py}.\par}
-{\small\noindent Alcance: Pruebas funcionales con vectores o modelos controlados y PostgreSQL real; evaluación de relevancia del modelo real pendiente.\par}
+{\small\noindent Alcance: F.9 compara 30 consultas con E5 y búsqueda literal sobre 14 711 fichas. Se comprueban el umbral, los filtros y el respaldo. La pertinencia se limita a diez necesidades.\par}
 \medskip
 \noindent\hypertarget{traza-G16}{\textbf{G16. Feed canónico e indexación}}\par\nobreak
 
@@ -102,9 +102,9 @@ Las rutas son relativas al repositorio de la aplicación. Las abreviaturas de la
 \medskip
 \noindent\hypertarget{traza-G17}{\textbf{G17. Validación y aprovisionamiento del modelo}}\par\nobreak
 
-{\small\raggedright\noindent Implementación: \texttt{E/\allowbreak model\_\allowbreak validation.\allowbreak py}; \texttt{E/\allowbreak config.\allowbreak py}.\par}
-{\small\raggedright\noindent Pruebas: \texttt{ET/\allowbreak test\_\allowbreak model\_\allowbreak validation.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak config.\allowbreak py}.\par}
-{\small\noindent Alcance: Se comprueban manifiesto estricto y pesos seguros; distribución versionada y rollback real del modelo anterior pendientes.\par}
+{\small\raggedright\noindent Implementación: \texttt{E/\allowbreak model\_\allowbreak validation.\allowbreak py}; \texttt{E/\allowbreak config.\allowbreak py}; \texttt{E/\allowbreak model\_\allowbreak library.\allowbreak py}; \texttt{E/\allowbreak model\_\allowbreak router.\allowbreak py}; \texttt{E/\allowbreak indexer.\allowbreak py}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{ET/\allowbreak test\_\allowbreak model\_\allowbreak validation.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak config.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak model\_\allowbreak library.\allowbreak py}.\par}
+{\small\noindent Alcance: Se pueden conservar varios modelos locales. La activación reconstruye los índices. Queda por verificar el retorno a la versión anterior con pesos reales.\par}
 \medskip
 \noindent\hypertarget{traza-G18}{\textbf{G18. Idioma de interfaz y catálogos}}\par\nobreak
 
@@ -149,9 +149,9 @@ Las rutas son relativas al repositorio de la aplicación. Las abreviaturas de la
 \medskip
 \noindent\hypertarget{traza-G25}{\textbf{G25. Contenedores y configuración reproducible}}\par\nobreak
 
-{\small\raggedright\noindent Implementación: \texttt{docker-\allowbreak compose.\allowbreak yml}; \texttt{docker-\allowbreak compose.\allowbreak ghcr.\allowbreak yml}; \texttt{docker-\allowbreak compose.\allowbreak scale.\allowbreak yml}; \texttt{scripts/\allowbreak compose\_\allowbreak health.\allowbreak py}; \texttt{api/\allowbreak scraper/\allowbreak scripts/\allowbreak verify\_\allowbreak runtime.\allowbreak py}; \texttt{init-\allowbreak env.\allowbreak ps1}; \texttt{init-\allowbreak env.\allowbreak sh}.\par}
-{\small\raggedright\noindent Pruebas: \texttt{scripts/\allowbreak tests/\allowbreak test\_\allowbreak compose\_\allowbreak health.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak config.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak config.\allowbreak py}.\par}
-{\small\noindent Alcance: El runtime entregado es CPython estándar. Consultar el anexo de pruebas para el alcance del arranque y las comprobaciones por plataforma.\par}
+{\small\raggedright\noindent Implementación: \texttt{docker-\allowbreak compose.\allowbreak yml}; \texttt{docker-\allowbreak compose.\allowbreak ghcr.\allowbreak yml}; \texttt{docker-\allowbreak compose.\allowbreak scale.\allowbreak yml}; \texttt{scripts/\allowbreak compose\_\allowbreak health.\allowbreak py}; \texttt{api/\allowbreak scraper/\allowbreak scripts/\allowbreak verify\_\allowbreak runtime.\allowbreak py}; \texttt{scripts/\allowbreak init-\allowbreak env.\allowbreak ps1}; \texttt{scripts/\allowbreak init-\allowbreak env.\allowbreak sh}; \texttt{scripts/\allowbreak init\_\allowbreak env.\allowbreak py}.\par}
+{\small\raggedright\noindent Pruebas: \texttt{scripts/\allowbreak tests/\allowbreak test\_\allowbreak compose\_\allowbreak health.\allowbreak py}; \texttt{ST/\allowbreak test\_\allowbreak config.\allowbreak py}; \texttt{ET/\allowbreak test\_\allowbreak config.\allowbreak py}; \texttt{scripts/\allowbreak tests/\allowbreak test\_\allowbreak init\_\allowbreak env.\allowbreak py}; \texttt{services/\allowbreak webapp/\allowbreak src/\allowbreak main/\allowbreak resources/\allowbreak frontend/\allowbreak scripts/\allowbreak e2e/\allowbreak download-\allowbreak flow-\allowbreak smoke.\allowbreak mjs}.\par}
+{\small\noindent Alcance: Generador y arranque local en f7264978. La revisión de main usa el inicializador anterior. CPython estándar en la imagen del scraper.\par}
 \medskip
 \noindent\hypertarget{traza-G26}{\textbf{G26. Contratos HTTP y errores}}\par\nobreak
 
@@ -192,7 +192,7 @@ RF-22 & 05 & --- & \textbf{R}. Listas por fuente retiradas; política vigente tr
 RF-23 & 05 & \hyperlink{traza-G11}{G11}, \hyperlink{traza-G22}{G22} & \textbf{V}. Metadatos y saltos sanitizados; errores y ausencia de traza diferenciados.\\
 RF-24 & 05, 15 & \hyperlink{traza-G10}{G10}, \hyperlink{traza-G11}{G11}, \hyperlink{traza-G21}{G21} & \textbf{P}. Vistas y permisos existentes; faltan filtros, paginación completa y prueba de volumen.\\
 RF-25 & 05 & \hyperlink{traza-G12}{G12} & \textbf{V}. Pipeline, leases, recuperación y revisión manual con fixtures.\\
-RF-26 & 07 & \hyperlink{traza-G15}{G15} & \textbf{P}. Búsqueda funcional probada; falta evaluar relevancia del modelo real frente a literal.\\
+RF-26 & 07 & \hyperlink{traza-G15}{G15} & \textbf{V}. F.9 registra 16 aciertos de 30 con E5 y 10 de 30 en literal. Se verifican filtros y respaldo en desarrollo.\\
 RF-27 & --- & --- & \textbf{R}. Propuesta automática retirada el 14 de noviembre de 2026. Continúan la búsqueda y la personalización manual.\\
 RF-28 & 07, 11 & \hyperlink{traza-G08}{G08}, \hyperlink{traza-G24}{G24}, \hyperlink{traza-G26}{G26} & \textbf{V}. Datos del catálogo revisables y errores traducidos con código estable.\\
 RF-29 & --- & --- & \textbf{R}. Avisos de finalización excluidos de enero; correo de acceso en RF-13.\\
@@ -211,7 +211,7 @@ RF-41 & 07 & \hyperlink{traza-G16}{G16} & \textbf{V}. Feed interno autenticado, 
 RF-42 & 07 & \hyperlink{traza-G16}{G16} & \textbf{V}. Indexación idempotente, huérfanos y reintento sin avance falso del checkpoint.\\
 RF-43 & 07 & \hyperlink{traza-G01}{G01}, \hyperlink{traza-G15}{G15} & \textbf{V}. Candidatos limitan el conjunto; filtros, total y página proceden de MySQL.\\
 RF-44 & 07 & \hyperlink{traza-G15}{G15} & \textbf{V}. Respaldo de petición completa; cobertura parcial válida sigue siendo semántica.\\
-RF-45 & 07 & \hyperlink{traza-G17}{G17} & \textbf{P}. Manifiesto y formatos seguros probados; artefacto versionado y rollback pendientes.\\
+RF-45 & 07 & \hyperlink{traza-G17}{G17} & \textbf{P}. Biblioteca local y activación disponibles. Falta ensayar la vuelta a la versión anterior con pesos reales.\\
 RF-46 & 10 & \hyperlink{traza-G18}{G18} & \textbf{V}. Detección inicial, selector y persistencia ES/EN probados.\\
 RF-47 & 01 & \hyperlink{traza-G05}{G05}, \hyperlink{traza-G19}{G19} & \textbf{V}. Admisión FIFO y reserva global con concurrencia MySQL y réplicas locales.\\
 RNF-01 & 01, 05 & \hyperlink{traza-G22}{G22} & \textbf{V}. HTTPS, redes no públicas y redirecciones rechazadas en casos controlados.\\
@@ -224,10 +224,10 @@ RNF-07 & 02, 05, 15 & \hyperlink{traza-G21}{G21} & \textbf{P}. Éxitos y fallos 
 RNF-08 & 01, 05, 07, 15 & \hyperlink{traza-G26}{G26} & \textbf{V}. Contratos y errores estructurados comprobados con el aviso documentado.\\
 RNF-09 & 01 & \hyperlink{traza-G03}{G03} & \textbf{V}. HTTP crea el trabajo; la ejecución se delega mediante outbox.\\
 RNF-10 & 01, 11, 15 & \hyperlink{traza-G24}{G24} & \textbf{V}. Errores y teclado verificados en recorridos controlados; sin certificación global de accesibilidad.\\
-RNF-11 & 01, 07 & \hyperlink{traza-G25}{G25} & \textbf{P}. Configuración e instancias Docker locales probadas; matriz OS/arquitectura pendiente.\\
+RNF-11 & 01, 07 & \hyperlink{traza-G25}{G25} & \textbf{P}. Dos lanzadores, Compose y recuperación con dos réplicas en desarrollo. Falta la matriz de plataformas.\\
 RNF-12 & 01 & \hyperlink{traza-G19}{G19} & \textbf{V}. Ensayo 2 Core/2 workers y recuperación tras SIGKILL en el mismo host.\\
 RNF-13 & 01, 05 & \hyperlink{traza-G20}{G20} & \textbf{V}. Colas, espacio y tiempos por fase expuestos y comprobados por HTTP.\\
-RNF-14 & 06 & \hyperlink{traza-G14}{G14} & \textbf{V}. Contexto, validación y fallos de proveedores simulados; catálogo disponible sin LLM.\\
+RNF-14 & 06 & \hyperlink{traza-G14}{G14} & \textbf{V}. Contexto, validación y errores de OpenAI simulados. Catálogo disponible sin el proveedor.\\
 RNF-15 & 01, 05, 08 & \hyperlink{traza-G04}{G04}, \hyperlink{traza-G06}{G06}, \hyperlink{traza-G22}{G22} & \textbf{V}. Suites de reglas críticas ejecutadas; no prueba ausencia de todos los defectos.\\
 RNF-16 & 08, 09 & \hyperlink{traza-G23}{G23} & \textbf{P}. Mecanismos y avisos presentes; ejercicio operativo de derechos, terceros y restauración pendiente.\\
 RNF-17 & 01, 03, 09, 15 & \hyperlink{traza-G24}{G24} & \textbf{P}. Recorridos revisados en dos tamaños; falta revisión manual completa de páginas principales.\\
@@ -238,7 +238,7 @@ RNF-21 & 04 & \hyperlink{traza-G13}{G13} & \textbf{V}. Estadísticas por singlet
 RNF-22 & 04 & \hyperlink{traza-G13}{G13} & \textbf{V}. Partición y suma de categorías verificadas con MySQL.\\
 RNF-23 & 07 & \hyperlink{traza-G15}{G15}, \hyperlink{traza-G17}{G17} & \textbf{V}. Inferencia local y carga solo de ficheros; pruebas Docker semánticas en modo offline.\\
 RNF-24 & 07 & \hyperlink{traza-G15}{G15} & \textbf{V}. Modelo y conjunto coherentes; truncamiento degrada y cobertura parcial válida se conserva.\\
-RNF-25 & 05 & \hyperlink{traza-G25}{G25} & \textbf{V}. CPython 3.14.10t sin GIL tras imports, Chromium y 200 parseos concurrentes.\\
+RNF-25 & 05 & \hyperlink{traza-G25}{G25} & \textbf{V}. CPython 3.14.10 estándar, Chromium y 200 análisis concurrentes. Cuota de una CPU configurada para el planificador.\\
 RNF-26 & 10 & \hyperlink{traza-G18}{G18} & \textbf{V}. Claves ES/EN y preferencia comprobadas; contenido editorial bilingüe es una revisión aparte.\\
 RNF-27 & 01 & \hyperlink{traza-G05}{G05} & \textbf{V}. Rango, actividad, recibo y liberación solo tras limpieza confirmada.\\
 \bottomrule\end{longtable}\endgroup

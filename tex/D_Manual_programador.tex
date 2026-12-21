@@ -31,8 +31,8 @@ Core y scraper comparten una instancia y una base MySQL. Flyway mantiene identid
 	Frontend                  & React, React DOM, React Router, TypeScript, Vite, Lucide React, Testing Library, Vitest, jsdom, HTML, CSS y Nginx~\cite{react,typescript,vitest,nginx}.                                                                                                                                                                                                                   \\
 	Java                      & Java 25 LTS para compilación y ejecución, Temurin 25.0.5.1+2 con la mitigación de CVE-2026-91403, Spring Boot 3.5.16, Spring Web, WebSocket, Security, Session JDBC, Validation, Data JPA/JDBC, AMQP y Actuator; Flyway, conector MySQL, H2, MinIO SDK, JUnit, Mockito, Spring Rabbit Test, JaCoCo y ArchUnit~\cite{h2database}.                                      \\
 	Python                    & CPython 3.14.10 estándar, FastAPI, Uvicorn, HTTPX, Selectolax, Playwright 1.64.1, SQLAlchemy, Alembic, aiomysql, aiosqlite, Pydantic Settings, Tenacity, APScheduler, tldextract, dnspython, structlog, cryptography y packaging. Pruebas con pytest, pytest-asyncio, respx y Testcontainers para MySQL~\cite{fastapi,sqlalchemy,alembic,pytest,testcontainers}. \\
-	Datos e infraestructura   & MySQL 8.4.13 compartido, triggers y columnas generadas para la clasificación; PostgreSQL 16/pgvector para documentos y embeddings; H2 para el inbox de notificaciones, RabbitMQ, MinIO, Docker y Docker Compose~\cite{mysql84,mysql-triggers,h2database,rabbitmq,minio}.                                                                                       \\
-	Proveedores               & Winstall como catálogo origen; GitHub y páginas oficiales como superficies de resolución; OpenAI, DeepSeek y Groq para descripciones. Resend para los enlaces de acceso~\cite{deepseek}.                                                                                                                                                              \\
+	Datos e infraestructura   & MySQL 8.4.13.1 compartido, triggers y columnas generadas para la clasificación; PostgreSQL 16/pgvector para documentos y embeddings; H2 para el inbox de notificaciones, RabbitMQ, MinIO, Docker y Docker Compose~\cite{mysql84,mysql-triggers,h2database,rabbitmq,minio}.                                                                                       \\
+	Proveedores               & Winstall como catálogo origen; GitHub y páginas oficiales como superficies de resolución; OpenAI para las descripciones y Resend para los enlaces de acceso.                                                                                                                                                              \\
 	Calidad y CI/CD           & Maven, Ruff, mypy, pytest-cov, JaCoCo, SonarQube, GitHub Actions, Docker Buildx y GHCR. Los workflows fijan Java 25.0.5, Python 3.14, Node 24, verifican Chromium y el parseo concurrente en la imagen del scraper y ejecutan Redocly CLI y el analizador de AsyncAPI con versiones fijadas~\cite{github-actions,ghcr,sonarqube}.                                                                                              \\
 	Contratos y documentación & OpenAPI, AsyncAPI, JSON Schema, Redocly CLI, el analizador de AsyncAPI, Mermaid, \LaTeX{}, \ruta{latexmk} y Poppler para revisión visual.                                                                                                                                                                                                                                              \\
 	\bottomrule
@@ -41,25 +41,28 @@ Core y scraper comparten una instancia y una base MySQL. Flyway mantiene identid
 Solo se muestran números de versión cuando un POM, Dockerfile, imagen, manifiesto o workflow los fija. Las dependencias runtime y test de Python se bloquean en \ruta{requirements.txt} o \ruta{pyproject.toml}; cualquier actualización requiere repetir imports nativos, navegador y concurrencia.
 
 \section{Preparación del entorno}
+\hypertarget{entornos-instalacion}{}
 
-Para arrancar el sistema basta Docker con Compose y contenedores Linux. JDK 25, Maven, Python 3.14 y Node.js se utilizan en el desarrollo y las pruebas fuera de Docker. Los contenedores y el CI aplican la mitigación de certificados descrita en la memoria~\cite{oracle-cve-2026-91403,oracle-emudhra-mitigation}.
+Para crear los archivos de configuración se necesita Python~3.9 o posterior, sin paquetes adicionales. Para arrancar la aplicación se necesita Docker con Compose y contenedores Linux. El desarrollo fuera de Docker utiliza además JDK~25, Maven, Python~3.14 y Node.js. Las imágenes y la integración continua incorporan la mitigación de certificados descrita en la memoria~\cite{oracle-cve-2026-91403,oracle-emudhra-mitigation}.
 
-Desde la raíz de un clon, ejecuta \verb|.\init-env.ps1| en PowerShell o \verb|sh ./init-env.sh| en Linux y macOS. Cada script copia las ocho plantillas \ruta{.env.example} a su carpeta correspondiente y conserva los archivos \ruta{.env} existentes. Configura las credenciales de la instalación en el archivo raíz y verifica la composición antes de iniciarla.
+En la revisión local \ruta{f7264978}, que incorpora el nuevo generador, ejecuta \verb|.\scripts\init-env.ps1| en PowerShell o \verb|sh scripts/init-env.sh| en Linux y macOS desde la raíz de la aplicación. Ambos lanzan \path{scripts/init_env.py}. El generador crea el \ruta{.env} raíz y los siete archivos de servicio que falten. En una instalación nueva genera los usuarios técnicos, las contraseñas de MySQL, PostgreSQL, RabbitMQ y MinIO y los secretos internos. El usuario del archivo H2 privado se mantiene igual en desarrollo y GHCR. Los nombres de las bases de datos, el bucket y los puertos se conservan.
 
-Rellena \path{CORE_API_ADMIN_PASSWORD}, \path{CORE_API_DOWNLOAD_OWNER_SECRET}, \path{SCRAPER_INTERNAL_SERVICE_TOKEN}, \path{SCRAPER_URL_PROTECTION_SECRET} y \path{NOTIFICATION_TOKEN_ENCRYPTION_KEY}. Utiliza secretos independientes. La contraseña administrativa exige ocho caracteres como mínimo y 72 bytes UTF-8 como máximo. Debe contener mayúscula, minúscula, dígito y carácter especial. La clave de notificaciones debe contener 32 bytes codificados en Base64. El acceso por correo requiere configurar Resend. Los proveedores de descripciones y el modelo semántico se pueden habilitar después de comprobar el catálogo y las descargas.
+Compose comparte las credenciales de la raíz con los contenedores. El generador utiliza 32 bytes aleatorios codificados en Base64 para cada secreto interno, incluida la clave de notificaciones. Una segunda ejecución conserva los archivos existentes. Si se ha perdido el archivo raíz de un sistema con datos, hay que restaurarlo desde una copia segura antes de iniciar los servicios. Las credenciales perdidas no se deducen del contenido de los volúmenes.
+
+Para crear el administrador, define expresamente \path{CORE_API_ADMIN_PASSWORD}. La contraseña exige al menos ocho caracteres y como máximo 72 bytes UTF-8, con mayúscula, minúscula, dígito y carácter especial. El envío de enlaces de acceso requiere configurar Resend. OpenAI y el modelo local pueden habilitarse por separado. Verifica primero la configuración sin imprimir sus valores.
 
 \begin{verbatim}
 docker compose --env-file .env config --quiet
 docker compose --env-file .env up --build
 \end{verbatim}
 
-Para probar una release publicada, utiliza su etiqueta de Git. En el código de \ruta{main}, \ruta{init-env} fija \path{GHCR_IMAGE_TAG} al identificador de la revisión cuando crea el archivo raíz desde una etiqueta de release. La prueba semántica de este anexo construye los servicios desde el código del tribunal. La alternativa con imágenes publicadas se inicia con el comando siguiente.
+Para probar una release publicada, utiliza su etiqueta de Git. El inicializador fija \path{GHCR_IMAGE_TAG} al identificador de la revisión cuando crea el archivo raíz desde una etiqueta de release. Los ensayos del anexo~\ref{anexo:pruebas} usan las revisiones indicadas en cada caso. La alternativa con imágenes publicadas se inicia con el comando siguiente.
 
 \begin{verbatim}
-docker compose --env-file .env -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml up -d
 \end{verbatim}
 
-La web local se abre en \url{http://localhost:3000/}. La configuración local y las imágenes de la release se pueden usar en un equipo independiente. Tailscale se utiliza para administrar SSH y Coolify del VPS, y GitHub Actions publica las imágenes. Los pasos de producción están en la \href{https://github.com/Joseleelsuper/Batch-Downloader/blob/b4694fb81043cf3dd95e77db63ecf31ea230a53a/docs/deployment/produccion.md}{guía de despliegue}.
+La web local se abre en \url{http://localhost:3000/}. La configuración local y las imágenes de la release se pueden usar en un equipo independiente. Tailscale se utiliza para administrar SSH y Coolify del VPS, y GitHub Actions publica las imágenes. Antes de desplegar conviene consultar la guía \path{docs/deployment/produccion.md} de la misma revisión que se va a utilizar.
 
 \section{Compilación y pruebas}
 
@@ -93,13 +96,13 @@ npx --yes --ignore-scripts @redocly/cli@1.34.22 lint \
   batch-downloader-api.yaml batch-downloader-ai-api.json
 \end{verbatim}
 
-\subsection{Reproducir la búsqueda semántica del tribunal}
+\subsection{Reproducir las pruebas de búsqueda semántica}
 
-La prueba usa la rama \ruta{main} de la aplicación, la revisión pública \ruta{d1287505} del modelo multilingüe E5-base~\cite{e5-tribunal} y PostgreSQL con pgvector. Desde la raíz de la aplicación se inicializa la configuración como se indica arriba. Para aislar los datos se elige un proyecto Compose nuevo y se asigna a \path{SEMANTIC_MODELS_VOLUME_NAME} un volumen nuevo reservado para la prueba.
+La comparación de diciembre utiliza \ruta{22d160b1} de \ruta{main} y el modelo \emph{multilingual-e5-base} de revisión \ruta{d1287505}~\cite{e5-tribunal}. Para repetir el protocolo hay que preparar una instancia aislada con puertos propios, bases de datos nuevas y un volumen exclusivo en \path{SEMANTIC_MODELS_VOLUME_NAME}. El fichero de configuración se inicializa con los scripts que incluye la revisión elegida. En esta versión aún se utilizan las plantillas. El generador del apartado D.4 corresponde a una revisión posterior.
 
-En dos carpetas hermanas, los scripts del repositorio de la memoria descargan los pesos, comprueban su SHA-256 y preparan tres fichas en MySQL con el modelo de datos del scraper. El indexador lee esas fichas mediante el servicio del scraper y genera sus vectores. Las instrucciones figuran en la sección «Prueba de búsqueda semántica» del \ruta{README.md} de la memoria. Los servicios leen los pesos locales en \ruta{/models/current}. La primera preparación requiere acceso a Internet para las imágenes y para descargar alrededor de 1,1 GB de pesos.
+El script \path{tools/preparar_modelo_e5.py} del repositorio de la memoria obtiene los pesos, comprueba su SHA-256 y crea el manifiesto. La primera preparación requiere descargar alrededor de 1,1~GB. Una vez copiados los archivos en \ruta{/models/current}, el indexador puede generar los vectores a partir del catálogo de prueba. Con el índice completo, \path{tools/medir_busqueda.py} compara ambos modos en una misma instancia. La consulta sobre la custodia de claves permite localizar la ficha de NordPass.
 
-La consulta «custodiar las claves de mis cuentas» debe recuperar \emph{Cofre}. El control literal usa la misma consulta. Se comprueban la aplicación recuperada, los campos \ruta{requestedMode} y \ruta{appliedMode}, las versiones del modelo y del índice y la ausencia de degradación. La sección~\ref{sec:prueba-semantica-main} recoge el resultado de la ejecución.
+Para repetir la comprobación histórica de tres fichas del apartado~\ref{sec:prueba-semantica-main} se necesita una instancia distinta y vacía, con la revisión \ruta{b4694fb}. El \ruta{README.md} de la memoria separa los comandos de ese ensayo de los que corresponden al catálogo de diciembre.
 
 \section{Migraciones y datos}
 
@@ -122,16 +125,18 @@ Toda migración que cambie la clasificación debe incluir backfill, triggers, in
 Las migraciones del servicio semántico se aplican desde \ruta{services/semantic-service/migrations}. No se escriben DSN completos en Compose: host, puerto interno 5432, base, usuario y contraseña se inyectan por separado. La tabla de migraciones, la validación de dimensión y los índices parciales se prueban con la imagen pgvector real.
 
 \section{Extender el scraper}
+\hypertarget{estrategias-scraper}{}
 
-Para añadir un proveedor se implementa \ruta{CatalogProvider} y se registra en el adaptador correspondiente. Para una nueva forma de localizar instaladores se añade una \ruta{ResolverStrategy}; las estrategias existentes cubren endpoints conocidos, GitHub Releases, HTML, páginas de destino y Playwright. Toda estrategia devuelve candidatos, no una descarga aceptada: \ruta{ArtifactFormatRegistry} y el validador determinan extensión, MIME, firma, plataforma y arquitectura. Si no existe evidencia suficiente, la arquitectura se conserva como \emph{UNKNOWN} o \emph{UNIVERSAL}, nunca como \emph{x86\_64} por defecto.
+Para añadir un proveedor se implementa \ruta{CatalogProvider} y se registra en el adaptador correspondiente. Para una nueva forma de localizar instaladores se implementa una \ruta{ResolverStrategy} y se incorpora al registro de estrategias. Las existentes cubren rutas conocidas, GitHub Releases, HTML, páginas de destino y Playwright. Cada estrategia devuelve candidatos. Después, \ruta{ArtifactFormatRegistry} y el validador determinan extensión, MIME, firma, plataforma y arquitectura. Si no existe evidencia suficiente, la arquitectura se conserva como \emph{UNKNOWN} o \emph{UNIVERSAL}, nunca como \emph{x86\_64} por defecto.
 
 La obtención de iconos forma parte de \ruta{PlatformScraperWorker}; no existe una cola \ruta{icon\_enrichment} ni un endpoint administrativo de backfill. El pipeline persistente enlaza \ruta{searcher\_filter}, \ruta{filter\_scraper}, \ruta{scraper\_so\_filter} y \ruta{so\_filter\_descriptor}. Cada etapa adquiere leases, respeta backpressure y permite pausa cooperativa sin perder los elementos encolados.
 
-Las descripciones se procesan tras \ruta{so\_filter\_descriptor}. El supervisor aplica pausas cooperativas, leases y límites de proveedor. Se intenta OpenAI, DeepSeek y Groq en ese orden entre los proveedores configurados. Groq dispone además de su lista de modelos de respaldo. OpenAI puede usar \ruta{web\_search} en la API Responses para contrastar los datos de la descripción. Las consultas semánticas del usuario siguen el recorrido local de embeddings y la selección de instaladores corresponde al resolver. Los prompts y claves no se persisten en mensajes de cola.
+Las descripciones se procesan tras \ruta{so\_filter\_descriptor}. El supervisor aplica pausas cooperativas, leases y límites de proveedor. OpenAI puede usar \ruta{web\_search} en la API Responses para contrastar información de la descripción cuando se activa esta opción. Si falta la clave, el enriquecimiento queda deshabilitado. Las consultas semánticas del usuario siguen el recorrido local de embeddings y la selección de instaladores corresponde al resolver. Los prompts y claves no se persisten en mensajes de cola.
 
 El documento semántico se construye en el scraper con una allowlist compartida por feed y hash. Al añadir un campo se debe actualizar simultáneamente su esquema, pruebas de determinismo y metodología del snapshot; nunca se incorporan URL completas, secretos o metadatos crudos. El servicio de embeddings usa pesos locales fijados por revisión y manifiesto, pero no descarga pesos dinámicamente ni envía textos o consultas a Hugging Face.
 
 \section{Descargas, mensajes y operaciones}
+\hypertarget{zip-entrega}{}
 
 Core crea el trabajo, los elementos y el evento outbox en una transacción. \ruta{DownloadJobRequested} contiene identificadores de trabajo, elemento, aplicación y fuente; el worker obtiene la resolución por \ruta{/internal/v1} con \ruta{X-Internal-Service-Token}. El consumidor admite duplicados, respeta la cancelación y publica eventos de progreso y resultado. Los errores de formato se encaminan a DLQ; los fallos transitorios se reintentan por RabbitMQ. Para USER, \ruta{/api/v1/auth/magic-link/request} y \ruta{/confirm} sustituyen el registro y restablecimiento de contraseña y ADMIN conserva su autenticación separada.
 
@@ -143,4 +148,4 @@ Para diagnosticar una incidencia se correlacionan \ruta{correlationId}, \ruta{ca
 
 \section{Documentación reproducible}
 
-El proyecto de memoria contiene fuentes Mermaid en \ruta{diagrams/}. Mermaid CLI convierte cada fuente en un PDF de igual nombre base dentro de \ruta{img/}. Desde la raíz se compilan \ruta{memoria.tex} y \ruta{anexos.tex} con \ruta{latexmk -pdf -outdir=build memoria.tex anexos.tex}. Los PDF generados se guardan en \ruta{build/}; los pasos completos están en \ruta{README.md}. Las citas se resuelven con BibTeX en las pasadas que coordina \ruta{latexmk}.
+Las figuras de \ruta{diagrams/} se generan a partir de las fuentes TikZ y Mermaid. El PDF de cada diagrama conserva el nombre de la fuente y se guarda en \ruta{img/}. Desde la raíz se compilan \ruta{memoria.tex} y \ruta{anexos.tex} con \ruta{latexmk -pdf -outdir=build memoria.tex anexos.tex}. Los PDF generados se guardan en \ruta{build/}; los pasos completos están en \ruta{README.md}. Las citas se resuelven con BibTeX en las pasadas que coordina \ruta{latexmk}.

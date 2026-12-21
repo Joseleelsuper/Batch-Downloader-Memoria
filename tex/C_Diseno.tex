@@ -149,7 +149,7 @@ Semantic service e indexer & Documentos, embeddings locales, búsqueda semántic
 \label{tabla:componentes-arquitectura}
 \end{table}
 
-La composición declara procesos separados. Scraper, Core y worker comparten MySQL 8.4 con propietarios de esquema e historiales separados; solo notificaciones usa H2 local. MinIO conserva objetos temporales~\cite{minio}; RabbitMQ intercambia identificadores y metadatos de correlación~\cite{rabbitmq}. El correo de acceso se envía a Resend mediante \path{POST /emails}; Mailpit y SMTP no forman parte de esta composición. Las métricas expuestas se distinguen de una instalación externa de monitorización.
+La composición declara procesos separados. Scraper, Core y worker comparten MySQL 8.4 con propietarios de esquema e historiales separados; solo notificaciones usa H2 local. MinIO conserva objetos temporales~\cite{minio}; RabbitMQ intercambia identificadores y metadatos de correlación~\cite{rabbitmq}. El correo de acceso se envía a Resend mediante \verb|POST /emails|; Mailpit y SMTP no forman parte de esta composición. Las métricas expuestas se distinguen de una instalación externa de monitorización.
 
 \begin{landscape}\begin{figure}[p]\centering
 \includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{architecture_containers.pdf}
@@ -159,7 +159,7 @@ La composición declara procesos separados. Scraper, Core y worker comparten MyS
 
 \subsection{Pipeline del scraper}
 
-El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas SQL. El pipeline persistente enlaza \ruta{searcher\_filter}, \ruta{filter\_scraper}, \ruta{scraper\_so\_filter} y \ruta{so\_filter\_descriptor}; sus workers aplican leases, reintentos, backpressure y pausa cooperativa. \ruta{PlatformScraperWorker} obtiene metadatos, candidatos e iconos dentro de su etapa. No existe una cola \ruta{icon\_enrichment}. La etapa final de descripciones utiliza la cadena configurada OpenAI, DeepSeek y Groq, sin decidir disponibilidad ni URL de descarga.
+El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas SQL. El pipeline persistente enlaza \ruta{searcher\_filter}, \ruta{filter\_scraper}, \ruta{scraper\_so\_filter} y \ruta{so\_filter\_descriptor}; sus workers aplican leases, reintentos, backpressure y pausa cooperativa. \ruta{PlatformScraperWorker} obtiene metadatos, candidatos e iconos dentro de su etapa. No existe una cola \ruta{icon\_enrichment}. La última etapa puede solicitar descripciones a OpenAI. El validador de fuentes determina por separado la disponibilidad de los instaladores.
 
 \begin{figure}[p]\centering
 \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{scraper_pipeline.pdf}
@@ -168,6 +168,8 @@ El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas S
 \end{figure}\FloatBarrier
 
 \subsection{Contratos HTTP principales}
+
+La tabla~\ref{tabla:api-principal} recoge las rutas que utilizan el navegador y los servicios. En cada ruta, \path{<id>} representa el identificador del recurso. El \href{https://batchdownloader.dev/openapi.json}{contrato OpenAPI publicado} describe siete de estas operaciones, las cuatro consultas GET de aplicaciones y las tres de colecciones públicas. Las operaciones de escritura y las rutas internas se documentan aquí para explicar el funcionamiento de la aplicación.
 
 \small
 \begin{longtable}{p{0.18\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
@@ -180,36 +182,37 @@ El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas S
 \textbf{Método} & \textbf{Ruta conceptual} & \textbf{Finalidad}\\
 \midrule
 \endhead
-GET & \url{/api/v1/apps} & Buscar y filtrar por estado, texto, plataformas, arquitectura, etiquetas, mínimo coincidente y editor.\\
-GET & \url{/api/v1/apps/stats} & Leer los cuatro contadores globales desde la fila \ruta{catalog\_counters} de clave 1.\\
-GET & \url{/api/v1/apps/facets} & Calcular facetas del conjunto filtrado.\\
-GET & \url{/api/v1/apps/<id>} & Consultar detalle, \ruta{downloadable}, actualización y fuentes visibles.\\
-POST & \url{/api/v1/download-jobs} & Crear trabajo desde \ruta{appIds} o \ruta{bundleId}.\\
-POST & \url{/api/v1/download-jobs/linux-preview} & Consultar compatibilidad, dependencias y alternativas manuales de la selección para Linux sin crear un trabajo.\\
-GET & \url{/api/v1/download-jobs/<id>} & Consultar estado, elementos y contadores.\\
-GET & \url{/api/v1/download-jobs/<id>/events} & Recibir progreso SSE.\\
-DELETE & \url{/api/v1/download-jobs/<id>} & Cancelar un trabajo de forma idempotente.\\
-GET, HEAD & \url{/api/v1/download-jobs/<id>/file} & Transmitir el ZIP autorizado; GET admite un rango HTTP.\\
-GET & \url{/api/v1/download-jobs/<id>/file-link} & Devolver la ruta autorizada sin exponer MinIO.\\
-POST & \url{/api/v1/download-jobs/<id>/activity} & Registrar espera o progreso de guardado.\\
-POST & \url{/api/v1/download-jobs/<id>/complete} & Confirmar bytes guardados y solicitar limpieza.\\
-POST & \url{/api/v1/auth/magic-link/request} & Enviar un enlace de acceso de un solo uso.\\
-POST & \url{/api/v1/auth/magic-link/confirm} & Consumir el token y establecer la sesión USER.\\
-GET & \url{/api/v1/bundles} & Listar bundles públicos u oficiales.\\
-GET & \url{/api/v1/bundles/<id>} & Consultar el detalle de un bundle visible.\\
-PUT, DELETE & \url{/api/v1/bundles/<id>/star} & Añadir o retirar una estrella de un bundle público.\\
-GET, POST & \url{/api/v1/users/me/bundles} & Listar o crear bundles propios.\\
-GET, PATCH, DELETE & \url{/api/v1/users/me/bundles/<id>} & Consultar, editar o eliminar un bundle propio.\\
-GET & \url{/api/v1/users/me/dashboard} & Consultar panel personal, contadores y descargas recientes.\\
-GET & \url{/api/v1/users/me/downloads} & Consultar historial paginado de descargas.\\
-GET, POST & \url{/api/v1/users/me/software-requests} & Consultar propuestas propias o solicitar software.\\
-GET & \url{/api/v1/admin/software-requests} & Revisar la lista administrativa de propuestas.\\
-PATCH & \url{/api/v1/admin/software-requests/<id>} & Aceptar o rechazar con motivo y versión.\\
-GET, POST & \url{/api/v1/admin/bundles} & Listar para administración o crear un bundle.\\
-PATCH, DELETE & \url{/api/v1/admin/bundles/<id>} & Actualizar o eliminar un bundle administrado.\\
-POST & \url{/api/v1/admin/scraper/descriptions/enqueue-missing} & Encolar descripciones faltantes.\\
-GET & \url{/internal/v1/semantic/documents} & Recorrer documentos canónicos mediante \ruta{afterAppId} y \ruta{limit}.\\
-POST & \url{/internal/v1/semantic/search} & Enumerar candidatos semánticos con versión de modelo, índice y estado de cobertura.\\
+GET & \path{/api/v1/apps} & Buscar y filtrar por estado, texto, plataformas, arquitectura, etiquetas, mínimo coincidente y editor.\\
+GET & \path{/api/v1/apps/stats} & Leer los cuatro contadores globales desde la fila \ruta{catalog\_counters} de clave 1.\\
+GET & \path{/api/v1/apps/facets} & Calcular facetas del conjunto filtrado.\\
+GET & \path{/api/v1/apps/<id>} & Consultar detalle, \ruta{downloadable}, actualización y fuentes visibles.\\
+POST & \path{/api/v1/download-jobs} & Crear trabajo desde \ruta{appIds} o \ruta{bundleId}.\\
+POST & \path{/api/v1/download-jobs/linux-preview} & Consultar compatibilidad, dependencias y alternativas manuales de la selección para Linux sin crear un trabajo.\\
+GET & \path{/api/v1/download-jobs/<id>} & Consultar estado, elementos y contadores.\\
+GET & \path{/api/v1/download-jobs/<id>/events} & Recibir progreso SSE.\\
+DELETE & \path{/api/v1/download-jobs/<id>} & Cancelar un trabajo de forma idempotente.\\
+GET, HEAD & \path{/api/v1/download-jobs/<id>/file} & Transmitir el ZIP autorizado; GET admite un rango HTTP.\\
+GET & \path{/api/v1/download-jobs/<id>/file-link} & Devolver la ruta autorizada sin exponer MinIO.\\
+POST & \path{/api/v1/download-jobs/<id>/activity} & Registrar espera o progreso de guardado.\\
+POST & \path{/api/v1/download-jobs/<id>/complete} & Confirmar bytes guardados y solicitar limpieza.\\
+POST & \path{/api/v1/auth/magic-link/request} & Enviar un enlace de acceso de un solo uso.\\
+POST & \path{/api/v1/auth/magic-link/confirm} & Consumir el token y establecer la sesión USER.\\
+GET & \path{/api/v1/bundles} & Listar bundles públicos u oficiales.\\
+GET & \path{/api/v1/bundles/catalog/facets} & Consultar los filtros disponibles en el catálogo de colecciones.\\
+GET & \path{/api/v1/bundles/<id>} & Consultar el detalle de un bundle visible.\\
+PUT, DELETE & \path{/api/v1/bundles/<id>/star} & Añadir o retirar una estrella de un bundle público.\\
+GET, POST & \path{/api/v1/users/me/bundles} & Listar o crear bundles propios.\\
+GET, PATCH, DELETE & \path{/api/v1/users/me/bundles/<id>} & Consultar, editar o eliminar un bundle propio.\\
+GET & \path{/api/v1/users/me/dashboard} & Consultar panel personal, contadores y descargas recientes.\\
+GET & \path{/api/v1/users/me/downloads} & Consultar historial paginado de descargas.\\
+GET, POST & \path{/api/v1/users/me/software-requests} & Consultar propuestas propias o solicitar software.\\
+GET & \path{/api/v1/admin/software-requests} & Revisar la lista administrativa de propuestas.\\
+PATCH & \path{/api/v1/admin/software-requests/<id>} & Aceptar o rechazar con motivo y versión.\\
+GET, POST & \path{/api/v1/admin/bundles} & Listar para administración o crear un bundle.\\
+PATCH, DELETE & \path{/api/v1/admin/bundles/<id>} & Actualizar o eliminar un bundle administrado.\\
+POST & \path{/api/v1/admin/scraper/descriptions/enqueue-missing} & Encolar descripciones faltantes.\\
+GET & \path{/internal/v1/semantic/documents} & Recorrer documentos canónicos mediante \ruta{afterAppId} y \ruta{limit}.\\
+POST & \path{/internal/v1/semantic/search} & Enumerar candidatos semánticos con versión de modelo, índice y estado de cobertura.\\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -218,7 +221,7 @@ Los cuerpos y respuestas se definen en OpenAPI. Los errores comparten un esquema
 
 \subsection{Propiedad anónima y sesiones}
 
-Cada \ruta{download\_job} tiene exactamente un propietario: un usuario autenticado o el HMAC de una cookie anónima. La cookie \url{BATCH_DOWNLOAD_OWNER} es aleatoria, \emph{HttpOnly}, \emph{SameSite=Lax}, segura en producción y válida durante veinticuatro horas. Una sesión iniciada después de crear un trabajo no elimina el acceso por cookie. CSRF permanece activo también para peticiones anónimas y las notificaciones están desactivadas para estos trabajos. Las sesiones persistentes usan Spring Session JDBC~\cite{springsession}.
+Cada \ruta{download\_job} tiene exactamente un propietario: un usuario autenticado o el HMAC de una cookie anónima. La cookie \path{BATCH_DOWNLOAD_OWNER} es aleatoria, \emph{HttpOnly}, \emph{SameSite=Lax}, segura en producción y válida durante veinticuatro horas. Una sesión iniciada después de crear un trabajo no elimina el acceso por cookie. CSRF permanece activo también para peticiones anónimas y las notificaciones están desactivadas para estos trabajos. Las sesiones persistentes usan Spring Session JDBC~\cite{springsession}.
 
 \subsection{Eventos y mensajería}
 
@@ -250,7 +253,7 @@ Los exchanges versionados utilizan un sobre con \ruta{eventId}, tipo, \ruta{sche
 	\item Seleccionar una fuente \ruta{catalog\_available} compatible y mantener únicamente su \ruta{sourceRef} en navegador, outbox y RabbitMQ.
 	\item Recuperar el candidato estructuralmente válido por el endpoint interno autenticado.
 	\item Si su resolución ha caducado, leer la revisión del candidato bajo bloqueo y cerrar la transacción antes de consultar la red.
-	\item Validar HTTPS, hostname, DNS, IP y puerto.
+	\item Comprobar el esquema, el nombre de host, la resolución DNS y las direcciones públicas según el cliente. El trabajador exige HTTPS. Las comprobaciones del scraper distinguen la navegación de la aceptación de un binario.
 	\item Seguir un número limitado de redirecciones repitiendo la validación.
 	\item Comprobar destino público final, tipo de contenido, nombre y tamaño.
 	\item Recuperar el candidato bajo un nuevo bloqueo. Aplicar el resultado y los metadatos únicamente si la revisión todavía coincide.
@@ -265,11 +268,12 @@ Cada elemento se descarga con un máximo configurable de intentos y los fallos t
 Durante la transferencia se controla el número real de bytes. Al terminar se compara con el tamaño anunciado cuando existe, se verifica el tipo y se rechaza cualquier archivo que exceda límites, cambie a HTTP o apunte a una red no pública.
 
 \subsection{Compresión y finalización}
+\hypertarget{zip-compresion}{}
 
 \begin{enumerate}
 	\item Reunir elementos válidos y errores finales.
 	\item Sanitizar y resolver nombres duplicados.
-	\item Generar \ruta{manifest.json}; los instaladores se guardan en la raíz y no se crean \ruta{README.txt} ni directorios de errores.
+	\item Generar \ruta{manifest.json} con el resultado por elemento. Los instaladores se guardan en la raíz. Los accesos \ruta{.url}, si existen, se sitúan en \ruta{Descargas manuales/}.
 	\item Construir el ZIP.
 	\item Publicarlo temporalmente en MinIO y registrar el objeto para su limpieza coordinada.
 	\item Marcar el trabajo como \ruta{READY}, \ruta{PARTIAL} si queda al menos un instalador, \ruta{MANUAL\_ONLY} si solo quedan accesos manuales o \ruta{FAILED} si fallan todos.
@@ -301,7 +305,7 @@ Los triggers de fuente actualizan también \ruta{software\_apps.version} y \ruta
 
 \subsection{Enriquecimiento y proyección semántica}
 
-El supervisor final genera descripciones con OpenAI, DeepSeek y Groq según configuración, valida el texto y lo persiste. Las búsquedas de aplicaciones y bundles se resuelven con el modelo de embeddings local. El flujo semántico es:
+El supervisor puede solicitar descripciones a OpenAI, comprueba los idiomas y guarda los textos válidos. Las búsquedas de aplicaciones y bundles se resuelven con el modelo de embeddings local. El flujo semántico es:
 
 \begin{enumerate}
 	\item Construir el documento canónico con una allowlist de metadatos y calcular SHA-256.
@@ -314,7 +318,7 @@ El supervisor final genera descripciones con OpenAI, DeepSeek y Groq según conf
 	\item Conservar el manifiesto y el volumen local para reconstrucción, sin descarga dinámica de pesos.
 \end{enumerate}
 
-La implementación mantiene un único modelo registrado. \ruta{SemanticStore.ensure\_model} elimina el registro anterior cuando cambia el manifiesto, y sus FK eliminan los embeddings asociados. Por tanto, el rollback de un modelo anterior no está demostrado ni se presenta como una función disponible. RF-45 exige preparar y probar la conservación de sus artefactos y su reconstrucción; permanece parcial en la matriz de trazabilidad.
+La biblioteca del volumen de modelos puede conservar varias versiones en disco. La administración solicita la activación de una de ellas y el indexador prepara las colecciones de aplicaciones y de \emph{bundles}. PostgreSQL mantiene un solo registro de modelo efectivo. Si cambia la versión, la dimensión, algún prefijo o el umbral, \ruta{SemanticStore.ensure\_model} retira el registro anterior y las claves externas eliminan los vectores asociados. Para volver a una versión conservada se requiere una nueva activación y reconstruir los índices. Queda pendiente comprobar ese recorrido completo con pesos reales, por lo que RF-45 mantiene el estado parcial.
 
 \section{Diseño de seguridad}
 
@@ -322,7 +326,7 @@ Los secretos se proporcionan mediante el entorno. Se hace una diferencia entre l
 
 \section{Diseño de despliegue}
 
-El entorno local utiliza Docker Compose. La variante de escalado combina \path{docker-compose.yml} con \path{docker-compose.scale.yml} para replicar Core y worker sin colisión de puertos en el mismo servidor. La reserva de espacio, la autenticación y el inbox son compartidos; los bloqueos de archivos del worker exigen el volumen temporal local común. El ensayo de dos réplicas por servicio se recoge en el apéndice G. La composición incluye:
+El entorno local utiliza Docker Compose. La variante de escalado combina \path{docker-compose.yml} con \path{docker-compose.scale.yml} para replicar Core y worker sin colisión de puertos en el mismo servidor. La reserva de espacio, la autenticación y el inbox son compartidos; los bloqueos de archivos del worker exigen el volumen temporal local común. El ensayo de dos réplicas por servicio se recoge en el apéndice~\ref{anexo:pruebas}. La composición incluye:
 
 \begin{itemize}
 	\item Servicios separados para Core API, scraper, worker, notificaciones, traducciones, búsqueda semántica e indexación.

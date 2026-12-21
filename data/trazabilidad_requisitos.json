@@ -1,7 +1,7 @@
 {
-  "reviewed": "2026-11-06",
-  "applicationCommit": "ddc15929db611e494aee6747aaaaf4bc78452c6c",
-  "scope": "Evaluación local; no acredita publicación, producción, release ni conformidad integral.",
+  "reviewed": "2026-12-21",
+  "applicationCommit": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "scope": "Resultados con su revisión de origen. Las rutas del nuevo generador y sus pruebas corresponden al cambio local de configuración. No se acredita un despliegue de esa revisión.",
   "statuses": {
     "V": "Verificado en el alcance local descrito",
     "P": "Parcial: conserva trabajo o validación pendiente",
@@ -234,7 +234,7 @@
     },
     {
       "id": "G14",
-      "title": "Descripciones con proveedores alternativos",
+      "title": "Enriquecimiento de descripciones mediante OpenAI",
       "code": [
         "api/scraper/app/scraper/description_enricher.py",
         "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminScraperController.java"
@@ -244,7 +244,7 @@
         "api/scraper/tests/test_description_regeneration.py",
         "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAppSecurityTest.java"
       ],
-      "limit": "Proveedores simulados; no mide fidelidad factual ni revisión humana completa de los textos."
+      "limit": "Respuestas simuladas de OpenAI. La prueba de formato deja pendiente la revisión factual de las descripciones."
     },
     {
       "id": "G15",
@@ -265,7 +265,7 @@
         "services/semantic-service/tests/test_store_postgres.py",
         "services/semantic-service/tests/test_http_policies.py"
       ],
-      "limit": "Pruebas funcionales con vectores o modelos controlados y PostgreSQL real; evaluación de relevancia del modelo real pendiente."
+      "limit": "F.9 compara 30 consultas con E5 y búsqueda literal sobre 14 711 fichas. Se comprueban el umbral, los filtros y el respaldo. La pertinencia se limita a diez necesidades."
     },
     {
       "id": "G16",
@@ -290,13 +290,17 @@
       "title": "Validación y aprovisionamiento del modelo",
       "code": [
         "services/semantic-service/app/model_validation.py",
-        "services/semantic-service/app/config.py"
+        "services/semantic-service/app/config.py",
+        "services/semantic-service/app/model_library.py",
+        "services/semantic-service/app/model_router.py",
+        "services/semantic-service/app/indexer.py"
       ],
       "tests": [
         "services/semantic-service/tests/test_model_validation.py",
-        "services/semantic-service/tests/test_config.py"
+        "services/semantic-service/tests/test_config.py",
+        "services/semantic-service/tests/test_model_library.py"
       ],
-      "limit": "Se comprueban manifiesto estricto y pesos seguros; distribución versionada y rollback real del modelo anterior pendientes."
+      "limit": "Se pueden conservar varios modelos locales. La activación reconstruye los índices. Queda por verificar el retorno a la versión anterior con pesos reales."
     },
     {
       "id": "G18",
@@ -421,15 +425,18 @@
         "docker-compose.scale.yml",
         "scripts/compose_health.py",
         "api/scraper/scripts/verify_runtime.py",
-        "init-env.ps1",
-        "init-env.sh"
+        "scripts/init-env.ps1",
+        "scripts/init-env.sh",
+        "scripts/init_env.py"
       ],
       "tests": [
         "scripts/tests/test_compose_health.py",
         "api/scraper/tests/test_config.py",
-        "services/semantic-service/tests/test_config.py"
+        "services/semantic-service/tests/test_config.py",
+        "scripts/tests/test_init_env.py",
+        "services/webapp/src/main/resources/frontend/scripts/e2e/download-flow-smoke.mjs"
       ],
-      "limit": "El runtime entregado es CPython estándar. Consultar el anexo de pruebas para el alcance del arranque y las comprobaciones por plataforma."
+      "limit": "Generador y arranque local en f7264978. La revisión de main usa el inicializador anterior. CPython estándar en la imagen del scraper."
     },
     {
       "id": "G26",
@@ -748,8 +755,8 @@
       "groups": [
         "G15"
       ],
-      "status": "P",
-      "assessment": "Búsqueda funcional probada; falta evaluar relevancia del modelo real frente a literal."
+      "status": "V",
+      "assessment": "F.9 registra 16 aciertos de 30 con E5 y 10 de 30 en literal. Se verifican filtros y respaldo en desarrollo."
     },
     {
       "id": "RF-27",
@@ -960,7 +967,7 @@
         "G17"
       ],
       "status": "P",
-      "assessment": "Manifiesto y formatos seguros probados; artefacto versionado y rollback pendientes."
+      "assessment": "Biblioteca local y activación disponibles. Falta ensayar la vuelta a la versión anterior con pesos reales."
     },
     {
       "id": "RF-46",
@@ -1128,7 +1135,7 @@
         "G25"
       ],
       "status": "P",
-      "assessment": "Configuración e instancias Docker locales probadas; matriz OS/arquitectura pendiente."
+      "assessment": "Dos lanzadores, Compose y recuperación con dos réplicas en desarrollo. Falta la matriz de plataformas."
     },
     {
       "id": "RNF-12",
@@ -1162,7 +1169,7 @@
         "G14"
       ],
       "status": "V",
-      "assessment": "Contexto, validación y fallos de proveedores simulados; catálogo disponible sin LLM."
+      "assessment": "Contexto, validación y errores de OpenAI simulados. Catálogo disponible sin el proveedor."
     },
     {
       "id": "RNF-15",
@@ -1299,7 +1306,7 @@
         "G25"
       ],
       "status": "V",
-      "assessment": "CPython 3.14.10t sin GIL tras imports, Chromium y 200 parseos concurrentes."
+      "assessment": "CPython 3.14.10 estándar, Chromium y 200 análisis concurrentes. Cuota de una CPU configurada para el planificador."
     },
     {
       "id": "RNF-26",
@@ -1323,5 +1330,6 @@
       "status": "V",
       "assessment": "Rango, actividad, recibo y liberación solo tras limpieza confirmada."
     }
-  ]
+  ],
+  "environmentCommit": "f72649786f8598ef8e47b6b18b0a6bf909754195"
 }

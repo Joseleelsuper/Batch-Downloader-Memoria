@@ -115,7 +115,7 @@ Los puntos se ordenan por día en la zona Europe/Madrid y se agrupan por separac
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{lrrrr}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
 \textbf{Escenario} & \textbf{Separación} & \textbf{Margen/extremo} & \textbf{Tope diario} & \textbf{Actividad}\\
 \midrule
@@ -132,7 +132,7 @@ El escenario central contiene actividad en 99 días. Con solo commits, el mismo 
 
 \section{Estado de ejecución}
 
-La revisión de desarrollo incorpora catálogo con filtros combinados, acceso mediante enlace de un uso, trabajos asíncronos, reserva FIFO, bundles propios y oficiales, estrellas, selecciones editables, clonación y solicitudes de software con revisión. La previsualización de Linux informa de compatibilidad, dependencias y alternativas antes de crear el trabajo. La búsqueda semántica utiliza un modelo local y pgvector; admite cobertura parcial válida y aplica respaldo literal ante ausencia de vectores, fallos o truncamiento. OpenAI, DeepSeek y Groq intervienen en el enriquecimiento de descripciones. La interfaz ofrece español e inglés.
+La revisión de desarrollo incorpora catálogo con filtros combinados, acceso mediante enlace de un uso, trabajos asíncronos, reserva FIFO, bundles propios y oficiales, estrellas, selecciones editables, clonación y solicitudes de software con revisión. La previsualización de Linux informa de compatibilidad, dependencias y alternativas antes de crear el trabajo. La búsqueda semántica utiliza un modelo local y pgvector; admite cobertura parcial válida y aplica respaldo literal ante ausencia de vectores, fallos o truncamiento. En la revisión \ruta{22d160b1} el enriquecimiento automático se realiza con OpenAI si se configura la clave. Los costes históricos incluyen los proveedores utilizados en etapas anteriores. La interfaz ofrece español e inglés.
 
 Las pruebas locales focalizadas de ambos cortes se detallan en el anexo~\ref{anexo:pruebas}; incluyen MySQL real para la proyección y PostgreSQL/pgvector real para el servicio semántico.
 
@@ -246,7 +246,7 @@ Se acepta la exposición residual de R-04 porque las páginas de terceros pueden
 
 \subsection{Vínculo entre riesgos, requisitos y comprobaciones}
 
-La tabla~\ref{tabla:trazabilidad} relaciona los riesgos con los identificadores vigentes del apéndice B y los casos CP del apéndice G. Es un mapa de revisión, no una ejecución adicional ni una nueva puntuación del riesgo. La matriz completa de requisitos, implementación y pruebas se encuentra en la tabla~\ref{tabla:trazabilidad-requisitos}.
+La tabla~\ref{tabla:trazabilidad} relaciona los riesgos con los identificadores vigentes del apéndice B y los casos CP del apéndice~\ref{anexo:pruebas}. Es un mapa de revisión, no una ejecución adicional ni una nueva puntuación del riesgo. La matriz completa de requisitos, implementación y pruebas se encuentra en la tabla~\ref{tabla:trazabilidad-requisitos}.
 
 \begingroup\small\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}p{0.12\textwidth}@{}}

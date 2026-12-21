@@ -11,7 +11,7 @@ Este documento recoge los requisitos del proyecto. Sus identificadores se relaci
 	\item[Usuario registrado:] accede mediante enlace de un solo uso enviado a su correo, consulta su panel e historial y mantiene bundles propios públicos o privados.
 	\item[Administrador:] mantiene catálogo, fuentes, resolvers, bundles oficiales y estados; revisa colas del scraper, inspecciones manuales y registros.
 	\item[Sistema externo oficial:] página o servicio del editor desde el que se resuelve y descarga un instalador.
-	\item[Proveedor LLM:] OpenAI, DeepSeek o Groq, utilizados para redactar descripciones largas. La búsqueda semántica utiliza el modelo local.
+	\item[Proveedor LLM:] OpenAI, empleado para redactar descripciones largas cuando se configura su API. La búsqueda semántica utiliza el modelo local.
 	\item[Servicio de correo:] Resend, utilizado para entregar el enlace de acceso; no envía avisos de finalización de descargas en el alcance de enero.
 \end{description}
 
@@ -126,7 +126,7 @@ RF-28 & RF-37 &  & \\
 
 {\small
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\begin{longtable}{@{}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
 \caption{Requisitos no funcionales.}\label{tabla:requisitos-no-funcionales}\\
 \toprule
 \textbf{ID} & \textbf{Descripción verificable} & \textbf{Categoría}\\
@@ -309,7 +309,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \textbf{Precondición} & Existe una aplicación activa sin descripción larga y un proveedor configurado.\\
 \textbf{Flujo principal} & 1. Se encola la aplicación de forma idempotente.\newline
 2. El supervisor adquiere un lease.\newline
-3. Solicita una descripción mediante la cadena configurada OpenAI, DeepSeek y Groq, con alternativas y límites por proveedor.\newline
+3. Solicita una descripción a OpenAI si hay una clave configurada y se dispone de cuota.\newline
 4. Valida el texto y lo persiste.\newline
 5. Completa el elemento de cola.\\
 \textbf{Alternativas} & Ante cuota o fallo transitorio se aplica espera y rotación de modelo; sin proveedor, el catálogo continúa funcionando sin descripción generada.\\
@@ -490,10 +490,11 @@ El 14 de noviembre se retiró este caso del alcance de enero. La búsqueda semá
 \input{tex/flujos_casos_uso}
 
 \section{Trazabilidad de requisitos, implementación y pruebas}
+\hypertarget{matriz-trazabilidad}{}
 
-Las referencias a implementación y pruebas se actualizaron frente a \ruta{c366149}, de \ruta{development}, y se comprobó su existencia en \ruta{b4694fb}, de \ruta{main}. Los grupos G01--G26 permiten localizar los ficheros sin repetir rutas largas en cada fila. La sección~\ref{sec:pruebas-noviembre} conserva las ejecuciones del 6 de noviembre. La sección~\ref{sec:prueba-semantica-main} recoge la prueba posterior de RF-26 con los pesos públicos de E5 y tres aplicaciones.
+La revisión de referencia de la aplicación es \ruta{22d160b1} de \ruta{main}. El generador de entornos y sus comprobaciones, incorporados después en la revisión local \ruta{f7264978}, se identifican en G25. Los grupos G01--G26 permiten localizar los ficheros sin repetir rutas largas en cada fila. Las referencias a pruebas anteriores conservan sus cortes de origen en el anexo~\ref{anexo:pruebas}.
 
-Se marca \textbf{V} cuando existe verificación en el alcance local descrito, \textbf{P} si queda desarrollo o validación pendiente, y \textbf{R} si el requisito se ha retirado. Las limitaciones de un grupo se aplican también a las filas que lo citan. Los números de la columna CU remiten a las fichas del anexo. Un guion indica que el requisito retirado carece de caso vigente.
+De los 47 requisitos funcionales, 41 se verificaron en el alcance local descrito (\textbf{V}), tres conservan desarrollo o validación pendiente (\textbf{P}) y tres se retiraron o excluyeron (\textbf{R}). De los 27 no funcionales, 23 se verificaron y cuatro siguen pendientes en parte. Las limitaciones de cada grupo se aplican a las filas que lo citan. La columna CU remite a los casos de uso. Un guion indica que el requisito retirado carece de caso vigente.
 
 Los datos se conservan en \path{data/trazabilidad_requisitos.json}. El script \path{tools/generar_trazabilidad.py}, ejecutado con \path{--application-root} seguido de la ruta de la aplicación y la opción \path{--check}, comprueba los 74 identificadores, sus referencias y la correspondencia con la tabla generada. No ejecuta las suites ni calcula automáticamente los estados de cumplimiento.
 
