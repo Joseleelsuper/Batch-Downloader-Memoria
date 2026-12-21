@@ -21,8 +21,7 @@
 \node[condicion] at (-.14,-7.72) {Si falta la descripción y hay una clave configurada};
 \paso{1}{2}{9.18}{Solicitar una propuesta}
 \node[aclaracion] at (1.5,-10.65)
-  {\textbf{La consulta web es opcional.}\\[2pt]
-   La búsqueda del catálogo con E5 se ejecuta por separado.};
+  {\textbf{La consulta web es opcional.}};
 \paso[vuelta]{2}{1}{12.65}{Texto generado o error}
 \node[interno] at (1,-13.41) {Validar formato e idiomas};
 
@@ -32,6 +31,6 @@
 \paso{1}{0}{17.12}{Completar la tarea}
 \draw[guia] (-.15,-18.05) -- (3.15,-18.05);
 \node[condicion] at (-.06,-18.05) {Fallo o respuesta inválida};
-\paso{1}{0}{19.42}{Registrar el fallo o reintentar}
+\paso{1}{0}{19.42}{Registrar el fallo y reintentar}
 \end{tikzpicture}
 \end{document}
