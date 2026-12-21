@@ -1,0 +1,286 @@
+{
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "fijadoUTC": "2026-12-21T17:04:50+00:00",
+  "filtros": {
+    "status": "all",
+    "page": 1,
+    "pageSize": 5,
+    "sort": "relevance"
+  },
+  "consultas": [
+    {
+      "id": "N01",
+      "tipo": "nombre",
+      "consulta": "NordPass",
+      "pertinentes": [
+        "nordsecurity-nordpass"
+      ]
+    },
+    {
+      "id": "N02",
+      "tipo": "nombre",
+      "consulta": "7-Zip",
+      "pertinentes": [
+        "7zip-7zip"
+      ]
+    },
+    {
+      "id": "N03",
+      "tipo": "nombre",
+      "consulta": "Audacity",
+      "pertinentes": [
+        "audacity-audacity"
+      ]
+    },
+    {
+      "id": "N04",
+      "tipo": "nombre",
+      "consulta": "GIMP",
+      "pertinentes": [
+        "gimp-gimp"
+      ]
+    },
+    {
+      "id": "N05",
+      "tipo": "nombre",
+      "consulta": "VLC media player",
+      "pertinentes": [
+        "videolan-vlc"
+      ]
+    },
+    {
+      "id": "N06",
+      "tipo": "nombre",
+      "consulta": "OBS Studio",
+      "pertinentes": [
+        "obsproject-obsstudio"
+      ]
+    },
+    {
+      "id": "N07",
+      "tipo": "nombre",
+      "consulta": "Rufus",
+      "pertinentes": [
+        "rufus-rufus"
+      ]
+    },
+    {
+      "id": "N08",
+      "tipo": "nombre",
+      "consulta": "WinDirStat",
+      "pertinentes": [
+        "windirstat-windirstat"
+      ]
+    },
+    {
+      "id": "N09",
+      "tipo": "nombre",
+      "consulta": "Inkscape",
+      "pertinentes": [
+        "inkscape-inkscape"
+      ]
+    },
+    {
+      "id": "N10",
+      "tipo": "nombre",
+      "consulta": "Greenshot",
+      "pertinentes": [
+        "greenshot-greenshot"
+      ]
+    },
+    {
+      "id": "T01",
+      "tipo": "tarea",
+      "consulta": "guardar y gestionar mis contraseñas",
+      "pertinentes": [
+        "nordsecurity-nordpass",
+        "bitwarden-bitwarden",
+        "dominikreichl-keepass",
+        "dominikreichl-keepass-classic",
+        "agilebits-1password",
+        "keepassxcteam-keepassxc"
+      ]
+    },
+    {
+      "id": "T02",
+      "tipo": "tarea",
+      "consulta": "comprimir y descomprimir archivos",
+      "pertinentes": [
+        "7zip-7zip",
+        "giorgiotani-peazip",
+        "rarlab-winrar"
+      ]
+    },
+    {
+      "id": "T03",
+      "tipo": "tarea",
+      "consulta": "grabar y editar audio",
+      "pertinentes": [
+        "audacity-audacity"
+      ]
+    },
+    {
+      "id": "T04",
+      "tipo": "tarea",
+      "consulta": "editar y retocar fotografías",
+      "pertinentes": [
+        "gimp-gimp",
+        "gimp-gimp-2",
+        "gimp-gimp-3",
+        "dotpdn-paintdotnet",
+        "kde-krita",
+        "darktable-darktable"
+      ]
+    },
+    {
+      "id": "T05",
+      "tipo": "tarea",
+      "consulta": "reproducir vídeos y música",
+      "pertinentes": [
+        "videolan-vlc",
+        "videolan-vlc-nightly"
+      ]
+    },
+    {
+      "id": "T06",
+      "tipo": "tarea",
+      "consulta": "grabar la pantalla del ordenador",
+      "pertinentes": [
+        "obsproject-obsstudio",
+        "sharex-sharex"
+      ]
+    },
+    {
+      "id": "T07",
+      "tipo": "tarea",
+      "consulta": "crear una memoria USB de arranque",
+      "pertinentes": [
+        "rufus-rufus"
+      ]
+    },
+    {
+      "id": "T08",
+      "tipo": "tarea",
+      "consulta": "analizar el uso del espacio en disco",
+      "pertinentes": [
+        "windirstat-windirstat",
+        "jamsoftware-treesize-free",
+        "antibodysoftware-wiztree"
+      ]
+    },
+    {
+      "id": "T09",
+      "tipo": "tarea",
+      "consulta": "dibujar gráficos vectoriales",
+      "pertinentes": [
+        "inkscape-inkscape"
+      ]
+    },
+    {
+      "id": "T10",
+      "tipo": "tarea",
+      "consulta": "hacer capturas de pantalla",
+      "pertinentes": [
+        "greenshot-greenshot",
+        "sharex-sharex"
+      ]
+    },
+    {
+      "id": "S01",
+      "tipo": "sinónimos",
+      "consulta": "custodiar las claves de mis cuentas",
+      "pertinentes": [
+        "nordsecurity-nordpass",
+        "bitwarden-bitwarden",
+        "dominikreichl-keepass",
+        "dominikreichl-keepass-classic",
+        "agilebits-1password",
+        "keepassxcteam-keepassxc"
+      ]
+    },
+    {
+      "id": "S02",
+      "tipo": "sinónimos",
+      "consulta": "empaquetar ficheros para que ocupen menos",
+      "pertinentes": [
+        "7zip-7zip",
+        "giorgiotani-peazip",
+        "rarlab-winrar"
+      ]
+    },
+    {
+      "id": "S03",
+      "tipo": "sinónimos",
+      "consulta": "registrar mi voz y recortar la grabación",
+      "pertinentes": [
+        "audacity-audacity"
+      ]
+    },
+    {
+      "id": "S04",
+      "tipo": "sinónimos",
+      "consulta": "corregir imperfecciones de una foto",
+      "pertinentes": [
+        "gimp-gimp",
+        "gimp-gimp-2",
+        "gimp-gimp-3",
+        "dotpdn-paintdotnet",
+        "kde-krita",
+        "darktable-darktable"
+      ]
+    },
+    {
+      "id": "S05",
+      "tipo": "sinónimos",
+      "consulta": "ver películas y escuchar canciones",
+      "pertinentes": [
+        "videolan-vlc",
+        "videolan-vlc-nightly"
+      ]
+    },
+    {
+      "id": "S06",
+      "tipo": "sinónimos",
+      "consulta": "capturar en vídeo lo que hago en el escritorio",
+      "pertinentes": [
+        "obsproject-obsstudio",
+        "sharex-sharex"
+      ]
+    },
+    {
+      "id": "S07",
+      "tipo": "sinónimos",
+      "consulta": "preparar un pendrive para iniciar el equipo",
+      "pertinentes": [
+        "rufus-rufus"
+      ]
+    },
+    {
+      "id": "S08",
+      "tipo": "sinónimos",
+      "consulta": "averiguar qué carpetas ocupan más almacenamiento",
+      "pertinentes": [
+        "windirstat-windirstat",
+        "jamsoftware-treesize-free",
+        "antibodysoftware-wiztree"
+      ]
+    },
+    {
+      "id": "S09",
+      "tipo": "sinónimos",
+      "consulta": "crear ilustraciones que se amplían sin perder calidad",
+      "pertinentes": [
+        "inkscape-inkscape"
+      ]
+    },
+    {
+      "id": "S10",
+      "tipo": "sinónimos",
+      "consulta": "sacar una instantánea del escritorio",
+      "pertinentes": [
+        "greenshot-greenshot",
+        "sharex-sharex"
+      ]
+    }
+  ]
+}
