@@ -4,9 +4,9 @@
 
 La preparación de un ordenador nuevo, la reinstalación del sistema operativo y la configuración de un puesto de trabajo suelen exigir la descarga de numerosas aplicaciones. Aunque cada fabricante publica sus instaladores en páginas oficiales, el usuario debe localizar dichas páginas, identificar la versión adecuada para su sistema y repetir el proceso para cada programa. Esta tarea es mecánica, consume tiempo y aumenta la posibilidad de utilizar enlaces obsoletos o sitios no oficiales.
 
-\emph{Batch Downloader} es una plataforma web que centraliza el descubrimiento y la descarga de software sin convertirse en un repositorio permanente de ejecutables. El catálogo mantiene información descriptiva, metadatos y referencias cifradas a instaladores; los binarios se vuelven a validar y se obtienen cuando el usuario solicita una descarga. El worker reúne temporalmente los archivos aceptados y construye un ZIP con su manifiesto. Core lo entrega mediante streaming y coordina su limpieza según el guardado, la cancelación y la actividad de la transferencia.
+\emph{Batch Downloader} es una plataforma web que centraliza el descubrimiento y la descarga de software sin convertirse en un repositorio permanente de ejecutables.
 
-El proyecto comparte con servicios como Ninite la idea de reducir las acciones necesarias para preparar un equipo. Ninite permite seleccionar varias aplicaciones y generar un instalador personalizado, descarga cada programa desde el sitio de su editor y verifica firmas o resúmenes antes de ejecutarlo~\cite{ninite}. Batch Downloader se diferencia por ofrecer un catálogo administrable y observable, filtros por plataforma, bundles mantenidos por la administración, generación de ZIP en servidor y un pipeline desacoplado que conserva el historial de resolución.
+El proyecto comparte con servicios como \hyperref[sec:ninite]{Ninite} la idea de reducir las acciones necesarias para preparar un equipo. Ninite permite seleccionar varias aplicaciones y generar un instalador personalizado, descarga cada programa desde el sitio de su editor y verifica firmas o resúmenes antes de ejecutarlo~\cite{ninite}.
 
 \section{Motivación}
 
@@ -14,7 +14,7 @@ La motivación principal es simplificar un proceso frecuente sin renunciar a la 
 
 El sistema también aborda un problema de organización. Una selección habitual, como un entorno de desarrollo, un conjunto de utilidades multimedia o las aplicaciones básicas para un equipo nuevo, puede expresarse como un \emph{bundle}. La implementación permite consultar y descargar colecciones oficiales y públicas, mantiene las oficiales desde el panel administrativo y permite a cada cuenta gestionar sus propios bundles públicos o privados desde el panel personal.
 
-El descubrimiento de fuentes mediante el scraper y la búsqueda semántica tienen una importancia comparable en este trabajo. El buscador ofrece un modo literal y otro semántico. El primero combina coincidencias normalizadas de nombre, editor y descripción; el segundo consulta la proyección de embeddings locales y entrega candidatos que Core vuelve a filtrar y paginar con MySQL. MySQL conserva la autoridad sobre estados, filtros, facetas, totales y paginación. PostgreSQL con pgvector mantiene una proyección reconstruible y el sistema degrada la petición completa al modo literal cuando el modelo o el índice no están disponibles, la consulta no es elegible o la enumeración no puede completarse.
+El descubrimiento de fuentes mediante el scraper y la búsqueda semántica tienen una importancia comparable en este trabajo. El buscador ofrece un modo literal y otro semántico. El primero combina coincidencias normalizadas de nombre, editor y descripción; el segundo consulta la proyección de embeddings locales y entrega candidatos que Core vuelve a filtrar y paginar con \hyperlink{mysql}{MySQL}. MySQL conserva la autoridad sobre estados, filtros, facetas, totales y paginación. \hyperlink{postgresql}{PostgreSQL} con \hyperlink{pgvector}{pgvector} mantiene una proyección reconstruible y el sistema degrada la petición completa al modo literal cuando el modelo o el índice no están disponibles, la consulta no es elegible o la enumeración no puede completarse.
 
 \section{Alcance de esta memoria}
 
@@ -27,19 +27,19 @@ El alcance funcional incluye:
 	\item Consulta y descarga de bundles oficiales y propios públicos o privados; cada cuenta dispone de un panel personal para gestionarlos.
 	\item Personalización temporal, clonación privada y valoración de bundles públicos mediante estrellas.
 	\item Solicitudes de incorporación de software con historial propio y revisión administrativa motivada.
-	\item Acceso de usuario mediante enlace de un solo uso por correo (magic link), panel personal e historial de descargas; la cuenta administrativa conserva una credencial propia.
+	\item Acceso de usuario mediante enlace de un solo uso por correo (\hyperlink{enlace-magico}{\emph{magic link}}), panel personal e historial de descargas; la cuenta administrativa conserva una credencial propia.
 	\item Resolución periódica de fuentes, revalidación inmediata y revisión administrativa.
 	\item Clasificación persistente en disponible, revisión y sin instalador, con contadores incrementales.
 	\item Búsqueda literal y semántica con selector persistente, degradación íntegra y versiones explícitas de modelo e índice.
-	\item Selección de versión y perfil de instalador, descubrimiento e inspección manual, accesos \ruta{.url} y estados \emph{PACKAGING} y \emph{MANUAL\_ONLY}.
-	\item Bundles Linux con perfiles APT, DNF, Pacman y Zypper, comprobaciones SHA-256/GPG y rollback.
+	\item Selección de versión y perfil de instalador, descubrimiento e inspección manual, accesos \ruta{.url} y estados \hyperref[tab:estados-trabajo]{\emph{PACKAGING} y \emph{MANUAL\_ONLY}}.
+	\item Bundles Linux con perfiles \hyperlink{cite.instalador-linux}{APT, DNF, Pacman y Zypper}, \hyperlink{cite.instalador-linux}{comprobaciones SHA-256/GPG} y rollback~\cite{instalador-linux}.
 	\item Interfaz en español e inglés con selector persistente y observabilidad de trabajos, colas, reintentos y cambios del catálogo.
 \end{itemize}
 
 \section{Materiales del proyecto}
 
 El código y los recursos necesarios para construir los servicios se mantienen en
-\href{https://github.com/Joseleelsuper/Batch-Downloader}{el repositorio Batch-Downloader}. La referencia del tribunal es la rama \ruta{main}. Los ensayos de búsqueda y descarga del 21 de diciembre de 2026 se realizaron sobre \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/22d160b1a93d67a99043ebdc5d0f96d0ee9f311f}{\ruta{22d160b1}}. La copia de la aplicación incluida en la entrega incorpora además el generador de configuración descrito en el \href{anexos.pdf\#entornos-instalacion}{manual del programador}. Las mediciones históricas de los anexos indican sus propias revisiones.
+\href{https://github.com/Joseleelsuper/Batch-Downloader}{el repositorio Batch-Downloader}. La copia de la aplicación incluida en la entrega incorpora además el generador de configuración descrito en el \href{anexos.pdf\#entornos-instalacion}{manual del programador}. Las mediciones históricas de los anexos indican sus propias revisiones.
 La aplicación pública se ofrece en \url{https://batchdownloader.dev/}.
 
 Los archivos fuente en \LaTeX{} de la memoria y de la documentación técnica están en

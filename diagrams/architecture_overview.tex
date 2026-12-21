@@ -1,0 +1,64 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{tinta}{HTML}{182E45}
+\definecolor{mar}{HTML}{006969}
+\definecolor{fondo}{HTML}{EDF7F6}
+\definecolor{linea}{HTML}{526F83}
+\newcommand{\componente}[2]{\textbf{#1}\\[2pt]{\small #2}}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,inner sep=2pt,
+  servicio/.style={align=center,minimum width=3cm,minimum height=1.04cm,
+    text=tinta,fill=fondo,draw=mar,rounded corners=2pt,line width=.7pt},
+  central/.style={servicio,text=white,draw=tinta,fill=tinta},
+  externo/.style={servicio,draw=linea,fill=black!3},
+  paso/.style={draw=linea,line width=.75pt,-{Stealth[length=2mm,width=1.5mm]}},
+  doble/.style={paso,{Stealth[length=2mm,width=1.5mm]}-{Stealth[length=2mm,width=1.5mm]}},
+  nota/.style={text=tinta,fill=white,font=\sffamily\small,inner sep=1.4pt}
+]
+% Entrada web, traducciones y API.
+\node[externo] (cliente) at (0,0) {\componente{Navegador}{Cliente React}};
+\node[servicio] (proxy) at (3.74,0) {\componente{Traefik}{Acceso HTTPS}};
+\node[servicio] (web) at (7.48,0) {\componente{Nginx}{Web y API}};
+\node[servicio] (idiomas) at (11.22,0) {\componente{Traducciones}{Español e inglés}};
+\draw[paso] (cliente) -- (proxy);
+\draw[paso] (proxy) -- (web);
+\draw[paso] (web) -- (idiomas);
+% Consulta del catálogo y búsqueda por significado.
+\node[servicio] (mysql) at (0,-1.89) {\componente{MySQL}{Catálogo y trabajos}};
+\node[central] (core) at (3.74,-1.89) {\componente{Core}{API principal}};
+\node[servicio] (e5) at (7.48,-1.89) {\componente{Búsqueda E5}{Servicio e indexador}};
+\node[servicio] (pg) at (11.22,-1.89) {\componente{PostgreSQL}{Índice con pgvector}};
+\draw[paso] (web.south) -- ++(0,-.415) -| (core.north);
+\draw[paso] (core) -- (mysql);
+\draw[paso] (core) -- (e5);
+\draw[paso] (e5) -- (pg);
+% Preparación y entrega del ZIP y notificaciones por correo.
+\node[servicio] (correo) at (0,-3.93) {\componente{Notificaciones}{Registro en H2}};
+\node[central] (mq) at (3.74,-3.93) {\componente{RabbitMQ}{Colas de mensajes}};
+\node[servicio] (worker) at (7.48,-3.93) {\componente{Trabajador}{Descargas y ZIP}};
+\node[servicio] (minio) at (11.22,-3.93) {\componente{MinIO}{ZIP y manifiesto}};
+\draw[doble] (core) -- (mq);
+\draw[paso] (mq) -- (correo);
+\draw[doble] (mq) -- (worker);
+\draw[paso] (worker) -- (minio);
+\draw[paso,dashed] ([xshift=9mm]core.south) -- ++(0,-.49)
+  -| node[nota,pos=.25] {Lectura y limpieza del ZIP} (minio.north);
+% Servicios externos y resolución de instaladores.
+\node[externo] (resend) at (0,-5.89) {\componente{Resend}{Envío de correo}};
+\node[externo] (openai) at (3.74,-5.89) {\componente{OpenAI}{Texto opcional}};
+\node[servicio] (scraper) at (7.48,-5.89) {\componente{Scraper}{API y planificador}};
+\node[externo] (fuentes) at (11.22,-5.89) {\componente{Fuentes}{Winstall y editores}};
+\draw[paso] (correo) -- (resend);
+\draw[paso] (worker) -- (scraper);
+\draw[paso] (scraper) -- (openai);
+\draw[paso] (scraper) -- (fuentes);
+\draw[paso] ([xshift=10mm]worker.south) -- ++(0,-.45)
+  -| node[nota,pos=.25] {Instaladores} (fuentes.north);
+\draw[linea!45,line width=.5pt] (-1.5,-6.73) -- (12.72,-6.73);
+\node[text=tinta] at (5.61,-7.11) {\textbf{Despliegue}\quad GitHub Actions $\to$ GHCR $\to$ Coolify y Docker Compose en el servidor};
+\end{tikzpicture}
+\end{document}

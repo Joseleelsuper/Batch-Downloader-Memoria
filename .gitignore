@@ -233,6 +233,7 @@ TSWLatexianTemp*
 *.pdf
 # Figuras que usan los documentos al compilar desde un clon limpio.
 !/img/architecture_containers.pdf
+!/img/architecture_overview.pdf
 !/img/catalog_projection.pdf
 !/img/data_conceptual.pdf
 !/img/data_ownership.pdf

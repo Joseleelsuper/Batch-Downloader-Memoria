@@ -1,5 +1,14 @@
 \capitulo{3}{Conceptos teóricos}
 
+La figura~\ref{fig:arquitectura-general} muestra cómo se conectan los servicios que permiten buscar aplicaciones y reunir sus instaladores en un ZIP.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{architecture_overview.pdf}
+\caption{Arquitectura general de Batch Downloader en producción.}
+\label{fig:arquitectura-general}
+\end{figure}
+
 \section{Catálogo centralizado y fuentes oficiales}
 
 Una plataforma de descarga puede almacenar los binarios o limitarse a mantener información para encontrarlos. Batch Downloader conserva metadatos y reglas de resolución. Obtiene los instaladores cuando se solicitan. Esta separación reduce la duplicación de ejecutables y evita que el catálogo se convierta en una fuente desactualizada respecto al editor original.
@@ -38,12 +47,11 @@ Playwright permite controlar navegadores en modo sin interfaz~\cite{playwright}.
 
 Aceptar una solicitud y terminarla son dos momentos distintos. Cuando el usuario confirma su selección, Core registra el trabajo y devuelve un identificador. Con él, el navegador puede consultar el progreso mientras el sistema localiza los instaladores, los descarga y los comprime. Si hay que recorrer varias páginas o esperar a que termine otro lote, la pestaña puede seguir respondiendo durante la espera.
 
-Core guarda junto al trabajo el mensaje pendiente de envío en una tabla de salida (\emph{outbox}). Un publicador lo envía a RabbitMQ y un trabajador lo recoge para preparar el ZIP. Esta separación permite reintentar el envío si el intermediario no está disponible. El apartado~\ref{sec:flujo-descarga} sigue una solicitud desde su aceptación hasta la entrega.
+Core guarda junto al trabajo el mensaje pendiente de envío en una tabla de salida (\emph{outbox}). Un publicador lo envía a RabbitMQ y un trabajador lo recoge para preparar el ZIP. Esta separación permite reintentar el envío si el intermediario no está disponible. La tabla~\ref{tab:estados-trabajo} recoge los estados posibles de un trabajo. El apartado~\ref{sec:flujo-descarga} sigue una solicitud desde su aceptación hasta la entrega.
 
-Los estados previstos para un trabajo son:
-
-\begin{center}
-	\begin{tabularx}{0.92\textwidth}{p{0.25\textwidth}X}
+\begin{table}[H]
+	\centering\small
+	\begin{tabularx}{\textwidth}{@{}lX@{}}
 		\toprule
 		\textbf{Estado}    & \textbf{Significado}                                 \\
 		\midrule
@@ -59,7 +67,9 @@ Los estados previstos para un trabajo son:
 		\emph{EXPIRED}     & Resultado y objetos temporales eliminados.           \\
 		\bottomrule
 	\end{tabularx}
-\end{center}
+	\caption{Estados de un trabajo de descarga.}
+	\label{tab:estados-trabajo}
+\end{table}
 
 \section{Generación temporal del ZIP}
 
@@ -70,7 +80,7 @@ El ejemplo de «\nameref{sec:contenido-zip}» (apartado~\ref{sec:contenido-zip})
 \section{Embeddings y búsqueda semántica}
 \label{sec:conceptos-semantica}
 
-Quien escribe «custodiar las claves de mis cuentas» puede estar buscando un gestor de contraseñas sin conocer el nombre de ninguno. Una búsqueda literal necesita coincidencias en los campos de la ficha. Para relacionar la petición con una aplicación como NordPass también se puede comparar el significado de ambos textos.
+Quien escribe «custodiar las claves de mis cuentas» puede estar buscando un gestor de contraseñas sin conocer el nombre de ninguno. Una búsqueda literal necesita coincidencias en los campos de la ficha. Para relacionar la petición con una aplicación como \hyperlink{cite.nordpass}{NordPass}~\cite{nordpass} también se puede comparar el significado de ambos textos.
 
 Un \emph{embedding} es un vector de números que un modelo calcula a partir de un texto. Durante el entrenamiento, el modelo aprende a relacionar preguntas con pasajes que pueden responderlas. Al usarlo en el catálogo, el significado se representa mediante el conjunto de componentes del vector. Ninguna posición tiene asignada de antemano una etiqueta como «contraseña» o «seguridad».
 
@@ -95,15 +105,15 @@ Si el modelo no está disponible o se interrumpe la enumeración por exceder el 
 
 \section{Publicación de la API de consulta del catálogo mediante OpenAPI}
 
-Para consultar el catálogo desde otro programa se publicó un \href{https://batchdownloader.dev/openapi.json}{contrato OpenAPI}~\cite{openapi}. El archivo describe qué rutas se pueden invocar, qué parámetros acepta cada una y cómo interpretar sus respuestas. Incluye siete operaciones públicas de lectura mediante HTTP GET. Cuatro permiten listar aplicaciones, consultar filtros y estadísticas y abrir una ficha. Las otras tres permiten listar colecciones públicas, consultar sus filtros y abrir una colección.
+Añadí la compatibilidad con OpenAPI para que las herramientas de inteligencia artificial puedan consultar el catálogo y utilizar la aplicación con facilidad. Con ello también busco mejorar el posicionamiento de la web en los buscadores.
 
-Por ejemplo, un cliente que ya conoce el nombre de NordPass puede enviar \ruta{GET /api/v1/apps?query=NordPass\&searchMode=lexical}. La API devuelve datos del catálogo que el cliente puede presentar al usuario. Las descargas, las cuentas y la administración quedan fuera de este contrato.
+El \href{https://batchdownloader.dev/openapi.json}{contrato OpenAPI}~\cite{openapi} publicado en la web describe los parámetros y las respuestas de siete operaciones públicas de lectura (HTTP GET). Permiten listar aplicaciones y colecciones públicas, consultar sus filtros, abrir sus fichas y obtener estadísticas del catálogo.
 
-El alcance de esta entrega comprende la publicación del esquema y la consulta directa a la API. Una posible ampliación sería conectar ChatGPT como cliente del catálogo. La llamada opcional a OpenAI sirve para redactar descripciones. La comparación de vectores se ejecuta localmente con E5.
+Por ejemplo, un cliente que ya conoce el nombre de NordPass puede enviar \ruta{GET /api/v1/apps?query=NordPass\&searchMode=lexical}. Las descargas, las cuentas y la administración quedan fuera del contrato.
 
 \section{Seguridad en la descarga de recursos externos}
 \label{sec:seguridad-destinos}
 
-Al seguir un enlace externo, el servidor podría recibir una redirección hacia un servicio interno. Este riesgo se conoce como falsificación de peticiones del lado del servidor (SSRF)~\cite{owasp-ssrf}. Hace falta comprobar tanto el protocolo de comunicación como la dirección a la que se conecta el cliente.
+Una redirección puede llevar al servidor a una dirección privada. Para prevenir la falsificación de peticiones del lado del servidor (SSRF)~\cite{owasp-ssrf}, el trabajador comprueba el destino tras cada redirección.
 
-HTTP define cómo se intercambian peticiones y respuestas. HTTPS protege ese intercambio mediante TLS y permite autenticar al servidor~\cite{rfc9110}. Una conexión cifrada puede apuntar a una dirección privada o entregar un archivo distinto del esperado. Por ello, el trabajador vuelve a comprobar el destino tras cada redirección, exige HTTPS para descargar el binario y limita el tamaño y el tiempo de transferencia. La aplicación nunca ejecuta los instaladores. El apartado~\ref{sec:politicas-salida} distingue estas comprobaciones de las que se aplican al explorar las páginas de los editores.
+HTTP define el intercambio de peticiones y respuestas. HTTPS lo protege mediante TLS y permite autenticar al servidor~\cite{rfc9110}. Una conexión cifrada puede entregar un archivo distinto del esperado. Por ello, el trabajador exige HTTPS para descargar el binario y limita el tamaño y el tiempo de transferencia. El apartado~\ref{sec:politicas-salida} distingue estas comprobaciones de las que se aplican al explorar las páginas de los editores.
