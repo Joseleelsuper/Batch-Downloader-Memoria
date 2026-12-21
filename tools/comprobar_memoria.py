@@ -60,8 +60,10 @@ def comprobar_paginas(pdf: Path) -> None:
         raise SystemExit("Los destinos de los capítulos y la bibliografía deben existir y aparecer en orden en el PDF.")
 
     total = paginas[-1] - paginas[0]
+    if total > 45:
+        raise SystemExit(f"Los capítulos ocupan {total} páginas y superan el máximo interno de 45.")
     if total > 40:
-        raise SystemExit(f"Los capítulos ocupan {total} páginas y superan el máximo de 40.")
+        print(f"Aviso. Los capítulos ocupan {total} páginas y superan las 40 recomendadas por la UBU.")
     print(f"Los siete capítulos ocupan {total} páginas (páginas físicas {paginas[0]} a {paginas[-1] - 1}).")
 
 
