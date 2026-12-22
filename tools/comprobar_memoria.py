@@ -41,7 +41,10 @@ def comprobar_estructura(plantilla: Path) -> None:
 
 def comprobar_paginas(pdf: Path) -> None:
     # Los destinos del índice identifican páginas físicas incluso si cambia la numeración.
-    indice = pdf.with_suffix(".toc").read_text(encoding="utf-8")
+    toc = pdf.parent / "auxiliares" / pdf.with_suffix(".toc").name
+    if not toc.is_file():
+        toc = pdf.with_suffix(".toc")
+    indice = toc.read_text(encoding="utf-8")
     entradas = re.findall(r"^\\contentsline\s*\{chapter\}\{(.*)\}\{\d+\}\{([^}]+)\}", indice, re.M)
     if not entradas or not entradas[-1][0].startswith("Bibliograf"):
         raise SystemExit("No se encontró la bibliografía al final del índice de capítulos.")

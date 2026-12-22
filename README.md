@@ -2,7 +2,7 @@
 
 Memoria del proyecto de mi TFG Batch Downloader. Puedes encontrar el código del proyecto [aquí](https://github.com/joseleelsuper/batch-downloader).
 
-Los PDF de la memoria y de los anexos se generan en `build/`. Para conservar los enlaces entre ambos documentos, guárdalos juntos con los nombres `memoria.pdf` y `anexos.pdf`.
+La raíz de `build/` contiene solo PDF. `latexmk` guarda los índices, la bibliografía y los registros de compilación en `build/auxiliares/`. Para conservar los enlaces entre ambos documentos, guárdalos juntos con los nombres `memoria.pdf` y `anexos.pdf`.
 
 En el paquete de entrega, las carpetas `Batch-Downloader` y `Batch-Downloader-Memoria` contienen las fuentes de la aplicación y de los documentos. Al descomprimirlo, ya se dispone de las figuras en PDF. Para recompilar sin modificarlas basta con el paso 3 desde el directorio de la memoria. Los dos primeros pasos permiten regenerarlas si se modifican los archivos de `diagrams/`. Las configuraciones de Mermaid y Puppeteer se guardan en `assets/`. Los tres bocetos antiguos de `diagrams/bocetos/` quedan fuera del bucle de generación.
 
@@ -41,10 +41,9 @@ for fichero in diagrams/*.mmd; do
     --iconPacks @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons || exit 1
 done
 
-mkdir -p build
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build diagrams/*.tex || exit 1
 for fichero in diagrams/*.tex; do
   nombre=$(basename "$fichero" .tex)
-  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build "$fichero" || exit 1
   cp "build/$nombre.pdf" "img/$nombre.pdf"
 done
 ```
@@ -56,7 +55,9 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build \
   memoria.tex anexos.tex
 ```
 
-Los resultados quedan en `build/memoria.pdf` y `build/anexos.pdf`. Los diagramas de secuencia comparten `diagrams/secuencia.tikz`. Los SVG de `img/` son copias para consulta, mientras que LaTeX incluye los PDF. Para actualizar un SVG de Mermaid, cambia la extensión de salida de `mmdc`. Para un diagrama en TikZ puedes utilizar `pdftocairo -svg img/nombre.pdf img/nombre.svg`.
+Los resultados quedan en `build/memoria.pdf` y `build/anexos.pdf`. Al abrir el repositorio en VS Code, LaTeX Workshop utiliza una copia de trabajo del PDF en `build/auxiliares/` junto a los datos de SyncTeX. La configuración de `.latexmkrc` publica el PDF en `build/`.
+
+Los diagramas de secuencia comparten `diagrams/secuencia.tikz`. Los SVG de `img/` son copias para consulta, mientras que LaTeX incluye los PDF. Para actualizar un SVG de Mermaid, cambia la extensión de salida de `mmdc`. Para un diagrama en TikZ puedes utilizar `pdftocairo -svg img/nombre.pdf img/nombre.svg`.
 
 Si Mermaid CLI no encuentra Chrome, ejecuta `npx --no-install puppeteer browsers install chrome` y repite el paso 2. Si da un error de paquete o de idioma en LaTeX, instala la dependencia indicada en el mensaje y vuelve a compilar.
 
