@@ -1,0 +1,7 @@
+%% Conceptos de la proyección reconstruible; no hay FK entre MySQL y PostgreSQL.
+erDiagram
+    direction TB
+    DOCUMENTO_CANONICO ||..o{ VECTOR : representa
+    MODELO_LOCAL ||..o{ VECTOR : calcula
+    DOCUMENTO_CANONICO ||..o{ TRABAJO_EMBEDDING : actualiza
+    MODELO_LOCAL ||..o{ TRABAJO_EMBEDDING : configura

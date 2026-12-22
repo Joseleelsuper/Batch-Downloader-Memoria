@@ -1,0 +1,187 @@
+{
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "tipo": "Control técnico posterior a la comparación. Fuera de las treinta parejas. Se detuvo solo el servicio semántico de una instancia de ensayo.",
+  "antes": {
+    "catalogo": {
+      "all": 14711,
+      "available": 14127,
+      "review": 584,
+      "missing": 0
+    },
+    "modelo": {
+      "version": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimensions": 768,
+      "artifactReady": true
+    },
+    "indice": {
+      "indexVersion": "c2946a7c8debd8a995e3",
+      "expected": 14711,
+      "indexed": 14711,
+      "complete": true,
+      "builtAt": "2026-12-21T18:13:40.917014Z"
+    },
+    "umbral": 0.82,
+    "huellaDocumentos": "7b5d3bbae1fb4026bbb4c4efed2690432d6b333f6f016d612f3a3e9e14e6e737"
+  },
+  "sinServicio": {
+    "fechaUTC": "2026-12-21T18:17:33.729+00:00",
+    "peticion": {
+      "query": "NordPass",
+      "searchMode": "semantic",
+      "status": "available",
+      "sort": "relevance",
+      "os": "windows",
+      "page": 1,
+      "pageSize": 5
+    },
+    "respuesta": {
+      "requestedMode": "semantic",
+      "appliedMode": "lexical",
+      "degradedReason": "semantic_service_unavailable",
+      "total": 1,
+      "modelVersion": null,
+      "indexVersion": null,
+      "pagina": [
+        {
+          "slug": "nordsecurity-nordpass",
+          "sistemas": [
+            "windows",
+            "macos"
+          ]
+        }
+      ]
+    }
+  },
+  "comparacionLiteral": {
+    "fechaUTC": "2026-12-21T18:17:34.072+00:00",
+    "peticion": {
+      "query": "NordPass",
+      "searchMode": "lexical",
+      "status": "available",
+      "sort": "relevance",
+      "os": "windows",
+      "page": 1,
+      "pageSize": 5
+    },
+    "respuesta": {
+      "requestedMode": "lexical",
+      "appliedMode": "lexical",
+      "degradedReason": null,
+      "total": 1,
+      "modelVersion": null,
+      "indexVersion": null,
+      "pagina": [
+        {
+          "slug": "nordsecurity-nordpass",
+          "sistemas": [
+            "windows",
+            "macos"
+          ]
+        }
+      ]
+    }
+  },
+  "restaurado": [
+    {
+      "fechaUTC": "2026-12-21T18:17:41.867+00:00",
+      "peticion": {
+        "query": "NordPass",
+        "searchMode": "semantic",
+        "status": "available",
+        "sort": "relevance",
+        "os": "windows",
+        "page": 1,
+        "pageSize": 5
+      },
+      "respuesta": {
+        "requestedMode": "semantic",
+        "appliedMode": "lexical",
+        "degradedReason": "semantic_service_unavailable",
+        "total": 1,
+        "modelVersion": null,
+        "indexVersion": null,
+        "pagina": [
+          {
+            "slug": "nordsecurity-nordpass",
+            "sistemas": [
+              "windows",
+              "macos"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fechaUTC": "2026-12-21T18:17:45.004+00:00",
+      "peticion": {
+        "query": "NordPass",
+        "searchMode": "semantic",
+        "status": "available",
+        "sort": "relevance",
+        "os": "windows",
+        "page": 1,
+        "pageSize": 5
+      },
+      "respuesta": {
+        "requestedMode": "semantic",
+        "appliedMode": "semantic",
+        "degradedReason": null,
+        "total": 1,
+        "modelVersion": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+        "indexVersion": "c2946a7c8debd8a995e3",
+        "pagina": [
+          {
+            "slug": "nordsecurity-nordpass",
+            "sistemas": [
+              "windows",
+              "macos"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "conFiltroLinux": {
+    "fechaUTC": "2026-12-21T18:17:45.080+00:00",
+    "peticion": {
+      "query": "NordPass",
+      "searchMode": "semantic",
+      "status": "available",
+      "sort": "relevance",
+      "os": "linux",
+      "page": 1,
+      "pageSize": 5
+    },
+    "respuesta": {
+      "requestedMode": "semantic",
+      "appliedMode": "semantic",
+      "degradedReason": null,
+      "total": 0,
+      "modelVersion": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "indexVersion": "c2946a7c8debd8a995e3",
+      "pagina": []
+    }
+  },
+  "despues": {
+    "catalogo": {
+      "all": 14711,
+      "available": 14127,
+      "review": 584,
+      "missing": 0
+    },
+    "modelo": {
+      "version": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimensions": 768,
+      "artifactReady": true
+    },
+    "indice": {
+      "indexVersion": "c2946a7c8debd8a995e3",
+      "expected": 14711,
+      "indexed": 14711,
+      "complete": true,
+      "builtAt": "2026-12-21T18:13:40.917014Z"
+    },
+    "umbral": 0.82,
+    "huellaDocumentos": "7b5d3bbae1fb4026bbb4c4efed2690432d6b333f6f016d612f3a3e9e14e6e737"
+  }
+}

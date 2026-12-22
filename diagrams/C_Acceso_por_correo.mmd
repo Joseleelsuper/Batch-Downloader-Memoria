@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant U as Usuario
+    participant C as Core API
+    participant R as RabbitMQ
+    participant N as Notificaciones
+    participant M as Resend
+
+    U->>C: Solicitar enlace de acceso
+    C->>C: Guardar solicitud y mensaje en MySQL
+    C-->>U: Solicitud aceptada
+    C->>R: Publicar la solicitud de envío
+    R->>N: Mensaje al menos una vez
+    N->>N: Comprobar duplicados en H2
+    N->>M: POST /emails con el enlace
+    M-->>U: Entrega del correo
+    U->>C: Confirmar token de un uso
+    C->>C: Consumir token, crear cuenta si procede
+    C-->>U: Sesión autenticada
+    Note over U,C: Sesión JDBC, CSRF y cookie segura

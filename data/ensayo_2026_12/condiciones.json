@@ -1,0 +1,40 @@
+{
+  "fecha": "2026-12-21",
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "preseleccionMemoria": "9bbbac8851c723229ed969ccb8a78a42b49fda4c",
+  "fuente": "Copia de metadatos del catálogo de desarrollo del 21 de diciembre, iniciada a las 17:01 UTC. Sin cuentas ni historiales del entorno de origen.",
+  "maquina": {
+    "sistema": "Windows 11 Pro",
+    "procesador": "Intel Core i7-13620H",
+    "pythonCliente": "3.12.14",
+    "contenedores": "Linux x86_64",
+    "dockerEngine": "29.10.2",
+    "compose": "5.8.1",
+    "cpuDocker": 16,
+    "memoriaBytesDocker": 16609521664
+  },
+  "servicios": {
+    "MySQL": "8.4.13",
+    "PostgreSQL": "16.14",
+    "pgvector": "0.8.3",
+    "pythonSemantica": "3.14.10",
+    "planificadorScraper": "detenido",
+    "indexador": "una ejecución antes de las medidas",
+    "cliente": "HTTP sobre la interfaz de bucle local y Nginx, sin redirecciones",
+    "modelo": "intfloat/multilingual-e5-base",
+    "revisionModelo": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "sha256Pesos": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7"
+  },
+  "descargas": {
+    "trabajadores": 1,
+    "concurrenciaPorTrabajo": 2,
+    "esperaDelResolutor": "10 s",
+    "conexion": "10 s",
+    "tiempoPeticion": "15 min",
+    "sondeoCliente": "200 ms entre consultas",
+    "fuentes": 16,
+    "origenes": "Se conservaron las páginas de procedencia de las 16 fuentes. Se excluyeron los parámetros caducados de siete direcciones temporales de GitHub. Se mantuvieron el dominio, la ruta de cada recurso y las referencias estables conocidas.",
+    "huellaFuentes": "39d126f53b44bd91c36d00f874d8af9ddba252c6bc262de70d7fff3e1c9d669d",
+    "alcanceHuella": "SHA-256 de las filas comprobadas antes de cada ronda por comprobar_fuentes. No incluye direcciones ni contenido cifrado."
+  }
+}

@@ -1,0 +1,68 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{tinta}{HTML}{182E45}
+\definecolor{mar}{HTML}{006969}
+\definecolor{fondo}{HTML}{EDF7F6}
+\definecolor{linea}{HTML}{526F83}
+\newcommand{\componente}[2]{\textbf{#1}\\[2pt]{\small #2}}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,inner sep=2pt,
+  marco/.style={draw=linea!54,fill=linea!4,rounded corners=3pt,line width=.55pt},
+  titulo/.style={text=tinta,font=\sffamily\bfseries\large},
+  caja/.style={align=center,minimum width=3.85cm,minimum height=1.02cm,
+    text=tinta,rounded corners=2pt,line width=.72pt},
+  adaptador/.style={caja,draw=linea,fill=white},
+  caso/.style={caja,draw=mar,fill=fondo},
+  dominio/.style={caja,minimum height=1.16cm,draw=tinta,fill=tinta,text=white},
+  relacion/.style={draw=linea,line width=.8pt,rounded corners=2pt,
+    -{Stealth[length=2.2mm,width=1.65mm]}}
+]
+% Las tres columnas separan responsabilidades, no procesos del despliegue.
+\foreach \x/\nombre in {0/Infraestructura,5.50/Aplicación,11/Dominio}{
+  \draw[marco] (\x-2.27,.91) rectangle (\x+2.27,-7.42);
+  \node[titulo] at (\x,.43) {\nombre};
+  \draw[linea!35,line width=.5pt] (\x-2.26,0) -- (\x+2.26,0);
+}
+
+\node[adaptador] (correo) at (0,-.87) {\componente{Notificaciones}{Correo con Resend}};
+\node[adaptador] (sql) at (0,-2.29) {\componente{Persistencia}{MySQL}};
+\node[adaptador] (e5) at (0,-3.71) {\componente{Búsqueda semántica}{E5 y pgvector}};
+\node[adaptador] (cola) at (0,-5.13) {\componente{Mensajería}{RabbitMQ}};
+\node[adaptador] (archivos) at (0,-6.55) {\componente{Fuentes y archivos}{Scraper y MinIO}};
+
+\node[caso] (acceder) at (5.50,-.87) {\componente{Iniciar sesión}{Enlace de un solo uso}};
+\node[caso] (buscar) at (5.50,-2.76) {\componente{Buscar software}{Consulta y filtros}};
+\node[caso] (solicitar) at (5.50,-4.66) {\componente{Solicitar descarga}{Fuentes y cuotas}};
+\node[caso] (zip) at (5.50,-6.55) {\componente{Preparar el ZIP}{Archivos y manifiesto}};
+
+\node[dominio] (identidad) at (11,-.87) {\componente{Identidad}{Cuentas y roles}};
+\node[dominio] (catalogo) at (11,-3.30) {\componente{Catálogo}{Aplicaciones y bundles}};
+\node[dominio] (descarga) at (11,-5.73) {\componente{Descargas}{Trabajos y estados}};
+
+% Tecnologías que intervienen en cada caso de uso.
+\draw[relacion] (correo) -- (acceder);
+\draw[relacion] (sql.east) -- (2.57,-2.29) |- ([yshift=-6pt]acceder.west);
+\draw[relacion] (2.57,-2.29) |- ([yshift=6pt]solicitar.west);
+\draw[relacion] (2.57,-2.55) -- ([yshift=6pt]buscar.west);
+\fill[linea] (2.57,-2.29) circle (1.45pt);
+\fill[linea] (2.57,-2.55) circle (1.45pt);
+\draw[relacion,preaction={draw=white,line width=3.6pt}]
+   (e5.east) -- (2.95,-3.71) |- ([yshift=-6pt]buscar.west);
+\draw[relacion] (cola.east) -- (2.75,-5.13) |- ([yshift=-6pt]solicitar.west);
+\draw[relacion] (2.75,-5.13) |- ([yshift=6pt]zip.west);
+\fill[linea] (2.75,-5.13) circle (1.45pt);
+\draw[relacion] (archivos) -- (zip);
+
+% Solicitar una descarga requiere consultar el catálogo y crear el trabajo.
+\draw[relacion] (acceder) -- (identidad);
+\draw[relacion] (buscar.east) -- (8.25,-2.76) |- ([yshift=6pt]catalogo.west);
+\draw[relacion] (solicitar.east) -- (8.25,-4.66) |- ([yshift=-6pt]catalogo.west);
+\draw[relacion] (8.25,-4.66) |- ([yshift=6pt]descarga.west);
+\fill[linea] (8.25,-4.66) circle (1.45pt);
+\draw[relacion] (zip.east) -- (8.25,-6.55) |- ([yshift=-6pt]descarga.west);
+\end{tikzpicture}
+\end{document}

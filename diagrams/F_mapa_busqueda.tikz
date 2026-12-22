@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=.65cm,y=.48cm,font=\sffamily\footnotesize,text=bdTinta]
+  \foreach \i in {1,...,10}{
+    \node at (\i,7.95) {\ifnum\i<10 0\fi\i};
+  }
+  \node[anchor=west] at (10.7,7.95) {Aciertos};
+  \foreach \tipo/\y in {Nombre/6,Tarea/3,Sinónimos/0}{
+    \node[anchor=east,font=\sffamily\footnotesize\bfseries] at (-2.4,\y+.5) {\tipo};
+    \node[anchor=east] at (.3,\y+1) {Literal};
+    \node[anchor=east] at (.3,\y) {E5};
+  }
+  \foreach \fila/\tono/\cuenta/\valores in {
+    7/bdLinea/10/{1,1,1,1,1,1,1,1,1,1},
+    6/bdMar/10/{1,1,1,1,1,1,1,1,1,1},
+    4/bdLinea/0/{0,0,0,0,0,0,0,0,0,0},
+    3/bdMar/5/{1,1,1,0,0,0,1,0,1,0},
+    1/bdLinea/0/{0,0,0,0,0,0,0,0,0,0},
+    0/bdMar/1/{0,0,0,0,0,0,1,0,0,0}}{
+    \foreach \valor [count=\i] in \valores{
+      \ifnum\valor=1
+        \fill[\tono,rounded corners=1pt] (\i-.44,\fila-.4) rectangle (\i+.44,\fila+.4);
+        \draw[white,thick] (\i-.17,\fila) -- (\i-.04,\fila-.15) -- (\i+.2,\fila+.17);
+      \else
+        \draw[bdLinea] (\i-.13,\fila) -- (\i+.13,\fila);
+      \fi
+    }
+    \node at (11.8,\fila) {\cuenta/10};
+  }
+\end{tikzpicture}

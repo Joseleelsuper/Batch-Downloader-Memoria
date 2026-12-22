@@ -1,0 +1,139 @@
+{
+  "lote": 5,
+  "inicioUTC": "2026-12-21T18:16:18.365+00:00",
+  "s": {
+    "aceptacion": 0.036179,
+    "preparacion": 5.351586,
+    "cliente": 0.132252,
+    "total": 5.523419
+  },
+  "elementos": [
+    {
+      "slug": "notepad-notepad",
+      "appId": "bdeff504-0c6f-43a6-b54f-634cebe1fdc3",
+      "sourceRef": "b75b3886-3a5e-4c36-8265-8cdd2409463b",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 7806976,
+      "sha256": "c29cbe1a9aaef322cc3f316ceeabe8a8071b18441a5e3c3ec348069739e59e80",
+      "formato": ".msi"
+    },
+    {
+      "slug": "putty-putty",
+      "appId": "96be6554-9a11-40f3-bc9f-03b328a62583",
+      "sourceRef": "e88f68fa-238b-4a5f-b2f0-0f375a15afe6",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 3846144,
+      "sha256": "2213ebacf962b709411d654a40087508a694756bc4e41c5a1c24ad86596b2511",
+      "formato": ".msi"
+    },
+    {
+      "slug": "voidtools-everything",
+      "appId": "4500b051-257f-49d2-8bc0-9927761b190f",
+      "sourceRef": "dc6b22e3-dfcc-459b-8e4f-40aabe7ed80e",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 3002024,
+      "sha256": "7757474ed0ed74280959171c9d27fdddd7a8b00b764bc6c823ec1f6aa325e2ea",
+      "formato": ".exe"
+    },
+    {
+      "slug": "rufus-rufus",
+      "appId": "d5c1a901-94b8-49a9-abc5-6bf042dd2573",
+      "sourceRef": "9c146caa-d34c-4fd3-a670-c461e0b17197",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 1989992,
+      "sha256": "84c8a437f8af89257524478489e5c85f1edf25f761d299e2bcde46ac0afbe106",
+      "formato": ".exe"
+    },
+    {
+      "slug": "sumatrapdf-sumatrapdf",
+      "appId": "49348a6c-1063-4faa-b34d-a2270b91e66c",
+      "sourceRef": "93b26932-7453-4fd5-a17c-3e9ec7213f47",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 7290904,
+      "sha256": "bac85b28cbcfc04788e4420a0a51d71675890a47a17770ae76034ba53596a0ae",
+      "formato": ".exe"
+    }
+  ],
+  "http": 202,
+  "estado": "READY",
+  "admitidas": 5,
+  "omitidas": 0,
+  "error": null,
+  "finUTC": "2026-12-21T18:16:23.889+00:00",
+  "zip": {
+    "bytes": 23943978,
+    "sha256": "2c0ea6e399939a0edf21d380b209db005e8b03e8b6a325cb50e1c771f6969b5b",
+    "versionManifiesto": 3
+  },
+  "confirmacion": 204,
+  "fases": {
+    "queue_wait": {
+      "n": 1,
+      "s": 1.024276003,
+      "resultados": {
+        "total": {
+          "n": 1,
+          "s": 1.024276003
+        }
+      }
+    },
+    "resolution": {
+      "n": 5,
+      "s": 1.824375651,
+      "resultados": {
+        "success": {
+          "n": 5,
+          "s": 1.824375651
+        }
+      }
+    },
+    "transfer": {
+      "n": 5,
+      "s": 2.258300361,
+      "resultados": {
+        "success": {
+          "n": 5,
+          "s": 2.258300361
+        }
+      }
+    },
+    "packaging_wait": {
+      "n": 1,
+      "s": 2.8383e-05,
+      "resultados": {
+        "total": {
+          "n": 1,
+          "s": 2.8383e-05
+        }
+      }
+    },
+    "packaging": {
+      "n": 1,
+      "s": 0.165253506,
+      "resultados": {
+        "success": {
+          "n": 1,
+          "s": 0.165253506
+        }
+      }
+    }
+  },
+  "ronda": 2,
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "huellaFuentes": "39d126f53b44bd91c36d00f874d8af9ddba252c6bc262de70d7fff3e1c9d669d"
+}

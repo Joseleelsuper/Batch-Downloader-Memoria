@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,text=bdTinta,line join=round]
+  \foreach \x/\y in {0/0,1.98/-.48,3.55/.06}{
+    \draw[bdLinea,densely dashed] (\x,\y) -- ++(0,2.7);
+  }
+  \foreach \nivel/\tono/\fondo/\titulo/\detalle in {
+    0/bdLinea/blue!5/{Manifiesto}/{\texttt{manifest.json} en la raíz},
+    1.35/bdOcre/bdAviso/{1 enlace a Audacity}/{\texttt{.url} en \texttt{Descargas manuales/}},
+    2.7/bdMar/bdFondo/{9 instaladores}/{Archivos en la raíz del ZIP}}{
+    \begin{scope}[yshift=\nivel cm]
+      \draw[draw=\tono,fill=\tono!22] (0,0) -- (1.98,-.48) -- (1.98,-.63) -- (0,-.15) -- cycle;
+      \draw[draw=\tono,fill=\tono!42] (1.98,-.48) -- (3.55,.06) -- (3.55,-.09) -- (1.98,-.63) -- cycle;
+      \draw[draw=\tono,fill=\fondo,thick] (0,0) -- (1.57,.54) -- (3.55,.06) -- (1.98,-.48) -- cycle;
+      \draw[\tono,thick] (3.55,.06) -- (4.39,.06);
+      \fill[\tono] (4.39,.06) circle (1.5pt);
+      \node[anchor=west,font=\sffamily\bfseries\small,text=\tono] at (4.55,.27) {\titulo};
+      \node[anchor=west] at (4.55,-.17) {\detalle};
+    \end{scope}
+  }
+\end{tikzpicture}

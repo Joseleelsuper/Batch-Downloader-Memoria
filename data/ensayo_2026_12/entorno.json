@@ -1,0 +1,173 @@
+{
+  "revision": "f72649786f8598ef8e47b6b18b0a6bf909754195",
+  "fecha": "2026-12-21",
+  "entorno": "Windows con Docker Desktop y contenedores Linux. Entornos aislados de prueba, sin desplegar.",
+  "inicializacion": {
+    "archivos": 8,
+    "variablesRaiz": 217,
+    "usuariosTecnicosDistintos": 7,
+    "contrasenasInfraestructuraDistintas": 7,
+    "secretosInternosDistintos": 4,
+    "comparacion": "Dos instalaciones nuevas y reejecución de PowerShell y shell. Los ocho archivos existentes se conservaron byte a byte.",
+    "clavesProveedorYContrasenaAdministrador": "Sin configurar en la comprobación de arranque."
+  },
+  "compose": {
+    "desarrollo": {
+      "configQuiet": "ok",
+      "asignacionesContrastadas": 49,
+      "serviciosSanos": 11,
+      "tareasDeInicioCorrectas": 2,
+      "health": {
+        "core-api": "UP",
+        "download-worker": "UP",
+        "notification-service": "UP"
+      }
+    },
+    "ghcr": {
+      "configQuiet": "ok",
+      "asignacionesContrastadas": 49,
+      "arranque": "No evaluado en esta revisión."
+    }
+  },
+  "scripts": {
+    "superadasDistintas": 35,
+    "casos": {
+      "test_backup_retention.BackupRetentionIntegrationTest.test_real_snapshots_expire_and_listing_failure_prevents_prune": {
+        "Windows": "skipped",
+        "Linux": "ok"
+      },
+      "test_backup_retention.BackupRetentionTest.test_expires_different_paths_even_without_a_new_backup": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_backup_retention.BackupRetentionTest.test_local_cleanup_does_not_follow_directory_symlinks": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_backup_retention.BackupRetentionTest.test_local_cleanup_preserves_recent_unrelated_and_external_files": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_backup_retention.BackupRetentionTest.test_rejects_invalid_ids_and_future_or_naive_times": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_backup_retention.BackupRetentionTest.test_rejects_retention_above_24h_or_without_purge_margin": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_backup_retention.BackupRetentionTest.test_removes_at_boundary_with_margin_for_next_purge": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_baseline_failure_is_critical": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_blocked_descendants_follow_compose_dependencies": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_cycle_detection_returns_the_dependency_chain": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_ghcr_environment_requires_root_variables_without_defaults": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_java_volume_preparation_blocks_downloads_until_successful": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_job_requires_successful_completion": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_local_environment_requires_service_files_and_explicit_shared_variables": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_local_semantic_capability_requires_model_even_when_api_is_healthy": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_only_local_compose_allows_the_optional_model_setting": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_only_scrapers_can_default_web_search_to_off": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_optional_failure_is_degraded": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_parity_allows_embedded_production_configs": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_parity_allows_independent_environment_but_rejects_port_changes": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_parity_reports_changed_health_topology": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_parse_ps_accepts_json_lines": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_private_h2_passwords_are_not_rotated_by_compose": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_redact_includes_secrets_from_rendered_service_environment": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_running_without_health_is_starting": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_semantic_capability_requires_healthy_service": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_start_evaluates_base_after_auxiliary_compose_error": {
+        "Windows": "ok"
+      },
+      "test_compose_health.ComposeHealthTest.test_wait_timeout_returns_failure": {
+        "Windows": "ok"
+      },
+      "test_init_env.InitEnvTest.test_entry_points_share_defaults": {
+        "Windows": "ok",
+        "Linux": "skipped"
+      },
+      "test_init_env.InitEnvTest.test_existing_link_is_not_replaced_or_followed_for_writing": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_init_env.InitEnvTest.test_inconsistent_credentials_do_not_create_a_new_root": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_init_env.InitEnvTest.test_missing_root_reuses_configured_user_and_internal_alias": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_init_env.InitEnvTest.test_per_installation_credentials_and_fixed_defaults": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_init_env.InitEnvTest.test_second_run_and_partial_installation_leave_existing_files_intact": {
+        "Windows": "ok",
+        "Linux": "ok"
+      },
+      "test_init_env.InitEnvTest.test_tagged_checkout_selects_published_image": {
+        "Windows": "ok",
+        "Linux": "ok"
+      }
+    }
+  },
+  "scripts/deployment/tests": {
+    "superadas": 20,
+    "alcance": "Pruebas locales. Sin despliegue."
+  },
+  "pruebaInterfaz": {
+    "comando": "npm run test:download-flow",
+    "condicion": "Fuente invalidada antes de iniciar el trabajador. Ensayo independiente de los nueve lotes.",
+    "replicasCore": 2,
+    "replicasWorker": 2,
+    "trabajosTerminados": 2,
+    "reentregaVerificada": true,
+    "estadoZIP": "MANUAL_ONLY",
+    "contenido": [
+      "Acceso .url",
+      "manifest.json"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "latex-workshop.latex.build.fromFolder": ".",
+  "latex-workshop.latex.outDir": "build/auxiliares"
+}

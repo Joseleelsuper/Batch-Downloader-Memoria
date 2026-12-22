@@ -1,0 +1,34 @@
+\documentclass[tikz,border=3pt]{standalone}
+\input{diagrams/secuencia.tikz}
+\begin{document}
+\begin{tikzpicture}[secuencia,x=4.36cm,y=.61cm]
+\foreach \x in {0,...,4} \draw[guia] (\x,0) -- (\x,-21.92);
+\node[clave] at (0,0) {Navegador};
+\node[clave] at (1,0) {Core API};
+\node[actor] at (2,0) {MySQL};
+\node[actor] at (3,0) {RabbitMQ};
+\node[actor] at (4,0) {Trabajador};
+
+\paso{0}{1}{1.98}{Consultar un bundle}
+\paso{1}{2}{3.13}{Leer la colección}
+\paso[vuelta]{2}{1}{4.28}{Aplicaciones y estado}
+\paso[vuelta]{1}{0}{5.43}{Detalle y disponibilidad}
+
+\node[aclaracion] at (2,-6.95)
+  {\textbf{El permiso de edición depende de la colección.}\\[2pt]
+   Cada usuario mantiene las suyas y la administración gestiona las oficiales.};
+\paso{0}{1}{9.02}{Editar si se desea}
+\node[interno] at (1,-9.75) {Validar permisos y versión};
+\paso{1}{2}{11.02}{Actualizar la composición}
+\paso[vuelta]{1}{0}{12.17}{Devolver el detalle}
+
+\paso{0}{1}{13.5}{Pedir la descarga}
+\paso{1}{2}{14.65}{Leer y registrar el lote}
+\paso[vuelta]{1}{0}{15.80}{202 y recuentos del lote}
+\paso{1}{3}{16.95}{Publicar el encargo al reservar espacio}
+\paso{3}{4}{18.10}{Entregar el encargo}
+\paso{4}{3}{19.25}{Publicar el resultado}
+\paso{3}{1}{20.40}{Comunicar el resultado a Core}
+\paso{0}{1}{21.55}{Ver progreso u obtener ZIP}
+\end{tikzpicture}
+\end{document}

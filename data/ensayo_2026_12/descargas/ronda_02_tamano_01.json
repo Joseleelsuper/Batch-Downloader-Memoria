@@ -1,0 +1,91 @@
+{
+  "lote": 1,
+  "inicioUTC": "2026-12-21T18:16:14.092+00:00",
+  "s": {
+    "aceptacion": 0.037713,
+    "preparacion": 4.164878,
+    "cliente": 0.036612,
+    "total": 4.213296
+  },
+  "elementos": [
+    {
+      "slug": "7zip-7zip",
+      "appId": "5550d91e-bfb8-40d7-bebf-35c9a56eac29",
+      "sourceRef": "404b7914-b80b-483d-ac73-95692a3f9f87",
+      "manual": false,
+      "verificado": true,
+      "estado": "COMPLETED",
+      "error": null,
+      "bytes": 1657896,
+      "sha256": "6745fa76dc2ea031596d8678f6f6b99c3c1b435b4164a63485adbbc7b8d82ef0",
+      "formato": ".exe"
+    }
+  ],
+  "http": 202,
+  "estado": "READY",
+  "admitidas": 1,
+  "omitidas": 0,
+  "error": null,
+  "finUTC": "2026-12-21T18:16:18.306+00:00",
+  "zip": {
+    "bytes": 1659201,
+    "sha256": "6b23ebeae60ca3dfd14138b0da25878c2e4266c353654153f268482a04878dab",
+    "versionManifiesto": 3
+  },
+  "confirmacion": 204,
+  "fases": {
+    "queue_wait": {
+      "n": 1,
+      "s": 1.012798493,
+      "resultados": {
+        "total": {
+          "n": 1,
+          "s": 1.012798493
+        }
+      }
+    },
+    "resolution": {
+      "n": 1,
+      "s": 0.740419482,
+      "resultados": {
+        "success": {
+          "n": 1,
+          "s": 0.740419482
+        }
+      }
+    },
+    "transfer": {
+      "n": 1,
+      "s": 0.380819433,
+      "resultados": {
+        "success": {
+          "n": 1,
+          "s": 0.380819433
+        }
+      }
+    },
+    "packaging_wait": {
+      "n": 1,
+      "s": 3.0914e-05,
+      "resultados": {
+        "total": {
+          "n": 1,
+          "s": 3.0914e-05
+        }
+      }
+    },
+    "packaging": {
+      "n": 1,
+      "s": 0.033284857,
+      "resultados": {
+        "success": {
+          "n": 1,
+          "s": 0.033284857
+        }
+      }
+    }
+  },
+  "ronda": 2,
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "huellaFuentes": "39d126f53b44bd91c36d00f874d8af9ddba252c6bc262de70d7fff3e1c9d669d"
+}

@@ -1,0 +1,12 @@
+%% Modelo conceptual del dominio; no representa restricciones FK físicas.
+erDiagram
+    direction TB
+    CUENTA |o..o{ BUNDLE : mantiene
+    CUENTA |o..o{ DESCARGA : identifica
+    CUENTA ||..o{ PROPUESTA_SOFTWARE : presenta
+    BUNDLE }o..o{ APLICACION : agrupa
+    APLICACION ||..o{ ETIQUETA_CATALOGO : describe
+    APLICACION ||..o{ FUENTE : ofrece
+    FUENTE ||..o{ RESOLUCION : produce
+    DESCARGA ||--o{ ELEMENTO_DESCARGA : contiene
+    APLICACION |o..o{ ELEMENTO_DESCARGA : referencia

@@ -1,0 +1,15 @@
+flowchart TB
+    RS["resolved_sources<br/>catalog_downloadable"] -->|"trigger +1 / -1"| DS["download_sources<br/>catalog_downloadable_count"]
+    DS --> GA["catalog_available<br/>generada"]
+    GA -->|"trigger disponible +1 / -1"| APP["software_apps<br/>contadores por fuente"]
+    DS -->|"trigger revisión +1 / -1"| APP
+    APP --> GS["catalog_status generado<br/>available > review > missing"]
+    GS -->|"trigger de transición"| CC[("catalog_counters, id=1<br/>total / available / review / missing<br/>version + updated_at")]
+
+    INV["Invariante<br/>total = available + review + missing"] -.-> CC
+    CHECK["catalog-projection-check<br/>catalog-projection-repair"] -. "auditoría offline" .-> CC
+
+    classDef table fill:#F3F6F9,stroke:#526F83,color:#182E45;
+    classDef generated fill:#EDF7F6,stroke:#006969,color:#182E45;
+    class RS,DS,APP,CC table;
+    class GA,GS generated;

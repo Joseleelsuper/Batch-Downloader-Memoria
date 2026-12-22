@@ -1,108 +1,126 @@
 \capitulo{3}{Conceptos teóricos}
 
+La figura~\ref{fig:arquitectura-general} relaciona cada caso de uso con la infraestructura y el dominio. Al solicitar una descarga, Core consulta las fuentes del catálogo. El puerto \ruta{CatalogSourceLookup} define la consulta y un adaptador la ejecuta en MySQL. La figura~\ref{fig:contenedores-implementados} detalla la comunicación entre servicios.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{03_arquitectura.pdf}
+\caption{Arquitectura general de Batch Downloader por capas.}
+\label{fig:arquitectura-general}
+\end{figure}
+
 \section{Catálogo centralizado y fuentes oficiales}
 
-Una plataforma de descarga puede almacenar los binarios o limitarse a mantener información para encontrarlos. Batch Downloader adopta el segundo enfoque: conserva metadatos y reglas de resolución, mientras que los instaladores se obtienen bajo demanda. Esta separación reduce la duplicación de ejecutables y evita que el catálogo se convierta en una fuente desactualizada respecto al editor original.
+Una plataforma de descarga puede almacenar los binarios o limitarse a mantener información para encontrarlos. Batch Downloader conserva metadatos y reglas de resolución. Obtiene los instaladores sólo cuando se solicitan. Esta separación reduce la duplicación de ejecutables y evita que el catálogo se convierta en una fuente desactualizada respecto al editor original.
 
-El concepto de \emph{fuente oficial} no se limita a la URL visible de una página. Una descarga puede atravesar redirecciones o terminar en una red de distribución de contenidos. La URL final se comprueba antes de aceptar el archivo: se exige HTTPS, se inspeccionan host, puerto, respuestas DNS e IP efectiva y se rechazan destinos internos o reservados. La interfaz muestra la página oficial, el estado y la fecha de la última comprobación disponible.
+El concepto de \emph{fuente oficial} no se limita a la URL visible de una página. Una descarga puede atravesar redirecciones o terminar en una red de distribución de contenidos. La URL final se comprueba antes de aceptar el archivo y la interfaz muestra la página oficial, el estado y la fecha de la última comprobación disponible.
 
 \section{Bundles administrados}
 
-Un bundle es una colección identificable de aplicaciones. Puede representar una necesidad concreta, por ejemplo ``herramientas para desarrollo web'', y proporciona un enlace estable para consultar o descargar la selección completa. En la entrega se distinguen:
+Un \emph{bundle} agrupa aplicaciones bajo un nombre y un enlace estable.
 
+\begingroup
+\firmlists*
 \begin{description}
 	\item[Bundle oficial:] colección creada y mantenida desde la administración, consultable mediante la API pública cuando su estado lo permite.
 	\item[Bundle propio:] colección creada por una cuenta autenticada. Puede ser privada, accesible solo desde el panel personal, o pública, en cuyo caso aparece en el catálogo de bundles.
 	\item[Selección temporal:] conjunto de aplicaciones elegido directamente en el catálogo para una descarga concreta.
 \end{description}
+\endgroup
 
-La API pública permite listar, consultar y descargar bundles oficiales y propios públicos. Las rutas bajo \ruta{/api/v1/users/me/bundles} permiten crear, editar y eliminar los bundles de la cuenta autenticada; el control de propiedad usa el UUID de la cuenta y una versión esperada para detectar ediciones concurrentes. El panel personal también reúne el historial de descargas.
+\noindent\includegraphics[width=\linewidth]{03_bundles_administrados.pdf}
+
+\legend{Colecciones y selección temporal. Capturas propias en desarrollo.}
+
+La API pública permite consultar y descargar las colecciones publicadas. En \ruta{/api/v1/users/me/bundles}, cada usuario autenticado puede crear, editar y eliminar sus colecciones. Core verifica la propiedad con el identificador de la cuenta y detecta ediciones concurrentes con la versión del bundle. El panel personal también muestra el historial de descargas.
 
 \section{Resolución de enlaces y scraping}
 
 Las URL de descarga cambian por versiones, regiones, sistemas operativos o decisiones del proveedor. Un \emph{resolver} es el componente que transforma la información de una aplicación y el contexto solicitado en una URL descargable validada.
 
-La estrategia implementada es progresiva y combina información estructurada con navegación controlada:
+La resolución combina datos estructurados y navegación controlada en una secuencia de pasos.
 
 \begin{enumerate}
 	\item Consultar las API y datos JSON de Winstall.
 	\item Priorizar la web oficial y resolvers específicos, como GitHub Releases.
-	\item Analizar HTML y candidatos HTTP con reglas acotadas.
-	\item Navegar por la página oficial mediante Playwright como último respaldo, inspeccionando enlaces, botones, redirecciones y tráfico de red.
+	\item Analizar el HTML y comprobar los enlaces candidatos con el cliente de red del scraper.
+	\item Navegar por la página oficial mediante Playwright inspeccionando enlaces, botones, redirecciones y tráfico de red.
 	\item Marcar la fuente para revisión manual si no se obtiene un resultado seguro.
 \end{enumerate}
 
-Playwright permite controlar navegadores modernos en modo sin interfaz~\cite{playwright}. En el proyecto se encapsula como respaldo de los resolvers de Python; El resultado debe mantener HTTPS, resolver a una red pública, cumplir los límites establecidos y superar la validación del binario.
+Playwright permite controlar navegadores en modo sin interfaz~\cite{playwright}. Antes de ofrecerlo como instalador, el sistema comprueba el destino y el archivo según los criterios del apartado~\ref{sec:seguridad-destinos}.
 
 \section{Procesamiento asíncrono}
 
-Resolver varias páginas, descargar archivos grandes y comprimirlos puede superar el tiempo razonable de una petición HTTP. El procesamiento asíncrono separa la creación de la solicitud de su ejecución.
+Aceptar una solicitud y terminarla son dos momentos distintos. Cuando el usuario confirma su selección, Core registra el trabajo y devuelve un identificador. Con él, el navegador puede consultar el progreso mientras el sistema localiza los instaladores, los descarga y los comprime. Si hay que recorrer varias páginas o esperar a que termine otro lote, la pestaña puede seguir respondiendo durante la espera.
 
-El Core valida la selección y publica un mensaje mediante un patrón outbox en RabbitMQ. El mensaje transporta exclusivamente identificadores. El worker consume el comando de forma idempotente, solicita al scraper la resolución interna autenticada y actualiza el estado a través de eventos. Spring AMQP proporciona las abstracciones de envío y consumo~\cite{springamqp}. El usuario recibe progreso mediante SSE, dispone de sondeo como respaldo y descarga el ZIP cuando se completa el trabajo.
+Core guarda junto al trabajo el mensaje pendiente de envío en una tabla de salida (\emph{outbox}). Un publicador lo envía a RabbitMQ y un trabajador lo recoge para preparar el ZIP. Esta separación permite reintentar el envío si el intermediario no está disponible. La tabla~\ref{tab:estados-trabajo} recoge los estados posibles de un trabajo. El apartado~\ref{sec:flujo-descarga} sigue una solicitud desde su aceptación hasta la entrega.
 
-Los estados previstos para un trabajo son:
-
-\begin{center}
-	\begin{tabularx}{0.92\textwidth}{p{0.25\textwidth}X}
+\begin{table}[H]
+	\centering\small
+	\begin{tabularx}{\textwidth}{@{}lX@{}}
 		\toprule
 		\textbf{Estado}    & \textbf{Significado}                                 \\
 		\midrule
-		\emph{QUEUED}      & Espera de un worker disponible.                      \\
+		\emph{QUEUED}      & Espera de capacidad o de un trabajador.                      \\
 		\emph{RESOLVING}   & Resolución interna de fuentes.                       \\
 		\emph{DOWNLOADING} & Descarga temporal y validación de instaladores.      \\
 		\emph{PACKAGING}   & Construcción del ZIP y del manifiesto.               \\
 		\emph{READY}       & Archivo completo preparado para su entrega.          \\
-		\emph{PARTIAL}     & Archivo preparado con al menos un instalador válido. \\
+		\emph{PARTIAL}     & ZIP con instaladores válidos y elementos fallidos.   \\
+		\emph{MANUAL\_ONLY} & Solo hay accesos a páginas oficiales.               \\
 		\emph{FAILED}      & No se ha podido producir un resultado válido.        \\
 		\emph{CANCELLED}   & Trabajo cancelado de forma idempotente.              \\
 		\emph{EXPIRED}     & Resultado y objetos temporales eliminados.           \\
 		\bottomrule
 	\end{tabularx}
-\end{center}
+	\caption{Estados de un trabajo de descarga.}
+	\label{tab:estados-trabajo}
+\end{table}
 
 \section{Generación temporal del ZIP}
 
-Cada trabajo utiliza un espacio aislado identificado por su código. Los instaladores no se incorporan a un almacenamiento permanente del catálogo. MinIO almacena temporalmente staging, el manifiesto y el ZIP para compartir artefactos entre workers. Core reserva capacidad, transmite el resultado desde MinIO y coordina la limpieza según los recibos de guardado, la cancelación y la inactividad; la retención no se determina por una caducidad fija del objeto.
+Cada trabajo dispone de un directorio para los instaladores en el volumen temporal compartido por los workers. El worker los incorpora al ZIP, que escribe en MinIO, y guarda allí una copia del manifiesto. Core reserva capacidad, entrega el resultado y coordina su limpieza tras el guardado, la cancelación o la inactividad.
 
-El ZIP incluye los instaladores disponibles en su raíz y un fichero \ruta{manifest.json}. El manifiesto registra la aplicación, el sistema operativo, la arquitectura, el nombre del archivo y el resultado del elemento. Si alguna descarga falla, el trabajo puede terminar como \emph{PARTIAL} y conservar el ZIP con los archivos restantes; si no se obtiene ninguno, finaliza como \emph{FAILED}.
+El ejemplo de «\nameref{sec:contenido-zip}» (apartado~\ref{sec:contenido-zip}) muestra cómo se organiza un lote. El ZIP contiene los instaladores disponibles en su raíz y un fichero \ruta{manifest.json} que identifica la aplicación, la plataforma, el nombre del archivo y el resultado de cada elemento. Si un editor exige una descarga manual, el ZIP puede incluir un acceso a su página oficial. El trabajo falla cuando no hay instaladores ni alternativas manuales. El anexo \href{anexos.pdf\#zip-compresion}{C.4, «Compresión y finalización»}, detalla cómo se construyen el ZIP y su manifiesto. El apartado \href{anexos.pdf\#zip-entrega}{D.8} explica la entrega.
 
 \section{Embeddings y búsqueda semántica}
+\label{sec:conceptos-semantica}
 
-Un embedding es una representación numérica de un elemento en un espacio vectorial. Textos con significado relacionado tienden a ocupar posiciones próximas según una medida de distancia.
+Quien escribe «custodiar las claves de mis cuentas» puede estar buscando un gestor de contraseñas sin conocer el nombre de ninguno. Una búsqueda literal necesita coincidencias en los campos de la ficha. Para relacionar la petición con una aplicación como \hyperlink{cite.nordpass}{NordPass}~\cite{nordpass} también se puede comparar el significado de ambos textos.
 
-PostgreSQL con pgvector permite almacenar vectores y realizar búsquedas de vecinos cercanos mediante distancia euclídea, producto interno o similitud coseno~\cite{pgvector}.
+Un \emph{embedding} es un vector de números que un modelo calcula a partir de un texto. Durante el entrenamiento, el modelo aprende a relacionar preguntas con pasajes que pueden responderlas. Al usarlo en el catálogo, el significado se representa mediante el conjunto de componentes del vector. Ninguna posición tiene asignada de antemano una etiqueta como «contraseña» o «seguridad».
 
-En Batch Downloader el vector no sustituye al registro transaccional. El scraper produce un documento canónico limitado a metadatos públicos y calcula un \ruta{contentHash}; el indexador vuelve a generar el embedding cuando cambia ese hash y marca como inactivos los documentos que desaparecen del barrido. El modelo activo se aprovisiona en la imagen o en un volumen persistente con un manifiesto de revisión; el servicio funciona offline y no requiere entrenamiento ni actualización de pesos.
+En el ensayo se empleó \emph{multilingual-e5-base}~\cite{e5-tribunal}. El indexador reúne en un texto el nombre, el editor, las etiquetas, las descripciones y otros datos públicos de la aplicación. Anteponer \ruta{passage:} indica a E5 que está codificando una ficha. Al recibir la petición, el servicio antepone \ruta{query:} para indicar que se trata de una consulta. El mismo modelo genera dos vectores de 768 componentes, \(d\) para el documento y \(q\) para la consulta. El primero se guarda en PostgreSQL y puede reutilizarse en muchas búsquedas.
 
-La búsqueda semántica enumera candidatos mediante similitud coseno y entrega a Core una colección acotada. Si falta el modelo, el índice está incompleto, la consulta no cumple el mínimo o la respuesta no puede enumerarse de forma íntegra, Core descarta la colección y repite la petición completa en modo literal. MySQL aplica después los filtros estructurales, los estados, las facetas, los desempates y la paginación.
+Cuanto menor es el ángulo \(\theta\) entre \(q\) y \(d\), mayor es la similitud coseno, \(\cos\theta=(q\cdot d)/(\lVert q\rVert\,\lVert d\rVert)\). El servicio normaliza ambos vectores a longitud uno, por lo que basta con calcular su producto escalar. El valor obtenido no expresa una probabilidad de acierto.
 
-\section{Modelo de lenguaje para enriquecimiento de descripciones}
+En la figura~\ref{fig:e5-nordpass}, el vector \(d\) de NordPass es el eje del cono. El umbral \(\tau=0{,}82\) aplicado en pgvector~\cite{pgvector} admite consultas que formen con \(d\) un ángulo de hasta \(\arccos(0{,}82)\approx34{,}92^\circ\). Los ángulos se calculan a partir de las similitudes medidas. La posición alrededor del eje es ilustrativa.
 
-El modelo de lenguaje recibe metadatos acotados de una aplicación para producir una descripción larga.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{03_e5_nordpass.pdf}
+\caption{Selección de NordPass en el índice de desarrollo.}
+\label{fig:e5-nordpass}
+\end{figure}
 
-El enriquecimiento admite Groq y DeepSeek mediante una interfaz desacoplada~\cite{groq}. La configuración selecciona el proveedor y los modelos sin modificar la cola ni el catálogo; los límites de concurrencia y cuota acotan el trabajo. El corte final conserva descripciones largas en español e inglés y permite detectar el idioma que falta para completar el enriquecimiento.
+Las dos primeras consultas caen dentro del cono. NordPass ocupó el primer puesto al buscar por nombre (\(\theta_1\)) y el 26 al describir la tarea. La tercera quedó \(0{,}0017\) puntos por debajo del umbral, aunque sí recuperó la ficha en la web pública (véase el \href{anexos.pdf\#comparacion-busqueda}{apartado F.9}).
 
-Las respuestas se validan antes de persistirse. Las responsabilidades implementadas del modelo quedan limitadas a:
+Un umbral más alto puede excluir fichas útiles y uno más bajo puede admitir coincidencias débiles. Core envía los candidatos a MySQL, que aplica los filtros de plataforma y el orden solicitado antes de paginar.
 
-\begin{itemize}
-	\item Redactar una descripción larga a partir de metadatos existentes.
-	\item Registrar proveedor, modelo, fecha y error de generación.
-	\item Respetar una descripción manual y permitir reintentos controlados.
-\end{itemize}
+Si el modelo no está disponible o se interrumpe la enumeración por exceder el límite de candidatos, Core repite la búsqueda en modo literal y lo comunica al usuario. Una búsqueda semántica válida puede devolver cero resultados sin activar ese respaldo. El apartado~\ref{sec:busqueda-implementada} explica cómo se mantiene el índice y el capítulo~7 compara ambos modos.
 
-El modelo de lenguaje no puede aprobar dominios, resolver una URL, ejecutar descargas, cambiar reglas de scraping ni generar un ZIP.
+\section{Publicación de la API de consulta del catálogo mediante OpenAPI}
+
+Añadí la compatibilidad con OpenAPI para que las herramientas de inteligencia artificial puedan consultar el catálogo y utilizar la aplicación con facilidad. Con ello también busco mejorar el posicionamiento de la web en los buscadores.
+
+El \href{https://batchdownloader.dev/openapi.json}{contrato OpenAPI}~\cite{openapi} publicado en la web describe los parámetros y las respuestas de siete operaciones públicas de lectura (HTTP GET). Permiten listar aplicaciones y colecciones públicas, consultar sus filtros, abrir sus fichas y obtener estadísticas del catálogo.
+
+Por ejemplo, un cliente que ya conoce el nombre de NordPass puede enviar \ruta{GET /api/v1/apps?query=NordPass\&searchMode=lexical}. Las descargas, las cuentas y la administración quedan fuera del contrato.
 
 \section{Seguridad en la descarga de recursos externos}
+\label{sec:seguridad-destinos}
 
-El backend recibirá y seguirá URL externas, lo que introduce riesgo de falsificación de peticiones del lado del servidor o SSRF. Un atacante podría intentar acceder a servicios internos, metadatos de infraestructura o redes privadas. La mitigación prevista incluye:
+Una redirección puede llevar al servidor a una dirección privada. Para prevenir la falsificación de peticiones del lado del servidor (SSRF)~\cite{owasp-ssrf}, el trabajador comprueba el destino tras cada redirección.
 
-\begin{itemize}
-	\item Admitir exclusivamente HTTPS.
-	\item Resolver DNS y rechazar direcciones locales, privadas, de enlace local o reservadas.
-	\item Repetir la validación después de cada redirección.
-	\item No degradar a HTTP y comprobar la red pública después de cada redirección.
-	\item Limitar redirecciones, tiempo, tamaño y concurrencia.
-	\item No ejecutar ningún archivo y sanitizar su nombre antes de incorporarlo al ZIP.
-\end{itemize}
-
-También se aplican controles de autenticación, autorización, limitación de frecuencia, cuotas y auditoría. Estas medidas reducen el riesgo de uso abusivo y proporcionan evidencias para investigar incidencias pero, por desgracia, no garantizan la seguridad absoluta.
+HTTP define el intercambio de peticiones y respuestas. HTTPS lo protege mediante TLS y permite autenticar al servidor~\cite{rfc9110}. Una conexión cifrada puede entregar un archivo distinto del esperado. Por ello, el trabajador exige HTTPS para descargar el binario y limita el tamaño y el tiempo de transferencia. El apartado~\ref{sec:politicas-salida} distingue estas comprobaciones de las que se aplican al explorar las páginas de los editores.

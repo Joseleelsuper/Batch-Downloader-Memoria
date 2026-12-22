@@ -1,0 +1,36 @@
+---
+config:
+  state:
+    look: neo
+    layout: elk
+    minNodeWidth: 120
+  # Las cinco primeras transiciones recorren el camino de inicio a READY.
+  themeCSS: |
+    .state-start { fill: #126A38 !important; stroke: #126A38 !important; }
+    .edgePaths path:nth-child(-n+5) { stroke: #126A38 !important; stroke-width: 3px !important; }
+    marker path { fill: context-stroke !important; stroke: context-stroke !important; }
+---
+stateDiagram-v2
+    [*] --> QUEUED
+    QUEUED --> RESOLVING
+    RESOLVING --> DOWNLOADING
+    DOWNLOADING --> PACKAGING
+    PACKAGING --> READY
+    PACKAGING --> PARTIAL
+    PACKAGING --> MANUAL_ONLY
+    QUEUED --> CANCELLED
+    RESOLVING --> CANCELLED
+    DOWNLOADING --> CANCELLED
+    PACKAGING --> CANCELLED
+    RESOLVING --> FAILED
+    DOWNLOADING --> FAILED
+    PACKAGING --> FAILED
+    READY --> EXPIRED
+    PARTIAL --> EXPIRED
+    MANUAL_ONLY --> EXPIRED
+    CANCELLED --> [*]
+    FAILED --> [*]
+    EXPIRED --> [*]
+
+    classDef ideal fill:#E7F5E9,stroke:#126A38,stroke-width:2px,color:#126A38
+    class QUEUED,RESOLVING,DOWNLOADING,PACKAGING,READY ideal

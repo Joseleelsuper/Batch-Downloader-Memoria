@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.48cm,y=1cm,font=\sffamily\footnotesize,text=bdTinta]
+  \foreach \x in {0,5,10,15}{
+    \draw[bdLinea!32] (\x,-.4) -- (\x,2.1);
+    \node[anchor=north] at (\x,-.4) {\x};
+  }
+  \fill[bdLinea] (0,2.33) rectangle ++(.6,.20);
+  \node[anchor=west] at (.7,2.43) {Preparación};
+  \fill[bdMar] (8,2.33) rectangle ++(.6,.20);
+  \node[anchor=west] at (8.7,2.43) {Total hasta recibir el ZIP};
+  \foreach \n/\y/\p/\t in {1/1.76/4.175/4.252,5/.88/5.352/5.523,10/0/15.818/16.589}{
+    \node[anchor=east] at (0,\y) {\n\ \ifnum\n=1 aplicación\else aplicaciones\fi};
+    \foreach \v/\offset/\tono in {\p/.18/bdLinea,\t/-.18/bdMar}{
+      \fill[\tono] (0,{\y+\offset-.115}) rectangle (\v,{\y+\offset+.115});
+      \node[anchor=west] at (\v,{\y+\offset}) {\pgfmathprintnumber[fixed,fixed zerofill,precision=3,use comma]{\v}};
+    }
+  }
+\end{tikzpicture}

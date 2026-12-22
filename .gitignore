@@ -121,6 +121,10 @@ acs-*.bib
 *-concordance.tex
 # TODO Comment the next line if you want to keep your tikz graphics files
 *.tikz
+!/diagrams/secuencia.tikz
+!/diagrams/C_estructura_zip.tikz
+!/diagrams/F_mapa_busqueda.tikz
+!/diagrams/F_tiempos_descarga.tikz
 *-tikzDictionary
 
 # listings
@@ -230,6 +234,26 @@ TSWLatexianTemp*
 # *.ps
 # *.eps
 *.pdf
+# Figuras que usan los documentos al compilar desde un clon limpio.
+!/img/00_cabecera.pdf
+!/img/00_escudo_informatica.pdf
+!/img/03_arquitectura.pdf
+!/img/03_bundles_administrados.pdf
+!/img/03_e5_nordpass.pdf
+!/img/05_actuator_core_produccion.pdf
+!/img/05_arquitectura_contenedores.pdf
+!/img/05_estados_descarga.pdf
+!/img/05_secuencia_bundle.pdf
+!/img/05_secuencia_descarga.pdf
+!/img/05_secuencia_descripciones_openai.pdf
+!/img/B_Casos_uso.pdf
+!/img/C_Acceso_por_correo.pdf
+!/img/C_Flujo_scraper.pdf
+!/img/C_Modelo_conceptual_busqueda.pdf
+!/img/C_Modelo_conceptual_catalogo.pdf
+!/img/C_Propiedad_datos.pdf
+!/img/C_Proyeccion_catalogo.pdf
+!/img/C_Relacional_*.pdf
 
 ## Generated if empty string is given at "Please type another file name for output:"
 
@@ -327,3 +351,6 @@ TSWLatexianTemp*
 # expex forward references with \gathertags
 
 # End of https://www.gitignore.io/api/latex,tex
+
+# Caché local de los generadores de documentación.
+/tools/__pycache__/

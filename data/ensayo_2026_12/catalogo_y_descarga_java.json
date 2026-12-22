@@ -1,0 +1,150 @@
+{
+  "revision": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+  "fecha": "2026-12-21",
+  "entorno": {
+    "so": "Windows 11",
+    "JDK": "25.0.3",
+    "Maven": "3.9.16",
+    "Testcontainers": "1.21.4",
+    "MySQL": "8.4.13.1"
+  },
+  "comando": "mvn -o -B -pl services/core-api,services/download-worker -am -Dtest=SemanticSearchClientTest,PublicCatalogHttpCacheConfigurationTest,PublicCatalogCacheContextTest,CatalogTagMinimumMySqlTest,CatalogRepositoryTest,CatalogProjectionRepositoryMySqlTest,CatalogControllerTest,CatalogArchitectureMySqlTest,PublicHttpsUriPolicyTest,DownloadJobProcessorTest,ZipArchiveBuilderTest -Dsurefire.failIfNoSpecifiedTests=false test",
+  "origen": "Informes XML de Surefire. Se agrupan las parametrizaciones por método y se omiten propiedades, parámetros y registros completos. La opción -o usa dependencias Maven ya disponibles.",
+  "omitidas": 0,
+  "fallidas": 0,
+  "seleccion": {
+    "core-api": {
+      "CatalogArchitectureMySqlTest": {
+        "superadas": 10,
+        "s": 13.871,
+        "metodos": {
+          "aliasesMatchPersistedArchitectures": 9,
+          "architectureRespectsPlatformAndCanBeCleared": 1
+        }
+      },
+      "CatalogControllerTest": {
+        "superadas": 4,
+        "s": 2.298,
+        "metodos": {
+          "appsUsesRepeatedTagsAndOnePublisherWithAllMatching": 1,
+          "nameOrderingIncludesAlphabetPositions": 1,
+          "facetsParsesTheSameFilterContractAsApps": 1,
+          "unresolvedRemainsAnAdministrativeFilterAndIsRejectedPublicly": 1
+        }
+      },
+      "CatalogProjectionRepositoryMySqlTest": {
+        "superadas": 2,
+        "s": 13.142,
+        "metodos": {
+          "detailsEnrichesAfterReleasingItsOnlyConnection": 1,
+          "sixConcurrentDetailsCompleteWithFiveConnections": 1
+        }
+      },
+      "CatalogRepositoryTest": {
+        "superadas": 21,
+        "s": 0.929,
+        "metodos": {
+          "statsReadsTheSingletonProjectionByPrimaryKey": 1,
+          "normalizeSearchQueryRemovesAccentsAndCollapsesWhitespace": 1,
+          "semanticFacetsApplyTagsAndPublisherToBothLists": 1,
+          "mostDownloadedSortUsesPersistentCompletedDownloadCount": 1,
+          "alphabetUsesFilteredAggregatePositionsWithoutSorting": 1,
+          "mostDownloadedSortRemainsPrimaryWhenSearching": 1,
+          "relevanceWithoutQueryUsesDownloadsWithoutScoring": 1,
+          "manualAppsExposeTheirSourcePageInsteadOfAFakeWinstallUrl": 1,
+          "searchWithQueryAppliesSelectedSortBeforeLiteralRelevance": 1,
+          "lexicalFacetsApplyTagsAndPublisherToBothLists": 1,
+          "searchWithoutQueryKeepsReviewAppsAfterBothPlainSortOrders": 1,
+          "facetLetterGroupsLatinLettersAndNonLatinPrefixes": 1,
+          "pendingFilterIsRejectedAsAnInvalidPublicStatus": 1,
+          "relevanceSortPutsLiteralMatchesFirstAndKeepsStableTies": 1,
+          "listItemsUsesBoundedQueriesRegardlessOfRequestedCardinality": 2,
+          "semanticSearchUsesOnlyEmbeddingCandidatesBeforeStructuredFilters": 1,
+          "reviewFilterUsesThePersistentExclusiveProjection": 1,
+          "availableFilterUsesProjectionWithoutTemporalCutoff": 1,
+          "unresolvedFilterUsesTheTwoPersistentAdministrativeStates": 1,
+          "semanticRelevanceSortUsesSimilarityRankFirst": 1
+        }
+      },
+      "CatalogTagMinimumMySqlTest": {
+        "superadas": 2,
+        "s": 12.659,
+        "metodos": {
+          "allAndMinimumTagsCombineWithCompatibilityWithoutDuplicateCounting": 1,
+          "impossibleOrNonPositiveMinimumIsRejected": 1
+        }
+      },
+      "PublicCatalogCacheContextTest": {
+        "superadas": 2,
+        "s": 0.548,
+        "metodos": {
+          "springCreatesPublicCatalogCacheWithConfiguredConstructor": 1,
+          "retriesUnavailableSearchAndFacetsButReusesRecoveredResults": 1
+        }
+      },
+      "PublicCatalogHttpCacheConfigurationTest": {
+        "superadas": 2,
+        "s": 0.054,
+        "metodos": {
+          "anonymousAuthenticationUsesPublicCacheControl": 1,
+          "authenticatedRequestUsesPrivateNoStore": 1
+        }
+      },
+      "SemanticSearchClientTest": {
+        "superadas": 7,
+        "s": 0.34,
+        "metodos": {
+          "fastApiShortQueryValidationUsesSpecificDegradationReason": 1,
+          "unrelatedClientRejectionKeepsGenericDegradationReason": 1,
+          "bundleSearchUsesIndependentRouteAndNormalizesCandidateIdentity": 1,
+          "explicitShortQueryRejectionUsesSpecificDegradationReason": 1,
+          "authorizationFailureDegradesTheWholeRequestToLexical": 1,
+          "successfulResponseKeepsImmutableModelAndIndexVersions": 1,
+          "truncatedEnumerationNeverPublishesAPartialSemanticScope": 1
+        }
+      }
+    },
+    "download-worker": {
+      "DownloadJobProcessorTest": {
+        "superadas": 18,
+        "s": 3.212,
+        "metodos": {
+          "publishesTerminalItemsInTheirRealCompletionOrder": 1,
+          "finishesDownloadsBeforeWaitingForAPackagingPermit": 1,
+          "cleanupWaitsForWriterToActuallyExitAfterInterruption": 1,
+          "ambiguousReadyConfirmRetainsZipAndReplaysDurableResultWithoutDownloadingAgain": 1,
+          "staleAttemptDoesNotDeleteReadyFiles": 1,
+          "createsShortcutForManualItemWithoutResolvingOrDownloading": 1,
+          "eachFifoAttemptHasDistinctEventIdsForTheSameJob": 1,
+          "doesNotPublishAnUnusableArchiveWhenEveryInstallerIsRejected": 1,
+          "addsTheOfflineInstallerToLinuxArchives": 1,
+          "requeuesWithLargerReservationOnlyAfterAllFilesAreGone": 1,
+          "rejectsOversizedJobAsAStableFailureEventWithoutDownloading": 1,
+          "featureFlagOmitsOnlyTheLinuxInstallerRuntime": 1,
+          "createsManualOnlyZipWhenEveryFailedAppHasASafeOfficialPage": 2,
+          "createsPartialManifestZipStoresArtifactsAndPublishesDeterministicEvents": 1,
+          "cleanupFailureRetainsReservationAndPreventsRequeue": 1,
+          "delayedCommandForCancelledJobDoesNotRetryTheStorageLedger": 1,
+          "rejectsSensitiveOfficialPageQueriesInsteadOfWritingThemToAShortcut": 1
+        }
+      },
+      "ZipArchiveBuilderTest": {
+        "superadas": 2,
+        "s": 0.06,
+        "metodos": {
+          "marksOnlyInstallerLaunchersAsExecutableForLinux": 1,
+          "createsArchiveWithArtifactsAndManifest": 1
+        }
+      },
+      "PublicHttpsUriPolicyTest": {
+        "superadas": 3,
+        "s": 0.008,
+        "metodos": {
+          "classifiesReservedRangesAsNonPublic": 1,
+          "rejectsAHostWhenAnyDnsAnswerIsPrivate": 1,
+          "acceptsOnlyHttpsWithEntirelyPublicDnsAnswers": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+name: Validar memoria
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-memoria:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Obtener el manual y las capturas de la aplicación
+        uses: actions/checkout@v5
+        with:
+          repository: Joseleelsuper/Batch-Downloader
+          ref: af331bcc01cba68470803117e532aacd41d07152
+          path: Batch-Downloader
+          sparse-checkout: docs/tfg
+          persist-credentials: false
+
+      - name: Comprobar la estructura de la plantilla UBU
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://raw.githubusercontent.com/Joseleelsuper/plantillaLatex/8e137d56d263844fa70f94592658e62260d088a3/memoria.tex \
+            --output "$RUNNER_TEMP/plantilla-memoria.tex"
+          python3 tools/comprobar_memoria.py estructura "$RUNNER_TEMP/plantilla-memoria.tex"
+
+      - name: Instalar LaTeX y Poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-latex-extra texlive-lang-spanish lmodern poppler-utils
+
+      - name: Avisar si se superan las 40 páginas recomendadas y comprobar el máximo interno de 45
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=img diagrams/03_e5_nordpass.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build
+          test -f build/auxiliares/memoria.toc
+          test -s build/memoria.pdf
+          test -s build/anexos.pdf
+          test -s build/manual_usuario.pdf
+          test -z "$(find build -maxdepth 1 -type f ! -name memoria.pdf ! -name anexos.pdf ! -name manual_usuario.pdf -print -quit)"
+          python3 tools/comprobar_memoria.py paginas build/memoria.pdf

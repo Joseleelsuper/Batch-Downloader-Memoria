@@ -1,0 +1,78 @@
+{
+  "fechaUTC": "2026-12-21",
+  "estadisticas": {
+    "url": "https://batchdownloader.dev/api/v1/apps/stats",
+    "http": 200,
+    "respuesta": {
+      "total": 17577,
+      "filters": {
+        "all": 17577,
+        "available": 17115,
+        "review": 462,
+        "missing": 0
+      },
+      "generatedAt": "2026-12-21T14:14:38.636652656"
+    }
+  },
+  "consulta": "custodiar las claves de mis cuentas",
+  "horaUTC": "14:17",
+  "consultas": {
+    "lexical": {
+      "url": "https://batchdownloader.dev/api/v1/apps?query=custodiar%20las%20claves%20de%20mis%20cuentas&status=all&sort=relevance&page=1&pageSize=5&searchMode=lexical",
+      "http": 200,
+      "respuesta": {
+        "page": 1,
+        "pageSize": 5,
+        "total": 0,
+        "requestedMode": "lexical",
+        "appliedMode": "lexical",
+        "modelVersion": null,
+        "indexVersion": null,
+        "degradedReason": null
+      },
+      "primeraPagina": []
+    },
+    "semantic": {
+      "url": "https://batchdownloader.dev/api/v1/apps?query=custodiar%20las%20claves%20de%20mis%20cuentas&status=all&sort=relevance&page=1&pageSize=5&searchMode=semantic",
+      "http": 200,
+      "respuesta": {
+        "page": 1,
+        "pageSize": 5,
+        "total": 45,
+        "requestedMode": "semantic",
+        "appliedMode": "semantic",
+        "modelVersion": "multilingual-e5-base@d128750597153bb5987e10b1c3493a34e5a4502a",
+        "indexVersion": "94018718138d275896e0",
+        "degradedReason": null
+      },
+      "primeraPagina": [
+        {
+          "name": "Keeper® Password Manager",
+          "slug": "keepersecurity-keeperdesktop",
+          "publisher": "Keeper Security Inc"
+        },
+        {
+          "name": "NordPass",
+          "slug": "nordsecurity-nordpass",
+          "publisher": "NordPass Team"
+        },
+        {
+          "name": "Argente Password Manager",
+          "slug": "argente-passwordmanager",
+          "publisher": "Raúl Argente"
+        },
+        {
+          "name": "Passwords Manager",
+          "slug": "jlbbarco-passwordsmanager",
+          "publisher": "JLBBARCO"
+        },
+        {
+          "name": "Cryptr",
+          "slug": "adobe-cryptr",
+          "publisher": "Jacob Crowther"
+        }
+      ]
+    }
+  },
+  "alcance": "Peticiones públicas independientes. Solo se conserva la primera página y una selección de campos. Dos intentos anteriores, uno por modo, agotaron la espera de 20 s del cliente. Los reintentos con límite de 40 s completaron la consulta. No se generaron ZIP. Se desconoce la revisión desplegada."
+}

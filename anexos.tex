@@ -14,17 +14,18 @@
 
 \RequirePackage{booktabs}
 \RequirePackage[table]{xcolor}
+\usepackage{tikz}
 \RequirePackage{xtab}
 \RequirePackage{multirow}
 
 % Links
 \PassOptionsToPackage{hyphens}{url}\usepackage[colorlinks]{hyperref}
+\input{tex/fragmentos/estilo_comun}
+\definecolor{bdOcre}{HTML}{854800}
+\definecolor{bdAviso}{HTML}{FFF1C7}
+\definecolor{bdAlto}{HTML}{F9DCDC}
 \hypersetup{
-	colorlinks = true,
-	linkcolor = {blue!45!black},
-	citecolor = {blue!45!black},
-	urlcolor = {blue!55!black},
-	pdftitle = {Batch Downloader - Documentación técnica},
+	pdftitle = {Batch Downloader - Documentación técnica}, pdflang = {es-ES},
 	pdfauthor = {José Gallardo Caballero}
 }
 \urlstyle{same}
@@ -42,6 +43,7 @@
 \widowpenalty100000
 \clubpenalty100000
 \setlength{\headheight}{16pt}
+\setpnumwidth{2em} % Espacio para los números romanos y las páginas de tres cifras.
 
 % Evitar solapes en el header
 \nouppercaseheads
@@ -329,22 +331,21 @@
   \null
   \thispagestyle{empty}
   % Cabecera ----------------
-\noindent\includegraphics[width=\textwidth]{cabecera}\vspace{1cm}%
+\noindent\includegraphics[width=\textwidth]{00_cabecera}\vspace{1cm}%
   \vfill
   % Título proyecto y escudo informática ----------------
-  \colorbox{cpardoBox}{%
-    \begin{minipage}{.8\textwidth}
+  \noindent\colorbox{cpardoBox}{%
+    \begin{minipage}{\dimexpr.8\textwidth-2\fboxsep\relax}
       \vspace{.5cm}\Large
       \begin{center}
       \textbf{TFG del Grado en Ingeniería Informática}\vspace{.6cm}\\
       \textbf{\LARGE\@title{}}
       \end{center}
       \vspace{.2cm}
-    \end{minipage}
-
+    \end{minipage}%
   }%
   \hfill\begin{minipage}{.20\textwidth}
-    \includegraphics[width=\textwidth]{escudoInfor}
+    \includegraphics[width=\textwidth]{00_escudo_informatica}
   \end{minipage}
   \vfill
   % Datos de alumno, curso y tutores ------------------
@@ -366,10 +367,11 @@
 \title{Aplicación web de descarga centralizada de software con gestión de bundles y búsqueda semántica mediante embeddings\\Documentación técnica}
 \author{José Gallardo Caballero}
 \tutor{José Manuel Aroca Fernández, Rodrigo Pascual García}
-\date{\today}
+\date{enero de 2027}
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
 \maketitle
 
 
@@ -383,12 +385,16 @@
 
 
 \frontmatter
+\hypersetup{pageanchor=true}
 
 
 \clearpage
 
 % Indices
+\begingroup
+\setlength{\cftbeforechapterskip}{0.65em}
 \tableofcontents
+\endgroup
 
 \clearpage
 
@@ -414,11 +420,10 @@
 \include{./tex/C_Diseno}
 \include{./tex/D_Manual_programador}
 \include{./tex/E_Manual_usuario}
-\include{./tex/F_ODS}
-\include{./tex/G_Pruebas_y_resultados}
+\include{./tex/F_Pruebas_y_resultados}
 
 
 \bibliographystyle{plain}
-\bibliography{bibliografiaAnexos}
+\bibliography{bibliografia_anexos}
 
 \end{document}

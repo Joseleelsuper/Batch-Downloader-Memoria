@@ -2,23 +2,15 @@
 
 \section{Enfoque de desarrollo}
 
-Las partes más importantes del proyecto se dividen en la creación y correcta funcionalidad del scraper y la IA semántica. Con respecto a la seguridad, el proyecto pide a los usuarios registrarse solo con el correo, de tal forma que no se almacenan contraseñas, no hace falta cambiarla, olvidarse de ella es imposible. Solo necesita el correo. Es el mismo sistema que siguen empresas a día de hoy, como Antrophic (Claude) o Groq INC (Groq).
+El desarrollo comenzó con el catálogo, la búsqueda por texto y la selección por sistema operativo. Para preparar varios instaladores sin mantener abierta la petición web se añadió la generación asíncrona de ZIP. Las colecciones y el historial permitieron reutilizar una selección en distintos equipos.
 
-Las iteraciones materializadas hasta esta entrega son:
+La variabilidad de las páginas de descarga llevó a incorporar estrategias por editor, colas persistentes y una última comprobación del enlace antes de transferirlo. El catálogo conserva el estado de cada ficha y actualiza sus contadores al cambiar las fuentes. La búsqueda semántica se incorporó después, con un modelo local y un índice que puede reconstruirse.
 
-\begin{enumerate}
-	\item Catálogo, roles, sesión persistente y búsqueda convencional.
-	\item Selección de aplicaciones, filtrado por sistema operativo y generación asíncrona de ZIP.
-	\item Consulta y descarga de bundles oficiales y públicos o privados, con panel personal e historial de descargas.
-	\item Resolvers específicos, colas persistentes, enriquecimiento y observabilidad.
-	\item Clasificación materializada, contadores incrementales y revalidación justo antes de descargar.
-	\item Búsqueda literal y semántica, proyección pgvector, modelo local aprovisionado y degradación íntegra.
-	\item Contratos OpenAPI/AsyncAPI, imágenes de contenedor y validaciones automatizadas.
-\end{enumerate}
-
-Esta secuencia separa la generación de descripciones mediante LLM del núcleo de descarga. Se completaron catálogos en español e inglés, se introdujo la entrega observable del ZIP y se amplió la operación del scraper. La evidencia ejecutada y sus límites se registran en el anexo de pruebas. La integración continua configura SonarQube Community Build para el código nuevo~\cite{sonarqube}.
+Este capítulo recorre esas decisiones desde los permisos del usuario hasta la comprobación de los resultados. El anexo de pruebas reúne las evidencias de las sucesivas versiones. La integración continua comprueba los contratos OpenAPI y AsyncAPI y configura SonarQube Community Build para revisar el código nuevo~\cite{sonarqube}.
 
 \section{Actores y permisos}
+
+Un visitante puede buscar un editor de audio y pedir su instalador. Si quiere reutilizar esa selección en otro equipo, puede iniciar sesión y guardarla como colección propia. En cambio, corregir la fuente que utilizan todos los visitantes requiere permisos de administración. La tabla~\ref{tabla:permisos-actores} distingue las operaciones que afectan a una cuenta de las que afectan al catálogo común.
 
 \begin{table}[H]
 	\centering
@@ -28,7 +20,7 @@ Esta secuencia separa la generación de descripciones mediante LLM del núcleo d
 		\textbf{Acción}               & \textbf{Anónimo} & \textbf{Registrado}     & \textbf{Administrador} \\
 		\midrule
 		Consultar catálogo            & Sí               & Sí                      & Sí                     \\
-		Generar ZIP                   & Sí, con cuota global   & Sí, con cuotas propias  & Sí                     \\
+		Generar ZIP                   & Sí, con cuotas por navegador e IP   & Sí, con cuotas propias  & Sí                     \\
 		Consultar y descargar bundles & Sí               & Sí                      & Sí                     \\
 		Mantener bundles oficiales    & No               & No                      & Sí                     \\
 		Mantener bundles propios      & No               & Sí 					   & No                     \\
@@ -42,139 +34,163 @@ Esta secuencia separa la generación de descripciones mediante LLM del núcleo d
 
 \section{Arquitectura implementada}
 
-La solución utiliza una arquitectura de servicios con responsabilidades delimitadas:
+La fila central de la figura~\ref{fig:contenedores-implementados} sigue una solicitud de descarga en el despliegue web. Nginx sirve el cliente y dirige las peticiones de la API a Core. Este comprueba la identidad, los permisos y las cuotas, registra el trabajo y coordina la entrega. El trabajador se ocupa de obtener los archivos y comprimirlos.
 
-\begin{description}
-	\item[Frontend/Nginx:] presenta catálogo, selección, bundles, panel personal, historial, progreso SSE, administración y traducciones en español e inglés, y enruta la API pública.
-	\item[Core API:] valida entradas, aplica permisos, mantiene identidad, bundles y trabajos, y publica eventos mediante outbox.
-	\item[Scraper API y scheduler:] gestionan proveedor, fuentes, resoluciones, ejecuciones, estrategias y enriquecimiento.
-	\item[Download worker:] consume trabajos idempotentes, descarga y valida archivos, genera ZIP y publica resultados.
-	\item[Notification service:] consume eventos de identidad y de trabajos, registra intentos y entrega correo SMTP sin cambiar el resultado del job.
-	\item[Translation service:] entrega los catálogos español e inglés versionados con ETag; el frontend conserva una alternativa local para el idioma de referencia.
-	\item[Semantic service e indexer:] mantienen la proyección PostgreSQL/pgvector, generan embeddings locales y enumeran candidatos exactos para Core.
-\end{description}
+La parte superior agrupa los servicios que traducen la interfaz, buscan por significado y envían enlaces de acceso. La inferior muestra cómo se prepara el índice y dónde se guarda el ZIP. El indexador lee las fichas del scraper y las colecciones de Core. Así, una consulta puede reutilizar los vectores calculados anteriormente.
 
-Core y scraper comparten una instancia MySQL, pero la propiedad se delimita por tablas y herramientas de migración: Flyway administra identidad, bundles, jobs y outbox; Alembic administra aplicaciones, fuentes y pipeline. El worker y notificaciones conservan inbox idempotentes en H2; MinIO almacena resultados temporales; PostgreSQL/pgvector pertenece al servicio semántico y puede reconstruirse desde MySQL. RabbitMQ conecta los servicios mediante mensajes que contienen identificadores y correlación, nunca URL resueltas, cookies ni secretos.
+Core, el scraper y el trabajador comparten MySQL. Cada servicio gestiona sus tablas y su historial de migraciones. El servicio de notificaciones usa H2 para recordar qué mensajes ha tratado. PostgreSQL conserva el índice que se puede reconstruir a partir del catálogo y MinIO almacena temporalmente los resultados.
 
-\diagramaapaisado{architecture_containers.pdf}{Contenedores implementados y dependencias principales.}{fig:contenedores-implementados}
+\diagramaapaisado{05_arquitectura_contenedores.pdf}{Contenedores implementados y dependencias principales.}{fig:contenedores-implementados}
 
 \section{Clasificación materializada del catálogo}
 
-El catálogo público usa tres categorías exhaustivas. Una aplicación está disponible cuando conserva una fuente \emph{direct} o \emph{fallback}, válida y con al menos un candidato \ruta{catalog\_downloadable}. Si no existe esa alternativa y alguna fuente requiere revisión manual, aparece en revisión; el resto de aplicaciones activas se clasifica como sin instalador. La antigüedad de \ruta{checked\_at} o \ruta{expires\_at} no cambia por sí sola este estado.
+Al consultar una ficha, el usuario necesita saber si puede incluirla en un lote. Una aplicación está disponible si tiene al menos una fuente directa o alternativa con un candidato descargable. Sin esa opción, se clasifica en revisión cuando hay una fuente pendiente de intervención y, en los demás casos, sin instalador.
 
-MySQL materializa la contribución segura de cada candidato y fuente, el \ruta{catalog\_status} de cada aplicación y una fila singleton con \ruta{total}, \ruta{available}, \ruta{review} y \ruta{missing}. Los triggers trasladan exclusivamente deltas \(+1/-1\) dentro de la transacción que modifica el dato original. La igualdad \(total=available+review+missing\) es una restricción de integridad. Una orden de mantenimiento permite auditar o reconstruir la proyección después de una restauración.
+MySQL conserva el estado calculado y los totales de estas tres categorías. Cuando cambia un candidato, los disparadores actualizan los contadores afectados dentro de la misma transacción. La suma de las tres categorías debe coincidir con el número de fichas activas. La fecha de la última comprobación puede caducar sin cambiar la categoría. El sistema revisará esa fuente al preparar una descarga.
 
-Esta proyección también actúa como versión de cambios para WebSocket. Las búsquedas y facetas filtran por el estado materializado, mientras que la selección de descarga sigue comprobando el candidato concreto, ignorando la veracidad de la proyección.
+El 21 de diciembre de 2026 a las 14:14 UTC, el catálogo público mostraba 17\,115 aplicaciones disponibles de 17\,577 (97,37\,\%) y 462 en revisión. A las 14:17, la consulta del apartado~\ref{sec:conceptos-semantica} devolvió cero coincidencias literales y 45 resultados semánticos. La captura muestra las tres primeras fichas por relevancia. NordPass ocupa el segundo lugar.
+
+\begin{center}
+\includegraphics[width=\linewidth]{05_catalogo_nordpass.png}
+
+\legend{Catálogo público. Captura propia del 21 de diciembre de 2026.}
+\end{center}
 
 \section{Flujo general de descarga}
+\label{sec:flujo-descarga}
 
-La figura~\ref{fig:secuencia-general} resume el recorrido desde la selección del usuario hasta la eliminación de los temporales.
+La figura~\ref{fig:secuencia-general} sigue un lote que termina con todos sus instaladores. Core valida la selección y las cuotas, guarda el trabajo con sus elementos y responde con HTTP~202 y un identificador~\cite{rfc9110}. En ese momento el navegador ya puede consultar el progreso. La preparación del archivo continúa por separado.
 
-\diagramaapaisado{sequenceDiagram_general.pdf}{Secuencia general de generación y descarga de un ZIP.}{fig:secuencia-general}
+Antes de publicar el encargo, Core reserva el espacio necesario. Si los primeros trabajos todavía ocupan el almacenamiento, los siguientes esperan por orden de llegada. Una vez publicado el mensaje, RabbitMQ puede mantenerlo en cola hasta que quede libre un trabajador. Por tanto, incluso en este caso ideal, el usuario puede esperar mientras terminan otras peticiones.
 
-El backend no devuelve el ZIP en la misma petición que crea el trabajo. Tras validar la selección y las cuotas, persiste el estado inicial, sus elementos y un evento outbox. La respuesta inmediata contiene un identificador que el frontend utiliza para consultar el progreso por SSE, con sondeo como alternativa.
+El trabajador solicita al scraper los enlaces validados, obtiene los archivos y escribe el ZIP en MinIO. Los eventos de progreso vuelven a Core a través de RabbitMQ. El navegador recibe los cambios mediante eventos enviados por el servidor (SSE) y recurre a consultas periódicas si se interrumpe el canal. Al recibir el aviso de disponibilidad, solicita el archivo a Core.
 
-El worker procesa cada aplicación de forma aislada. Una incidencia no oculta el estado de las demás. Cuando hay al menos un archivo válido, el trabajo produce un ZIP parcial acompañado de errores legibles. Si no se incluye ningún archivo ni alternativa manual, el estado es \emph{FAILED}. La cancelación es idempotente y la limpieza elimina staging al terminar o fallar una fase. Core reserva almacenamiento antes de despachar el trabajo; cuando no cabe, lo mantiene en una cola FIFO sin bloquear la petición HTTP.
+\diagramaapaisado{05_secuencia_descarga.pdf}{Descarga completa desde la aceptación del trabajo hasta la limpieza.}{fig:secuencia-general}
 
-\imagen{download_job_states.pdf}{Máquina de estados de un trabajo de descarga.}{0.80}
+La figura~\ref{fig:05_estados_descarga.pdf} permite seguir también los casos en que falta un instalador. El trazo verde grueso indica el recorrido completo. Las ramas finas distinguen una entrega parcial, una exclusivamente manual y los casos en que no se puede ofrecer un ZIP.
+
+\imagen{05_estados_descarga.pdf}{Estados de un trabajo de descarga y resultados posibles.}{1.0}
+
+\subsection{Contenido y entrega del ZIP}
+\label{sec:contenido-zip}
+
+En una descarga parcial pueden convivir un instalador y un acceso a la página oficial de otra aplicación. El siguiente ejemplo muestra la estructura de un lote de Windows. Los nombres se simplifican para ilustrar la función de cada archivo.
+
+\begin{flushleft}
+\begin{tabular}{@{}c@{\hspace{0.5em}}>{\ttfamily\color{bdTinta}}l@{}}
+	\tikz[bdMar, x=1pt, y=1pt, baseline=1.5pt]{
+		\foreach \s in {-1,1}{
+			\fill[yshift=5pt, yscale=\s] (0,0.45) -- (4.5,0.45) -- (4.5,4.6) -- (0,4) -- cycle;
+			\fill[yshift=5pt, yscale=\s] (5.4,0.45) -- (11,0.45) -- (11,5.5) -- (5.4,4.75) -- cycle;
+		}
+	} & editor.exe \\
+	\tikz[bdMar, x=1pt, y=1pt, baseline=1.5pt, line width=0.9pt]{
+		\draw[rounded corners=0.8pt, fill=bdFondo] (0,0.4) -- (0,9.6) -- (4.5,9.6)
+			-- (6.2,7.9) -- (12,7.9) -- (12,0.4) -- cycle;
+		\draw (0,6) -- (12,6);
+	} & Descargas manuales/visor.url \\
+	\tikz[bdMar, x=1pt, y=1pt, baseline=1.5pt]{
+		\foreach \s in {-1,1}
+			\draw[xscale=\s, line width=1.2pt, line cap=round, line join=round]
+				(1.8,10) .. controls (5.8,10) and (2,5) .. (6,5)
+				         .. controls (2,5) and (5.8,0) .. (1.8,0);
+	} & manifest.json
+\end{tabular}
+\end{flushleft}
+
+El manifiesto relaciona cada elemento admitido con su aplicación y su resultado. Para una descarga completada indica la ruta, el tamaño y el resumen SHA-256. En caso de fallo recoge el motivo y, cuando existe, el acceso manual. Al abrir \ruta{visor.url} el usuario aún debe obtener el instalador. Esta diferencia determina qué se cuenta como recuperación en el capítulo~7.
+
+Core comprueba la propiedad del trabajo y transmite el ZIP desde MinIO. Admite consultas \ruta{HEAD} y peticiones por rangos para reanudar la transferencia. La confirmación del guardado, la cancelación o la inactividad desencadenan la limpieza. El plazo de revalidación de una fuente y la duración del ZIP son independientes.
 
 \section{Resolución de instaladores}
+\label{sec:resolucion-instaladores}
 
-Cada fuente combina datos declarativos y una estrategia:
+Para elegir un instalador hay que conocer el sistema operativo, la arquitectura y, cuando corresponda, la versión y la región. Cada estrategia sabe interpretar una clase de página o servicio. Por ejemplo, ante una publicación de GitHub distingue el ejecutable del archivo de código fuente. Si los enlaces aparecen tras una interacción, el scraper puede recurrir a Playwright. El \href{anexos.pdf\#estrategias-scraper}{apartado D.7 del manual del programador} explica cómo añadir una estrategia y registrarla.
 
-\begin{itemize}
-	\item Sistema operativo, arquitectura, región y país.
-	\item Página oficial de partida (Winstall).
-	\item Página oficial, sistema, arquitectura y evidencia de validación.
-	\item Tipo de resolver y configuración.
-	\item Extensiones y tipos de contenido esperados.
-	\item Tiempo máximo, reintentos y número de redirecciones.
-	\item Fecha y resultado de la última comprobación.
-\end{itemize}
+El validador comprueba por separado el destino, el formato, el tipo de contenido y el tamaño. Tras una comprobación satisfactoria, la resolución mantiene su vigencia durante 24 horas. Si el trabajador la solicita más tarde, el scraper vuelve a verificar el candidato antes de entregar el enlace. Un fallo definitivo invalida ese candidato y se vuelve a calcular el estado de la ficha. Ante un fallo transitorio se conserva el registro para que pueda reintentarse.
 
-El registro de \emph{ResolverStrategy} consulta primero información estructurada de Winstall, endpoints conocidos, GitHub Releases y análisis HTML; Playwright actúa como respaldo. La arquitectura de candidatos encadena descubrimiento, transformación, clasificación de formato y validación.
+\section{Comprobación del scraper}
+\label{sec:pruebas-scraper}
 
-El resultado del navegador no es suficiente. Un validador independiente repite las comprobaciones de HTTPS y red pública, realiza una petición controlada y verifica tamaño, MIME y hash cuando existe. Cada resolución de instalador es válida durante 24 horas desde su última comprobación correcta. Al caducar, la fuente continúa visible y seleccionable, pues la fecha por sí sola no cambia su estado público. Al preparar el ZIP, el worker solicita su resolución interna y el scraper la revalida antes de revelar la URL; si la comprobación es correcta, renueva la vigencia otras 24 horas. Un fallo terminal invalida solo ese candidato y los triggers reclasifican la aplicación; un fallo transitorio conserva el estado y permite reintentar.
+Un cambio de página y una interrupción de red requieren respuestas diferentes. Para comprobar la navegación, preparé tres páginas controladas y ejecuté Chromium sin conexión exterior. El scraper pasó de la ficha del producto a la selección de Windows y, desde allí, a la versión que contenía el enlace. El ensayo terminó al identificar el ejecutable.
 
-\section{Generación y contenido del ZIP}
-
-El trabajo dispone de un espacio temporal aislado. Los nombres se normalizan, se eliminan componentes de ruta y se resuelven duplicados. El contenido real es:
-
-\begin{verbatim}
-instalador-aplicacion.exe
-instalador-aplicacion2.exe
-manifest.json
-\end{verbatim}
-
-El manifiesto indica la fecha de creación y el resultado de cada elemento. No incluye credenciales ni URL resueltas; las incidencias se representan mediante códigos estables. El nombre de la aplicación y los metadatos necesarios permiten relacionar cada instalador con la selección.
-
-Core no expone MinIO directamente al navegador: la ruta autorizada transmite el ZIP mediante streaming y admite \ruta{HEAD} y un rango HTTP para reanudar una descarga. El coordinador registra actividad y recibos de guardado, mantiene reservas de capacidad y elimina el resultado al confirmarse su guardado, cancelarse o agotarse los controles de inactividad. Una tarea periódica limpia estados residuales; el ciclo de vida del objeto no se basa en una expiración fija de veinticuatro horas. La lógica de entrega y reintento queda cubierta por pruebas focalizadas.
+En la revisión \ruta{22d160b1} pasaron las 476 pruebas automatizadas del scraper, ocho de ellas con MySQL en Testcontainers. Entre otras comprobaciones, un error HTTP~503 simulado conservó la fuente para un nuevo intento y una actualización en MySQL mantuvo los contadores coherentes. El \href{anexos.pdf\#scraper-diciembre}{apartado F.8} documenta las entradas, los resultados y la prueba adicional de navegación. La recuperación de binarios de los editores se midió por separado.
 
 \section{Bundles}
 
-La figura~\ref{fig:secuencia-bundles} muestra la consulta pública, el mantenimiento administrativo y la descarga de un bundle.
+Un \emph{bundle} permite reutilizar una selección de aplicaciones. Por ejemplo, quien prepara varios equipos puede compartir la colección y dejar que cada persona ajuste la lista antes de descargarla. La figura~\ref{fig:secuencia-bundles} muestra cómo se consulta, se mantiene y se descarga una colección.
 
-\diagramaapaisado{sequenceDiagram_bundle.pdf}{Secuencia de consulta, mantenimiento administrativo y descarga de un bundle.}{fig:secuencia-bundles}
+El administrador mantiene las colecciones oficiales. Cada usuario registrado gestiona las suyas y puede guardar una copia privada de una colección pública o marcarla con una estrella. Al editar una colección, Core comprueba la identidad del propietario y la versión de la selección para evitar que una modificación sobrescriba otra más reciente. Al cambiar la composición actualiza el contador de aplicaciones.
 
-La API pública lista bundles activos, consulta su detalle y crea un trabajo de descarga a partir de su composición completa. La administración crea, actualiza y borra bundles oficiales; una cuenta autenticada crea, actualiza y borra sus propios bundles públicos o privados desde el panel personal, con comprobación de propietario y versión esperada. La clonación, personalización de bundles ajenos y las estrellas no forman parte de la entrega.
+En el momento de descargar, Core aplica el máximo de cien aplicaciones e identifica las que deben omitirse por falta de instalador. De este modo, una colección guardada hace meses se evalúa con las fuentes disponibles al volver a utilizarla.
 
-Los bundles descargables no superan cien aplicaciones.
-
-El contador de aplicaciones del bundle se mantiene junto a la entidad y se repara después de cambios autorizados. La descarga vuelve a consultar las aplicaciones, aplica el máximo y omite de forma explícita cualquier elemento no seleccionable.
+\diagramaapaisado{05_secuencia_bundle.pdf}{Secuencia de consulta, mantenimiento administrativo y descarga de un bundle.}{fig:secuencia-bundles}
 
 \section{Instaladores Linux y alternativas manuales}
 
-La descarga Linux admite perfiles para APT, DNF, Pacman y Zypper, además de una ruta portable. El usuario selecciona el gestor y la arquitectura; el sistema prioriza los formatos compatibles y conserva la versión solicitada cuando la fuente lo permite. Los bundles Linux incluyen instaladores automáticos, accesos \ruta{.url} a páginas oficiales HTTPS o una omisión explicada. El worker comprueba el hash SHA-256 y la firma GPG cuando existen y permite volver a una versión anterior del bundle publicado. La ausencia de instalador automático no se oculta: el trabajo termina como \emph{MANUAL\_ONLY} si todos sus elementos son alternativas manuales.
+En Linux, el usuario indica la arquitectura y elige un perfil para APT, DNF, Pacman o Zypper, o bien una variante portable. El sistema prioriza los formatos compatibles y conserva la versión solicitada cuando la fuente lo permite. Si solo hay accesos a páginas oficiales HTTPS, el trabajo termina en el estado \emph{MANUAL\_ONLY}.
+
+El trabajador comprueba el SHA-256 cuando la fuente declara el valor esperado. En el equipo de destino, el instalador Linux verifica la integridad y las firmas GPG previstas por la receta y permite volver a la versión anterior.
 
 \section{Enriquecimiento de descripciones}
 
-La figura~\ref{fig:secuencia-descripciones} refleja el flujo de generación de una descripción larga fuera de la ruta crítica.
+Una ficha que solo contiene un nombre comercial y un número de versión ayuda poco a quien busca una aplicación por su función. Una descripción puede aclarar qué tareas resuelve, qué formatos admite o en qué sistemas se puede utilizar. Ese texto queda disponible tanto para el lector como para el indexador semántico.
 
-\diagramaapaisado{sequenceDiagram_llmSearch.pdf}{Secuencia de enriquecimiento de descripciones mediante LLM.}{fig:secuencia-descripciones}
+El scraper selecciona fichas con descripciones pendientes y calcula una huella de los datos de entrada. Si ya dispone del texto en ambos idiomas para la misma entrada, puede evitar otra petición. Las tareas quedan registradas en MySQL y se procesan con concurrencia limitada. Así, la consulta del catálogo puede continuar mientras se redactan las descripciones.
 
-El supervisor selecciona aplicaciones sin descripción larga, calcula un hash de la entrada y encola el trabajo de forma idempotente. El descriptor reúne únicamente metadatos persistidos y llama al proveedor configurado con límites de concurrencia y tiempo.
+Cuando hay una clave de OpenAI configurada, el proceso reúne los metadatos de la ficha y solicita una propuesta en español e inglés mediante la API Responses. La consulta web es opcional y está desactivada por defecto. Se comprueba que la respuesta tenga el formato esperado y que contenga ambos textos. Este control detecta campos vacíos, aunque la revisión del contenido sigue siendo necesaria para identificar afirmaciones incorrectas.
 
-La respuesta se valida antes de persistirla junto con idioma, proveedor, modelo, fecha y hash. El corte final permite completar por separado la descripción en español y en inglés; la falta de una de ellas no se presenta como enriquecimiento bilingüe completo. La procedencia se guarda en \ruta{long\_description\_source}: se asigna \ruta{admin\_manual} cuando el texto revisado difiere de la propuesta de IA; si coincide, se conservan el proveedor y el modelo. Esta marca clasifica el contenido, no registra las acciones de edición, por lo que un texto idéntico a la propuesta mantiene la atribución al proveedor. La respuesta normal del catálogo no expone la procedencia, aunque la previsualización administrativa muestra el origen de las sugerencias antes de publicar. El enriquecimiento automático no sobrescribe una descripción manual. Los fallos quedan registrados y pueden reintentarse. Groq y DeepSeek son intercambiables mediante configuración.
+La figura~\ref{fig:secuencia-descripciones} muestra qué ocurre con una tarea pendiente. Una edición manual queda protegida frente a la actualización automática. Si la propuesta es válida, se guardan el texto, el proveedor, el modelo, la fecha y la huella de entrada. Los errores quedan registrados para decidir si procede otro intento.
 
-Este flujo no genera embeddings, no consulta pgvector y no interviene en la clasificación de fuentes. El indexador semántico reutiliza después la descripción persistida junto con el resto de metadatos autorizados.
+\diagramaapaisado{05_secuencia_descripciones_openai.pdf}{Generación y validación de descripciones del catálogo.}{fig:secuencia-descripciones}
 
-\section{Búsqueda semántica y degradación segura}
+Al editar una ficha, el administrador puede comprobar la procedencia de la propuesta antes de publicarla. Si cambia el contenido, se registra el origen \ruta{admin\_manual}. Si conserva el texto, se mantiene la atribución al proveedor. La marca refleja la procedencia del contenido publicado. La generación de vectores se realiza después y de forma independiente.
 
-El scraper publica un feed interno autenticado ordenado por identificador. Para cada aplicación activa construye el mismo texto canónico y el mismo \ruta{contentHash}; no incluye URL completas, secretos ni metadatos crudos. El indexador realiza barridos completos, actualiza únicamente documentos modificados, inactiva huérfanos y procesa embeddings mediante una cola PostgreSQL con leases.
+\section{Búsqueda semántica y respaldo literal}
+\label{sec:busqueda-implementada}
 
-El endpoint semántico carga solo la versión activa y enumera mediante similitud coseno. Core limita la colección y comprueba cobertura, modelo e índice: si falta alguno, si la consulta no es elegible o si aparece un error de autenticación, red o tiempo, crea un contexto literal para toda la petición. Por tanto, lista, conteo o facetas nunca mezclan un conjunto semántico parcial.
+Ante la consulta «custodiar las claves de mis cuentas», el usuario puede comparar los dos modos del catálogo. El modo \emph{Literal} busca coincidencias en los campos de la ficha. El modo \emph{IA semántica} permite recuperar aplicaciones como NordPass por la relación entre la consulta y su descripción. Se aplica el modo indicado en la URL o, en su defecto, la preferencia del navegador. La opción inicial es la semántica.
 
-Cuando el alcance es válido, Core entrega la colección de candidatos a MySQL mediante \ruta{JSON\_TABLE}. La consulta incorpora estado, sistemas, etiquetas, editor, desempates, límite y desplazamiento sobre la tabla autoritativa. Los IDs semánticos huérfanos no producen filas porque la unión conserva la aplicación MySQL como requisito.
+Si el servicio tarda demasiado en responder, rechaza la consulta o entrega una lista truncada de candidatos, Core recurre a la búsqueda literal para toda la petición. La lista, el total y los recuentos de los filtros siguen así el mismo criterio. La interfaz avisa del cambio sin modificar la preferencia guardada. Una respuesta semántica válida sin coincidencias conserva el modo solicitado.
 
-La interfaz presenta \emph{Literal} y \emph{Semántica}. El modo de la URL tiene prioridad sobre \ruta{localStorage}; por defecto, se elige el modo de búsqueda semántico. El fallback no modifica la preferencia guardada y muestra un aviso breve. Las respuestas públicas exponen modo solicitado y aplicado, versiones de modelo e índice y una causa opcional de degradación.
+Para preparar la búsqueda, el scraper ofrece al indexador una lista interna autenticada de fichas activas ordenadas por identificador. De cada una obtiene un texto estable y su huella \ruta{contentHash}. Excluye las direcciones completas, los secretos y los metadatos sin procesar. En cada recorrido, el indexador detecta los cambios por la huella, desactiva los documentos retirados y reserva en PostgreSQL las tareas de cálculo de vectores durante un tiempo limitado. Si una reserva vence, la tarea puede recuperarse.
+
+El servicio compara el vector de la consulta con los del modelo activo según el apartado~\ref{sec:conceptos-semantica}. Puede buscar con una cobertura parcial, con el riesgo de dejar fuera fichas aún sin indexar. Core entrega los candidatos a MySQL mediante \ruta{JSON\_TABLE}. La unión con el catálogo descarta identificadores que ya no existen y permite aplicar estado, sistema operativo, etiquetas, editor, orden y paginación.
+
+Para saber qué se evaluó en cada consulta, la API devuelve el modo solicitado y el aplicado, las versiones de modelo e índice cuando se usan y, si procede, el motivo del respaldo. El ensayo del capítulo~7 conserva estos campos y comprueba la posición del primer resultado pertinente en ambos modos.
 
 \section{Seguridad}
 
-\subsection{Prevención de SSRF}
+\subsection{Prevención de SSRF y puertos de destino}
+\label{sec:politicas-salida}
 
-Las URL externas se consideran datos no confiables. Antes de cualquier conexión se validan esquema HTTPS, host y puerto; se resuelven todas las direcciones; y se rechazan redes privadas, loopback, enlace local, direcciones reservadas y puntos de metadatos de proveedores cloud. La validación se repite tras cada redirección y sobre la IP efectiva para reducir ataques de cambio de DNS.
+En desarrollo, el navegador puede comunicarse con Nginx mediante HTTP en el puerto publicado 3000 del equipo. Dentro de la red de Docker, Nginx accede a Core por HTTP en el 8080 y Core consulta al scraper en el 8000. En el acceso público, HTTPS protege la comunicación con el sitio. Estos puertos de escucha son independientes del puerto de destino que utiliza el scraper al salir hacia un editor.
 
-\subsection{Validación pública de destinos}
+El proxy de Playwright admite navegación HTTP y HTTPS hacia direcciones públicas. Si la URL omite el puerto, corresponden el 80 y el 443, respectivamente. El cliente de inspección exige HTTPS y admite puertos explícitos válidos entre 1 y 65\,535. Algunas comprobaciones son más restrictivas. Por ejemplo, los manifiestos oficiales de Linux exigen HTTPS con el puerto por defecto o el 443 explícito.
 
-No se confía en una allowlist de dominios como único control. La fuente aporta contexto de origen, pero la decisión final exige HTTPS, red pública, límites de redirección, tiempos de espera, MIME esperado y validación de tamaño y firma. De este modo una URL marcada como atestiguada no se considera descargable hasta comprobar el binario real.
+\subsection{Validación de los enlaces y del binario}
+
+El validador del scraper exige HTTPS por defecto y vuelve a comprobar cada redirección. Para candidatos identificados como procedentes de Winstall admite excepcionalmente HTTP, incluso como reintento tras un error de verificación del certificado. Esa evidencia se marca y se excluye de los candidatos descargables. También se excluyen las respuestas que solo acreditan la existencia del recurso sin comprobar el archivo.
+
+El trabajador exige HTTPS, rechaza credenciales en la URL y comprueba la resolución DNS en cada salto. Descarta los destinos locales, privados y otros rangos excluidos. Su política de URI no restringe todas las conexiones al puerto 443. La descarga queda además sujeta a límites de tiempo, tamaño y redirecciones.
 
 \subsection{Límites y protección frente a abuso}
 
-El perfil de producción versionado admite hasta 100 aplicaciones por trabajo, archivos de hasta 4 GB, cinco redirecciones y, ante fallos temporales, hasta dos reintentos de descarga (tres intentos en total). Cada trabajo descarga como máximo dos archivos en paralelo y el worker puede empaquetar dos trabajos simultáneamente. Para usuarios anónimos se configuran diez creaciones por hora y navegador y treinta por hora e IP. No se fija un máximo de 20 GiB por trabajo ni un tope de trabajos no terminales por navegador: Core reserva un máximo global de 10 GiB para temporales, ZIP y transferencias multipart, y los trabajos que no caben esperan en FIFO. El worker mantiene 8 GB libres en el host y el bucket de ZIP tiene una cuota de 10 GB. Estos valores describen la configuración versionada; no acreditan por sí solos las variables efectivas del contenedor en producción.
+El perfil de producción versionado admite hasta 100 aplicaciones por trabajo, archivos de hasta 4~GiB (\ruta{4GB} en Spring~\cite{spring-datasize}), cinco redirecciones y, ante fallos temporales, hasta dos reintentos de descarga. Cada trabajo descarga como máximo dos archivos en paralelo y el worker puede empaquetar dos trabajos simultáneamente. Para usuarios anónimos se configuran diez creaciones por hora y navegador y treinta por hora e IP. No se fija un máximo de 20 GiB por trabajo ni un tope de trabajos no terminales por navegador: Core reserva un máximo global de 10 GiB para temporales, ZIP y transferencias multipart, y los trabajos que no caben esperan en FIFO. El worker mantiene 8 GB libres en el host y el bucket de ZIP tiene una cuota de 10 GB. Estos valores describen la configuración versionada; no acreditan por sí solos las variables efectivas del contenedor en producción.
 
 Los usuarios anónimos conservan la funcionalidad básica mediante una cookie de propiedad y cuotas inferiores.
 
 \subsection{Archivos y ZIP}
 
-La plataforma no ejecutará los instaladores. Los nombres se sanitizarán para impedir rutas absolutas, secuencias \ruta{../}, nombres reservados o colisiones. Se validará el tamaño real y se interrumpirá la descarga si supera el límite, aunque la fuente hubiera anunciado un valor menor.
+La plataforma comprueba el tamaño real e interrumpe la descarga si supera el límite, aunque la fuente anunciara un valor menor. Antes de comprimir los archivos normaliza los nombres para evitar rutas absolutas, secuencias \ruta{../}, nombres reservados y colisiones.
 
 \subsection{Autenticación y autorización}
 
-Spring Security protege las operaciones por rol y propietario. El usuario solicita un enlace de un solo uso por correo; el token tiene una vigencia limitada y se consume al autenticar o crear la cuenta. El administrador conserva un acceso con contraseña almacenada como hash. Las sesiones se guardan con Spring Session JDBC y aplican cookies \emph{Secure}, \emph{HttpOnly} y \emph{SameSite}, además de CSRF. Los trabajos anónimos se protegen con una cookie aleatoria cuyo HMAC se persiste.
+Spring Security comprueba el rol y la propiedad del recurso. El usuario solicita por correo un enlace de un solo uso, que caduca y se consume al iniciar sesión o crear la cuenta. El administrador conserva un acceso con contraseña almacenada como hash. Las sesiones se guardan con Spring Session JDBC y aplican controles CSRF y cookies \emph{HttpOnly} y \emph{SameSite}. El perfil HTTPS activa además \emph{Secure}. Los trabajos anónimos se protegen con una cookie aleatoria cuyo HMAC se persiste.
 
 \section{Gestión de errores}
 
-Los errores se clasificarán por fase:
+La fase en la que se interrumpe el trabajo orienta la respuesta. Por ejemplo, repetir una transferencia puede resolver un corte de red, pero una página que ha cambiado exige revisar la estrategia de resolución. El sistema distingue los siguientes casos.
 
 \begin{description}
 	\item[Resolución:] no existe enlace, cambió la página, se requiere interacción no soportada o el dominio final no es válido.
@@ -188,36 +204,57 @@ El usuario recibirá una explicación comprensible y un identificador de inciden
 
 \section{Observabilidad}
 
-Spring Actuator, los eventos de progreso y las métricas persistidas del scraper permiten observar:
+Cuando una ficha deja de estar disponible, el administrador puede empezar por el resumen del catálogo. El panel muestra cuántas aplicaciones están disponibles, en revisión o sin fuente. Desde la vista del scraper se puede seguir la evolución de sus colas y la actividad de los trabajadores. Los cambios llegan por WebSocket. En la vista de búsqueda semántica se comprueban el modelo activo, la disponibilidad de la búsqueda, el estado del indexador y la proporción de fichas indexadas.
 
-\begin{itemize}
-	\item Trabajos creados, completados, parciales, fallidos y expirados.
-	\item Duración de resolución, descarga y compresión.
-	\item Longitud de las colas y número de consumidores.
-	\item Aplicaciones con más fallos y dominios que cambian.
-	\item Espacio temporal utilizado y objetos pendientes de limpieza.
-	\item Enriquecimientos de descripción, fallos del proveedor y validaciones rechazadas.
-\end{itemize}
+Spring Boot Actuator~\cite{actuator} permite comprobar si Core está activo (\ruta{liveness}) y preparado para atender peticiones (\ruta{readiness}). El 21 de diciembre de 2026, ambas comprobaciones devolvieron \ruta{UP} en producción. La figura~\ref{fig:actuator-core} recoge la respuesta general y cuatro métricas de ese instante. Ningún trabajo esperaba espacio y la reserva de disco era de cero bytes.
 
-Los servicios Java exponen salud mediante Actuator y métricas compatibles, y el despliegue publica healthchecks y monitorización diaria. El scraper guarda instantáneas de colas, trabajadores y evolución; el panel recibe cambios por WebSocket y los trabajos por SSE. Estas señales permiten observar reintentos, leases y límites. No se afirma que exista un servidor Prometheus central ni una capacidad de producción medida.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{05_actuator_core_produccion.pdf}
+\caption{Core en producción el 21 de diciembre de 2026 a las 20:16 UTC.}
+\label{fig:actuator-core}
+\end{figure}
+
+Durante una descarga, los eventos enviados al navegador mediante SSE informan del progreso. Las métricas del trabajador permiten medir por separado la espera, la resolución, la transferencia y el empaquetado. El anexo de pruebas explica cómo se relacionan estos tiempos con la espera percibida por el usuario.
+
+\section{Comparación de runtimes del scraper}
+
+El 26 de noviembre de 2026 se ejecutaron en un entorno de desarrollo las dos imágenes del scraper del commit \ruta{4803aaa} en Docker Desktop sobre un Intel Core i7-13620H. Se comparó CPython 3.14.10 estándar con CPython 3.14.10t sin GIL. Cada configuración ejecutó 200 tareas por repetición y se tomó la mediana de cinco repeticiones. La primera carga lee HTML guardado. En la segunda, denominada \emph{HTTP integrado}, un servidor HTTP incorporado al ensayo entrega las páginas sin depender de sitios externos. Ambas cargas extraen candidatos y calculan sus puntuaciones. Las imágenes se ejecutaron por turnos, primero sin cuota y luego con una cuota de una CPU. El comparador comprobó la coincidencia de las sumas de verificación de ambas variantes.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lr*{4}{r}@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Sin cuota}} & \multicolumn{2}{c}{\textbf{Cuota de una CPU}}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+\textbf{Carga} & \textbf{Hilos} & \textbf{Estándar} & \textbf{Sin GIL} & \textbf{Estándar} & \textbf{Sin GIL}\\
+\midrule
+HTML y puntuación & 1 & 284,33 & 262,68 & 314,57 & 274,12\\
+HTML y puntuación & 2 & 281,71 & 508,15 & 317,52 & 224,96\\
+HTML y puntuación & 4 & 265,56 & 800,79 & 307,53 & 184,30\\
+HTML y puntuación & 8 & 279,67 & 1070,29 & 305,66 & 117,61\\
+HTTP integrado & 1 & 239,30 & 185,73 & 253,98 & 214,90\\
+HTTP integrado & 2 & 244,24 & 403,07 & 242,55 & 185,95\\
+HTTP integrado & 4 & 221,40 & 675,31 & 232,21 & 133,91\\
+HTTP integrado & 8 & 190,04 & 852,11 & 168,99 & 99,78\\
+\bottomrule
+\end{tabular}
+\caption{Mediana de tareas por segundo en las dos cargas del scraper.}
+\label{tabla:benchmark-runtime-scraper}
+\end{table}
+
+En la comparación anterior, con CPython 3.14.6 y ocho hilos, la variante sin GIL alcanzó 3,10 veces el rendimiento de la estándar en HTML y 3,38 veces en HTTP integrado. En la repetición con CPython 3.14.10 y cuatro hilos, el valor por defecto del pool, la variante sin GIL alcanzó 3,02 y 3,05 veces el rendimiento de la estándar sin cuota. Con la cuota de una CPU, la estándar rindió 1,67 y 1,73 veces más, respectivamente, y obtuvo la mayor mediana con todos los números de hilos ensayados.
+
+El servidor dispone de dos OCPU y Compose limita el scheduler a una CPU. Se eligió CPython estándar para la imagen del scraper y se conservó el límite del scheduler, que también alcanza a sus subprocesos de Chromium. La rama \ruta{scraper-multihilo} conserva la variante sin GIL, sus pruebas y el perfil de comparación de Docker Compose. Las cifras corresponden a cargas locales controladas. Un rastreo completo también depende de MySQL, los sitios externos y Chromium, por lo que su duración requiere una medición propia.
 
 \section{Riesgos y estrategia de pruebas}
 
 El anexo de planificación evalúa riesgos inherentes y residuales en los dos cortes mediante probabilidad e impacto de 1 a 5. Se priorizan los riesgos con puntuación alta y los controles que protegen datos, integridad y disponibilidad.
 
-La selección de casos se relaciona con requisitos funcionales y no funcionales y con características de seguridad, fiabilidad, adecuación funcional y mantenibilidad del modelo de calidad ISO/IEC 25010:2023~\cite{iso25010}. ISO/IEC 25002:2024 aporta el marco de uso de modelos de calidad~\cite{iso25002}; no se afirma conformidad certificada con esas normas. Las comprobaciones disponibles abarcan:
+La selección de casos parte de los requisitos funcionales y de las características de seguridad, fiabilidad, adecuación funcional y mantenibilidad de ISO/IEC 25010:2023~\cite{iso25010}. ISO/IEC 25002:2024 aporta el marco de uso de los modelos de calidad~\cite{iso25002}. Estas normas sirven de referencia para elegir las pruebas.
 
-\begin{itemize}
-	\item Pruebas unitarias de URL, dominios, IPs privadas, nombres, permisos y estados.
-	\item Pruebas MySQL mediante Testcontainers para columnas generadas, triggers, rollback, concurrencia y reconciliación~\cite{testcontainers}.
-	\item Páginas controladas para probar resolvers, redirecciones y descargas.
-	\item Pruebas de ZIP correcto, parcial, cancelado y expirado.
-	\item Pruebas de seguridad para SSRF, cuotas, autorización y datos maliciosos.
-	\item Pruebas de extremo a extremo del catálogo, selección, progreso, bundles y administración.
-	\item Pruebas PostgreSQL/pgvector de migraciones, dimensiones, sincronización, leases, cobertura, promoción y rollback.
-	\item Pruebas de filtros, totales, facetas, páginas y fallback íntegro del modo semántico.
-	\item Verificación de CPython, imports sin reactivación del GIL, Chromium y concurrencia repetida.
-	\item Compilación de contratos, imágenes y documentos reproducibles.
-\end{itemize}
+En el scraper se combinaron páginas controladas, navegación con Chromium y pruebas de persistencia en MySQL con Testcontainers~\cite{testcontainers}. Se comprobó la actualización de los contadores ante cambios concurrentes y reversiones. En las descargas se probaron los controles de destino y acceso, las cuotas y la respuesta a entregas parciales, cancelaciones y caducidades.
 
-Las pruebas locales verifican comportamientos acotados; el acceso público se observa sin lanzar ataques ni carga contra producción. La restauración completa de una copia, la purga uniforme de ciertos registros y la campaña de carga sostenida no quedan acreditadas por estas ejecuciones.
+Las pruebas de PostgreSQL y pgvector cubren la sincronización de documentos, la cobertura parcial y el cambio de modelo. En Core se verificó la coherencia de filtros, totales y páginas al recurrir al modo literal. Las pruebas de extremo a extremo recorren el catálogo, la selección, el progreso, las colecciones y la administración.
+
+Los ensayos se ejecutaron en desarrollo. En la web pública se realizaron consultas ordinarias. Quedan por acreditar la restauración completa de una copia, la purga uniforme de ciertos registros y el comportamiento bajo carga sostenida.

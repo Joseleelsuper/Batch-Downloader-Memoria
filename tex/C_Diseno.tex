@@ -6,10 +6,27 @@ Este anexo describe la arquitectura implementada y los contratos vigentes. Los n
 
 \section{Diseño de datos}
 
+La captura inicial se obtuvo el 6 de noviembre de 2026 con esquemas aislados creados desde \ruta{ddc1592}. Se aplicaron Alembic hasta \ruta{20261012\_0025}, Flyway de Core hasta V28, Flyway del worker hasta V1 y el migrador semántico hasta 0011. Para notificaciones se usó H2 2.3.232. El 28 de noviembre se verificaron las modificaciones de Flyway V29 en otra instancia aislada de MySQL 8.4.13. El inventario actualizado registra 57 tablas funcionales y 501 campos, con tipos, nulabilidad, claves, índices y restricciones.
+
+V29 incorpora la versión de credenciales de la cuenta administrativa, cambia la comparación del correo normalizado a una colación binaria y añade una fila de coordinación para emitir enlaces de acceso. Los dos triggers de identidad incrementan o inicializan la versión al escribir credenciales. El diccionario y el modelo de identidad se actualizaron a partir de las columnas y claves observadas en MySQL. La captura \path{data/esquemas_2026-11-06.json} conserva la procedencia de ambas comprobaciones.
+
+\subsection{Modelo conceptual E/R}
+
+La figura~\ref{fig:datos-conceptuales} relaciona cuentas, bundles, propuestas, aplicaciones, fuentes y descargas antes de su distribución física. Una descarga puede pertenecer a una cuenta o identificarse por una cookie anónima. Las etiquetas son valores de la aplicación, sin tabla global \ruta{tags}. Las relaciones conceptuales no implican por sí mismas una FK SQL.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.61\textheight,keepaspectratio]{C_Modelo_conceptual_catalogo.pdf}
+\caption[Catálogo, colecciones, propuestas y descargas.]{Modelo conceptual del catálogo, los bundles, las propuestas y las descargas.}
+\label{fig:datos-conceptuales}
+\end{figure}
+\FloatBarrier
+
+\Needspace{10\baselineskip}
 \subsection{MySQL como fuente transaccional}
 
 \begingroup\small
-\begin{longtable}{p{0.29\textwidth}p{0.61\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}}
 \caption{Entidades transaccionales principales.}\label{tabla:entidades-mysql}\\
 \toprule
 \textbf{Entidad} & \textbf{Contenido y restricciones}\\
@@ -19,19 +36,22 @@ Este anexo describe la arquitectura implementada y los contratos vigentes. Los n
 \textbf{Entidad} & \textbf{Contenido y restricciones}\\
 \midrule
 \endhead
-\emph{core\_users}, {\footnotesize\emph{pending\_magic\_link\_requests}} y \emph{SPRING\_SESSION*} & Identidad, correo normalizado, rol, solicitudes de enlace con hash, idioma, consumo y vencimiento, y sesiones JDBC. La cuenta ADMIN mantiene autenticación separada.\\
+\emph{core\_users}, \emph{pending\_\allowbreak magic\_\allowbreak link\_\allowbreak requests} y \emph{SPRING\_SESSION*} & Identidad, correo normalizado, rol, solicitudes de enlace con hash, idioma, consumo y vencimiento, y sesiones JDBC. La cuenta ADMIN mantiene autenticación separada.\\
 \emph{software\_apps} & Nombre, slug, descripción, página oficial, icono, estado operativo, versión y proyecciones \ruta{catalog\_available\_source\_count}, \ruta{catalog\_review\_source\_count} y \ruta{catalog\_status}.\\
-\emph{tags} y \emph{software\_app\_tags} & Etiquetas únicas y relación muchos a muchos con aplicaciones.\\
+\emph{software\_app\_tags} & Etiquetas textuales con nombre normalizado, aplicación y procedencia. La unicidad se aplica por aplicación y etiqueta normalizada; no existe una tabla global \ruta{tags}.\\
 \emph{download\_sources} & Aplicación, plataforma, arquitectura, URL de origen, estado de resolución y validación, configuración del resolver, contador de candidatos y columna generada \ruta{catalog\_available}.\\
 \emph{resolved\_sources} & Candidato de resolución: URL protegida, dominio final, nombre, MIME, tamaño, comprobación, expiración y marca \ruta{catalog\_downloadable}. Su antigüedad no cambia automáticamente la clasificación.\\
 \emph{catalog\_counters} & Fila singleton de clave 1 con \ruta{total\_count}, \ruta{available\_count}, \ruta{review\_count}, \ruta{missing\_count}, versión y fecha. Una restricción exige que las tres categorías sumen el total.\\
-\emph{bundles}, \emph{bundle\_items} y \emph{bundle\_tags} & Bundles oficiales y bundles propios públicos o privados, con UUID de propietario, visibilidad y control de versión; las rutas personales protegen la propiedad.\\
+\emph{bundles}, \emph{bundle\_items}, \emph{bundle\_tags} y \emph{bundle\_stars} & Colecciones oficiales o propias, composición ordenada, etiquetas y estrellas únicas por cuenta y bundle. La propiedad y la versión protegen su edición; las relaciones físicas y las referencias lógicas se distinguen en el modelo relacional.\\
 \emph{download\_jobs} & Propietario autenticado o HMAC de propietario anónimo, estado, contadores solicitados/aceptados/omitidos, progreso y referencia temporal al ZIP.\\
-\emph{download\_job\_storage}, \emph{download\_job\_transfers} y \emph{download\_job\_receipts} & Reserva, posición FIFO, fase, actividad, progreso de entrega y recibos mínimos para cuota y limpieza tras el guardado.\\
-\emph{download\_job\_items} & Aplicación, fuente resuelta, nombre, tamaños, estado, error, reintentos y progreso individual.\\
+\emph{download\_job\_storage}, \emph{download\_job\_transfers} y \emph{download\_job\_receipts} & Reserva, posición FIFO, fase, actividad y recibos mínimos. Cada transferencia conserva la instancia Core propietaria y su último latido; arrancar otra réplica no borra transferencias ajenas.\\
+\emph{download\_job\_items} & Referencias a aplicación y fuente, nombre, página oficial, bytes transferidos, SHA-256, estado, código de error y versión de edición.\\
+\emph{download\_inbox} & Mensajes, estado y resultado pendiente del worker en MySQL compartido. Su historial \ruta{download\_worker\_schema\_history} es independiente del de Core.\\
+\emph{software\_\allowbreak inclusion\_\allowbreak requests} & Propuestas privadas USER, propietario, URL normalizada, estado, motivo de revisión y versión. No contienen una aplicación publicada automáticamente.\\
+\emph{identity\_\allowbreak auth\_\allowbreak attempts} & Presupuesto de intentos por ámbito y huella HMAC, con vencimiento. Una fila de guardia serializa el consumo entre réplicas.\\
 \emph{core\_outbox\_events} y \emph{core\_inbox\_messages} & Mensajes de Core pendientes de publicación y deduplicación de eventos, con identificadores de correlación y payload versionado.\\
 \emph{scrape\_runs} y tablas de cola & Estado observable del pipeline del scraper, leases, reintentos, backpressure, descubrimientos e inspecciones manuales.\\
-\emph{admin\_audit\_logs} & Administrador, acción, tipo e identificador del objetivo, metadatos seguros y fecha.\\
+\emph{admin\_audit\_logs} & Actor, acción, tipo e identificador del objetivo, fecha y metadatos seguros. El resultado se expresa en \ruta{safe\_metadata}; los fallos de escritura del log se observan por contador.\\
 \bottomrule
 \end{longtable}
 \endgroup
@@ -40,65 +60,75 @@ Los secretos de configuración proceden del entorno y no se copian a las tablas.
 
 \subsection{Estados}
 
-El estado operativo de una aplicación determina si es visible; una aplicación activa recibe una única clasificación pública generada: \emph{available} cuando existe una fuente directa o \emph{fallback} válida con un candidato descargable, \emph{review} cuando no existe fuente disponible y queda alguna fuente \emph{requires\_manual\_review}, y \emph{missing} en el resto de casos. Las aplicaciones no activas obtienen \ruta{catalog\_status=NULL}. \emph{Pending} puede aparecer en colas internas, pero no es un estado del catálogo ni una solicitud pública.
+El estado operativo de una aplicación determina si es visible; una aplicación activa recibe una única clasificación pública generada: \emph{available} cuando existe una fuente directa o \emph{fallback} válida con un candidato descargable, \emph{review} cuando no existe fuente disponible y queda alguna fuente \emph{requires\_manual\_review}, y \emph{missing} en el resto de casos. Las aplicaciones no activas obtienen \ruta{catalog\_status=NULL}. \emph{Pending} no es una categoría pública del catálogo. Las propuestas privadas de software y las colas tienen ciclos de estado propios.
 
 Los trabajos utilizan \emph{QUEUED}, \emph{RESOLVING}, \emph{DOWNLOADING}, \emph{PACKAGING}, \emph{READY}, \emph{PARTIAL}, \emph{MANUAL\_ONLY}, \emph{FAILED}, \emph{CANCELLED} y \emph{EXPIRED}. Las transiciones válidas se comprueban en el dominio; no se admiten saltos arbitrarios desde controladores o workers.
 
 \subsection{Restricciones e índices}
 
 \begin{itemize}
-	\item Índices únicos para slugs, correos, etiqueta normalizada y elemento bundle-aplicación.
-	\item Índices compuestos para fuentes por aplicación, sistema, arquitectura, región y estado.
+	\item Claves únicas para slugs, identidad normalizada y composiciones; una etiqueta de aplicación se identifica por aplicación y nombre normalizado.
+	\item Índices de fuentes y candidatos por sus referencias y estados; los campos y el orden completos se conservan en la captura del esquema.
 	\item Índices para trabajos por propietario, estado, creación y expiración.
 	\item Índices para bundles visibles por tipo, fecha y slug.
 	\item Índice compuesto de catálogo por \ruta{catalog\_status}, actualización, nombre normalizado e identificador.
-	\item Integridad referencial con eliminación restringida cuando una aplicación participe en trabajos o registros históricos.
-	\item Borrado lógico para aplicaciones y bundles cuando sea necesario conservar auditoría.
+	\item Las FK de composición impiden borrar una aplicación todavía asociada a un bundle. Varias referencias históricas de descarga son lógicas, sin FK, para conservar sus metadatos independientemente del catálogo.
+	\item El borrado de un bundle elimina físicamente sus asociaciones mediante las FK declaradas. Desactivar una aplicación y borrar un bundle son operaciones distintas.
 \end{itemize}
 
 \subsection{PostgreSQL y pgvector}
 
-PostgreSQL contiene una proyección reconstruible y separada de MySQL. Sus tablas son:
+{\raggedright
+PostgreSQL contiene una proyección reconstruible y separada de MySQL. Las aplicaciones usan \texttt{semantic\_\allowbreak documents}, \texttt{software\_\allowbreak embeddings}, \texttt{embedding\_\allowbreak jobs} y \texttt{semantic\_\allowbreak index\_\allowbreak state}. Los bundles utilizan \texttt{bundle\_\allowbreak semantic\_\allowbreak documents}, \texttt{bundle\_\allowbreak embeddings}, \texttt{bundle\_\allowbreak embedding\_\allowbreak jobs} y \texttt{bundle\_\allowbreak index\_\allowbreak state}. Completan el esquema funcional \texttt{embedding\_\allowbreak models} y \texttt{semantic\_\allowbreak worker\_\allowbreak heartbeats}.
+\par}
 
-{\small
-\begin{verbatim}
-semantic_documents(
-  app_id, content_hash, content,
-  metadata, active, seen_at)
-embedding_models(
-  model_version, repository, revision,
-  dimensions, artifact_path, manifest_hash, state)
-software_embeddings(
-  app_id, model_version, content_hash, embedding)
-embedding_jobs(
-  app_id, model_version, content_hash,
-  status, lease)
-semantic_index_state(
-  model_version, index_version, snapshot_hash,
-  expected_documents, indexed_documents, complete)
-\end{verbatim}
-}
-
-La clave lógica del vector combina aplicación y versión inmutable de modelo. El estado del índice guarda cobertura y hash del snapshot para que la reconstrucción o el rollback sean controlados.
+El vector de una aplicación se identifica por aplicación y modelo; cada colección tiene cobertura independiente. El estado guarda versiones y hash del snapshot. El modelo se carga desde la carpeta local y un manifiesto de cinco campos: \ruta{modelVersion}, \ruta{dimensions}, \ruta{queryPrefix}, \ruta{passagePrefix} y \ruta{minimumSimilarity}. No existen en \ruta{embedding\_models} las columnas históricas de repositorio, revisión o ruta de artefacto. Los campos completos se recogen en el diccionario.
 
 PostgreSQL participa únicamente en la recuperación de candidatos. Una caída o reconstrucción no modifica el catálogo, la selección ni las descargas. En ese caso, Core degrada las consultas semánticas y mantiene la búsqueda literal.
 
-\imagen{data_ownership.pdf}{Propiedad de datos y comunicación entre servicios.}
+La figura~\ref{fig:datos-semanticos-conceptuales} separa documento, modelo, vector y trabajo de actualización. Los UUID que conectan esta proyección con MySQL son referencias lógicas entre bases; no hay FK entre ambos motores.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth,height=0.65\textheight,keepaspectratio]{C_Modelo_conceptual_busqueda.pdf}
+\caption[Proyección semántica de las dos colecciones.]{Modelo conceptual de la proyección semántica, aplicado a sus dos colecciones.}
+\label{fig:datos-semanticos-conceptuales}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{C_Propiedad_datos.pdf}
+\caption[Propiedad de los esquemas y del almacenamiento.]{Propiedad de esquemas y almacenamiento. Los transportes se detallan en la arquitectura.}
+\label{fig:C_Propiedad_datos.pdf}
+\end{figure}\FloatBarrier
+
+\subsection{Inbox de notificaciones y almacenamiento no relacional}
+
+Solo notificaciones conserva un inbox H2 local: \ruta{notification\_inbox}, con identificador de evento, tipo, estado, intentos, recepción, lease, procesamiento y error seguro. Su esquema no declara FK. El worker utiliza MySQL y un bloqueo de archivos sobre el volumen temporal compartido del mismo host. MinIO almacena ZIP temporales y RabbitMQ transporta mensajes; no constituyen esquemas relacionales. Traducciones sirve ficheros JSON validados y no mantiene base de datos.
+
+\subsection{Modelo relacional}
+
+Las diez vistas siguientes cubren cada tabla funcional en su dominio; algunos padres se repiten para mostrar una FK. Se dibujan claves primarias y referencias físicas; el inbox H2 muestra sus ocho campos. Los trazos continuos identifican relaciones en las que la FK forma parte de la PK; los discontinuos también son FK, pero no identificadoras. La opcionalidad procede de la nulabilidad y la cardinalidad tiene en cuenta las claves únicas. Los tipos se abrevian para dibujarlos; el diccionario conserva la notación SQL completa.
+
+Las referencias por UUID entre motores, el usuario de una estrella y varias referencias históricas no se convierten en FK por aparecer relacionadas en el modelo conceptual. Tampoco se confunden campos \ruta{safe\_metadata} con credenciales o texto libre de petición.
+
+\input{tex/fragmentos/modelo_relacional}
+\input{tex/fragmentos/diccionario_datos}
 
 \section{Diseño arquitectónico}
 
 \subsection{Capas y puertos del backend}
 
 \begin{description}
-	\item[Adaptadores:] controladores REST, clientes internos, Spring Data/JDBC, RabbitMQ, MinIO, SMTP y HTTP externo.
+	\item[Adaptadores:] controladores REST, clientes internos, Spring Data/JDBC, RabbitMQ, MinIO, Resend por HTTP y HTTP externo.
 	\item[Aplicación:] casos de uso, transacciones, autorización por propietario, límites y coordinación de outbox.
 	\item[Dominio:] agregados de identidad y descarga, reglas, estados, políticas de bundles y objetos de valor.
 	\item[Puertos:] contratos para persistencia, publicación, limpieza de artefactos, resolución y notificación.
 \end{description}
 
-Las dependencias apuntan hacia las capas interiores. Los adaptadores externos implementan interfaces definidas por la aplicación o el dominio, especialmente para resolución, almacenamiento temporal, colas y proveedores de IA. ArchUnit está declarado como dependencia, pero la entrega no contiene todavía reglas arquitectónicas ejecutables; incorporarlas para impedir accesos directos desde controladores a persistencia es una mejora pendiente.
+Las dependencias apuntan hacia las capas interiores en los contextos de identidad y descargas. Los adaptadores implementan sus puertos para persistencia, resolución, almacenamiento, colas y notificación. \ruta{ArchitectureRulesTest} ejecuta seis reglas ArchUnit: dominio sin frameworks, aplicación sin infraestructura, separación del consumidor de eventos y de la admisión, coordinación del almacenamiento, catálogo de bundles sin HTTP semántico dentro de persistencia y delegación del controlador de aplicaciones en su servicio. Su alcance concreto no equivale a imponer una arquitectura hexagonal uniforme a todos los paquetes.
 
-\subsection{Servicios desplegables}
+\subsection{Vista global de la aplicación}
 
 \begin{table}[H]
 \centering
@@ -110,8 +140,8 @@ Las dependencias apuntan hacia las capas interiores. Los adaptadores externos im
 Webapp & Nginx que sirve el build React/Vite y actúa como entrada web & Réplicas o CDN\\
 Core API & Identidad, sesiones, catálogo de lectura, bundles, jobs y outbox & Por tráfico HTTP\\
 Scraper API y scheduler & Proveedores, resoluciones, runs, colas y enriquecimiento & Scheduler único con lock persistente\\
-Download worker & Transferencia, validación, ZIP con \ruta{manifest.json}, progreso e inbox H2 & Por red, cola y límite de concurrencia\\
-Notification service & Inbox H2, plantillas españolas y SMTP; Mailpit en local & Por cola y tasa del proveedor\\
+Download worker & Transferencia, ZIP con \ruta{manifest.json}, progreso e inbox MySQL propio & Réplicas en el mismo host con límites globales\\
+Notification service & Inbox H2, plantillas y entrega de enlaces de acceso mediante Resend HTTP & Instancia con inbox local; tasa del proveedor\\
 Translation service & Locales versionados, ETag y caché HTTP & Réplicas o CDN\\
 Semantic service e indexer & Documentos, embeddings locales, búsqueda semántica, cobertura y versión de índice & Servicio de lectura replicable; indexador único por lease\\
 \bottomrule
@@ -120,17 +150,27 @@ Semantic service e indexer & Documentos, embeddings locales, búsqueda semántic
 \label{tabla:componentes-arquitectura}
 \end{table}
 
-Los servicios se despliegan por separado en Compose y en la aplicación de Coolify. Core y scraper comparten MySQL 8.4, con propiedad de tablas separada entre Flyway y Alembic; worker y notificaciones persisten sus inbox en H2 local. MinIO conserva únicamente objetos temporales~\cite{minio}; RabbitMQ intercambia identificadores y metadatos de correlación~\cite{rabbitmq}. La composición incorpora Mailpit para SMTP de desarrollo, mientras producción usa Resend/SMTP, healthchecks, métricas expuestas y monitorización diaria; no se afirma un servidor Prometheus central.
+La composición declara procesos separados. Scraper, Core y worker comparten MySQL 8.4 con propietarios de esquema e historiales separados; solo notificaciones usa H2 local. MinIO conserva objetos temporales~\cite{minio}; RabbitMQ intercambia identificadores y metadatos de correlación~\cite{rabbitmq}. El correo de acceso se envía a Resend mediante \verb|POST /emails|; Mailpit y SMTP no forman parte de esta composición. Las métricas expuestas se distinguen de una instalación externa de monitorización.
 
-\imagen{architecture_containers.pdf}{Contenedores y dependencias de la composición actual.}
+\begin{landscape}\begin{figure}[p]\centering
+\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{05_arquitectura_contenedores.pdf}
+\caption[Comunicación entre los servicios desplegables.]{Comunicación entre los servicios desplegables. La propiedad de sus almacenes se detalla en la figura~\ref{fig:C_Propiedad_datos.pdf}.}
+\label{fig:05_arquitectura_contenedores.pdf}
+\end{figure}\end{landscape}
 
 \subsection{Pipeline del scraper}
 
-El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas SQL. El pipeline persistente enlaza \ruta{searcher\_filter}, \ruta{filter\_scraper}, \ruta{scraper\_so\_filter} y \ruta{so\_filter\_descriptor}; sus workers aplican leases, reintentos, backpressure y pausa cooperativa. \ruta{PlatformScraperWorker} obtiene metadatos, candidatos e iconos dentro de su etapa. No existe una cola \ruta{icon\_enrichment}. La etapa final de descripciones usa Groq y, opcionalmente, DeepSeek sin participar en la clasificación.
+El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas SQL. El pipeline persistente enlaza \ruta{searcher\_filter}, \ruta{filter\_scraper}, \ruta{scraper\_so\_filter} y \ruta{so\_filter\_descriptor}; sus workers aplican leases, reintentos, backpressure y pausa cooperativa. \ruta{PlatformScraperWorker} obtiene metadatos, candidatos e iconos dentro de su etapa. No existe una cola \ruta{icon\_enrichment}. La última etapa puede solicitar descripciones a OpenAI. El validador de fuentes determina por separado la disponibilidad de los instaladores.
 
-\imagen{scraper_pipeline.pdf}{Pipeline y enriquecimientos persistentes del scraper.}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{C_Flujo_scraper.pdf}
+\caption[Colas del proceso de resolución de fuentes.]{Pipeline persistente. Las aristas nombran sus cuatro colas, sujetas a leases, reintentos y pausa cooperativa.}
+\label{fig:C_Flujo_scraper.pdf}
+\end{figure}\FloatBarrier
 
 \subsection{Contratos HTTP principales}
+
+La tabla~\ref{tabla:api-principal} recoge las rutas que utilizan el navegador y los servicios. En cada ruta, \path{<id>} representa el identificador del recurso. El \href{https://batchdownloader.dev/openapi.json}{contrato OpenAPI publicado} describe siete de estas operaciones, las cuatro consultas GET de aplicaciones y las tres de colecciones públicas. Las operaciones de escritura y las rutas internas se documentan aquí para explicar el funcionamiento de la aplicación.
 
 \small
 \begin{longtable}{p{0.18\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
@@ -143,31 +183,37 @@ El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas S
 \textbf{Método} & \textbf{Ruta conceptual} & \textbf{Finalidad}\\
 \midrule
 \endhead
-GET & \url{/api/v1/apps} & Buscar y filtrar por \ruta{catalog\_status}, texto, plataformas, etiquetas y editor.\\
-GET & \url{/api/v1/apps/stats} & Leer los cuatro contadores globales desde la fila \ruta{catalog\_counters} de clave 1.\\
-GET & \url{/api/v1/apps/facets} & Calcular facetas del conjunto filtrado.\\
-GET & \url{/api/v1/apps/<id>} & Consultar detalle, \ruta{downloadable}, actualización y fuentes visibles.\\
-POST & \url{/api/v1/download-jobs} & Crear trabajo desde \ruta{appIds} o \ruta{bundleId}.\\
-GET & \url{/api/v1/download-jobs/<id>} & Consultar estado, elementos y contadores.\\
-GET & \url{/api/v1/download-jobs/<id>/events} & Recibir progreso SSE.\\
-DELETE & \url{/api/v1/download-jobs/<id>} & Cancelar un trabajo de forma idempotente.\\
-GET, HEAD & \url{/api/v1/download-jobs/<id>/file} & Transmitir el ZIP autorizado; GET admite un rango HTTP.\\
-GET & \url{/api/v1/download-jobs/<id>/file-link} & Devolver la ruta autorizada sin exponer MinIO.\\
-POST & \url{/api/v1/download-jobs/<id>/activity} & Registrar espera o progreso de guardado.\\
-POST & \url{/api/v1/download-jobs/<id>/complete} & Confirmar bytes guardados y solicitar limpieza.\\
-POST & \url{/api/v1/auth/magic-link/request} & Enviar un enlace de acceso de un solo uso.\\
-POST & \url{/api/v1/auth/magic-link/confirm} & Consumir el token y establecer la sesión USER.\\
-GET & \url{/api/v1/bundles} & Listar bundles públicos u oficiales.\\
-GET & \url{/api/v1/bundles/<id>} & Consultar el detalle de un bundle visible.\\
-GET, POST & \url{/api/v1/users/me/bundles} & Listar o crear bundles propios.\\
-GET, PATCH, DELETE & \url{/api/v1/users/me/bundles/<id>} & Consultar, editar o eliminar un bundle propio.\\
-GET & \url{/api/v1/users/me/dashboard} & Consultar panel personal, contadores y descargas recientes.\\
-GET & \url{/api/v1/users/me/downloads} & Consultar historial paginado de descargas.\\
-GET, POST & \url{/api/v1/admin/bundles} & Listar para administración o crear un bundle.\\
-PATCH, DELETE & \url{/api/v1/admin/bundles/<id>} & Actualizar o eliminar un bundle administrado.\\
-POST & \url{/api/admin/scraper/descriptions/enqueue-missing} & Encolar descripciones faltantes.\\
-GET & \url{/internal/v1/semantic/documents} & Recorrer documentos canónicos mediante \ruta{afterAppId} y \ruta{limit}.\\
-POST & \url{/internal/v1/semantic/search} & Enumerar candidatos semánticos con versión de modelo, índice y estado de cobertura.\\
+GET & \path{/api/v1/apps} & Buscar y filtrar por estado, texto, plataformas, arquitectura, etiquetas, mínimo coincidente y editor.\\
+GET & \path{/api/v1/apps/stats} & Leer los cuatro contadores globales desde la fila \ruta{catalog\_counters} de clave 1.\\
+GET & \path{/api/v1/apps/facets} & Calcular facetas del conjunto filtrado.\\
+GET & \path{/api/v1/apps/<id>} & Consultar detalle, \ruta{downloadable}, actualización y fuentes visibles.\\
+POST & \path{/api/v1/download-jobs} & Crear trabajo desde \ruta{appIds} o \ruta{bundleId}.\\
+POST & \path{/api/v1/download-jobs/linux-preview} & Consultar compatibilidad, dependencias y alternativas manuales de la selección para Linux sin crear un trabajo.\\
+GET & \path{/api/v1/download-jobs/<id>} & Consultar estado, elementos y contadores.\\
+GET & \path{/api/v1/download-jobs/<id>/events} & Recibir progreso SSE.\\
+DELETE & \path{/api/v1/download-jobs/<id>} & Cancelar un trabajo de forma idempotente.\\
+GET, HEAD & \path{/api/v1/download-jobs/<id>/file} & Transmitir el ZIP autorizado; GET admite un rango HTTP.\\
+GET & \path{/api/v1/download-jobs/<id>/file-link} & Devolver la ruta autorizada sin exponer MinIO.\\
+POST & \path{/api/v1/download-jobs/<id>/activity} & Registrar espera o progreso de guardado.\\
+POST & \path{/api/v1/download-jobs/<id>/complete} & Confirmar bytes guardados y solicitar limpieza.\\
+POST & \path{/api/v1/auth/magic-link/request} & Enviar un enlace de acceso de un solo uso.\\
+POST & \path{/api/v1/auth/magic-link/confirm} & Consumir el token y establecer la sesión USER.\\
+GET & \path{/api/v1/bundles} & Listar bundles públicos u oficiales.\\
+GET & \path{/api/v1/bundles/catalog/facets} & Consultar los filtros disponibles en el catálogo de colecciones.\\
+GET & \path{/api/v1/bundles/<id>} & Consultar el detalle de un bundle visible.\\
+PUT, DELETE & \path{/api/v1/bundles/<id>/star} & Añadir o retirar una estrella de un bundle público.\\
+GET, POST & \path{/api/v1/users/me/bundles} & Listar o crear bundles propios.\\
+GET, PATCH, DELETE & \path{/api/v1/users/me/bundles/<id>} & Consultar, editar o eliminar un bundle propio.\\
+GET & \path{/api/v1/users/me/dashboard} & Consultar panel personal, contadores y descargas recientes.\\
+GET & \path{/api/v1/users/me/downloads} & Consultar historial paginado de descargas.\\
+GET, POST & \path{/api/v1/users/me/software-requests} & Consultar propuestas propias o solicitar software.\\
+GET & \path{/api/v1/admin/software-requests} & Revisar la lista administrativa de propuestas.\\
+PATCH & \path{/api/v1/admin/software-requests/<id>} & Aceptar o rechazar con motivo y versión.\\
+GET, POST & \path{/api/v1/admin/bundles} & Listar para administración o crear un bundle.\\
+PATCH, DELETE & \path{/api/v1/admin/bundles/<id>} & Actualizar o eliminar un bundle administrado.\\
+POST & \path{/api/v1/admin/scraper/descriptions/enqueue-missing} & Encolar descripciones faltantes.\\
+GET & \path{/internal/v1/semantic/documents} & Recorrer documentos canónicos mediante \ruta{afterAppId} y \ruta{limit}.\\
+POST & \path{/internal/v1/semantic/search} & Enumerar candidatos semánticos con versión de modelo, índice y estado de cobertura.\\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -176,13 +222,17 @@ Los cuerpos y respuestas se definen en OpenAPI. Los errores comparten un esquema
 
 \subsection{Propiedad anónima y sesiones}
 
-Cada \ruta{download\_job} tiene exactamente un propietario: un usuario autenticado o el HMAC de una cookie anónima. La cookie \url{BATCH_DOWNLOAD_OWNER} es aleatoria, \emph{HttpOnly}, \emph{SameSite=Lax}, segura en producción y válida durante veinticuatro horas. Una sesión iniciada después de crear un trabajo no elimina el acceso por cookie. CSRF permanece activo también para peticiones anónimas y las notificaciones están desactivadas para estos trabajos. Las sesiones persistentes usan Spring Session JDBC~\cite{springsession}.
+Cada \ruta{download\_job} tiene exactamente un propietario: un usuario autenticado o el HMAC de una cookie anónima. La cookie \path{BATCH_DOWNLOAD_OWNER} es aleatoria, \emph{HttpOnly}, \emph{SameSite=Lax}, segura en producción y válida durante veinticuatro horas. Una sesión iniciada después de crear un trabajo no elimina el acceso por cookie. CSRF permanece activo también para peticiones anónimas y las notificaciones están desactivadas para estos trabajos. Las sesiones persistentes usan Spring Session JDBC~\cite{springsession}.
 
 \subsection{Eventos y mensajería}
 
-Los exchanges versionados utilizan un sobre con \ruta{eventId}, tipo, \ruta{schemaVersion}, fecha, \ruta{correlationId}, \ruta{causationId} y payload. Los comandos de descarga contienen únicamente \ruta{jobId}, \ruta{itemId}, \ruta{appId} y \ruta{sourceRef}; el worker pide la resolución por un endpoint interno autenticado del scraper. El patrón outbox/inbox, los reintentos exponenciales y la cola DLQ proporcionan entrega al menos una vez sin transportar URL firmadas, cookies ni secretos. El servicio de notificaciones entrega los avisos mediante SMTP~\cite{smtp}.
+Los exchanges versionados utilizan un sobre con \ruta{eventId}, tipo, \ruta{schemaVersion}, fecha, \ruta{correlationId}, \ruta{causationId} y payload. Los comandos de descarga contienen referencias como \ruta{jobId}, \ruta{itemId}, \ruta{appId} y \ruta{sourceRef}; el worker pide metadatos y resolución por endpoints internos autenticados. El patrón outbox/inbox, los reintentos y la DLQ proporcionan entrega al menos una vez sin transportar URL firmadas ni cookies de propietario. El correo de acceso usa un destinatario y un token protegidos para su entrega, sin copiarlos a los registros generales. Notificaciones envía el enlace mediante la API HTTP de Resend; los avisos de finalización quedan excluidos de enero.
 
-\imagen{identity_notifications.pdf}{Verificación de identidad y notificaciones desacopladas.}
+\begin{landscape}\begin{figure}[p]\centering
+\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{C_Acceso_por_correo.pdf}
+\caption{Acceso mediante correo y entrega desacoplada por Resend HTTP.}
+\label{fig:C_Acceso_por_correo.pdf}
+\end{figure}\end{landscape}
 
 \section{Diseño procedimental}
 
@@ -193,8 +243,8 @@ Los exchanges versionados utilizan un sobre con \ruta{eventId}, tipo, \ruta{sche
 	\item Validar lista, sistema, arquitectura, región y formato.
 	\item Eliminar duplicados y comprobar que las aplicaciones están activas.
 	\item Aplicar cuotas y límites conocidos.
-	\item Crear \ruta{download\_jobs} y sus elementos en una transacción.
-	\item Publicar el identificador en RabbitMQ.
+	\item Crear \ruta{download\_jobs}, sus elementos y el evento outbox en una transacción.
+	\item Dejar la publicación en RabbitMQ al dispatcher, que recupera los eventos pendientes tras el commit.
 	\item Responder con código de aceptación e identificador del trabajo.
 \end{enumerate}
 
@@ -203,11 +253,11 @@ Los exchanges versionados utilizan un sobre con \ruta{eventId}, tipo, \ruta{sche
 \begin{enumerate}
 	\item Seleccionar una fuente \ruta{catalog\_available} compatible y mantener únicamente su \ruta{sourceRef} en navegador, outbox y RabbitMQ.
 	\item Recuperar el candidato estructuralmente válido por el endpoint interno autenticado.
-	\item Si su resolución ha caducado, adquirir el bloqueo y revalidarla justo antes de entregarla al worker.
-	\item Validar HTTPS, hostname, DNS, IP y puerto.
+	\item Si su resolución ha caducado, leer la revisión del candidato bajo bloqueo y cerrar la transacción antes de consultar la red.
+	\item Comprobar el esquema, el nombre de host, la resolución DNS y las direcciones públicas según el cliente. El trabajador exige HTTPS. Las comprobaciones del scraper distinguen la navegación de la aceptación de un binario.
 	\item Seguir un número limitado de redirecciones repitiendo la validación.
 	\item Comprobar destino público final, tipo de contenido, nombre y tamaño.
-	\item Persistir resultado y metadatos sin exponer secretos.
+	\item Recuperar el candidato bajo un nuevo bloqueo. Aplicar el resultado y los metadatos únicamente si la revisión todavía coincide.
 	\item Si hay éxito, renovar URL y metadatos sin cambiar \ruta{available}. Ante un fallo transitorio, devolver un error reintentable sin reclasificar; ante fallo terminal, invalidar el candidato.
 	\item Dejar que los triggers recalculen fuente, aplicación y contadores; si existe otra alternativa válida, la aplicación permanece disponible.
 \end{enumerate}
@@ -219,17 +269,18 @@ Cada elemento se descarga con un máximo configurable de intentos y los fallos t
 Durante la transferencia se controla el número real de bytes. Al terminar se compara con el tamaño anunciado cuando existe, se verifica el tipo y se rechaza cualquier archivo que exceda límites, cambie a HTTP o apunte a una red no pública.
 
 \subsection{Compresión y finalización}
+\hypertarget{zip-compresion}{}
 
-\begin{enumerate}
-	\item Reunir elementos válidos y errores finales.
-	\item Sanitizar y resolver nombres duplicados.
-	\item Generar \ruta{manifest.json}; los instaladores se guardan en la raíz y no se crean \ruta{README.txt} ni directorios de errores.
-	\item Construir el ZIP.
-	\item Publicarlo temporalmente en MinIO y registrar el objeto para su limpieza coordinada.
-	\item Marcar el trabajo como \ruta{READY}, \ruta{PARTIAL} si queda al menos un instalador, \ruta{MANUAL\_ONLY} si solo quedan accesos manuales o \ruta{FAILED} si fallan todos.
-	\item Eliminar instaladores intermedios.
-	\item Enviar aviso si fue solicitado.
-\end{enumerate}
+El worker reúne los resultados, normaliza los nombres y resuelve las colisiones. El manifiesto indica qué ocurrió con cada aplicación. En el lote de diez del apartado~\ref{sec:recuperacion-instaladores}, nueve instaladores se obtuvieron directamente y Audacity requirió un enlace a la página oficial.
+
+\begin{figure}[H]
+\centering
+\input{diagrams/C_estructura_zip.tikz}
+\caption{Contenido del ZIP del lote de diez aplicaciones.}
+\label{fig:contenido-zip}
+\end{figure}
+
+Si se obtienen todos los instaladores, el estado es \ruta{READY}. Si solo se recupera una parte, es \ruta{PARTIAL}. Si solo hay enlaces, es \ruta{MANUAL\_ONLY}. Si falla todo, es \ruta{FAILED}. El worker publica el ZIP disponible en MinIO, registra su limpieza, elimina los temporales y comunica el resultado para que la interfaz se actualice mediante SSE.
 
 \subsection{Cancelación y limpieza}
 
@@ -247,11 +298,15 @@ La cancelación fija una marca persistente y publica una señal para los workers
 
 Los triggers de fuente actualizan también \ruta{software\_apps.version} y \ruta{updated\_at} aunque la categoría no cambie. Así, una transición interna como \ruta{direct} a \ruta{fallback} invalida el token de cambios y refresca la interfaz sin alterar los cuatro contadores.
 
-\imagen{catalog_projection.pdf}{Propagación incremental de la clasificación y sus contadores.}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{C_Proyeccion_catalogo.pdf}
+\caption{Propagación incremental de la clasificación y sus contadores.}
+\label{fig:C_Proyeccion_catalogo.pdf}
+\end{figure}\FloatBarrier
 
 \subsection{Enriquecimiento y proyección semántica}
 
-El supervisor final del scraper genera descripciones con Groq y DeepSeek, valida el texto y lo persiste. No genera embeddings, recomendaciones ni bundles. El flujo semántico posterior es:
+El supervisor puede solicitar descripciones a OpenAI, comprueba los idiomas y guarda los textos válidos. Las búsquedas de aplicaciones y bundles se resuelven con el modelo de embeddings local. El flujo semántico es:
 
 \begin{enumerate}
 	\item Construir el documento canónico con una allowlist de metadatos y calcular SHA-256.
@@ -259,12 +314,12 @@ El supervisor final del scraper genera descripciones con Groq y DeepSeek, valida
 	\item Realizar upsert por hash, encolar cambios e inactivar documentos no vistos al cerrar el barrido.
 	\item Reclamar trabajos mediante lease y generar embeddings con la revisión inmutable seleccionada.
 	\item Comprobar dimensión, persistir vector y recalcular cobertura.
-	\item Construir el índice y activar la versión solo cuando la cobertura esperada coincide con la indexada.
-	\item Atender consultas semánticas; Core degrada íntegramente si falta el modelo, el índice está incompleto o falla cualquier precondición.
+	\item Actualizar snapshot, versión y cobertura. Los vectores vigentes pueden estar disponibles con cobertura parcial; el checkpoint del run solo avanza al completar el barrido o quedar vacío el catálogo esperado.
+	\item Atender consultas semánticas; Core degrada la petición completa si faltan modelo o vectores, se truncan los candidatos, hay error o falla una precondición. Una cobertura parcial válida conserva los candidatos semánticos.
 	\item Conservar el manifiesto y el volumen local para reconstrucción, sin descarga dinámica de pesos.
 \end{enumerate}
 
-La activación conserva la versión anterior. El comando administrativo interno puede restaurarla únicamente si sus embeddings siguen cubriendo todos los hashes actuales.
+La biblioteca del volumen de modelos puede conservar varias versiones en disco. La administración solicita la activación de una de ellas y el indexador prepara las colecciones de aplicaciones y de \emph{bundles}. PostgreSQL mantiene un solo registro de modelo efectivo. Si cambia la versión, la dimensión, algún prefijo o el umbral, \ruta{SemanticStore.ensure\_model} retira el registro anterior y las claves externas eliminan los vectores asociados. Para volver a una versión conservada se requiere una nueva activación y reconstruir los índices. Queda pendiente comprobar ese recorrido completo con pesos reales, por lo que RF-45 mantiene el estado parcial.
 
 \section{Diseño de seguridad}
 
@@ -272,18 +327,8 @@ Los secretos se proporcionan mediante el entorno. Se hace una diferencia entre l
 
 \section{Diseño de despliegue}
 
-El entorno local utiliza Docker Compose. La composición actual aplica redes internas para las dependencias y permite escalar servicios que no requieren exclusividad mediante \ruta{docker compose --scale}. Incluye:
+Docker Compose inicia los servicios de datos y comprueba su disponibilidad. El scraper, Core y el worker comparten MySQL. La búsqueda y el indexador usan PostgreSQL con pgvector y un volumen para el modelo y el índice. Notificaciones utiliza H2. Tras las migraciones, Core espera a \ruta{scraper-api} y \ruta{semantic-service}. RabbitMQ distribuye las tareas y MinIO almacena temporalmente los ZIP.
 
-\begin{itemize}
-	\item Servicios separados para Core API, scraper, worker, notificaciones, traducciones, búsqueda semántica e indexación.
-	\item MySQL compartido por Core y scraper, PostgreSQL/pgvector para la proyección semántica, H2 local para los inbox de worker y notificaciones, RabbitMQ, MinIO y Mailpit.
-	\item Healthchecks y readiness para ordenar dependencias; Core espera a \ruta{scraper-api} y \ruta{semantic-service}, y los dos motores aplican sus migraciones.
-	\item Volumen persistente para el modelo local y los artefactos de índice.
-	\item Comprobaciones de vida y disponibilidad.
-	\item Límites y solicitudes de recursos.
-	\item Volúmenes o almacenamiento de objetos para temporales controlados.
-	\item Secretos fuera de las imágenes.
-	\item Políticas de red y variables de entorno que restrinjan el acceso entre componentes.
-\end{itemize}
+La combinación de \path{docker-compose.yml} y \path{docker-compose.scale.yml} permite replicar Core y el worker en un servidor sin colisiones de puertos. Las réplicas comparten la autenticación, el registro de mensajes y los límites de reserva y empaquetado. Los bloqueos de archivos exigen un volumen temporal común. El anexo~\ref{anexo:pruebas} recoge el ensayo con dos réplicas por servicio.
 
-El scheduler mantiene exclusividad mediante lock persistente. El escalado automático de workers queda fuera de la composición inicial, pero puede basarse en longitud de cola y datos operativos. Playwright no se escala sin límites, porque cada navegador consume memoria y conexiones externas. La aplicación se despliega actualmente en Oracle mediante Coolify desde Compose/Git.
+El planificador usa un bloqueo persistente para evitar ejecuciones simultáneas. La configuración limita los recursos de Playwright, restringe el acceso entre servicios y mantiene los secretos fuera de las imágenes. El repositorio incluye la configuración para Coolify. El escalado automático y el reparto entre servidores quedan fuera del alcance del ensayo.

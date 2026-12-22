@@ -1,0 +1,40 @@
+%% Generado desde data/esquemas_2026-11-06.json; PK y FK, salvo H2 completo.
+%% Los nodos externos se repiten para mostrar las FK, sin trasladar su propiedad.
+erDiagram
+    direction LR
+    bundle_custom_tags {
+        varchar_80 normalized_tag PK
+        char_36 created_by FK
+    }
+    bundle_items {
+        binary_16 id PK
+        binary_16 bundle_id FK
+        binary_16 software_app_id FK
+    }
+    bundle_semantic_source_state {
+        tinyint id PK
+    }
+    bundle_stars {
+        binary_16 id PK
+        binary_16 bundle_id FK
+    }
+    bundle_tags {
+        binary_16 id PK
+        binary_16 bundle_id FK
+    }
+    bundles {
+        binary_16 id PK
+        char_36 owner_id FK
+    }
+    core_users {
+        char_36 id PK
+    }
+    software_apps {
+        binary_16 id PK
+    }
+    core_users |o..o{ bundles : "owner_id"
+    software_apps ||..o{ bundle_items : "software_app_id"
+    bundles ||..o{ bundle_items : "bundle_id"
+    bundles ||..o{ bundle_tags : "bundle_id"
+    core_users |o..o{ bundle_custom_tags : "created_by"
+    bundles ||..o{ bundle_stars : "bundle_id"

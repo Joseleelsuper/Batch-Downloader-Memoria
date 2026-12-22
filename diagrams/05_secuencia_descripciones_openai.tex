@@ -1,0 +1,36 @@
+\documentclass[tikz,border=3pt]{standalone}
+\input{diagrams/secuencia.tikz}
+\begin{document}
+\begin{tikzpicture}[secuencia,x=5.52cm,y=.61cm,
+  opcion/.style={rounded corners=2pt,draw=linea!78,line width=.7pt},
+  condicion/.style={anchor=west,inner sep=3pt,fill=white,font=\sffamily\bfseries,text=tinta}]
+\foreach \x in {0,...,3} \draw[guia] (\x,0) -- (\x,-20.4);
+\node[actor] at (0,0) {Cola en MySQL};
+\node[clave] at (1,0) {Scraper};
+\node[actor] at (2,0) {OpenAI};
+\node[actor] at (3,0) {Catálogo};
+
+\paso{1}{0}{1.86}{Reservar una tarea}
+\paso{1}{3}{3.03}{Consultar la ficha y su procedencia}
+\paso[vuelta]{3}{1}{4.20}{Devolver los metadatos}
+
+\draw[opcion] (-.23,-5.22) rectangle (3.23,-20.40);
+\node[condicion] at (-.14,-5.22) {Si el administrador ha editado el texto};
+\paso{1}{0}{6.62}{Conservar la edición y cerrar}
+\draw[guia] (-.23,-7.72) -- (3.23,-7.72);
+\node[condicion] at (-.14,-7.72) {Si falta la descripción y hay una clave configurada};
+\paso{1}{2}{9.18}{Solicitar una propuesta}
+\node[aclaracion] at (1.5,-10.65)
+  {\textbf{La consulta web es opcional.}};
+\paso[vuelta]{2}{1}{12.65}{Texto generado o error}
+\node[interno] at (1,-13.41) {Validar formato e idiomas};
+
+\draw[opcion] (-.15,-14.54) rectangle (3.15,-19.89);
+\node[condicion,text=mar] at (-.06,-14.54) {Propuesta válida};
+\paso{1}{3}{15.95}{Guardar descripciones y procedencia}
+\paso{1}{0}{17.12}{Completar la tarea}
+\draw[guia] (-.15,-18.05) -- (3.15,-18.05);
+\node[condicion] at (-.06,-18.05) {Fallo o respuesta inválida};
+\paso{1}{0}{19.42}{Registrar el fallo y reintentar}
+\end{tikzpicture}
+\end{document}

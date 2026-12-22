@@ -1,0 +1,20 @@
+%% Generado desde data/esquemas_2026-11-06.json; PK y FK, salvo H2 completo.
+%% Los nodos externos se repiten para mostrar las FK, sin trasladar su propiedad.
+erDiagram
+    direction LR
+    admin_audit_logs {
+        binary_16 id PK
+    }
+    core_inbox_messages {
+        char_36 message_id PK
+    }
+    core_outbox_events {
+        char_36 id PK
+    }
+    identity_auth_attempt_guard {
+        tinyint id PK
+    }
+    identity_auth_attempts {
+        varchar_24 scope PK
+        char_64 fingerprint PK
+    }
