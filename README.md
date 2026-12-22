@@ -2,7 +2,7 @@
 
 Memoria del proyecto de mi TFG Batch Downloader. Puedes encontrar el código del proyecto [aquí](https://github.com/joseleelsuper/batch-downloader).
 
-La raíz de `build/` contiene solo PDF. `latexmk` guarda los índices, la bibliografía y los registros de compilación en `build/auxiliares/`. Para conservar los enlaces entre ambos documentos, guárdalos juntos con los nombres `memoria.pdf` y `anexos.pdf`.
+La raíz de `build/` contiene únicamente `memoria.pdf` y `anexos.pdf`. Las figuras se generan directamente en `img/`. `latexmk` guarda los índices, la bibliografía y los registros de compilación en `build/auxiliares/`. Para conservar los enlaces entre ambos documentos, guárdalos juntos con los nombres `memoria.pdf` y `anexos.pdf`.
 
 En el paquete de entrega, las carpetas `Batch-Downloader` y `Batch-Downloader-Memoria` contienen las fuentes de la aplicación y de los documentos. Al descomprimirlo, ya se dispone de las figuras en PDF. Para recompilar sin modificarlas basta con el paso 3 desde el directorio de la memoria. Los dos primeros pasos permiten regenerarlas si se modifican los archivos de `diagrams/`. Las configuraciones de Mermaid y Puppeteer se guardan en `assets/`. Los tres bocetos antiguos de `diagrams/bocetos/` quedan fuera del bucle de generación.
 
@@ -41,11 +41,7 @@ for fichero in diagrams/*.mmd; do
     --iconPacks @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons || exit 1
 done
 
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build diagrams/*.tex || exit 1
-for fichero in diagrams/*.tex; do
-  nombre=$(basename "$fichero" .tex)
-  cp "build/$nombre.pdf" "img/$nombre.pdf"
-done
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=img diagrams/*.tex || exit 1
 ```
 
 ### 3. Compilar la memoria y los anexos

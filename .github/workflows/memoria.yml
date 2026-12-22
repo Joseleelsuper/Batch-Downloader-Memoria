@@ -32,7 +32,10 @@ jobs:
 
       - name: Avisar si se superan las 40 páginas recomendadas y comprobar el máximo interno de 45
         run: |
-          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build memoria.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=img diagrams/03_e5_nordpass.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build memoria.tex anexos.tex
           test -f build/auxiliares/memoria.toc
-          test -z "$(find build -maxdepth 1 -type f ! -name '*.pdf' -print -quit)"
+          test -s build/memoria.pdf
+          test -s build/anexos.pdf
+          test -z "$(find build -maxdepth 1 -type f ! -name memoria.pdf ! -name anexos.pdf -print -quit)"
           python3 tools/comprobar_memoria.py paginas build/memoria.pdf
