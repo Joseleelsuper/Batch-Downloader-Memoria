@@ -86,20 +86,20 @@ Un \emph{embedding} es un vector de números que un modelo calcula a partir de u
 
 En el ensayo se empleó \emph{multilingual-e5-base}~\cite{e5-tribunal}. El indexador reúne en un texto el nombre, el editor, las etiquetas, las descripciones y otros datos públicos de la aplicación. Anteponer \ruta{passage:} indica a E5 que está codificando una ficha. Al recibir la petición, el servicio antepone \ruta{query:} para indicar que se trata de una consulta. El mismo modelo genera dos vectores de 768 componentes, \(d\) para el documento y \(q\) para la consulta. El primero se guarda en PostgreSQL y puede reutilizarse en muchas búsquedas.
 
-La figura~\ref{fig:e5-nordpass} sigue ambos textos hasta la comparación. La expresión «gestor de contraseñas» resume la función de NordPass. Las dos salidas corresponden a observaciones sobre índices distintos.
+Cuanto menor es el ángulo \(\theta\) entre \(q\) y \(d\), mayor es la similitud coseno, \(\cos\theta=(q\cdot d)/(\lVert q\rVert\,\lVert d\rVert)\). El servicio normaliza ambos vectores a longitud uno, por lo que basta con calcular su producto escalar. El valor obtenido no expresa una probabilidad de acierto.
+
+En la figura~\ref{fig:e5-nordpass}, el vector \(d\) de NordPass es el eje del cono. El umbral \(\tau=0{,}82\) aplicado en pgvector~\cite{pgvector} admite consultas que formen con \(d\) un ángulo de hasta \(\arccos(0{,}82)\approx34{,}92^\circ\). Los ángulos se calculan a partir de las similitudes medidas. La posición alrededor del eje es ilustrativa.
 
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{03_e5_nordpass.pdf}
-\caption{Efecto del umbral en la selección de una ficha con E5 y pgvector.}
+\caption{Selección de NordPass en el índice de desarrollo.}
 \label{fig:e5-nordpass}
 \end{figure}
 
-La similitud coseno mide la coincidencia entre las direcciones de los vectores. Se calcula como \(\cos(q,d)=(q\cdot d)/(\lVert q\rVert\,\lVert d\rVert)\). El servicio normaliza los vectores a longitud uno, de modo que el coseno equivale a su producto escalar. Un valor próximo a uno indica direcciones parecidas. La puntuación carece de una interpretación directa como probabilidad de acierto.
+Las dos primeras consultas caen dentro del cono. NordPass ocupó el primer puesto al buscar por nombre (\(\theta_1\)) y el 26 al describir la tarea. La tercera quedó \(0{,}0017\) puntos por debajo del umbral, aunque sí recuperó la ficha en la web pública (véase el \href{anexos.pdf\#comparacion-busqueda}{apartado F.9}).
 
-Con pgvector~\cite{pgvector} se conservan las fichas cuya similitud alcanza el umbral \(\tau\) del modelo. Subirlo puede excluir respuestas útiles y bajarlo puede introducir resultados poco relacionados. Core pasa los candidatos a MySQL, que aplica los filtros y el orden solicitado antes de paginar. Así, incluso una buena coincidencia puede quedar fuera si el usuario exige otra plataforma.
-
-En el índice de desarrollo, la frase del ejemplo obtuvo para NordPass una similitud de \(0{,}8183\), inferior al umbral de \(0{,}82\). La ficha quedó fuera. Al escribir «NordPass», la similitud subió a \(0{,}8476\) y apareció en primer lugar. En la web pública, la frase inicial sí recuperó NordPass. El \href{anexos.pdf\#comparacion-busqueda}{apartado F.9} explica la diferencia observada y los límites de la comparación.
+Un umbral más alto puede excluir fichas útiles y uno más bajo puede admitir coincidencias débiles. Core envía los candidatos a MySQL, que aplica los filtros de plataforma y el orden solicitado antes de paginar.
 
 Si el modelo no está disponible o se interrumpe la enumeración por exceder el límite de candidatos, Core repite la búsqueda en modo literal y lo comunica al usuario. Una búsqueda semántica válida puede devolver cero resultados sin activar ese respaldo. El apartado~\ref{sec:busqueda-implementada} explica cómo se mantiene el índice y el capítulo~7 compara ambos modos.
 

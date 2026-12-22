@@ -1,50 +1,117 @@
-% NordPass aparece en segundo lugar en la observación pública del 21 de diciembre de 2026.
-% La consulta S01 del ensayo local obtuvo 0,818322 y quedó bajo el umbral de 0,82.
+% Figura 3.2. Fuente de los cosenos: data/ensayo_2026_12/nordpass.json.
+% Las consultas proceden de consultas.json (N01, T01 y S01).
+% Cada ángulo con d se obtiene de la similitud guardada. Los azimuts son ilustrativos.
+% Se usa una proyección ortográfica para representar un esquema en tres dimensiones.
+% Compilar con pdflatex 03_e5_nordpass.tex.
 \documentclass[tikz,border=2pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usetikzlibrary{arrows.meta}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta,calc}
 \definecolor{tinta}{HTML}{182E45}
 \definecolor{mar}{HTML}{006969}
-\definecolor{verde}{HTML}{126A38}
-\definecolor{fondo}{HTML}{EDF7F6}
 \definecolor{linea}{HTML}{526F83}
+\definecolor{verde}{HTML}{126A38}
+\definecolor{ocre}{HTML}{AD4B18}
+\definecolor{hielo}{HTML}{E7F5F3}
+\definecolor{borde}{HTML}{B5CCCF}
+
+% La primera coordenada es la componente en la dirección de la ficha d.
+% El radio de cada sección transversal es x*tan(theta_max).
+\newcommand{\umbral}{0.82}
+\newcommand{\simA}{0.8475974383834138}
+\newcommand{\simB}{0.8471266031265259}
+\newcommand{\simC}{0.8183223252988558}
+\newcommand{\decimal}[2]{\pgfmathprintnumber[fixed,fixed zerofill,precision=#1,use comma]{#2}}
+\newcommand{\angulo}[1]{\pgfmathparse{acos(#1)}\decimal{2}{\pgfmathresult}$^{\circ}$}
+
 \begin{document}
 \begin{tikzpicture}[
-  font=\sffamily\fontsize{10}{12}\selectfont,
-  every node/.style={text=tinta,inner sep=0pt},
-  ficha/.style={align=left,text width=3.56cm,inner xsep=5pt,minimum height=1.57cm,
-    fill=black!3,draw=linea!65,line width=.55pt,rounded corners=2pt},
-  modelo/.style={align=center,minimum width=2.04cm,minimum height=1.13cm,
-    fill=fondo,draw=mar,rounded corners=2pt,line width=.7pt},
-  paso/.style={draw=linea,line width=.75pt,-{Stealth[length=2.1mm,width=1.5mm]}},
-  etiqueta/.style={font=\sffamily\bfseries\fontsize{9}{11}\selectfont,text=mar}
-]
-\node[ficha] (ficha) at (0,1.00)
-  {\textbf{NordPass}\\Gestor de\\contraseñas};
-\node[ficha] (consulta) at (0,-1.00)
-  {\textbf{Consulta}\\«custodiar las claves\\de mis cuentas»};
-\node[modelo] (doc) at (3.53,1.00) {\textbf{E5}\\\texttt{passage:}};
-\node[modelo] (preg) at (3.53,-1.00) {\textbf{E5}\\\texttt{query:}};
-\draw[paso] (ficha) -- (doc);
-\draw[paso] (consulta) -- (preg);
-\node[align=center,minimum width=2.91cm,minimum height=1.60cm,
-  fill=tinta,rounded corners=2pt,text=white] (cos) at (7.08,0)
-  {\textbf{pgvector}\\[3pt]¿$\cos(q,d)\geq \tau$?};
-\draw[paso] (doc.east) -- ++(.54,0) node[midway,above=3pt] {$d$}
-  |- ([yshift=9pt]cos.west);
-\draw[paso] (preg.east) -- ++(.54,0) node[midway,below=3pt] {$q$}
-  |- ([yshift=-9pt]cos.west);
-\node[modelo,minimum height=1.60cm,minimum width=2.40cm] (sql) at (10.60,0)
-  {\textbf{MySQL}\\Filtros\\y orden};
-\draw[paso,draw=verde,line width=1.1pt] (cos) --
-  node[midway,above=3pt,etiqueta,text=verde] {Sí} (sql);
-\draw[paso,draw=verde,line width=1.1pt] (sql.south) -- ++(0,-.50);
-\draw[paso] (cos.south) -- node[midway,left=4pt,etiqueta,text=linea] {No} ++(0,-.50);
-\node[anchor=north,align=center] at (7.08,-1.43)
-  {\textbf{Desarrollo}\\[-1pt]$0{,}8183<0{,}82$};
-\node[anchor=north,align=center,text=verde] at (10.60,-1.43)
-  {\textbf{Web pública}\\[-1pt]2.ª posición};
+  font=\sffamily\fontsize{10.2}{12.3}\selectfont,
+  every node/.style={inner sep=0pt,text=tinta},
+  rotulo/.style={font=\sffamily\bfseries\fontsize{10}{12}\selectfont},
+  indice/.style={circle,fill=#1,draw=white,line width=.65pt,minimum size=14pt,
+           text=white,font=\sffamily\bfseries\small},
+  vector/.style={draw=#1,line width=1.35pt,
+     -{Stealth[length=2.55mm,width=2mm]},preaction={draw=white,line width=2.7pt}},
+  rejilla/.style={draw=mar!36,line width=.36pt},
+  arco/.style={draw=mar!80,line width=.65pt}]
+\pgfmathsetmacro{\radio}{sqrt(1-\umbral*\umbral)}
+\pgfmathsetmacro{\limite}{acos(\umbral)}
+\pgfmathsetmacro{\betaVista}{25}
+\pgfmathsetmacro{\contacto}{acos(tan(\betaVista)*\radio/\umbral)}
+\pgfmathsetmacro{\escala}{4.28}
+\pgfmathsetmacro{\proyX}{\escala*cos(\betaVista)}
+\pgfmathsetmacro{\proyZ}{-\escala*sin(\betaVista)}
+% Proyección ortográfica. El semieje x sigue la dirección de d.
+\begin{scope}[shift={(.29,0)},x={(\proyX cm,0cm)},
+  y={(0cm,\escala cm)},z={(\proyZ cm,0cm)}]
+  \coordinate (O) at (0,0,0);
+  \coordinate (D) at (1,0,0);
+  \coordinate (L) at (\umbral,0,0);
+  \coordinate (U) at (\umbral,{\radio*sin(\contacto)},{\radio*cos(\contacto)});
+  \coordinate (V) at (\umbral,{-\radio*sin(\contacto)},{\radio*cos(\contacto)});
+  \def\aro#1#2#3{plot[domain=#2:#3,samples=61,variable=\a]
+    ({#1*\umbral},{#1*\radio*sin(\a)},{#1*\radio*cos(\a)})}
+  \path[top color=mar!26,middle color=mar!6,bottom color=mar!33]
+     (O) -- (U) -- (L) -- (V) -- cycle;
+  \path[left color=mar!22,right color=mar!5] \aro{1}{0}{360} -- cycle;
+  \foreach \f in {.25,.5,.75}{
+    \draw[rejilla] \aro{\f}{-\contacto}{\contacto};
+    \draw[rejilla,densely dashed,opacity=.55] \aro{\f}{\contacto}{360-\contacto};
+  }
+  \foreach \a in {-45,-25,0,25,45}
+    \draw[rejilla] (O) -- (\umbral,{\radio*sin(\a)},{\radio*cos(\a)});
+  \draw[arco] (V) -- (O) -- (U);
+  \draw[arco,dash pattern=on 2pt off 1.8pt] \aro{1}{\contacto}{360-\contacto};
+  \draw[arco] \aro{1}{-\contacto}{\contacto};
+  \foreach \i/\s/\az in {1/\simA/42,2/\simB/-149,3/\simC/-\contacto}{
+    \coordinate (Q\i) at (\s,{sqrt(1-\s*\s)*sin(\az)},{sqrt(1-\s*\s)*cos(\az)});
+  }
+  \draw[vector=tinta] (O) -- (D);
+  \draw[vector=verde] (O) -- (Q1);
+  \draw[vector=verde] (O) -- (Q2);
+  \draw[vector=ocre] (O) -- (Q3);
+\end{scope}
+\fill[tinta] (O) circle (2pt);
+\node[anchor=south east] at ([xshift=-5pt,yshift=5pt]D) {$\boldsymbol{d}$};
+\node[indice=verde] at ($(O)!1.115!(Q1)$) {1};
+\node[indice=verde] at ($(O)!1.09!(Q2)$) {2};
+\node[indice=ocre] at ($(O)!1.10!(Q3)$) {3};
+\pgfmathanglebetweenpoints{\pgfpointanchor{O}{center}}{\pgfpointanchor{Q1}{center}}
+\let\anguloVista\pgfmathresult
+\draw[draw=tinta,line width=.65pt] ([xshift=8mm]O) arc (0:\anguloVista:.8);
+\node[inner sep=0pt] at ($(O)+({\anguloVista/2}:1.19)$) {$\theta_{1}$};
+\node[rotulo,text=mar,anchor=west] at (0,2.60) {Cono de aceptación};
+\node[anchor=west] at (0,-2.61) {\small $\boldsymbol d$ \; Ficha de NordPass};
+% Las filas siguen el orden de los cosenos y la banda indica el corte.
+\begin{scope}[shift={(5.32,0)}]
+  \def\ancho{9.42}
+  \def\ang{5.36}
+  \def\coseno{7.08}
+  \def\pasa{8.77}
+  \node[rotulo,anchor=west] at (.03,2.60) {Consulta a E5};
+  \node[rotulo] at (\ang,2.60) {Ángulo};
+  \node[rotulo] at (\coseno,2.60) {Coseno};
+  \node[rotulo] at (\pasa,2.60) {¿Pasa?};
+  \draw[tinta,line width=.8pt] (0,2.24) -- (\ancho,2.24);
+  \draw[borde,line width=.45pt] (0,1.08) -- (\ancho,1.08);
+  \fill[hielo,rounded corners=1.5pt] (0,-.37) rectangle (\ancho,-1.23);
+  \node[rotulo,anchor=west,text=mar] at (.12,-.80) {Umbral configurado};
+  \node[text=mar] at (\ang,-.80) {\angulo{\umbral}};
+  \node[text=mar] at (\coseno,-.80) {\decimal{4}{\umbral}};
+  \node[text=mar] at (\pasa,-.80) {---};
+  \foreach \i/\pos/\valor/\tinte/\res in
+    {1/1.66/\simA/verde/Sí,2/.36/\simB/verde/Sí,3/-1.97/\simC/ocre/No}{
+    \node[indice=\tinte] at (.32,\pos) {\i};
+    \node at (\ang,\pos) {\angulo{\valor}};
+    \node at (\coseno,\pos) {\decimal{4}{\valor}};
+    \node[rotulo,text=\tinte] at (\pasa,\pos) {\res};
+  }
+  \node[anchor=west] at (.82,1.66) {NordPass};
+  \node[anchor=west,align=left] at (.82,.36) {guardar y gestionar\\mis contraseñas};
+  \node[anchor=west,align=left] at (.82,-1.97) {custodiar las claves\\de mis cuentas};
+  \draw[tinta,line width=.6pt] (0,-2.66) -- (\ancho,-2.66);
+\end{scope}
 \end{tikzpicture}
 \end{document}
