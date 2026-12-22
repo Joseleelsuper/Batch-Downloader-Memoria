@@ -124,7 +124,7 @@ def main() -> None:
             raise SystemExit(f"Caso de uso desconocido en {item['id']}")
         if item["status"] != "R" and not item["groups"]:
             raise SystemExit(f"Requisito vigente sin referencias: {item['id']}")
-    output = ROOT / "tex/trazabilidad_requisitos.tex"
+    output = ROOT / "tex/fragmentos/trazabilidad_requisitos.tex"
     rendered = generate(data)
     if args.check:
         if not output.exists() or output.read_text(encoding="utf-8") != rendered:

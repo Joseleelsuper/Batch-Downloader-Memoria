@@ -173,7 +173,7 @@ def main() -> None:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     data = json.loads((ROOT / "data/esquemas_2026-11-06.json").read_text(encoding="utf-8"))
-    outputs = {ROOT / "tex/diccionario_datos.tex": dictionary(data)}
+    outputs = {ROOT / "tex/fragmentos/diccionario_datos.tex": dictionary(data)}
     view_tex = ["% Generado desde tools/generar_diseno_datos.py. No editar a mano."]
     all_tables = {(s["engine"], t["name"]): t for s in data["stores"] for t in s["tables"]
                   if not t["frameworkMetadata"]}
@@ -197,7 +197,7 @@ def main() -> None:
             r"\end{figure}",
             r"\end{landscape}" if wide else r"\clearpage",
         ])
-    outputs[ROOT / "tex/modelo_relacional.tex"] = "\n".join(view_tex) + "\n"
+    outputs[ROOT / "tex/fragmentos/modelo_relacional.tex"] = "\n".join(view_tex) + "\n"
     if len(covered) != len(set(covered)) or set(covered) != set(all_tables):
         raise SystemExit("Las vistas no cubren cada tabla funcional exactamente una vez.")
     if len(all_tables) != data["functionalTables"] or sum(len(t["columns"]) for t in all_tables.values()) != data["functionalColumns"]:
