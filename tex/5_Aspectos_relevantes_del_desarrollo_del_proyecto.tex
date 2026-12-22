@@ -40,7 +40,7 @@ La parte superior agrupa los servicios que traducen la interfaz, buscan por sign
 
 Core, el scraper y el trabajador comparten MySQL. Cada servicio gestiona sus tablas y su historial de migraciones. El servicio de notificaciones usa H2 para recordar qué mensajes ha tratado. PostgreSQL conserva el índice que se puede reconstruir a partir del catálogo y MinIO almacena temporalmente los resultados.
 
-\diagramaapaisado{architecture_containers.pdf}{Contenedores implementados y dependencias principales.}{fig:contenedores-implementados}
+\diagramaapaisado{05_arquitectura_contenedores.pdf}{Contenedores implementados y dependencias principales.}{fig:contenedores-implementados}
 
 \section{Clasificación materializada del catálogo}
 
@@ -51,7 +51,7 @@ MySQL conserva el estado calculado y los totales de estas tres categorías. Cuan
 El 21 de diciembre de 2026 a las 14:14 UTC, el catálogo público mostraba 17\,115 aplicaciones disponibles de 17\,577 (97,37\,\%) y 462 en revisión. A las 14:17, la consulta del apartado~\ref{sec:conceptos-semantica} devolvió cero coincidencias literales y 45 resultados semánticos. La captura muestra las tres primeras fichas por relevancia. NordPass ocupa el segundo lugar.
 
 \begin{center}
-\includegraphics[width=\linewidth]{catalogo_nordpass.png}
+\includegraphics[width=\linewidth]{05_catalogo_nordpass.png}
 
 {\small\emph{Catálogo público. Captura propia del 21 de diciembre de 2026.}}
 \end{center}
@@ -65,11 +65,11 @@ Antes de publicar el encargo, Core reserva el espacio necesario. Si los primeros
 
 El trabajador solicita al scraper los enlaces validados, obtiene los archivos y escribe el ZIP en MinIO. Los eventos de progreso vuelven a Core a través de RabbitMQ. El navegador recibe los cambios mediante eventos enviados por el servidor (SSE) y recurre a consultas periódicas si se interrumpe el canal. Al recibir el aviso de disponibilidad, solicita el archivo a Core.
 
-\diagramaapaisado{sequenceDiagram_general.pdf}{Descarga completa desde la aceptación del trabajo hasta la limpieza.}{fig:secuencia-general}
+\diagramaapaisado{05_secuencia_descarga.pdf}{Descarga completa desde la aceptación del trabajo hasta la limpieza.}{fig:secuencia-general}
 
-La figura~\ref{fig:download_job_states.pdf} permite seguir también los casos en que falta un instalador. El trazo verde grueso indica el recorrido completo. Las ramas finas distinguen una entrega parcial, una exclusivamente manual y los casos en que no se puede ofrecer un ZIP.
+La figura~\ref{fig:05_estados_descarga.pdf} permite seguir también los casos en que falta un instalador. El trazo verde grueso indica el recorrido completo. Las ramas finas distinguen una entrega parcial, una exclusivamente manual y los casos en que no se puede ofrecer un ZIP.
 
-\imagen{download_job_states.pdf}{Estados de un trabajo de descarga y resultados posibles.}{0.91}
+\imagen{05_estados_descarga.pdf}{Estados de un trabajo de descarga y resultados posibles.}{0.91}
 
 \subsection{Contenido y entrega del ZIP}
 \label{sec:contenido-zip}
@@ -108,7 +108,7 @@ El administrador mantiene las colecciones oficiales. Cada usuario registrado ges
 
 En el momento de descargar, Core aplica el máximo de cien aplicaciones e identifica las que deben omitirse por falta de instalador. De este modo, una colección guardada hace meses se evalúa con las fuentes disponibles al volver a utilizarla.
 
-\diagramaapaisado{sequenceDiagram_bundle.pdf}{Secuencia de consulta, mantenimiento administrativo y descarga de un bundle.}{fig:secuencia-bundles}
+\diagramaapaisado{05_secuencia_bundle.pdf}{Secuencia de consulta, mantenimiento administrativo y descarga de un bundle.}{fig:secuencia-bundles}
 
 \section{Instaladores Linux y alternativas manuales}
 
@@ -126,7 +126,7 @@ Cuando hay una clave de OpenAI configurada, el proceso reúne los metadatos de l
 
 La figura~\ref{fig:secuencia-descripciones} muestra qué ocurre con una tarea pendiente. Una edición manual queda protegida frente a la actualización automática. Si la propuesta es válida, se guardan el texto, el proveedor, el modelo, la fecha y la huella de entrada. Los errores quedan registrados para decidir si procede otro intento.
 
-\diagramaapaisado{sequenceDiagram_llmSearch.pdf}{Generación y validación de descripciones del catálogo.}{fig:secuencia-descripciones}
+\diagramaapaisado{05_secuencia_descripciones_openai.pdf}{Generación y validación de descripciones del catálogo.}{fig:secuencia-descripciones}
 
 Al editar una ficha, el administrador puede comprobar la procedencia de la propuesta antes de publicarla. Si cambia el contenido, se registra el origen \ruta{admin\_manual}. Si conserva el texto, se mantiene la atribución al proveedor. La marca refleja la procedencia del contenido publicado. La generación de vectores se realiza después y de forma independiente.
 
@@ -194,7 +194,7 @@ Spring Boot Actuator~\cite{actuator} permite comprobar si Core está activo (\ru
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=\linewidth]{actuator_core.pdf}
+\includegraphics[width=\linewidth]{05_actuator_core_produccion.pdf}
 \caption{Core en producción el 21 de diciembre de 2026 a las 20:16 UTC.}
 \label{fig:actuator-core}
 \end{figure}

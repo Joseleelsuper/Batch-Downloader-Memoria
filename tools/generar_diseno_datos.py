@@ -182,12 +182,12 @@ def main() -> None:
         tables = {name: table for (kind, name), table in all_tables.items() if kind == engine}
         selected = names.split()
         covered.extend((engine, name) for name in selected)
-        outputs[ROOT / f"diagrams/relacional_{identifier}.mmd"] = diagram(tables, selected, engine)
+        outputs[ROOT / f"diagrams/C_Relacional_{identifier}.mmd"] = diagram(tables, selected, engine)
         wide = identifier not in {"07_control", "10_notificaciones"}
-        image = (r"\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{relacional_"
-                 if wide else r"\includegraphics[width=0.75\textwidth,height=0.85\textheight,keepaspectratio]{relacional_")
+        image = (r"\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{C_Relacional_"
+                 if wide else r"\includegraphics[width=0.75\textwidth,height=0.85\textheight,keepaspectratio]{C_Relacional_")
         if identifier == "07_control":
-            image = r"\includegraphics[width=0.50\textwidth,height=0.60\textheight,keepaspectratio]{relacional_"
+            image = r"\includegraphics[width=0.50\textwidth,height=0.60\textheight,keepaspectratio]{C_Relacional_"
         view_tex.extend([
             r"\clearpage\begin{landscape}" if wide else r"\clearpage",
             r"\begin{figure}[p]\centering",

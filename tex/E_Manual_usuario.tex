@@ -10,13 +10,13 @@ Las capturas de este manual proceden de una instancia de desarrollo de la revisi
 
 Abra \emph{Catálogo} y escriba un nombre o una tarea. Cada fila muestra la aplicación, su editor, los sistemas compatibles y la versión. La flecha de la derecha abre la ficha. Las casillas de la izquierda permiten reunir varios programas en una descarga.
 
-En el panel \emph{Filtros} elija \emph{Todas}, \emph{Disponibles}, \emph{Revisión} o \emph{Sin instalador}. Puede acotar la lista por etiquetas, editor, sistema y arquitectura. En \emph{S.O.} pulse un icono para activar o desactivar esa plataforma. Debe quedar al menos una activa. Para reproducir la figura~\ref{fig:manual-filtros}, escriba «nord» en modo \emph{Literal}, elija \emph{Disponibles} y deje activo solo Windows. Marque NordLocker y NordPass. Aunque filtre por Windows, la fila de NordPass también muestra macOS porque la ficha conserva todos sus sistemas compatibles.
+En el panel \emph{Filtros} elija \emph{Todas}, \emph{Disponibles}, \emph{Revisión} o \emph{Sin instalador}. Puede acotar la lista por etiquetas, editor, sistema y arquitectura. En \emph{S.O.} pulse un icono para activar o desactivar esa plataforma. Debe quedar al menos una activa. Para reproducir la figura~\ref{fig:E_Manual_filtros}, escriba «nord» en modo \emph{Literal}, elija \emph{Disponibles} y deje activo solo Windows. Marque NordLocker y NordPass. Aunque filtre por Windows, la fila de NordPass también muestra macOS porque la ficha conserva todos sus sistemas compatibles.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{manual-filtros.png}
+\includegraphics[width=\linewidth]{E_Manual_filtros.png}
 \caption{Filtro de Windows y selección de NordLocker y NordPass.}
-\label{fig:manual-filtros}
+\label{fig:E_Manual_filtros}
 \end{figure}
 
 El marcapáginas lateral oculta o muestra los filtros y recuerda la elección. En una pantalla pequeña se despliegan encima de la tabla. Para compartir una búsqueda con sus filtros, copie la dirección de la página.
@@ -32,8 +32,8 @@ En la figura~\ref{fig:manual-modos} se ha escrito «custodiar las claves de mis 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{manual-literal.png}\par\medskip
-\includegraphics[width=\linewidth]{manual-semantica.png}
+\includegraphics[width=\linewidth]{E_Manual_busqueda_literal.png}\par\medskip
+\includegraphics[width=\linewidth]{E_Manual_busqueda_semantica.png}
 \caption{La misma consulta en modo literal (arriba) y semántico (abajo) en el catálogo de desarrollo.}
 \label{fig:manual-modos}
 \end{figure}
@@ -47,13 +47,13 @@ Si necesita una versión concreta dentro de un bundle, despliegue la ficha de la
 \newpage
 \subsection{Elegir un destino Linux}
 
-Para Linux, indique la distribución y la arquitectura del equipo donde instalará los programas. Puede consultar la arquitectura ejecutando \ruta{uname -m} en ese equipo. Elija APT, DNF, Pacman, Zypper o la opción de aplicaciones portables. Revise las cantidades que aparecen en la parte inferior antes de pulsar \emph{Preparar ZIP}. En la figura~\ref{fig:manual-linux} se han seleccionado Audacity y KeePassXC.
+Para Linux, indique la distribución y la arquitectura del equipo donde instalará los programas. Puede consultar la arquitectura ejecutando \ruta{uname -m} en ese equipo. Elija APT, DNF, Pacman, Zypper o la opción de aplicaciones portables. Revise las cantidades que aparecen en la parte inferior antes de pulsar \emph{Preparar ZIP}. En la figura~\ref{fig:E_Manual_perfil_linux} se han seleccionado Audacity y KeePassXC.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.83\linewidth]{manual-linux.png}
+\includegraphics[width=.83\linewidth]{E_Manual_perfil_linux.png}
 \caption{Vista previa de dos aplicaciones para Linux en un equipo x86\_64.}
-\label{fig:manual-linux}
+\label{fig:E_Manual_perfil_linux}
 \end{figure}
 
 En el ejemplo, la opción APT permite preparar las dos aplicaciones para un equipo con Ubuntu, Debian o Mint. Si el recuento incluye elementos manuales, tendrá que completar su instalación por separado. Si aparecen elementos no disponibles, compruebe que ha seleccionado el sistema y la arquitectura de destino correctos.
@@ -63,13 +63,13 @@ Preparar el ZIP no instala programas en el equipo desde el que navega. Puede gua
 \newpage
 \subsection{Seguir el progreso y recuperar el ZIP}
 
-El panel de descargas muestra cuántos instaladores están listos, cuántos quedan pendientes y si ha habido algún problema. Puede pulsar \emph{Cancelar} durante la preparación. En la figura~\ref{fig:manual-progreso} se están preparando 7-Zip, KeePassXC y Audacity para Windows. Este ejemplo se preparó aparte de las mediciones del apartado~\ref{sec:recuperacion-instaladores}.
+El panel de descargas muestra cuántos instaladores están listos, cuántos quedan pendientes y si ha habido algún problema. Puede pulsar \emph{Cancelar} durante la preparación. En la figura~\ref{fig:E_Manual_progreso_descarga} se están preparando 7-Zip, KeePassXC y Audacity para Windows. Este ejemplo se preparó aparte de las mediciones del apartado~\ref{sec:recuperacion-instaladores}.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.68\linewidth]{manual-progreso.png}
+\includegraphics[width=.68\linewidth]{E_Manual_progreso_descarga.png}
 \caption{Preparación del ZIP con un instalador listo, uno pendiente y una incidencia.}
-\label{fig:manual-progreso}
+\label{fig:E_Manual_progreso_descarga}
 \end{figure}
 
 Mantenga abierta la sesión hasta que se complete la transferencia. Si el navegador no inicia la descarga, pulse \emph{Obtener ZIP}. Desplácese hacia abajo dentro del panel si el botón queda fuera de la vista. Los navegadores compatibles permiten reanudar una transferencia interrumpida.
@@ -79,26 +79,26 @@ La aplicación retira el archivo temporal tras confirmar el guardado, cancelar e
 \newpage
 \subsection{Actuar ante una descarga parcial}
 
-Si ve \emph{ZIP preparado parcialmente}, despliegue \emph{Ver incidencias}. En la figura~\ref{fig:manual-parcial} hay dos instaladores listos. La aplicación no pudo comprobar el de Audacity. Para conseguirlo, puede pulsar \emph{Abrir página oficial} o volver a intentarlo más tarde. Conserve el código técnico si necesita comunicar el problema.
+Si ve \emph{ZIP preparado parcialmente}, despliegue \emph{Ver incidencias}. En la figura~\ref{fig:E_Manual_descarga_parcial} hay dos instaladores listos. La aplicación no pudo comprobar el de Audacity. Para conseguirlo, puede pulsar \emph{Abrir página oficial} o volver a intentarlo más tarde. Conserve el código técnico si necesita comunicar el problema.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.60\linewidth]{manual-parcial.png}
+\includegraphics[width=.60\linewidth]{E_Manual_descarga_parcial.png}
 \caption{Incidencia de Audacity y enlace a la página oficial del editor.}
-\label{fig:manual-parcial}
+\label{fig:E_Manual_descarga_parcial}
 \end{figure}
 
 Al abrir el ZIP, consulte \ruta{manifest.json} para identificar los archivos recibidos. Un acceso \ruta{.url} abre la página desde la que debe obtener el instalador manualmente. Extraiga los archivos antes de utilizarlos.
 
 \section{Bundles, cuenta e historial}
 
-Un \emph{bundle} es una colección de aplicaciones que puede volver a utilizar. En el panel personal, abra \emph{Mis bundles} y pulse \emph{Nuevo bundle}. Elija las aplicaciones, asigne un nombre y guarde la colección. Para cambiar el contenido o la visibilidad, pulse el nombre de la colección. La figura~\ref{fig:manual-colecciones} muestra cómo distinguir las dos opciones.
+Un \emph{bundle} es una colección de aplicaciones que puede volver a utilizar. En el panel personal, abra \emph{Mis bundles} y pulse \emph{Nuevo bundle}. Elija las aplicaciones, asigne un nombre y guarde la colección. Para cambiar el contenido o la visibilidad, pulse el nombre de la colección. La figura~\ref{fig:E_Manual_colecciones} muestra cómo distinguir las dos opciones.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{manual-colecciones.png}
+\includegraphics[width=\linewidth]{E_Manual_colecciones.png}
 \caption{Colecciones pública y privada de una cuenta de prueba.}
-\label{fig:manual-colecciones}
+\label{fig:E_Manual_colecciones}
 \end{figure}
 
 Una colección pública se puede consultar desde el catálogo. Las privadas solo son accesibles desde la cuenta de su propietario. El administrador mantiene las oficiales. Puede personalizar una selección pública y guardar una copia privada sin alterar el original. En el panel personal encontrará también el historial de descargas.

@@ -16,7 +16,7 @@ La figura~\ref{fig:datos-conceptuales} relaciona cuentas, bundles, propuestas, a
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{data_conceptual.pdf}
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{C_Modelo_conceptual_catalogo.pdf}
 \caption{Modelo conceptual del catálogo, los bundles, las propuestas y las descargas.}
 \label{fig:datos-conceptuales}
 \end{figure}
@@ -89,16 +89,16 @@ La figura~\ref{fig:datos-semanticos-conceptuales} separa documento, modelo, vect
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth,height=0.65\textheight,keepaspectratio]{semantic_conceptual.pdf}
+\includegraphics[width=0.85\textwidth,height=0.65\textheight,keepaspectratio]{C_Modelo_conceptual_busqueda.pdf}
 \caption{Modelo conceptual de la proyección semántica, aplicado a sus dos colecciones.}
 \label{fig:datos-semanticos-conceptuales}
 \end{figure}
 \FloatBarrier
 
 \begin{figure}[p]\centering
-\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{data_ownership.pdf}
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{C_Propiedad_datos.pdf}
 \caption{Propiedad de esquemas y almacenamiento. Los transportes se detallan en la arquitectura.}
-\label{fig:data_ownership.pdf}
+\label{fig:C_Propiedad_datos.pdf}
 \end{figure}\FloatBarrier
 
 \subsection{Inbox de notificaciones y almacenamiento no relacional}
@@ -152,9 +152,9 @@ Semantic service e indexer & Documentos, embeddings locales, búsqueda semántic
 La composición declara procesos separados. Scraper, Core y worker comparten MySQL 8.4 con propietarios de esquema e historiales separados; solo notificaciones usa H2 local. MinIO conserva objetos temporales~\cite{minio}; RabbitMQ intercambia identificadores y metadatos de correlación~\cite{rabbitmq}. El correo de acceso se envía a Resend mediante \verb|POST /emails|; Mailpit y SMTP no forman parte de esta composición. Las métricas expuestas se distinguen de una instalación externa de monitorización.
 
 \begin{landscape}\begin{figure}[p]\centering
-\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{architecture_containers.pdf}
-\caption{Comunicación entre los servicios desplegables. La propiedad de sus almacenes se detalla en la figura~\ref{fig:data_ownership.pdf}.}
-\label{fig:architecture_containers.pdf}
+\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{05_arquitectura_contenedores.pdf}
+\caption{Comunicación entre los servicios desplegables. La propiedad de sus almacenes se detalla en la figura~\ref{fig:C_Propiedad_datos.pdf}.}
+\label{fig:05_arquitectura_contenedores.pdf}
 \end{figure}\end{landscape}
 
 \subsection{Pipeline del scraper}
@@ -162,9 +162,9 @@ La composición declara procesos separados. Scraper, Core y worker comparten MyS
 El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas SQL. El pipeline persistente enlaza \ruta{searcher\_filter}, \ruta{filter\_scraper}, \ruta{scraper\_so\_filter} y \ruta{so\_filter\_descriptor}; sus workers aplican leases, reintentos, backpressure y pausa cooperativa. \ruta{PlatformScraperWorker} obtiene metadatos, candidatos e iconos dentro de su etapa. No existe una cola \ruta{icon\_enrichment}. La última etapa puede solicitar descripciones a OpenAI. El validador de fuentes determina por separado la disponibilidad de los instaladores.
 
 \begin{figure}[p]\centering
-\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{scraper_pipeline.pdf}
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{C_Flujo_scraper.pdf}
 \caption{Pipeline persistente. Las aristas nombran sus cuatro colas, sujetas a leases, reintentos y pausa cooperativa.}
-\label{fig:scraper_pipeline.pdf}
+\label{fig:C_Flujo_scraper.pdf}
 \end{figure}\FloatBarrier
 
 \subsection{Contratos HTTP principales}
@@ -228,9 +228,9 @@ Cada \ruta{download\_job} tiene exactamente un propietario: un usuario autentica
 Los exchanges versionados utilizan un sobre con \ruta{eventId}, tipo, \ruta{schemaVersion}, fecha, \ruta{correlationId}, \ruta{causationId} y payload. Los comandos de descarga contienen referencias como \ruta{jobId}, \ruta{itemId}, \ruta{appId} y \ruta{sourceRef}; el worker pide metadatos y resolución por endpoints internos autenticados. El patrón outbox/inbox, los reintentos y la DLQ proporcionan entrega al menos una vez sin transportar URL firmadas ni cookies de propietario. El correo de acceso usa un destinatario y un token protegidos para su entrega, sin copiarlos a los registros generales. Notificaciones envía el enlace mediante la API HTTP de Resend; los avisos de finalización quedan excluidos de enero.
 
 \begin{landscape}\begin{figure}[p]\centering
-\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{identity_notifications.pdf}
+\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{C_Acceso_por_correo.pdf}
 \caption{Acceso mediante correo y entrega desacoplada por Resend HTTP.}
-\label{fig:identity_notifications.pdf}
+\label{fig:C_Acceso_por_correo.pdf}
 \end{figure}\end{landscape}
 
 \section{Diseño procedimental}
@@ -298,9 +298,9 @@ La cancelación fija una marca persistente y publica una señal para los workers
 Los triggers de fuente actualizan también \ruta{software\_apps.version} y \ruta{updated\_at} aunque la categoría no cambie. Así, una transición interna como \ruta{direct} a \ruta{fallback} invalida el token de cambios y refresca la interfaz sin alterar los cuatro contadores.
 
 \begin{figure}[p]\centering
-\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{catalog_projection.pdf}
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{C_Proyeccion_catalogo.pdf}
 \caption{Propagación incremental de la clasificación y sus contadores.}
-\label{fig:catalog_projection.pdf}
+\label{fig:C_Proyeccion_catalogo.pdf}
 \end{figure}\FloatBarrier
 
 \subsection{Enriquecimiento y proyección semántica}

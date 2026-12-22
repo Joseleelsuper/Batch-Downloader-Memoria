@@ -4,7 +4,7 @@ Memoria del proyecto de mi TFG Batch Downloader. Puedes encontrar el código del
 
 Los PDF de la memoria y de los anexos se generan en `build/`. Para conservar los enlaces entre ambos documentos, guárdalos juntos con los nombres `memoria.pdf` y `anexos.pdf`.
 
-En el paquete de entrega, las carpetas `Batch-Downloader` y `Batch-Downloader-Memoria` contienen las fuentes de la aplicación y de los documentos. Al descomprimirlo, ya se dispone de las figuras en PDF. Para recompilar sin modificarlas basta con el paso 3 desde el directorio de la memoria. Los dos primeros pasos permiten regenerarlas si se modifican los archivos de `diagrams/`. Los antiguos bocetos de secuencia de `assets/` quedan fuera de la compilación.
+En el paquete de entrega, las carpetas `Batch-Downloader` y `Batch-Downloader-Memoria` contienen las fuentes de la aplicación y de los documentos. Al descomprimirlo, ya se dispone de las figuras en PDF. Para recompilar sin modificarlas basta con el paso 3 desde el directorio de la memoria. Los dos primeros pasos permiten regenerarlas si se modifican los archivos de `diagrams/`. Las configuraciones de Mermaid y Puppeteer se guardan en `assets/`. Los tres bocetos antiguos de `diagrams/bocetos/` quedan fuera del bucle de generación.
 
 ## Índice
 
@@ -37,7 +37,7 @@ npm install --no-save --no-package-lock @mermaid-js/mermaid-cli@12.2.0 @iconify-
 for fichero in diagrams/*.mmd; do
   nombre=$(basename "$fichero" .mmd)
   npx --no-install mmdc -i "$fichero" -o "img/$nombre.pdf" \
-    -c assets/mermaid-config.json \
+    -c assets/configuracion_mermaid.json \
     --iconPacks @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons || exit 1
 done
 
@@ -84,11 +84,13 @@ Los registros de [data/ensayo_2026_12](data/ensayo_2026_12) separan la observaci
 
 ### Comprobar los resultados sin conexión
 
-Desde la raíz de la memoria, con Python 3.10 o posterior, ejecuta el siguiente comando. Solo usa la biblioteca estándar.
+Las nueve herramientas de demostración y ensayo están en `Batch-Downloader/scripts/tfg/`. Los datos se conservan en esta memoria. Con las carpetas de la entrega una junto a la otra, ejecuta desde la raíz de la memoria con Python 3.10 o posterior. Solo se utiliza la biblioteca estándar.
 
 ```console
-python tools/resumir_ensayos.py
+python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py
 ```
+
+Si las carpetas están separadas, sustituye `../Batch-Downloader` por la ruta de la aplicación y añade `--datos data/ensayo_2026_12` al comando anterior. Las herramientas de medición y diagnóstico también aceptan `--datos` con la ruta a esa carpeta. Cada archivo de descarga identifica la ronda y el tamaño del lote. Por ejemplo, `ronda_02_tamano_05.json` corresponde a la segunda ronda de cinco aplicaciones. El lector admite los nombres anteriores y detecta si hay dos archivos para el mismo lote.
 
 El programa coteja los identificadores, las primeras posiciones, las revisiones, la cobertura y las fuentes de las tres rondas. Calcula aciertos por grupo y modo, respuestas vacías, errores y respaldos, recuperaciones por aplicación y los tiempos de cada fase. Conserva los valores ausentes. Los JSON incluyen las huellas de los archivos verificados. Los ZIP, los instaladores, las direcciones firmadas y los datos de sesión quedan fuera de la entrega.
 
@@ -96,15 +98,23 @@ El programa coteja los identificadores, las primeras posiciones, las revisiones,
 
 Para crear registros nuevos hacen falta el catálogo, las mismas fuentes identificadas en `muestra.json` y una copia aislada de la aplicación. La entrega permite recalcular los resultados sin una copia de las bases de datos. Una nueva importación del catálogo puede cambiar los identificadores, las versiones de los archivos y los resultados de la búsqueda. No se debe mezclar con las rondas originales.
 
-1. Prepara un clon de Git independiente y limpio en la revisión `22d160b1`. Los programas de medición comprueban la revisión con Git, de modo que necesitan ese clon para iniciar una nueva prueba. Utiliza los iniciadores de esa revisión en `scripts/`, define credenciales propias y asigna puertos libres en la interfaz local y un nombre de volumen de modelos exclusivo en `SEMANTIC_MODELS_VOLUME_NAME`. Usa un nombre de proyecto nuevo con prefijo `tfg-` en todas las llamadas a Compose. Mantén detenido el planificador del scraper.
-2. Prepara E5 con `python tools/preparar_modelo_e5.py ../modelo-e5` desde la carpeta de la memoria. Inicializa los servicios de la aplicación, importa solo el catálogo de prueba y copia el modelo en `/models/current`. Sigue D.5 para preparar los servicios. El paso siguiente genera el índice y comprueba su cobertura. La web y el servicio semántico deben pertenecer al mismo proyecto.
-3. Desde el clon de la aplicación, con la memoria en la carpeta hermana y una carpeta de salida nueva, ejecuta la comparación. El script excluye de la comparación las cuatro solicitudes de control. Para evaluar el ejemplo de NordPass consulta después el servicio interno dentro de su contenedor.
+1. Conserva `Batch-Downloader/` con las herramientas de la entrega. Desde la memoria, prepara un clon independiente de la revisión ensayada en `../Batch-Downloader-pruebas/`. Los programas verifican con Git que el directorio de trabajo corresponde a esa revisión y está limpio.
 
    ```console
+   git clone https://github.com/Joseleelsuper/Batch-Downloader.git ../Batch-Downloader-pruebas
+   git -C ../Batch-Downloader-pruebas checkout --detach 22d160b1a93d67a99043ebdc5d0f96d0ee9f311f
+   ```
+
+   Utiliza los iniciadores de esa revisión en `scripts/`, define credenciales propias y asigna puertos libres en la interfaz local y un nombre de volumen de modelos exclusivo en `SEMANTIC_MODELS_VOLUME_NAME`. Usa un nombre de proyecto nuevo con prefijo `tfg-` en todas las llamadas a Compose. Mantén detenido el planificador del scraper.
+2. Prepara E5 con `python ../Batch-Downloader/scripts/tfg/preparar_modelo_e5.py ../modelo-e5` desde la carpeta de la memoria. Inicializa los servicios de la aplicación, importa solo el catálogo de prueba y copia el modelo en `/models/current`. Sigue D.5 para preparar los servicios. El paso siguiente genera el índice y comprueba su cobertura. La web y el servicio semántico deben pertenecer al mismo proyecto.
+3. Desde la raíz de la memoria, entra en el clon de prueba y crea una carpeta de salida nueva. El script excluye de la comparación las cuatro solicitudes de control. Para evaluar el ejemplo de NordPass consulta después el servicio interno dentro de su contenedor.
+
+   ```console
+   cd ../Batch-Downloader-pruebas
    mkdir ../mediciones
    docker compose -p tfg-pruebas run --rm --no-deps -T semantic-indexer python -m app.indexer
-   python ../Batch-Downloader-Memoria/tools/medir_busqueda.py tfg-pruebas ../mediciones/busqueda.json
-   python ../Batch-Downloader-Memoria/tools/diagnostico_nordpass.py tfg-pruebas ../mediciones/busqueda.json
+   python ../Batch-Downloader/scripts/tfg/medir_busqueda.py tfg-pruebas ../mediciones/busqueda.json
+   python ../Batch-Downloader/scripts/tfg/diagnostico_nordpass.py tfg-pruebas ../mediciones/busqueda.json
    ```
 
    El segundo programa genera `nordpass.json` al lado de los resultados. Para las tres formulaciones de la primera necesidad compara la posición de NordPass antes y después de aplicar el umbral del modelo. El valor alternativo afecta solo a las peticiones de diagnóstico. El control de respaldo que se describe al final de F.9 se hizo por separado tras las tres rondas de descargas.
@@ -112,28 +122,29 @@ Para crear registros nuevos hacen falta el catálogo, las mismas fuentes identif
 4. Para repetir las descargas se requiere un único trabajador sin otros encargos, acceso a las webs de los editores y las tres colecciones oficiales `tfg-windows-1`, `tfg-windows-5` y `tfg-windows-10` con las aplicaciones de cada lote. El script comprueba la composición y fija la fuente de cada solicitud. Guarda una instantánea de los metadatos de las fuentes antes de la primera ronda. Ejecuta el siguiente comando una vez para cada ronda, cambiando el segundo argumento por `2` y `3` después de reponer el estado de la muestra según F.10. Cada ronda genera tráfico de descarga real.
 
    ```console
-   python ../Batch-Downloader-Memoria/tools/medir_descargas.py tfg-pruebas 1 ../mediciones/descargas
+   python ../Batch-Downloader/scripts/tfg/medir_descargas.py tfg-pruebas 1 ../mediciones/descargas
    ```
 
-5. Copia `consultas.json` y `muestra.json` en la carpeta del nuevo ensayo. Desde la memoria, utiliza `python tools/resumir_ensayos.py --datos ../mediciones`. Conserva por separado los resultados de cada ejecución.
+5. Copia `consultas.json` y `muestra.json` desde `../Batch-Downloader-Memoria/data/ensayo_2026_12/` a `../mediciones/`. Desde el clon de prueba, utiliza `python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py --datos ../mediciones`. Conserva por separado los resultados de cada ejecución.
 
-Para repetir la navegación controlada de F.8, desde la raíz de la aplicación en Bash y con la imagen del scraper construida, ejecuta el siguiente bloque. El navegador recibe tres páginas de prueba sin acceso a Internet.
+Para repetir la navegación controlada de F.8, desde la raíz del clon de prueba en Bash y con la imagen del scraper construida, ejecuta el siguiente bloque. El navegador recibe tres páginas de prueba sin acceso a Internet.
 
 ```bash
 imagen=$(docker compose -p tfg-pruebas images -q scraper-api)
-docker run --rm --network none --entrypoint python -i "$imagen" - < ../Batch-Downloader-Memoria/tools/probar_navegacion_scraper.py
+docker run --rm --network none --entrypoint python -i "$imagen" - < ../Batch-Downloader/scripts/tfg/probar_navegacion_scraper.py
 ```
 
 ## Demostración histórica de tres fichas
 
 Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para preparar las imágenes y el modelo. El ensayo usa la API pública de Core, MySQL y PostgreSQL/pgvector. Los pesos de E5 ocupan unos 1,1 GB. Los scripts solo requieren la biblioteca estándar de Python.
 
-1. Desde la raíz de la memoria, con un clon de Git independiente de la aplicación en la carpeta hermana indicada arriba, prepara el modelo en una carpeta nueva. Para repetir exactamente el código del tribunal, el commit de `main` utilizado es `b4694fb81043cf3dd95e77db63ecf31ea230a53a`.
+1. Desde la raíz de la memoria, prepara otro clon para la demostración histórica de `main`. Mantén las herramientas en la copia entregada y guarda el modelo en una carpeta nueva.
 
    ```console
-   git -C ../Batch-Downloader checkout --detach b4694fb81043cf3dd95e77db63ecf31ea230a53a
-   python tools/preparar_modelo_e5.py ../modelo-e5
-   cd ../Batch-Downloader
+   git clone https://github.com/Joseleelsuper/Batch-Downloader.git ../Batch-Downloader-demo
+   git -C ../Batch-Downloader-demo checkout --detach b4694fb81043cf3dd95e77db63ecf31ea230a53a
+   python ../Batch-Downloader/scripts/tfg/preparar_modelo_e5.py ../modelo-e5-demo
+   cd ../Batch-Downloader-demo
    ```
 
 2. Ejecuta `.\init-env.ps1` en PowerShell o `sh ./init-env.sh` en Linux y macOS. En el `.env` raíz, pon valores aleatorios independientes en `CORE_API_ADMIN_PASSWORD`, `CORE_API_DOWNLOAD_OWNER_SECRET`, `SCRAPER_INTERNAL_SERVICE_TOKEN` y `SCRAPER_URL_PROTECTION_SECRET`. Para `NOTIFICATION_TOKEN_ENCRYPTION_KEY` usa 32 bytes aleatorios codificados en Base64. La contraseña administrativa exige al menos ocho caracteres, un máximo de 72 bytes UTF-8 y una mayúscula, una minúscula, un dígito y un símbolo. Utiliza un generador local y guarda los valores directamente en ese entorno aislado, sin mostrarlos por consola ni copiarlos a archivos de evidencia. La prueba funciona con las credenciales de los proveedores de correo y de IA vacías.
@@ -142,9 +153,9 @@ Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para prepara
 
    ```console
    docker compose -p tfg-tribunal up -d --build postgres rabbitmq core-api semantic-service
-   docker compose -p tfg-tribunal cp ../modelo-e5/. semantic-service:/models/current
+   docker compose -p tfg-tribunal cp ../modelo-e5-demo/. semantic-service:/models/current
    docker compose -p tfg-tribunal up -d --wait postgres rabbitmq core-api semantic-service
-   python ../Batch-Downloader-Memoria/tools/probar_busqueda_semantica.py tfg-tribunal
+   python ../Batch-Downloader/scripts/tfg/probar_busqueda_semantica.py tfg-tribunal
    ```
 
 4. El script prepara tres fichas en el MySQL aislado mediante el modelo de datos del scraper, ejecuta el indexador y consulta `GET /api/v1/apps` en los modos literal y semántico. Admite un catálogo vacío o las tres fichas de una ejecución anterior. Usa `status=all` para incluir estas fichas sin instaladores. La consulta «custodiar las claves de mis cuentas» debe recuperar únicamente `tfg-cofre` en modo semántico y dar cero resultados literales. La salida muestra las versiones del modelo y del índice y confirma `appliedMode=semantic`. Para detener el entorno conservando sus datos, ejecuta `docker compose -p tfg-tribunal down`.

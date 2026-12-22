@@ -231,7 +231,7 @@ Los números de la tabla identifican los siguientes casos. El registro \path{dat
 
 \begin{enumerate}
 \small\raggedright
-\item \path{tools/probar_navegacion_scraper.py}, ejecutado con Python en la imagen del scraper y la opción Docker \ruta{-{}-network none}.
+\item \path{scripts/tfg/probar_navegacion_scraper.py}, ejecutado con Python en la imagen del scraper y la opción Docker \ruta{-{}-network none}.
 \item \path{test_playwright_fallback.py} con \path{test_sourceforge_signed_release_url_keeps_stable_referer}.
 \item \path{test_github_resolver.py} con \path{test_github_resolver_uses_release_assets_and_skips_source_zips}.
 \item \path{test_internal_routes.py} con \path{test_internal_resolution_revalidates_expired_candidate_before_revealing_url}.
@@ -273,7 +273,7 @@ Los conjuntos de referencia son deliberadamente acotados. El lector puede encont
 
 \subsection{Ejecución y control de la caché}
 
-El programa \path{tools/medir_busqueda.py} solicita la primera página de \path{/api/v1/apps} con todos los estados, orden de relevancia y cinco filas por página. Alterna qué modo se ejecuta primero. Registra el modo pedido y el aplicado, el motivo de un posible respaldo literal, las versiones comunicadas por Core y los identificadores de las primeras fichas. Para cada modo se lanza antes una consulta de control, «diseñar diagramas de flujo», y se repite de inmediato. Estas cuatro peticiones quedan fuera de la evaluación. El tiempo del cliente incluye la petición y la lectura de la respuesta.
+El programa \path{scripts/tfg/medir_busqueda.py} solicita la primera página de \path{/api/v1/apps} con todos los estados, orden de relevancia y cinco filas por página. Alterna qué modo se ejecuta primero. Registra el modo pedido y el aplicado, el motivo de un posible respaldo literal, las versiones comunicadas por Core y los identificadores de las primeras fichas. Para cada modo se lanza antes una consulta de control, «diseñar diagramas de flujo», y se repite de inmediato. Estas cuatro peticiones quedan fuera de la evaluación. El tiempo del cliente incluye la petición y la lectura de la respuesta.
 
 La comparación se realizó entre las 18:13 y las 18:14 UTC. El índice \ruta{c2946a7c8debd8a995e3} cubría las 14\,711 fichas previstas. Se utilizó \emph{multilingual-e5-base} de 768 componentes, revisión \ruta{d1287505}, con un umbral de \(0{,}82\). Antes y después coincidieron la versión del modelo y del índice, la huella de los documentos activos y los recuentos del catálogo. El archivo \path{busqueda.json} recoge ambas lecturas y cada respuesta.
 
@@ -334,7 +334,7 @@ T07 y S07 permiten ver cómo afecta la redacción a una misma necesidad. Al pedi
 
 \subsection{Cómo influye el umbral en la ficha de NordPass}
 
-El servicio semántico ordena las fichas por similitud antes de que Core aplique los filtros. Para saber en qué paso quedaba fuera NordPass se consultó el servicio después del ensayo. El programa \path{tools/diagnostico_nordpass.py} comparó para N01, T01 y S01 dos respuestas. En la primera se aplicó el umbral configurado. En la segunda se pidió el intervalo completo de similitudes, a partir de \(-1\). El índice y el umbral de la aplicación se mantuvieron intactos. Las lecturas de \path{nordpass.json} quedan fuera de las sesenta peticiones anteriores.
+El servicio semántico ordena las fichas por similitud antes de que Core aplique los filtros. Para saber en qué paso quedaba fuera NordPass se consultó el servicio después del ensayo. El programa \path{scripts/tfg/diagnostico_nordpass.py} comparó para N01, T01 y S01 dos respuestas. En la primera se aplicó el umbral configurado. En la segunda se pidió el intervalo completo de similitudes, a partir de \(-1\). El índice y el umbral de la aplicación se mantuvieron intactos. Las lecturas de \path{nordpass.json} quedan fuera de las sesenta peticiones anteriores.
 
 La tabla~\ref{tab:nordpass-coseno} distingue dos motivos por los que puede faltar una ficha en la primera página. En T01, NordPass superó el umbral pero otras 25 aplicaciones la precedieron. El acierto de la quinta posición correspondió a 1Password. En S01, la similitud de NordPass quedó por debajo del umbral. Incluso al admitir todas las fichas habría ocupado la posición 74.
 
@@ -411,7 +411,7 @@ Las dieciséis fuentes tenían la validación caducada. Antes de cada ronda se r
 
 Antes de los lotes reales pasaron 23 pruebas del trabajador en tres clases. Incluyen la creación de un ZIP con su manifiesto, el rechazo de una dirección privada entre las respuestas DNS y la generación de un acceso manual sin transferir un ejecutable. El archivo \path{catalogo_y_descarga_java.json} conserva la selección de Core y del trabajador, el comando de Maven y los resultados de Surefire.
 
-El cliente de \path{tools/medir_descargas.py} lee el ZIP en un archivo temporal y contrasta su tamaño y su huella SHA-256 con los valores comunicados por Core. Verifica que el manifiesto de versión 3 pertenece al trabajo y que cada entrada corresponde al elemento, la aplicación y la fuente solicitados. Recorre los archivos sin extraerlos ni ejecutarlos y comprueba su integridad mediante el CRC del ZIP.
+El cliente de \path{scripts/tfg/medir_descargas.py} lee el ZIP en un archivo temporal y contrasta su tamaño y su huella SHA-256 con los valores comunicados por Core. Verifica que el manifiesto de versión 3 pertenece al trabajo y que cada entrada corresponde al elemento, la aplicación y la fuente solicitados. Recorre los archivos sin extraerlos ni ejecutarlos y comprueba su integridad mediante el CRC del ZIP.
 
 Para contar una recuperación, el instalador debe figurar como completado en el manifiesto y en la API, ocupar al menos un byte y coincidir en tamaño y huella con lo registrado. Se comprueba también que el archivo es una entrada de la raíz con extensión \ruta{.exe} o \ruta{.msi}. El criterio mide la coherencia de la entrega. La firma del editor y el funcionamiento del instalador quedan fuera del ensayo.
 
@@ -472,7 +472,7 @@ La tabla~\ref{tab:fases-descarga} permite comparar la espera del usuario con el 
 
 La mediana de entrega del ZIP fue de 0,052~s para una aplicación, de 0,132~s para cinco y de 0,760~s para diez. El cliente y la aplicación compartían equipo. En una descarga desde Internet esta fase también dependería de la conexión del usuario. La espera inicial se situó en torno a un segundo incluso con el trabajador libre. El ensayo no mide el retraso adicional que causarían otros trabajos en cola.
 
-Los nueve archivos de \path{data/ensayo_2026_12/descargas} conservan los estados, contadores y tiempos de cada ronda. Desde la raíz de la memoria, \verb|python tools/resumir_ensayos.py| recalcula los resultados de búsqueda y descarga sin conectarse a los editores. Los ZIP y los instaladores se descartaron tras la comprobación.
+Los nueve archivos de \path{data/ensayo_2026_12/descargas} conservan los estados, contadores y tiempos de cada ronda. Desde la raíz de la aplicación entregada, \verb|python scripts/tfg/resumir_ensayos.py| recalcula los resultados de búsqueda y descarga sin conexión. Los ZIP y los instaladores se descartaron tras la comprobación.
 
 \begin{table}[H]
 \centering\small
