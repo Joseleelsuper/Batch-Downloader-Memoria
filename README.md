@@ -63,13 +63,14 @@ La matriz B.10 recoge también el generador de entornos de la revisión local `f
 
 La copia de la aplicación incluida en el paquete permite ejecutar las verificaciones sin clonar ningún repositorio. Cuando el cambio del generador esté disponible en la rama pública, también se podrá obtener desde la raíz de la memoria con este comando.
 
-```console
-git clone --branch main https://github.com/Joseleelsuper/Batch-Downloader.git ../Batch-Downloader
+```bash
+git clone https://github.com/Joseleelsuper/Batch-Downloader.git
 ```
 
 Con Python 3.10 o posterior y Poppler, el primer comando comprueba que las referencias de los requisitos apuntan a archivos de código y pruebas existentes. El segundo comprueba que el diccionario de datos y los diagramas relacionales coinciden con el esquema guardado. El tercero usa los destinos del PDF para contar las páginas de los siete capítulos. La guía y las preguntas frecuentes recomiendan 40 páginas. El control de la memoria avisa a partir de 41 y rechaza más de 45.
 
-```console
+```bash
+cd Batch-Downloader
 python tools/generar_trazabilidad.py --application-root ../Batch-Downloader --check
 python tools/generar_diseno_datos.py --check
 python tools/comprobar_memoria.py paginas build/memoria.pdf
@@ -83,7 +84,7 @@ Los registros de [data/ensayo_2026_12](data/ensayo_2026_12) separan la observaci
 
 Las nueve herramientas de demostración y ensayo están en `Batch-Downloader/scripts/tfg/`. Los datos se conservan en esta memoria. Con las carpetas de la entrega una junto a la otra, ejecuta desde la raíz de la memoria con Python 3.10 o posterior. Solo se utiliza la biblioteca estándar.
 
-```console
+```bash
 python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py
 ```
 
