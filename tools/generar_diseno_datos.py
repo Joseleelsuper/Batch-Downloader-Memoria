@@ -129,6 +129,7 @@ def dictionary(data: dict) -> str:
              "Los cuatro historiales de migración se conservan en el JSON y se omiten aquí."]
     for store in data["stores"]:
         engine = store["engine"]
+        lines.append(r"\Needspace{13\baselineskip}")
         lines.append(r"\subsubsection{" + tex(engine) + "}")
         for table in store["tables"]:
             if table["frameworkMetadata"]:

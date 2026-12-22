@@ -53,7 +53,7 @@ El 21 de diciembre de 2026 a las 14:14 UTC, el catálogo público mostraba 17\,1
 \begin{center}
 \includegraphics[width=\linewidth]{05_catalogo_nordpass.png}
 
-{\small\emph{Catálogo público. Captura propia del 21 de diciembre de 2026.}}
+\legend{Catálogo público. Captura propia del 21 de diciembre de 2026.}
 \end{center}
 
 \section{Flujo general de descarga}
@@ -209,9 +209,9 @@ El 26 de noviembre de 2026 se ejecutaron en un entorno de desarrollo las dos im�
 \centering\small
 \begin{tabular}{@{}lr*{4}{r}@{}}
 \toprule
-& & \multicolumn{2}{c}{Sin cuota} & \multicolumn{2}{c}{Cuota de una CPU}\\
+& & \multicolumn{2}{c}{\textbf{Sin cuota}} & \multicolumn{2}{c}{\textbf{Cuota de una CPU}}\\
 \cmidrule(lr){3-4}\cmidrule(l){5-6}
-Carga & Hilos & Estándar & Sin GIL & Estándar & Sin GIL\\
+\textbf{Carga} & \textbf{Hilos} & \textbf{Estándar} & \textbf{Sin GIL} & \textbf{Estándar} & \textbf{Sin GIL}\\
 \midrule
 HTML y puntuación & 1 & 284,33 & 262,68 & 314,57 & 274,12\\
 HTML y puntuación & 2 & 281,71 & 508,15 & 317,52 & 224,96\\

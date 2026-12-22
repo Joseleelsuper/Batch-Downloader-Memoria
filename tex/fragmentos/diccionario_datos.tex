@@ -2,6 +2,7 @@
 \subsection{Diccionario de datos}
 \label{sec:diccionario-datos}
 El inventario recoge los 501 campos de las 57 tablas funcionales. PK indica clave primaria, FK una restricción referencial física y U pertenencia a una clave única, que puede ser compuesta. Nulo indica si SQL admite NULL. El JSON conserva además valores predeterminados, expresiones generadas, índices y restricciones CHECK. No contiene filas de usuarios. Los cuatro historiales de migración se conservan en el JSON y se omiten aquí.
+\Needspace{13\baselineskip}
 \subsubsection{MySQL}
 \Needspace{10\baselineskip}
 \noindent\textbf{\texttt{account\_\allowbreak deletion\_\allowbreak requests}}. Solicitud mínima de baja para coordinar y recuperar su procesamiento. Propiedad: Core / Flyway V28\par\nobreak
@@ -979,6 +980,7 @@ El inventario recoge los 501 campos de las 57 tablas funcionales. PK indica clav
 \bottomrule\end{longtable}\endgroup
 {\small FK \texttt{discovery\_\allowbreak id} a \texttt{website\_\allowbreak app\_\allowbreak discoveries} (\texttt{id}); borrado CASCADE.\par}
 \medskip
+\Needspace{13\baselineskip}
 \subsubsection{PostgreSQL}
 \Needspace{10\baselineskip}
 \noindent\textbf{\texttt{bundle\_\allowbreak embedding\_\allowbreak jobs}}. Trabajos de generación de embeddings para bundles públicos. Propiedad: Semantic / migrador 0011\par\nobreak
@@ -1175,6 +1177,7 @@ El inventario recoge los 501 campos de las 57 tablas funcionales. PK indica clav
 {\small FK \texttt{app\_\allowbreak id} a \texttt{semantic\_\allowbreak documents} (\texttt{app\_\allowbreak id}); borrado CASCADE.\par}
 {\small FK \texttt{model\_\allowbreak version} a \texttt{embedding\_\allowbreak models} (\texttt{model\_\allowbreak version}); borrado CASCADE.\par}
 \medskip
+\Needspace{13\baselineskip}
 \subsubsection{H2}
 \Needspace{10\baselineskip}
 \noindent\textbf{\texttt{notification\_\allowbreak inbox}}. Idempotencia, intentos, lease y error seguro de la entrega del correo de acceso. Propiedad: Notification / schema.sql\par\nobreak

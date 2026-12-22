@@ -1,0 +1,14 @@
+% Memoria y anexos. Paleta de los diagramas de TikZ y de configuracion_mermaid.json.
+\definecolor{bdTinta}{HTML}{182E45}
+\definecolor{bdMar}{HTML}{006969}
+\definecolor{bdLinea}{HTML}{526F83}
+\definecolor{bdFondo}{HTML}{EDF7F6}
+
+\hypersetup{linkcolor=bdMar,citecolor=bdMar,urlcolor=bdMar,filecolor=bdMar}
+% El color debe empezar en la línea del rótulo para no añadir espacio en longtable.
+\captionnamefont{\leavevmode\bfseries\color{bdMar}}
+\captiontitlefont{\color{bdTinta}}
+\captionstyle{\centering}
+\setlength{\LTcapwidth}{\textwidth}
+\arrayrulecolor{bdLinea}
+\AddToHook{env/verbatim/begin}{\color{bdTinta}}

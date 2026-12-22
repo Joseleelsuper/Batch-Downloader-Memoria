@@ -1,4 +1,7 @@
-Los anexos A, B y C incluyen estos fragmentos mediante \input.
+La memoria y los anexos comparten estilo_comun.tex para los enlaces, las tablas,
+los pies de figura y los bloques de código.
+
+Los anexos A, B y C incluyen los siguientes fragmentos mediante \input.
 
 Edición manual
   A  licencias_entrega.tex

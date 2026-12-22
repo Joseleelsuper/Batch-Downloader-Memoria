@@ -3,10 +3,12 @@
 Cada esquema sigue el recorrido principal de su ficha. Las alternativas y los estados de error se detallan en las tablas anteriores.
 
 \newcommand{\flujocu}[5]{%
-  \noindent\textbf{#1}\par\nobreak
-  \noindent\begin{tabularx}{\linewidth}{@{}*{3}{>{\centering\arraybackslash}X@{\enspace\(\to\)\enspace}}>{\centering\arraybackslash}X@{}}%
-  \cellcolor{gray!12}#2 & \cellcolor{gray!12}#3 & \cellcolor{gray!12}#4 & \cellcolor{gray!12}#5
-  \end{tabularx}\par\smallskip
+  \noindent\textcolor{bdTinta}{\textbf{#1}}\par\nobreak
+  \begingroup
+  \renewcommand{\tabularxcolumn}[1]{m{##1}}%
+  \noindent\begin{tabularx}{\linewidth}{@{}*{3}{>{\columncolor{bdFondo}[2pt]\centering\arraybackslash}X@{\enspace\textcolor{bdMar}{\(\to\)}\enspace}}>{\columncolor{bdFondo}[2pt]\centering\arraybackslash}X@{}}%
+  #2 & #3 & #4 & #5
+  \end{tabularx}\par\endgroup\smallskip
 }
 
 \flujocu{Generar ZIP (CU-01)}{Elegir aplicaciones}{Crear el trabajo}{Resolver y empaquetar}{Guardar y limpiar}
