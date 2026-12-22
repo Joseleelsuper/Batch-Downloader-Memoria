@@ -192,18 +192,23 @@ El modelo de la demostración es `intfloat/multilingual-e5-base`, revisión `d12
 
 </details>
 
-## Autoría y licencia
+## Licencia
 
-<details>
-<summary><strong>Autor y tutores</strong></summary>
+Esta memoria está licenciada bajo la licencia Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. Para más información, abre [LICENSE](LICENSE).
 
-**Autor**
+<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+    <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-nd.svg" alt="BY-NC-ND 4.0" />
+</a>
+
+## Personas
+
+### Autor
 
 <table>
     <tr>
         <td align="center">
             <a href="https://joseleelportfolio.vercel.app/">
-                <img src="https://github.com/Joseleelsuper.png" width="100" alt="José Gallardo"/>
+                <img src="https://github.com/Joseleelsuper.png" width="100px;" alt="José Gallardo"/>
                 <br />
                 <sub><b>José Gallardo Caballero</b></sub>
             </a>
@@ -211,31 +216,23 @@ El modelo de la demostración es `intfloat/multilingual-e5-base`, revisión `d12
     </tr>
 </table>
 
-**Tutores**
+### Tutores
 
 <table>
     <tr>
         <td align="center">
             <a href="https://github.com/JoseManuelAroca">
-                <img src="https://github.com/JoseManuelAroca.png" width="100" alt="José Manuel Aroca Fernández"/>
+                <img src="https://github.com/JoseManuelAroca.png" width="100px;" alt="José Manuel Aroca Fernández"/>
                 <br />
                 <sub><b>José Manuel Aroca Fernández</b></sub>
             </a>
         </td>
         <td align="center">
             <a href="https://github.com/RodrigoPascual">
-                <img src="https://github.com/RodrigoPascual.png" width="100" alt="Rodrigo Pascual García"/>
+                <img src="https://github.com/RodrigoPascual.png" width="100px;" alt="Rodrigo Pascual García"/>
                 <br />
                 <sub><b>Rodrigo Pascual García</b></sub>
             </a>
         </td>
     </tr>
 </table>
-
-</details>
-
-La memoria se distribuye bajo la licencia [Creative Commons BY-NC-ND 4.0 Internacional](LICENSE).
-
-<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
-    <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-nd.svg" alt="BY-NC-ND 4.0" />
-</a>
