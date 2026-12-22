@@ -11,7 +11,7 @@ La figura~\ref{fig:arquitectura-general} relaciona cada caso de uso con la infra
 
 \section{Catálogo centralizado y fuentes oficiales}
 
-Una plataforma de descarga puede almacenar los binarios o limitarse a mantener información para encontrarlos. Batch Downloader conserva metadatos y reglas de resolución. Obtiene los instaladores cuando se solicitan. Esta separación reduce la duplicación de ejecutables y evita que el catálogo se convierta en una fuente desactualizada respecto al editor original.
+Una plataforma de descarga puede almacenar los binarios o limitarse a mantener información para encontrarlos. Batch Downloader conserva metadatos y reglas de resolución. Obtiene los instaladores sólo cuando se solicitan. Esta separación reduce la duplicación de ejecutables y evita que el catálogo se convierta en una fuente desactualizada respecto al editor original.
 
 El concepto de \emph{fuente oficial} no se limita a la URL visible de una página. Una descarga puede atravesar redirecciones o terminar en una red de distribución de contenidos. La URL final se comprueba antes de aceptar el archivo y la interfaz muestra la página oficial, el estado y la fecha de la última comprobación disponible.
 
@@ -44,11 +44,11 @@ La resolución combina datos estructurados y navegación controlada en una secue
 	\item Consultar las API y datos JSON de Winstall.
 	\item Priorizar la web oficial y resolvers específicos, como GitHub Releases.
 	\item Analizar el HTML y comprobar los enlaces candidatos con el cliente de red del scraper.
-	\item Navegar por la página oficial mediante Playwright como último respaldo, inspeccionando enlaces, botones, redirecciones y tráfico de red.
+	\item Navegar por la página oficial mediante Playwright inspeccionando enlaces, botones, redirecciones y tráfico de red.
 	\item Marcar la fuente para revisión manual si no se obtiene un resultado seguro.
 \end{enumerate}
 
-Playwright permite controlar navegadores en modo sin interfaz~\cite{playwright}. Un enlace descubierto en el navegador sigue siendo un candidato. Antes de ofrecerlo como instalador, el sistema comprueba el destino y el archivo según los criterios del apartado~\ref{sec:seguridad-destinos}.
+Playwright permite controlar navegadores en modo sin interfaz~\cite{playwright}. Antes de ofrecerlo como instalador, el sistema comprueba el destino y el archivo según los criterios del apartado~\ref{sec:seguridad-destinos}.
 
 \section{Procesamiento asíncrono}
 

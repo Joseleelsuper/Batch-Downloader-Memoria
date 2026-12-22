@@ -36,6 +36,7 @@ Esta división permite seguir consultando el catálogo mientras se revisa una p�
 
 React y TypeScript componen el cliente. React Router conserva la navegación y los filtros en la URL y Vite construye los recursos que sirve Nginx~\cite{vite}. El navegador recibe el progreso de las descargas mediante eventos SSE. El panel administrativo usa WebSocket para observar cambios del scraper. El servicio de traducciones proporciona los textos en español e inglés.
 
+
 Core, el worker de descargas, notificaciones y traducciones se compilan con Java~25 LTS y Spring Boot~3.5.16~\cite{java25,springboot}. Las imágenes fijan Temurin~25.0.5.1+2 y aplican la retirada de raíces de confianza indicada en la actualización de octubre de 2026~\cite{oracle-cpu-oct2026,oracle-cve-2026-91403,oracle-emudhra-mitigation}. Spring Security y Spring Session JDBC protegen las rutas y conservan la sesión entre peticiones~\cite{springsession}. Core combina repositorios JPA para las escrituras transaccionales con consultas SQL explícitas para filtrar y paginar el catálogo~\cite{springdatajpa}.
 
 OpenAPI describe las operaciones bajo \ruta{/api/v1}~\cite{openapi}. AsyncAPI documenta qué servicios publican o consumen cada evento de RabbitMQ y JSON Schema especifica los campos del mensaje. La integración continua comprueba ambos contratos.

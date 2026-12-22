@@ -10,15 +10,15 @@ El proyecto comparte con servicios como \hyperref[sec:ninite]{Ninite} la idea de
 
 \section{Motivación}
 
-Simplificar un proceso frecuente sin renunciar a la trazabilidad. El usuario debe conocer qué aplicaciones ha elegido, desde qué dominio se obtiene cada instalador y por qué un archivo no ha podido incluirse en su selección. Esta transparencia es especialmente importante porque la plataforma procesará ejecutables de terceros y dependerá de páginas externas que pueden cambiar sin previo aviso.
+Cada vez que realizo un reset de fábrica de mis dispositivos, siempre debo ir página por página descargando los instaladores de las aplicaciones que utilizo. Consume mucho tiempo, a veces se me olvidan aplicaciones y debo volver a buscarlas.
 
-El sistema también aborda un problema de organización. Una selección habitual, como un entorno de desarrollo, un conjunto de utilidades multimedia o las aplicaciones básicas para un equipo nuevo, puede expresarse como un \emph{bundle}. La implementación permite consultar y descargar colecciones oficiales y públicas, mantiene las oficiales desde el panel administrativo y permite a cada cuenta gestionar sus propios bundles públicos o privados desde el panel personal.
+La posibilidad de recibir un ejecutable en vez de una instalación automática como otras alternativas me permite elegir dónde quiero instalar cada software y cómo quiero configurarlo, permitiendome tener un control más exhaustivo sobre el proceso de instalación.
 
-El descubrimiento de fuentes mediante el scraper y la búsqueda semántica tienen una importancia comparable en este trabajo. El buscador ofrece un modo literal y otro semántico. El primero combina coincidencias normalizadas de nombre, editor y descripción; el segundo consulta la proyección de embeddings locales y entrega candidatos que Core vuelve a filtrar y paginar con \hyperlink{mysql}{MySQL}. MySQL conserva la autoridad sobre estados, filtros, facetas, totales y paginación. \hyperlink{postgresql}{PostgreSQL} con \hyperlink{pgvector}{pgvector} mantiene una proyección reconstruible y el sistema degrada la petición completa al modo literal cuando el modelo o el índice no están disponibles, la consulta no es elegible o la enumeración no puede completarse.
+Es un proyecto que llevo años queriendo completar y poder realizarlo y presentarlo como mi Trabajo Fin de Grado me permite cumplir un objetivo personal y académico. Además, la posibilidad de que otras personas puedan utilizarlo y beneficiarse de él me motiva a seguir trabajando en el proyecto y mejorarlo continuamente incluso después de mi defensa.
 
 \section{Alcance de esta memoria}
 
-El alcance funcional incluye:
+El alcance funcional hasta la defensa del trabajo incluye:
 
 \begin{itemize}
 	\item Consulta y filtrado de un catálogo de aplicaciones.
