@@ -1,11 +1,11 @@
 \capitulo{3}{Conceptos teóricos}
 
-La figura~\ref{fig:arquitectura-general} muestra cómo se conectan los servicios que permiten buscar aplicaciones y reunir sus instaladores en un ZIP.
+La figura~\ref{fig:arquitectura-general} relaciona cada caso de uso con la infraestructura y el dominio. Al solicitar una descarga, Core consulta las fuentes del catálogo. El puerto \ruta{CatalogSourceLookup} define la consulta y un adaptador la ejecuta en MySQL. La figura~\ref{fig:contenedores-implementados} detalla la comunicación entre servicios.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{03_arquitectura.pdf}
-\caption{Arquitectura general de Batch Downloader en producción.}
+\caption{Arquitectura general de Batch Downloader por capas.}
 \label{fig:arquitectura-general}
 \end{figure}
 
