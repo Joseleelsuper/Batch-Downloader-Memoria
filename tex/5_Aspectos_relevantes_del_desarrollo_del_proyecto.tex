@@ -79,11 +79,16 @@ En una descarga parcial pueden convivir un instalador y un acceso a la página o
 \begin{flushleft}
 \begin{tabular}{@{}c@{\hspace{0.5em}}>{\ttfamily\color{bdTinta}}l@{}}
 	\tikz[bdMar, x=1pt, y=1pt, baseline=1.5pt]{
-		\draw[rounded corners=1pt, line width=0.9pt, fill=bdFondo] (0,0) rectangle (12,10);
-		\draw[line width=0.9pt] (0,7.5) -- (12,7.5);
-		\fill (4.6,1.4) -- (8.5,3.8) -- (4.6,6.2) -- cycle;
+		\foreach \s in {-1,1}{
+			\fill[yshift=5pt, yscale=\s] (0,0.45) -- (4.5,0.45) -- (4.5,4.6) -- (0,4) -- cycle;
+			\fill[yshift=5pt, yscale=\s] (5.4,0.45) -- (11,0.45) -- (11,5.5) -- (5.4,4.75) -- cycle;
+		}
 	} & editor.exe \\
-	& Descargas manuales/visor.url \\
+	\tikz[bdMar, x=1pt, y=1pt, baseline=1.5pt, line width=0.9pt]{
+		\draw[rounded corners=0.8pt, fill=bdFondo] (0,0.4) -- (0,9.6) -- (4.5,9.6)
+			-- (6.2,7.9) -- (12,7.9) -- (12,0.4) -- cycle;
+		\draw (0,6) -- (12,6);
+	} & Descargas manuales/visor.url \\
 	\tikz[bdMar, x=1pt, y=1pt, baseline=1.5pt]{
 		\foreach \s in {-1,1}
 			\draw[xscale=\s, line width=1.2pt, line cap=round, line join=round]
