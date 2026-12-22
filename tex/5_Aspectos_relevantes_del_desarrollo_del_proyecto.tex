@@ -76,11 +76,22 @@ La figura~\ref{fig:05_estados_descarga.pdf} permite seguir también los casos en
 
 En una descarga parcial pueden convivir un instalador y un acceso a la página oficial de otra aplicación. El siguiente ejemplo muestra la estructura de un lote de Windows. Los nombres se simplifican para ilustrar la función de cada archivo.
 
-\begin{verbatim}
-editor.exe
-Descargas manuales/visor.url
-manifest.json
-\end{verbatim}
+\begin{flushleft}
+\begin{tabular}{@{}c@{\hspace{0.5em}}>{\ttfamily\color{bdTinta}}l@{}}
+	\tikz[bdMar, x=1pt, y=1pt, baseline=1.5pt]{
+		\draw[rounded corners=1pt, line width=0.9pt, fill=bdFondo] (0,0) rectangle (12,10);
+		\draw[line width=0.9pt] (0,7.5) -- (12,7.5);
+		\fill (4.6,1.4) -- (8.5,3.8) -- (4.6,6.2) -- cycle;
+	} & editor.exe \\
+	& Descargas manuales/visor.url \\
+	\tikz[bdMar, x=1pt, y=1pt, baseline=1.5pt]{
+		\foreach \s in {-1,1}
+			\draw[xscale=\s, line width=1.2pt, line cap=round, line join=round]
+				(1.8,10) .. controls (5.8,10) and (2,5) .. (6,5)
+				         .. controls (2,5) and (5.8,0) .. (1.8,0);
+	} & manifest.json
+\end{tabular}
+\end{flushleft}
 
 El manifiesto relaciona cada elemento admitido con su aplicación y su resultado. Para una descarga completada indica la ruta, el tamaño y el resumen SHA-256. En caso de fallo recoge el motivo y, cuando existe, el acceso manual. Al abrir \ruta{visor.url} el usuario aún debe obtener el instalador. Esta diferencia determina qué se cuenta como recuperación en el capítulo~7.
 
