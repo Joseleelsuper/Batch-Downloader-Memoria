@@ -1,98 +1,125 @@
-# Batch-Downloader-Memoria
+# Batch Downloader · Memoria y anexos
 
-Memoria del proyecto de mi TFG Batch Downloader. Puedes encontrar el código del proyecto [aquí](https://github.com/joseleelsuper/batch-downloader).
-
-La raíz de `build/` contiene únicamente `memoria.pdf` y `anexos.pdf`. Las figuras se generan directamente en `img/`. `latexmk` guarda los índices, la bibliografía y los registros de compilación en `build/auxiliares/`. Para conservar los enlaces entre ambos documentos, guárdalos juntos con los nombres `memoria.pdf` y `anexos.pdf`.
-
-En el paquete de entrega, las carpetas `Batch-Downloader` y `Batch-Downloader-Memoria` contienen las fuentes de la aplicación y de los documentos. Al descomprimirlo, ya se dispone de las figuras en PDF. Para recompilar sin modificarlas basta con el paso 3 desde el directorio de la memoria. Los dos primeros pasos permiten regenerarlas si se modifican los archivos de `diagrams/`. Las configuraciones de Mermaid y Puppeteer se guardan en `assets/`. Los tres bocetos antiguos de `diagrams/bocetos/` quedan fuera del bucle de generación.
-
-## Índice
-
-- [Compilar desde el código fuente](#compilar-desde-el-código-fuente)
-- [Verificación de las fuentes](#verificación-de-las-fuentes)
-- [Ensayos del 21 de diciembre de 2026](#ensayos-del-21-de-diciembre-de-2026)
-- [Demostración histórica de tres fichas](#demostración-histórica-de-tres-fichas)
-- [Licencia](#licencia)
-- [Personas](#personas)
+Trabajo de Fin de Grado de José Gallardo Caballero en la Universidad de Burgos. [Código de la aplicación](https://github.com/Joseleelsuper/Batch-Downloader)
 
 ## Compilar desde el código fuente
 
-Necesitas Node.js 22.13 o posterior con npm, y una instalación de LaTeX con `latexmk`, `pdflatex`, BibTeX, Latin Modern y el paquete de español de Babel (`babel-spanish`). En Debian o Ubuntu puedes instalar las dependencias de LaTeX con `sudo apt install latexmk texlive-latex-extra texlive-lang-spanish lmodern`.
+Abre una terminal en `Batch-Downloader-Memoria/` y ejecuta **uno** de estos comandos con conexión a Internet. Las figuras ya están incluidas en [img/](img/).
 
-Ejecuta estos tres pasos en Bash (Git Bash en Windows). Mantén abierta la misma terminal.
+| Terminal | Comando |
+| --- | --- |
+| PowerShell en Windows | `.\tools\compilar.ps1` |
+| Bash en Linux, macOS o Git Bash en Windows | `bash tools/compilar.sh` |
 
-### 1. Clonar el repositorio e instalar las dependencias de Mermaid
+Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. Mantén juntos **`build/memoria.pdf`** y **`build/anexos.pdf`** con esos nombres para conservar los enlaces entre ambos.
 
-Si ya has descomprimido el paquete, omite la orden de clonado y sitúate en el directorio que contiene ambas carpetas.
+<details>
+<summary><strong>Obtener las fuentes y consultar los requisitos por sistema</strong></summary>
+
+Si has extraído el ZIP de entrega, las carpetas `Batch-Downloader-Memoria/` y `Batch-Downloader/` contienen la documentación y la aplicación, respectivamente. Para compilar los PDF basta con la primera. También puedes obtenerla con Git.
 
 ```bash
 git clone https://github.com/Joseleelsuper/Batch-Downloader-Memoria.git
 cd Batch-Downloader-Memoria
-npm install --no-save --no-package-lock @mermaid-js/mermaid-cli@12.2.0 @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons
 ```
 
-### 2. Generar los PDF de Mermaid y TikZ
+- **Windows 10 u 11.** [PowerShell](tools/compilar.ps1) utiliza `curl.exe` y `tar.exe`. Git Bash llama al mismo script.
+- **Linux x86-64 y macOS Intel o Apple Silicon.** [Bash](tools/compilar.sh) utiliza `curl`, `tar`, `gzip`, Perl y `sha256sum` en Linux o `shasum` en macOS.
+- **Descargas.** Cada ejecución verifica el SHA-256 de [TinyTeX-1 v2026.02](https://github.com/rstudio/tinytex-releases/releases/tag/v2026.02) antes de extraerlo. Su gestor de paquetes obtiene los complementos de [TeX Live 2025](https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2025/tlnet-final/). La instalación es temporal y se ejecuta con los permisos del usuario.
+- **Diagnóstico.** Si falla LaTeX, consulta `build/auxiliares/memoria.log` o `build/auxiliares/anexos.log`. Si falla la descarga, comprueba el acceso a GitHub y al servidor de TeX Live.
+
+</details>
+
+<details>
+<summary><strong>Compilar sin conexión con LaTeX ya instalado</strong></summary>
+
+Necesitas `latexmk`, pdfLaTeX, BibTeX, Latin Modern, TikZ y Babel con soporte para español. En Debian o Ubuntu puedes preparar el entorno con `sudo apt install latexmk texlive-latex-extra texlive-lang-spanish lmodern`.
 
 ```bash
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build memoria.tex anexos.tex
+```
+
+[.latexmkrc](.latexmkrc) separa los dos PDF de los índices, la bibliografía y los registros guardados en `build/auxiliares/`. En VS Code, LaTeX Workshop abre las copias de trabajo junto a los datos de SyncTeX.
+
+</details>
+
+<details>
+<summary><strong>Regenerar las figuras si cambias los diagramas</strong></summary>
+
+Ejecuta solo el bloque que corresponda a los archivos que has editado en [diagrams/](diagrams/). Después, vuelve a compilar los documentos.
+
+**TikZ** · En Bash, con LaTeX instalado, ejecuta el siguiente comando. Los diagramas de secuencia comparten [secuencia.tikz](diagrams/secuencia.tikz).
+
+```bash
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=img diagrams/*.tex
+```
+
+**Mermaid** · Necesitas Node.js 22.13 o posterior con npm. Desde Bash, ejecuta ambos pasos en la misma terminal. El bucle excluye los tres bocetos antiguos de `diagrams/bocetos/`.
+
+```bash
+npm install --no-save --no-package-lock @mermaid-js/mermaid-cli@12.2.0 @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons
+
 for fichero in diagrams/*.mmd; do
   nombre=$(basename "$fichero" .mmd)
   npx --no-install mmdc -i "$fichero" -o "img/$nombre.pdf" \
     -c assets/configuracion_mermaid.json \
     --iconPacks @iconify-json/logos @iconify-json/lucide @iconify-json/simple-icons || exit 1
 done
-
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=img diagrams/*.tex || exit 1
 ```
 
-### 3. Compilar la memoria y los anexos
+Los archivos de configuración de Mermaid y Puppeteer se encuentran en [assets/](assets/). Si Mermaid CLI no encuentra Chrome, ejecuta `npx --no-install puppeteer browsers install chrome` y repite el bucle.
 
-```bash
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build \
-  memoria.tex anexos.tex
-```
+LaTeX utiliza las figuras en PDF. Para renovar las copias de consulta en SVG, cambia la extensión de salida de `mmdc` o usa `pdftocairo -svg img/nombre.pdf img/nombre.svg` con las figuras de TikZ.
 
-Los resultados quedan en `build/memoria.pdf` y `build/anexos.pdf`. Al abrir el repositorio en VS Code, LaTeX Workshop utiliza una copia de trabajo del PDF en `build/auxiliares/` junto a los datos de SyncTeX. La configuración de `.latexmkrc` publica el PDF en `build/`.
+</details>
 
-Los diagramas de secuencia comparten `diagrams/secuencia.tikz`. Los SVG de `img/` son copias para consulta, mientras que LaTeX incluye los PDF. Para actualizar un SVG de Mermaid, cambia la extensión de salida de `mmdc`. Para un diagrama en TikZ puedes utilizar `pdftocairo -svg img/nombre.pdf img/nombre.svg`.
+## Verificación y ensayos
 
-Si Mermaid CLI no encuentra Chrome, ejecuta `npx --no-install puppeteer browsers install chrome` y repite el paso 2. Si da un error de paquete o de idioma en LaTeX, instala la dependencia indicada en el mensaje y vuelve a compilar.
+<details>
+<summary><strong>Verificar las fuentes, el diseño de datos y la extensión</strong></summary>
 
-## Verificación de las fuentes
+Ejecuta estas comprobaciones desde `Batch-Downloader-Memoria/` con Python 3.10 o posterior y Poppler.
 
-La matriz B.10 recoge también el generador de entornos de la revisión local `f7264978`. Usa una carpeta con esa revisión o una que la incluya al ejecutar `generar_trazabilidad.py`. Mientras el cambio siga siendo local, un clon de la rama pública por sí solo carece de esas rutas. Si tienes los repositorios en directorios distintos, sustituye `../Batch-Downloader` por la ruta de la aplicación.
+1. Comprueba que cada requisito de la matriz B.10 remite a archivos de código y pruebas existentes. Usa la copia de `Batch-Downloader/` incluida en el ZIP o una revisión que incorpore el generador de entornos de `f7264978`. Ajusta la ruta si las dos carpetas están separadas.
 
-La copia de la aplicación incluida en el paquete permite ejecutar las verificaciones sin clonar ningún repositorio. Cuando el cambio del generador esté disponible en la rama pública, también se podrá obtener desde la raíz de la memoria con este comando.
+   ```bash
+   python tools/generar_trazabilidad.py --application-root ../Batch-Downloader --check
+   ```
 
-```bash
-git clone https://github.com/Joseleelsuper/Batch-Downloader.git
-```
+2. Contrasta el diccionario de datos y los diagramas relacionales con el esquema guardado.
 
-Con Python 3.10 o posterior y Poppler, el primer comando comprueba que las referencias de los requisitos apuntan a archivos de código y pruebas existentes. El segundo comprueba que el diccionario de datos y los diagramas relacionales coinciden con el esquema guardado. El tercero usa los destinos del PDF para contar las páginas de los siete capítulos. La guía y las preguntas frecuentes recomiendan 40 páginas. El control de la memoria avisa a partir de 41 y rechaza más de 45.
+   ```bash
+   python tools/generar_diseno_datos.py --check
+   ```
 
-```bash
-cd Batch-Downloader
-python tools/generar_trazabilidad.py --application-root ../Batch-Downloader --check
-python tools/generar_diseno_datos.py --check
-python tools/comprobar_memoria.py paginas build/memoria.pdf
-```
+3. Cuenta las páginas de los siete capítulos tras compilar. La UBU recomienda 40 páginas. El control avisa a partir de 41 y rechaza más de 45.
 
-## Ensayos del 21 de diciembre de 2026
+   ```bash
+   python tools/comprobar_memoria.py paginas build/memoria.pdf
+   ```
 
-Los registros de [data/ensayo_2026_12](data/ensayo_2026_12) separan la observación de la web pública, la búsqueda sobre un índice local, nueve lotes de Windows y las pruebas de componentes. La revisión de la aplicación fue `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de las mediciones. El cambio del generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en D.4 y F.11.
+</details>
 
-### Comprobar los resultados sin conexión
+<details>
+<summary><strong>Recalcular sin conexión los ensayos del 21 de diciembre de 2026</strong></summary>
 
-Las nueve herramientas de demostración y ensayo están en `Batch-Downloader/scripts/tfg/`. Los datos se conservan en esta memoria. Con las carpetas de la entrega una junto a la otra, ejecuta desde la raíz de la memoria con Python 3.10 o posterior. Solo se utiliza la biblioteca estándar.
+Los [datos del ensayo](data/ensayo_2026_12) separan la observación de la web pública, la búsqueda sobre un índice local, nueve lotes de Windows y las pruebas de componentes. Las nueve herramientas están en `Batch-Downloader/scripts/tfg/`.
+
+Desde la carpeta de la memoria, con las dos carpetas de la entrega una junto a la otra, ejecuta el resumen con Python 3.10 o posterior. Solo usa la biblioteca estándar.
 
 ```bash
 python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py
 ```
 
-Si las carpetas están separadas, sustituye `../Batch-Downloader` por la ruta de la aplicación y añade `--datos data/ensayo_2026_12` al comando anterior. Las herramientas de medición y diagnóstico también aceptan `--datos` con la ruta a esa carpeta. Cada archivo de descarga identifica la ronda y el tamaño del lote. Por ejemplo, `ronda_02_tamano_05.json` corresponde a la segunda ronda de cinco aplicaciones. El lector admite los nombres anteriores y detecta si hay dos archivos para el mismo lote.
+- **Rutas.** Si las carpetas están separadas, sustituye `../Batch-Downloader` por la ruta de la aplicación y añade `--datos data/ensayo_2026_12`. Las herramientas de medición y diagnóstico también admiten `--datos`.
+- **Registros.** El archivo `ronda_02_tamano_05.json` corresponde a la segunda ronda de cinco aplicaciones. El lector admite los nombres anteriores y detecta duplicados. Los JSON incluyen las huellas de los ficheros verificados. Los ZIP, los instaladores, las direcciones firmadas y los datos de sesión quedan fuera de la entrega.
+- **Resultados.** El resumen coteja identificadores, primeras posiciones, revisiones, cobertura y fuentes. Calcula aciertos por grupo y modo, respuestas vacías, errores, respaldos, recuperaciones por aplicación y tiempos por fase. Conserva los valores ausentes.
+- **Versiones.** La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de medir sobre la aplicación `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. El generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en D.4 y F.11.
 
-El programa coteja los identificadores, las primeras posiciones, las revisiones, la cobertura y las fuentes de las tres rondas. Calcula aciertos por grupo y modo, respuestas vacías, errores y respaldos, recuperaciones por aplicación y los tiempos de cada fase. Conserva los valores ausentes. Los JSON incluyen las huellas de los archivos verificados. Los ZIP, los instaladores, las direcciones firmadas y los datos de sesión quedan fuera de la entrega.
+</details>
 
-### Repetir las mediciones en una instancia de prueba
+<details>
+<summary><strong>Repetir las mediciones en una instancia de prueba</strong></summary>
 
 Para crear registros nuevos hacen falta el catálogo, las mismas fuentes identificadas en `muestra.json` y una copia aislada de la aplicación. La entrega permite recalcular los resultados sin una copia de las bases de datos. Una nueva importación del catálogo puede cambiar los identificadores, las versiones de los archivos y los resultados de la búsqueda. No se debe mezclar con las rondas originales.
 
@@ -132,7 +159,10 @@ imagen=$(docker compose -p tfg-pruebas images -q scraper-api)
 docker run --rm --network none --entrypoint python -i "$imagen" - < ../Batch-Downloader/scripts/tfg/probar_navegacion_scraper.py
 ```
 
-## Demostración histórica de tres fichas
+</details>
+
+<details>
+<summary><strong>Reproducir la demostración histórica de tres fichas</strong></summary>
 
 Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para preparar las imágenes y el modelo. El ensayo usa la API pública de Core, MySQL y PostgreSQL/pgvector. Los pesos de E5 ocupan unos 1,1 GB. Los scripts solo requieren la biblioteca estándar de Python.
 
@@ -147,7 +177,7 @@ Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para prepara
 
 2. Ejecuta `.\init-env.ps1` en PowerShell o `sh ./init-env.sh` en Linux y macOS. En el `.env` raíz, pon valores aleatorios independientes en `CORE_API_ADMIN_PASSWORD`, `CORE_API_DOWNLOAD_OWNER_SECRET`, `SCRAPER_INTERNAL_SERVICE_TOKEN` y `SCRAPER_URL_PROTECTION_SECRET`. Para `NOTIFICATION_TOKEN_ENCRYPTION_KEY` usa 32 bytes aleatorios codificados en Base64. La contraseña administrativa exige al menos ocho caracteres, un máximo de 72 bytes UTF-8 y una mayúscula, una minúscula, un dígito y un símbolo. Utiliza un generador local y guarda los valores directamente en ese entorno aislado, sin mostrarlos por consola ni copiarlos a archivos de evidencia. La prueba funciona con las credenciales de los proveedores de correo y de IA vacías.
 
-3. Usa el nombre de proyecto `tfg-tribunal` para un entorno nuevo y asigna `SEMANTIC_MODELS_VOLUME_NAME=tfg-tribunal-modelo` en el mismo `.env`. Este volumen tiene un nombre explícito en Compose y contiene el modelo de la prueba. Si algún puerto ya está ocupado, cambia el correspondiente valor `*_HOST_PORT` en el `.env` raíz. Desde la raíz de la aplicación ejecuta:
+3. Usa el nombre de proyecto `tfg-tribunal` para un entorno nuevo y asigna `SEMANTIC_MODELS_VOLUME_NAME=tfg-tribunal-modelo` en el mismo `.env`. Este volumen tiene un nombre explícito en Compose y contiene el modelo de la prueba. Si algún puerto ya está ocupado, cambia el correspondiente valor `*_HOST_PORT` en el `.env` raíz. Ejecuta estos comandos desde la raíz de la aplicación.
 
    ```console
    docker compose -p tfg-tribunal up -d --build postgres rabbitmq core-api semantic-service
@@ -160,23 +190,20 @@ Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para prepara
 
 El modelo de la demostración es `intfloat/multilingual-e5-base`, revisión `d128750597153bb5987e10b1c3493a34e5a4502a`, con licencia MIT. [Ficha y archivos de la revisión elegida](https://huggingface.co/intfloat/multilingual-e5-base/tree/d128750597153bb5987e10b1c3493a34e5a4502a)
 
-## Licencia
+</details>
 
-Esta memoria está licenciada bajo la licencia Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. Para más información, abre [LICENSE](LICENSE).
+## Autoría y licencia
 
-<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
-    <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-nd.svg" alt="BY-NC-ND 4.0" />
-</a>
+<details>
+<summary><strong>Autor y tutores</strong></summary>
 
-## Personas
-
-### Autor
+**Autor**
 
 <table>
     <tr>
         <td align="center">
             <a href="https://joseleelportfolio.vercel.app/">
-                <img src="https://github.com/Joseleelsuper.png" width="100px;" alt="José Gallardo"/>
+                <img src="https://github.com/Joseleelsuper.png" width="100" alt="José Gallardo"/>
                 <br />
                 <sub><b>José Gallardo Caballero</b></sub>
             </a>
@@ -184,20 +211,20 @@ Esta memoria está licenciada bajo la licencia Creative Commons Attribution-NonC
     </tr>
 </table>
 
-### Tutores
+**Tutores**
 
 <table>
     <tr>
         <td align="center">
             <a href="https://github.com/JoseManuelAroca">
-                <img src="https://github.com/JoseManuelAroca.png" width="100px;" alt="José Manuel Aroca Fernández"/>
+                <img src="https://github.com/JoseManuelAroca.png" width="100" alt="José Manuel Aroca Fernández"/>
                 <br />
                 <sub><b>José Manuel Aroca Fernández</b></sub>
             </a>
         </td>
         <td align="center">
             <a href="https://github.com/RodrigoPascual">
-                <img src="https://github.com/RodrigoPascual.png" width="100px;" alt="Rodrigo Pascual García"/>
+                <img src="https://github.com/RodrigoPascual.png" width="100" alt="Rodrigo Pascual García"/>
                 <br />
                 <sub><b>Rodrigo Pascual García</b></sub>
             </a>
@@ -205,6 +232,10 @@ Esta memoria está licenciada bajo la licencia Creative Commons Attribution-NonC
     </tr>
 </table>
 
----
+</details>
 
-> Volver al [índice](#índice)
+La memoria se distribuye bajo la licencia [Creative Commons BY-NC-ND 4.0 Internacional](LICENSE).
+
+<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+    <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-nd.svg" alt="BY-NC-ND 4.0" />
+</a>
