@@ -122,6 +122,9 @@ acs-*.bib
 # TODO Comment the next line if you want to keep your tikz graphics files
 *.tikz
 !/diagrams/secuencia.tikz
+!/diagrams/C_estructura_zip.tikz
+!/diagrams/F_mapa_busqueda.tikz
+!/diagrams/F_tiempos_descarga.tikz
 *-tikzDictionary
 
 # listings

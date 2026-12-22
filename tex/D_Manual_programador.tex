@@ -153,4 +153,4 @@ Para diagnosticar una incidencia se correlacionan \ruta{correlationId}, \ruta{ca
 
 \section{Documentación reproducible}
 
-Las figuras de \ruta{diagrams/} se generan a partir de las fuentes TikZ y Mermaid. El PDF de cada diagrama conserva el nombre de la fuente y se guarda en \ruta{img/}. Desde la raíz se compilan \ruta{memoria.tex} y \ruta{anexos.tex} con \ruta{latexmk -pdf -outdir=build memoria.tex anexos.tex}. Los PDF generados se guardan en \ruta{build/}; los pasos completos están en \ruta{README.md}. Las citas se resuelven con BibTeX en las pasadas que coordina \ruta{latexmk}.
+La carpeta \ruta{diagrams/} contiene las fuentes TikZ y Mermaid de las figuras de \ruta{img/}. Con ambos repositorios juntos, ejecute \ruta{latexmk -pdf} desde la raíz de la memoria. La configuración compila también el manual de \path{Batch-Downloader/docs/tfg/}. Mantenga juntos los tres PDF de \ruta{build/} para conservar los enlaces. El archivo \ruta{README.md} detalla los requisitos y las alternativas de compilación.

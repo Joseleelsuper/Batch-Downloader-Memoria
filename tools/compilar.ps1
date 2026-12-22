@@ -1,4 +1,4 @@
-﻿# Compila los dos documentos con una copia temporal de TinyTeX.
+﻿# Compila los tres documentos con una copia temporal de TinyTeX.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $version = 'v2026.02'
@@ -39,14 +39,14 @@ try {
 
     Push-Location -LiteralPath $root
     try {
-        Write-Host 'Compilando la memoria y los anexos...'
+        Write-Host 'Compilando la memoria, los anexos y el manual de usuario...'
         [IO.Directory]::CreateDirectory((Join-Path $root 'build\auxiliares\tex')) | Out-Null
-        & "$bin\latexmk.exe" -pdf -g -silent -interaction=nonstopmode -halt-on-error -outdir=build memoria.tex anexos.tex
+        & "$bin\latexmk.exe" -pdf -g -silent -interaction=nonstopmode -halt-on-error -outdir=build
         if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación. Consulta los registros de build/auxiliares/.' }
-        foreach ($pdf in 'build/memoria.pdf', 'build/anexos.pdf') {
+        foreach ($pdf in 'build/memoria.pdf', 'build/anexos.pdf', 'build/manual_usuario.pdf') {
             if ((Get-Item -LiteralPath $pdf).Length -eq 0) { throw "El archivo $pdf está vacío." }
         }
-        Write-Host 'PDF generados en build/memoria.pdf y build/anexos.pdf.'
+        Write-Host 'PDF generados en build/memoria.pdf, build/anexos.pdf y build/manual_usuario.pdf.'
     } finally {
         Pop-Location
     }

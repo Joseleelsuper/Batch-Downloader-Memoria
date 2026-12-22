@@ -14,14 +14,18 @@
 
 \RequirePackage{booktabs}
 \RequirePackage[table]{xcolor}
+\usepackage{tikz}
 \RequirePackage{xtab}
 \RequirePackage{multirow}
 
 % Links
 \PassOptionsToPackage{hyphens}{url}\usepackage[colorlinks]{hyperref}
 \input{tex/fragmentos/estilo_comun}
+\definecolor{bdOcre}{HTML}{854800}
+\definecolor{bdAviso}{HTML}{FFF1C7}
+\definecolor{bdAlto}{HTML}{F9DCDC}
 \hypersetup{
-	pdftitle = {Batch Downloader - Documentación técnica},
+	pdftitle = {Batch Downloader - Documentación técnica}, pdflang = {es-ES},
 	pdfauthor = {José Gallardo Caballero}
 }
 \urlstyle{same}
@@ -367,6 +371,7 @@
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
 \maketitle
 
 
@@ -380,12 +385,16 @@
 
 
 \frontmatter
+\hypersetup{pageanchor=true}
 
 
 \clearpage
 
 % Indices
+\begingroup
+\setlength{\cftbeforechapterskip}{0.65em}
 \tableofcontents
+\endgroup
 
 \clearpage
 

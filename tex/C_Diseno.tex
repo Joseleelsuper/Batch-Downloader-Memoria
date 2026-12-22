@@ -16,8 +16,8 @@ La figura~\ref{fig:datos-conceptuales} relaciona cuentas, bundles, propuestas, a
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{C_Modelo_conceptual_catalogo.pdf}
-\caption{Modelo conceptual del catálogo, los bundles, las propuestas y las descargas.}
+\includegraphics[width=\textwidth,height=0.61\textheight,keepaspectratio]{C_Modelo_conceptual_catalogo.pdf}
+\caption[Catálogo, colecciones, propuestas y descargas.]{Modelo conceptual del catálogo, los bundles, las propuestas y las descargas.}
 \label{fig:datos-conceptuales}
 \end{figure}
 \FloatBarrier
@@ -91,14 +91,14 @@ La figura~\ref{fig:datos-semanticos-conceptuales} separa documento, modelo, vect
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth,height=0.65\textheight,keepaspectratio]{C_Modelo_conceptual_busqueda.pdf}
-\caption{Modelo conceptual de la proyección semántica, aplicado a sus dos colecciones.}
+\caption[Proyección semántica de las dos colecciones.]{Modelo conceptual de la proyección semántica, aplicado a sus dos colecciones.}
 \label{fig:datos-semanticos-conceptuales}
 \end{figure}
 \FloatBarrier
 
 \begin{figure}[p]\centering
 \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{C_Propiedad_datos.pdf}
-\caption{Propiedad de esquemas y almacenamiento. Los transportes se detallan en la arquitectura.}
+\caption[Propiedad de los esquemas y del almacenamiento.]{Propiedad de esquemas y almacenamiento. Los transportes se detallan en la arquitectura.}
 \label{fig:C_Propiedad_datos.pdf}
 \end{figure}\FloatBarrier
 
@@ -154,7 +154,7 @@ La composición declara procesos separados. Scraper, Core y worker comparten MyS
 
 \begin{landscape}\begin{figure}[p]\centering
 \includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{05_arquitectura_contenedores.pdf}
-\caption{Comunicación entre los servicios desplegables. La propiedad de sus almacenes se detalla en la figura~\ref{fig:C_Propiedad_datos.pdf}.}
+\caption[Comunicación entre los servicios desplegables.]{Comunicación entre los servicios desplegables. La propiedad de sus almacenes se detalla en la figura~\ref{fig:C_Propiedad_datos.pdf}.}
 \label{fig:05_arquitectura_contenedores.pdf}
 \end{figure}\end{landscape}
 
@@ -164,7 +164,7 @@ El scraper es propietario de Winstall, fuentes, resoluciones, runs y sus colas S
 
 \begin{figure}[p]\centering
 \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{C_Flujo_scraper.pdf}
-\caption{Pipeline persistente. Las aristas nombran sus cuatro colas, sujetas a leases, reintentos y pausa cooperativa.}
+\caption[Colas del proceso de resolución de fuentes.]{Pipeline persistente. Las aristas nombran sus cuatro colas, sujetas a leases, reintentos y pausa cooperativa.}
 \label{fig:C_Flujo_scraper.pdf}
 \end{figure}\FloatBarrier
 
@@ -271,16 +271,16 @@ Durante la transferencia se controla el número real de bytes. Al terminar se co
 \subsection{Compresión y finalización}
 \hypertarget{zip-compresion}{}
 
-\begin{enumerate}
-	\item Reunir elementos válidos y errores finales.
-	\item Sanitizar y resolver nombres duplicados.
-	\item Generar \ruta{manifest.json} con el resultado por elemento. Los instaladores se guardan en la raíz. Los accesos \ruta{.url}, si existen, se sitúan en \ruta{Descargas manuales/}.
-	\item Construir el ZIP.
-	\item Publicarlo temporalmente en MinIO y registrar el objeto para su limpieza coordinada.
-	\item Marcar el trabajo como \ruta{READY}, \ruta{PARTIAL} si queda al menos un instalador, \ruta{MANUAL\_ONLY} si solo quedan accesos manuales o \ruta{FAILED} si fallan todos.
-	\item Eliminar instaladores intermedios.
-	\item Publicar el resultado del trabajo para actualizar su estado y la interfaz mediante SSE.
-\end{enumerate}
+El worker reúne los resultados, normaliza los nombres y resuelve las colisiones. El manifiesto indica qué ocurrió con cada aplicación. En el lote de diez del apartado~\ref{sec:recuperacion-instaladores}, nueve instaladores se obtuvieron directamente y Audacity requirió un enlace a la página oficial.
+
+\begin{figure}[H]
+\centering
+\input{diagrams/C_estructura_zip.tikz}
+\caption{Contenido del ZIP del lote de diez aplicaciones.}
+\label{fig:contenido-zip}
+\end{figure}
+
+Si se obtienen todos los instaladores, el estado es \ruta{READY}. Si solo se recupera una parte, es \ruta{PARTIAL}. Si solo hay enlaces, es \ruta{MANUAL\_ONLY}. Si falla todo, es \ruta{FAILED}. El worker publica el ZIP disponible en MinIO, registra su limpieza, elimina los temporales y comunica el resultado para que la interfaz se actualice mediante SSE.
 
 \subsection{Cancelación y limpieza}
 
@@ -327,18 +327,8 @@ Los secretos se proporcionan mediante el entorno. Se hace una diferencia entre l
 
 \section{Diseño de despliegue}
 
-El entorno local utiliza Docker Compose. La variante de escalado combina \path{docker-compose.yml} con \path{docker-compose.scale.yml} para replicar Core y worker sin colisión de puertos en el mismo servidor. La reserva de espacio, la autenticación y el inbox son compartidos; los bloqueos de archivos del worker exigen el volumen temporal local común. El ensayo de dos réplicas por servicio se recoge en el apéndice~\ref{anexo:pruebas}. La composición incluye:
+Docker Compose inicia los servicios de datos y comprueba su disponibilidad. El scraper, Core y el worker comparten MySQL. La búsqueda y el indexador usan PostgreSQL con pgvector y un volumen para el modelo y el índice. Notificaciones utiliza H2. Tras las migraciones, Core espera a \ruta{scraper-api} y \ruta{semantic-service}. RabbitMQ distribuye las tareas y MinIO almacena temporalmente los ZIP.
 
-\begin{itemize}
-	\item Servicios separados para Core API, scraper, worker, notificaciones, traducciones, búsqueda semántica e indexación.
-	\item MySQL compartido por scraper, Core y worker, PostgreSQL/pgvector para semántica, H2 local para notificaciones, RabbitMQ y MinIO.
-	\item Healthchecks y readiness para ordenar dependencias; Core espera a \ruta{scraper-api} y \ruta{semantic-service}, y los dos motores aplican sus migraciones.
-	\item Volumen persistente para el modelo local y los artefactos de índice.
-	\item Comprobaciones de vida y disponibilidad.
-	\item Límites y solicitudes de recursos.
-	\item Volúmenes o almacenamiento de objetos para temporales controlados.
-	\item Secretos fuera de las imágenes.
-	\item Políticas de red y variables de entorno que restrinjan el acceso entre componentes.
-\end{itemize}
+La combinación de \path{docker-compose.yml} y \path{docker-compose.scale.yml} permite replicar Core y el worker en un servidor sin colisiones de puertos. Las réplicas comparten la autenticación, el registro de mensajes y los límites de reserva y empaquetado. Los bloqueos de archivos exigen un volumen temporal común. El anexo~\ref{anexo:pruebas} recoge el ensayo con dos réplicas por servicio.
 
-El scheduler mantiene exclusividad mediante lock persistente. El escalado automático y la distribución entre varios servidores quedan fuera de enero; los límites globales de reserva y empaquetado se mantienen al añadir workers en el host. Playwright conserva sus límites de recursos. El repositorio contiene la configuración de producción para Coolify; describirla no acredita por sí solo el estado de un despliegue real.
+El planificador usa un bloqueo persistente para evitar ejecuciones simultáneas. La configuración limita los recursos de Playwright, restringe el acceso entre servicios y mantiene los secretos fuera de las imágenes. El repositorio incluye la configuración para Coolify. El escalado automático y el reparto entre servidores quedan fuera del alcance del ensayo.

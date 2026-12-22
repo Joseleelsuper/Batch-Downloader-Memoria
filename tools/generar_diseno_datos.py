@@ -129,8 +129,15 @@ def dictionary(data: dict) -> str:
              "Los cuatro historiales de migración se conservan en el JSON y se omiten aquí."]
     for store in data["stores"]:
         engine = store["engine"]
-        lines.append(r"\Needspace{13\baselineskip}")
-        lines.append(r"\subsubsection{" + tex(engine) + "}")
+        heading = r"\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule"
+        lines.extend([
+            r"\begingroup\small\setlength{\tabcolsep}{3pt}",
+            r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}",
+            r"\caption{Diccionario de datos de " + tex(engine) + r".}\\",
+            r"\toprule" + heading + r"\endfirsthead",
+            r"\toprule\multicolumn{4}{@{}l}{\textbf{" + tex(engine) + r"} (continuación)}\\",
+            heading + r"\endhead",
+        ])
         for table in store["tables"]:
             if table["frameworkMetadata"]:
                 continue
@@ -138,34 +145,33 @@ def dictionary(data: dict) -> str:
             primary, unique, foreign = keys(table, engine)
             fk_columns = {col for key in foreign for col in key["columns"]}
             u_columns = {col for key in unique for col in key}
-            lines.extend([
-                r"\Needspace{10\baselineskip}",
-                r"\noindent\textbf{" + path_tex(name) + r"}. " + tex(table["purpose"])
-                + " Propiedad: " + tex(table["owner"]) + r"\par\nobreak",
-                r"\begingroup\small\setlength{\tabcolsep}{3pt}",
-                r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}",
-                r"\caption{Diccionario de \texttt{" + tex(name) + r"}.}\\",
-                r"\toprule",
-                r"\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endfirsthead",
-                r"\toprule\multicolumn{4}{@{}l}{" + path_tex(name) + r"\ (continuación)}\\",
-                r"\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Nulo} & \textbf{Clave}\\\midrule\endhead",
-            ])
-            for column in table["columns"]:
+            # Mantener cada bloque con su nombre aunque cambie la página.
+            title = r"\textbf{" + path_tex(name) + "}"
+            full_row = r"\multicolumn{4}{@{}p{\linewidth}@{}}{"
+            for index, column in enumerate(table["columns"]):
+                if index % 12 == 0:
+                    if index:
+                        detail = " (continuación)"
+                    else:
+                        detail = ". " + tex(table["purpose"]) + " Propiedad: " + tex(table["owner"])
+                    lines.append(r"\rowcolor{bdFondo}" + full_row + title + detail + r"}\\*")
                 col = column["name"]
                 flags = [flag for flag, yes in (("PK", col in primary), ("FK", col in fk_columns),
                                                 ("U", col in u_columns and col not in primary)) if yes]
                 lines.append(path_tex(col) + " & " + path_tex(sql_type(column, engine)) + " & "
                              + ("Sí" if column["nullable"] else "No") + " & "
-                             + (", ".join(flags) or "---") + r"\\")
-            lines.append(r"\bottomrule\end{longtable}\endgroup")
+                             + (", ".join(flags) or "---") + r"\\*")
+                if (index + 1) % 12 == 0 and index + 1 < len(table["columns"]):
+                    lines[-1] = lines[-1].removesuffix("*")
             for key in foreign:
-                lines.append(r"{\small FK " + path_tex(", ".join(key["columns"])) + " a "
+                lines.append(full_row + "FK " + path_tex(", ".join(key["columns"])) + " a "
                              + path_tex(key["target"]) + " (" + path_tex(", ".join(key["targetColumns"]))
-                             + "); borrado " + tex(key["onDelete"]) + r".\par}")
+                             + "); borrado " + tex(key["onDelete"]) + r".}\\*")
             if unique:
-                lines.append(r"{\small Claves únicas: " + "; ".join(
-                    "(" + path_tex(", ".join(columns)) + ")" for columns in unique) + r".\par}")
-            lines.append(r"\medskip")
+                lines.append(full_row + "Claves únicas: " + "; ".join(
+                    "(" + path_tex(", ".join(columns)) + ")" for columns in unique) + r".}\\*")
+            lines[-1] = lines[-1].removesuffix("*")
+        lines.append(r"\bottomrule\end{longtable}\endgroup")
     return "\n".join(lines) + "\n"
 
 
@@ -184,20 +190,28 @@ def main() -> None:
         selected = names.split()
         covered.extend((engine, name) for name in selected)
         outputs[ROOT / f"diagrams/C_Relacional_{identifier}.mmd"] = diagram(tables, selected, engine)
-        wide = identifier not in {"07_control", "10_notificaciones"}
-        image = (r"\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{C_Relacional_"
-                 if wide else r"\includegraphics[width=0.75\textwidth,height=0.85\textheight,keepaspectratio]{C_Relacional_")
-        if identifier == "07_control":
-            image = r"\includegraphics[width=0.50\textwidth,height=0.60\textheight,keepaspectratio]{C_Relacional_"
+        if identifier in {"07_control", "10_notificaciones"}:
+            continue
         view_tex.extend([
-            r"\clearpage\begin{landscape}" if wide else r"\clearpage",
+            r"\clearpage\begin{landscape}",
             r"\begin{figure}[p]\centering",
-            image + identifier + ".pdf}",
-            r"\caption{Modelo relacional: " + tex(_title) + ". Se muestran PK y FK; el diccionario completa los campos y las restricciones.}",
+            r"\includegraphics[width=0.98\linewidth,height=0.88\textheight,keepaspectratio]{C_Relacional_" + identifier + ".pdf}",
+            r"\caption{Modelo relacional de " + _title[0].lower() + tex(_title[1:]) + ".}",
             r"\label{fig:relacional-" + identifier.replace("_", "-") + "}",
-            r"\end{figure}",
-            r"\end{landscape}" if wide else r"\clearpage",
+            r"\end{figure}\end{landscape}",
         ])
+    # Las dos vistas estrechas se leen juntas, sin sugerir relaciones entre motores.
+    view_tex.extend([
+        r"\clearpage\begin{figure}[p]\centering",
+        r"\begin{minipage}{.41\linewidth}\centering",
+        r"\includegraphics[width=\linewidth]{C_Relacional_07_control.pdf}",
+        r"\caption{Mensajería, auditoría y control de acceso en MySQL.}\label{fig:relacional-07-control}",
+        r"\end{minipage}\hfill",
+        r"\begin{minipage}{.54\linewidth}\centering",
+        r"\includegraphics[width=\linewidth]{C_Relacional_10_notificaciones.pdf}",
+        r"\caption{Registro local de notificaciones en H2.}\label{fig:relacional-10-notificaciones}",
+        r"\end{minipage}\end{figure}\clearpage",
+    ])
     outputs[ROOT / "tex/fragmentos/modelo_relacional.tex"] = "\n".join(view_tex) + "\n"
     if len(covered) != len(set(covered)) or set(covered) != set(all_tables):
         raise SystemExit("Las vistas no cubren cada tabla funcional exactamente una vez.")

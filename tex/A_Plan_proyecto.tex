@@ -76,21 +76,22 @@ La replanificación comienza el 5 de noviembre. El campo Inicio identifica el co
 
 \subsection{Iteraciones de desarrollo}
 
-Las iteraciones se reconstruyeron a partir de versiones y cambios fechados en Git. Cada una agrupa un incremento que se puede revisar. La última incluye las tareas de cierre aún abiertas.
+El historial de Git permite distinguir cuatro etapas. La tabla~\ref{tabla:iteraciones-proyecto} las ordena por fecha y enlaza las evidencias de cada incremento. La última fecha es el objetivo de cierre.
 
 \begin{table}[H]
-\centering\small
-\begin{tabularx}{\textwidth}{@{}p{0.28\textwidth}p{0.23\textwidth}X@{}}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-\textbf{Iteración} & \textbf{Periodo} & \textbf{Incremento y evidencia}\\
+\rowcolor{bdFondo}\textbf{I1. Catálogo} & \textbf{I2. Despliegue} & \textbf{I3. Búsqueda} & \textbf{I4. Entrega}\\
+16 jun.--8 jul. & 9 jul.--19 sep. & 20 sep.--22 oct. & 23 oct.--8 ene.\\
 \midrule
-Catálogo y primeras descargas (I1) & 16 jun.--8 jul. 2026 & Primera integración del catálogo y de la descarga por lotes en la rama principal. \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/49}{Integración de julio}.\\
-Descargas asíncronas y despliegue (I2) & 9 jul.--19 sep. 2026 & Ampliación de la aplicación y despliegue con imágenes Docker en Oracle mediante Coolify. \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/50}{Integración de agosto} y \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/53}{despliegue en Oracle}.\\
-Identidad y búsqueda semántica (I3) & 20 sep.--22 oct. 2026 & Acceso por enlace de correo, actualización del índice tras el scraper y búsqueda por relevancia. \href{https://github.com/Joseleelsuper/Batch-Downloader/commit/a7d8833}{Acceso por correo} y \href{https://github.com/Joseleelsuper/Batch-Downloader/commit/43408c1}{orden por relevancia}.\\
-Seguridad y preparación de la entrega (I4) & 23 oct. 2026--8 ene. 2027 & Revisión de seguridad, personalización y clonación de bundles, solicitudes de software y distribución para el tribunal. \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/146}{Protección de identidad} e \href{https://github.com/Joseleelsuper/Batch-Downloader/issues/116}{incidencia de distribución}.\\
+\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/49}{Integración del catálogo} y primeras descargas por lotes. &
+\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/50}{Descargas asíncronas} y \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/53}{despliegue} con Docker y Coolify en Oracle. &
+\href{https://github.com/Joseleelsuper/Batch-Downloader/commit/a7d8833}{Acceso por correo}, indexación tras el rastreo y \href{https://github.com/Joseleelsuper/Batch-Downloader/commit/43408c1}{orden por relevancia}. &
+\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/146}{Seguridad}, clonación de bundles, propuestas y \href{https://github.com/Joseleelsuper/Batch-Downloader/issues/116}{distribución}.\\
 \bottomrule
 \end{tabularx}
-\caption{Iteraciones identificadas a partir del historial del proyecto. El final de la última corresponde al objetivo interno de cierre.}
+\caption{Iteraciones de junio de 2026 a enero de 2027.}
 \label{tabla:iteraciones-proyecto}
 \end{table}
 
@@ -148,139 +149,48 @@ Las pruebas locales focalizadas de ambos cortes se detallan en el anexo~\ref{ane
 
 \section{Gestión de riesgos}
 
-Se adopta la secuencia requisito--riesgo--caso--resultado del material de análisis de riesgos y pruebas~\cite{riskTestingGuide}. La probabilidad (P) y el impacto (I) se estiman de 1 (raro o leve) a 5 (frecuente o crítico), donde el nivel es el producto de ambas escalas. Las puntuaciones de 1 a 5 son bajas, las de 6 a 12 medias y las de 15 a 25 altas.
+La tabla~\ref{tabla:riesgos} enlaza cada riesgo con los requisitos del apéndice B y una prueba del apéndice~\ref{anexo:pruebas} siguiendo el método de análisis de riesgos~\cite{riskTestingGuide}. La probabilidad (P) y el impacto (I) se puntúan de 1 a 5. Su producto mide la exposición. Los valores de 1 a 5 son bajos, de 6 a 12 medios y de 15 a 25 altos.
 
-\begin{table}[H]
-	\centering\small
-	\begin{tabular}{c|ccccc}
-		\toprule
-		\textbf{P/I} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
-		\midrule
-		5            & 5 B        & 10 M       & 15 A       & 20 A       & 25 A       \\
-		4            & 4 B        & 8 M        & 12 M       & 16 A       & 20 A       \\
-		3            & 3 B        & 6 M        & 9 M        & 12 M       & 15 A       \\
-		2            & 2 B        & 4 B        & 6 M        & 8 M        & 10 M       \\
-		1            & 1 B        & 2 B        & 3 B        & 4 B        & 5 B        \\
-		\bottomrule
-	\end{tabular}
-	\caption{Matriz (5\ensuremath{\times}5): puntuación y nivel bajo (B), medio (M) o alto (A).}
-	\label{tabla:matriz-riesgos}
-\end{table}
-
-\begin{table}[H]
-	\centering\small
-	\setlength{\tabcolsep}{5pt}
-	\begin{tabular}{c|ccccc}
-		\toprule
-		\textbf{P/I} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5}       \\
-		\midrule
-		5            & ---        & ---        & ---        & ---        & ---              \\
-		4            & ---        & ---        & ---        & ---        & ---              \\
-		3            & ---        & ---        & R-12       & R-04, R-11 & R-07, R-09       \\
-		2            & ---        & ---        & R-10       & R-06, R-08 & R-01, R-03, R-05 \\
-		1            & ---        & ---        & ---        & R-02       & ---              \\
-		\bottomrule
-	\end{tabular}
-	\caption{Ubicación de los riesgos residuales del corte C2 en la matriz de probabilidad e impacto.}
-	\label{tabla:matriz-riesgos-c2}
-\end{table}
-
-En la tabla~\ref{tabla:riesgos}, \emph{producto} indica un efecto sobre el servicio o sus usuarios y \emph{proyecto} una amenaza para la entrega u operación. Cada celda de evaluación expresa probabilidad, impacto y puntuación. La tabla~\ref{tabla:matriz-riesgos-c2} coloca todos los identificadores por sus parejas (P,I) de C2; R-07 y R-09 ocupan la celda (3,5), de nivel alto.
-
-{\footnotesize
-	\setlength{\tabcolsep}{3pt}
-	\begin{longtable}{p{0.07\textwidth}p{0.32\textwidth}p{0.15\textwidth}p{0.12\textwidth}p{0.12\textwidth}p{0.12\textwidth}}
-		\caption{Registro de riesgos: causa, efecto y evolución de la exposición.}\label{tabla:riesgos}                                                                                                      \\
-		\toprule
-		\textbf{ID} & \textbf{Causa y consecuencia}                                            & \textbf{Categoría}   & \textbf{Inicial}           & \textbf{C1}                & \textbf{C2}                \\
-		\midrule
-		\endfirsthead
-		\toprule
-		\textbf{ID} & \textbf{Causa y consecuencia}                                            & \textbf{Categoría}   & \textbf{Inicial}           & \textbf{C1}                & \textbf{C2}                \\
-		\midrule
-		\endhead
-		R-01        & URL o redirección maliciosa: acceso a redes internas (SSRF).             & Producto / seguridad & (4\ensuremath{\times}5=20) & (2\ensuremath{\times}5=10) & (2\ensuremath{\times}5=10) \\
-		R-02        & Nombre o binario no confiable: ZIP inseguro o contenido incorrecto.      & Producto / seguridad & (3\ensuremath{\times}4=12) & (1\ensuremath{\times}4=4)  & (1\ensuremath{\times}4=4)  \\
-		R-03        & Descargas grandes y simultáneas: saturación de disco o servicio.         & Producto / operación & (4\ensuremath{\times}5=20) & (3\ensuremath{\times}5=15) & (2\ensuremath{\times}5=10) \\
-		R-04        & Cambios en páginas oficiales: fuentes rotas o instaladores erróneos.     & Producto / externo   & (5\ensuremath{\times}4=20) & (3\ensuremath{\times}4=12) & (3\ensuremath{\times}4=12) \\
-		R-05        & Enlace o permiso mal gestionado: acceso a cuenta o trabajo ajeno.        & Producto / seguridad & (4\ensuremath{\times}5=20) & (3\ensuremath{\times}5=15) & (2\ensuremath{\times}5=10) \\
-		R-06        & Migración o proyección incoherente: estados y contadores incorrectos.    & Producto / datos     & (4\ensuremath{\times}4=16) & (2\ensuremath{\times}4=8)  & (2\ensuremath{\times}4=8)  \\
-		R-07        & Conservación o terceros mal controlados: exposición de datos personales. & Producto / legal     & (4\ensuremath{\times}5=20) & (4\ensuremath{\times}5=20) & (3\ensuremath{\times}5=15) \\
-		R-08        & Índice semántico parcial: resultados, facetas o páginas incoherentes.    & Producto / calidad   & (4\ensuremath{\times}4=16) & (2\ensuremath{\times}4=8)  & (2\ensuremath{\times}4=8)  \\
-		R-09        & Despliegue sin restauración ensayada: recuperación incierta.             & Proyecto / operación & (4\ensuremath{\times}5=20) & (3\ensuremath{\times}5=15) & (3\ensuremath{\times}5=15) \\
-		R-10        & Alcance y documentación crecientes: entrega difícil de revisar.          & Proyecto / plazo     & (5\ensuremath{\times}3=15) & (3\ensuremath{\times}3=9)  & (2\ensuremath{\times}3=6)  \\
-		R-11        & Condiciones de editores diferentes: incorporación no autorizada.         & Producto / legal     & (4\ensuremath{\times}4=16) & (3\ensuremath{\times}4=12) & (3\ensuremath{\times}4=12) \\
-		R-12        & Descripciones solo en un idioma: experiencia desigual ES/EN.             & Producto / calidad   & (4\ensuremath{\times}3=12) & (4\ensuremath{\times}3=12) & (3\ensuremath{\times}3=9)  \\
-		\bottomrule
-	\end{longtable}
-}
-
-{\small
-	\begin{longtable}{p{0.07\textwidth}p{0.50\textwidth}p{0.13\textwidth}p{0.17\textwidth}}
-		\caption{Respuesta, estado residual y vínculo con la evidencia.}\label{tabla:respuestas-riesgos}                                                     \\
-		\toprule
-		\textbf{ID} & \textbf{Medida o decisión}                                                        & \textbf{Estado C2} & \textbf{Evidencia / caso}     \\
-		\midrule
-		\endfirsthead
-		\toprule
-		\textbf{ID} & \textbf{Medida o decisión}                                                        & \textbf{Estado C2} & \textbf{Evidencia / caso}     \\
-		\midrule
-		\endhead
-		R-01        & Validar HTTPS, DNS, IP efectiva y cada redirección con entradas controladas.      & Mitigado           & CP-01                         \\
-		R-02        & Sanitizar nombres, límites, MIME y firma; validar ZIP y resultado parcial.        & Mitigado           & CP-03                         \\
-		R-03        & Cuotas, reserva global, cola FIFO, streaming y limpieza por actividad.            & Parcial            & CP-04; carga pendiente        \\
-		R-04        & Resolvers específicos, revalidación JIT y revisión manual cuando falte evidencia. & Aceptado           & CP-02; fuente real variable   \\
-		R-05        & Enlace de un uso, sesión, CSRF y autorización por propietario o HMAC.             & Mitigado           & CP-05                         \\
-		R-06        & Proyección incremental, migraciones y pruebas con MySQL real.                     & Parcial            & CP-06; restauración pendiente \\
-		R-07        & Política publicada y minimización; definir purga uniforme y revisar terceros.     & Pendiente          & CP-07; brecha explícita       \\
-		R-08        & Verificar cobertura del índice y degradar la petición completa a literal.         & Mitigado           & CP-08                         \\
-		R-09        & Tags inmutables, objetivos de migración y copias; ensayar restauración completa.  & Pendiente          & CP-09; sin ensayo             \\
-		R-10        & Dos cortes fijos y separación de síntesis y evidencias en anexos.                 & Mitigado           & CP-10                         \\
-		R-11        & Revisar términos y licencias por editor antes de incorporar fuentes.              & Pendiente          & CP-11; revisión por fuente    \\
-		R-12        & Catálogos ES/EN y detección de descripciones faltantes por idioma.                & Parcial            & CP-12; backfill pendiente     \\
-		\bottomrule
-	\end{longtable}
-}
-
-Se acepta la exposición residual de R-04 porque las páginas de terceros pueden cambiar sin aviso. R-03, R-06 y R-12 siguen parcialmente mitigados, con las comprobaciones indicadas aún abiertas. Los riesgos R-07 y R-09 permanecen altos y pendientes en C2. Ninguna prueba focalizada ni observación de la web los convierte en riesgos cerrados. La tabla~\ref{tabla:respuestas-riesgos} enlaza cada respuesta con un caso del anexo~\ref{anexo:pruebas}, donde se distingue resultado ejecutado de comprobación documental o pendiente.
-
-\subsection{Vínculo entre riesgos, requisitos y comprobaciones}
-
-La tabla~\ref{tabla:trazabilidad} relaciona los riesgos con los identificadores vigentes del apéndice B y los casos CP del apéndice~\ref{anexo:pruebas}. Es un mapa de revisión, no una ejecución adicional ni una nueva puntuación del riesgo. La matriz completa de requisitos, implementación y pruebas se encuentra en la tabla~\ref{tabla:trazabilidad-requisitos}.
+La columna de evolución muestra la puntuación inicial y los cortes C1 y C2, en ese orden. El impacto se mantiene fijo. El estado describe la situación en C2. Los riesgos de producto afectan al servicio o a los usuarios y los de proyecto afectan a la entrega o a la operación.
 
 \begingroup\small\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}p{0.12\textwidth}@{}}
-\caption{Trazabilidad de riesgos con los requisitos vigentes y sus casos de comprobación.}\label{tabla:trazabilidad}\\
-\toprule
-\textbf{Riesgo} & \textbf{Requisitos relacionados} & \textbf{Caso}\\
-\midrule\endfirsthead
-\toprule
-\textbf{Riesgo} & \textbf{Requisitos relacionados} & \textbf{Caso}\\
-\midrule\endhead
-R-01 & RF-23; RNF-01 y RNF-04. & CP-01\\
-R-02 & RF-10, RF-11 y RF-32; RNF-03 y RNF-15. & CP-03\\
-R-03 & RF-12 y RF-47; RNF-02, RNF-04, RNF-09, RNF-12, RNF-13 y RNF-27. & CP-04\\
-R-04 & RF-21, RF-23, RF-25 y RF-39; RNF-18. & CP-02\\
-R-05 & RF-08, RF-09, RF-13 a RF-15 y RF-20; RNF-05, RNF-06 y RNF-19. & CP-05\\
-R-06 & RF-35 a RF-37 y RF-42; RNF-20 a RNF-22. & CP-06\\
-R-07 & RF-12 y RF-13; RNF-02, RNF-07, RNF-16, RNF-19 y RNF-23. & CP-07\\
-R-08 & RF-26, RF-27 y RF-40 a RF-45; RNF-23 y RNF-24. & CP-08\\
-R-09 & RF-45; RNF-11, RNF-12 y RNF-16. & CP-09\\
-R-10 & RNF-08 y RNF-15; planificación, entregables y matriz completa. & CP-10\\
-R-11 & RF-21 y RF-25; revisión de licencias y condiciones por editor. & CP-11\\
-R-12 & RF-28, RF-38 y RF-46; RNF-14 y RNF-26. & CP-12\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}@{}}
+\caption{Registro de riesgos, exposición, medidas y casos de prueba.}\label{tabla:riesgos}\\
+\toprule\textbf{Riesgo e impacto} & \textbf{Medida y requisitos} & \textbf{Evolución y prueba}\\\midrule\endfirsthead
+\toprule\textbf{Riesgo e impacto} & \textbf{Medida y requisitos} & \textbf{Evolución y prueba}\\\midrule\endhead
+\textbf{R-01} · Producto, seguridad. I=5.\par URL o redirección maliciosa: acceso a redes internas (SSRF). & Validar HTTPS, DNS, IP efectiva y cada redirección con entradas controladas.\par RF-23; RNF-01 y RNF-04. & \cellcolor{bdAviso}\(\,20\to10\to10\)\par Mitigado\par CP-01\\
+\midrule
+\textbf{R-02} · Producto, seguridad. I=4.\par Nombre o binario no confiable: ZIP inseguro o contenido incorrecto. & Sanitizar nombres, límites, MIME y firma. Validar ZIP y resultado parcial.\par RF-10, RF-11 y RF-32; RNF-03 y RNF-15. & \cellcolor{bdFondo}\(\,12\to4\to4\)\par Mitigado\par CP-03\\
+\midrule
+\textbf{R-03} · Producto, operación. I=5.\par Descargas grandes y simultáneas: saturación de disco o servicio. & Cuotas, reserva global, cola FIFO, streaming y limpieza por actividad.\par RF-12 y RF-47; RNF-02, RNF-04, RNF-09, RNF-12, RNF-13 y RNF-27. & \cellcolor{bdAviso}\(\,20\to15\to10\)\par Parcial\par CP-04\par carga pendiente\\
+\midrule
+\textbf{R-04} · Producto, externo. I=4.\par Cambios en páginas oficiales: fuentes rotas o instaladores erróneos. & Resolvers específicos, revalidación JIT y revisión manual cuando falte evidencia.\par RF-21, RF-23, RF-25 y RF-39; RNF-18. & \cellcolor{bdAviso}\(\,20\to12\to12\)\par Aceptado\par CP-02\par fuente real variable\\
+\midrule
+\textbf{R-05} · Producto, seguridad. I=5.\par Enlace o permiso mal gestionado: acceso a cuenta o trabajo ajeno. & Enlace de un uso, sesión, CSRF y autorización por propietario o HMAC.\par RF-08, RF-09, RF-13 a RF-15 y RF-20; RNF-05, RNF-06 y RNF-19. & \cellcolor{bdAviso}\(\,20\to15\to10\)\par Mitigado\par CP-05\\
+\midrule
+\textbf{R-06} · Producto, datos. I=4.\par Migración o proyección incoherente: estados y contadores incorrectos. & Proyección incremental, migraciones y pruebas con MySQL real.\par RF-35 a RF-37 y RF-42; RNF-20 a RNF-22. & \cellcolor{bdAviso}\(\,16\to8\to8\)\par Parcial\par CP-06\par restauración pendiente\\
+\midrule
+\textbf{R-07} · Producto, legal. I=5.\par Conservación o terceros mal controlados: exposición de datos personales. & Política publicada y minimización; definir purga uniforme y revisar terceros.\par RF-12 y RF-13; RNF-02, RNF-07, RNF-16, RNF-19 y RNF-23. & \cellcolor{bdAlto}\(\,20\to20\to15\)\par Pendiente\par CP-07\par brecha explícita\\
+\midrule
+\textbf{R-08} · Producto, calidad. I=4.\par Índice semántico parcial: resultados, facetas o páginas incoherentes. & Verificar cobertura del índice y degradar la petición completa a literal.\par RF-26, RF-27 y RF-40 a RF-45; RNF-23 y RNF-24. & \cellcolor{bdAviso}\(\,16\to8\to8\)\par Mitigado\par CP-08\\
+\midrule
+\textbf{R-09} · Proyecto, operación. I=5.\par Despliegue sin restauración ensayada: recuperación incierta. & Tags inmutables, objetivos de migración y copias; ensayar restauración completa.\par RF-45; RNF-11, RNF-12 y RNF-16. & \cellcolor{bdAlto}\(\,20\to15\to15\)\par Pendiente\par CP-09\par sin ensayo\\
+\midrule
+\textbf{R-10} · Proyecto, plazo. I=3.\par Alcance y documentación crecientes: entrega difícil de revisar. & Dos cortes fijos y separación de síntesis y evidencias en anexos.\par RNF-08 y RNF-15; planificación, entregables y matriz completa. & \cellcolor{bdAviso}\(\,15\to9\to6\)\par Mitigado\par CP-10\\
+\midrule
+\textbf{R-11} · Producto, legal. I=4.\par Condiciones de editores diferentes: incorporación no autorizada. & Revisar términos y licencias por editor antes de incorporar fuentes.\par RF-21 y RF-25; revisión de licencias y condiciones por editor. & \cellcolor{bdAviso}\(\,16\to12\to12\)\par Pendiente\par CP-11\par revisión por fuente\\
+\midrule
+\textbf{R-12} · Producto, calidad. I=3.\par Descripciones solo en un idioma: experiencia desigual ES/EN. & Catálogos ES/EN y detección de descripciones faltantes por idioma.\par RF-28, RF-38 y RF-46; RNF-14 y RNF-26. & \cellcolor{bdAviso}\(\,12\to12\to9\)\par Parcial\par CP-12\par backfill pendiente\\
 \bottomrule\end{longtable}\endgroup
 
-La medida de R-08 en C2 es histórica. En la revisión actual una cobertura parcial válida mantiene los candidatos semánticos; la ausencia de modelo o vectores, las respuestas incoherentes y la enumeración truncada provocan respaldo literal de la petición completa. Esta evolución no modifica los resultados ya registrados para C2.
+En C2, R-07 y R-09 siguen altos por las dudas sobre retención de datos y recuperación. R-04 se acepta porque los editores pueden cambiar sus páginas sin previo aviso. En R-08 se documenta la respuesta de aquel momento. En la versión actual, un índice parcial válido conserva los candidatos semánticos. Si faltan el modelo o los vectores, los datos son incoherentes o la enumeración se trunca, se repite la búsqueda en modo literal.
 
 \subsection{Actualización de seguridad: 27 de octubre de 2026}
 \label{sec:riesgos-seguridad-octubre}
 
-Los informes de Codex Security~\cite{codexSecurity} permiten establecer una nueva línea base específica de seguridad y compararla con las correcciones posteriores. El informe completado del 27 de octubre contiene un total de 10 registros marcados como vulnerabilidades.
+El informe del 27 de octubre de Codex Security~\cite{codexSecurity} registró diez vulnerabilidades. Se revalidaron 24 grupos de hallazgos de dos informes. La tabla~\ref{tabla:matriz-seguridad-s0-s1} sitúa cada grupo antes de la corrección (S0) y tras las pruebas locales (S1). El color indica la exposición según los umbrales anteriores. Las cifras cuentan grupos con la misma probabilidad e impacto.
 
-Se mantienen las escalas P e I y los umbrales de la tabla~\ref{tabla:matriz-riesgos}. Las puntuaciones siguientes son estimaciones ordinales de esta revisión, no severidades asignadas por el escáner ni probabilidades medidas. El impacto se conserva entre cortes; la reducción de probabilidad se apoya en el bloqueo del recorrido conocido y en pruebas de uso legítimo. Se asigna P=4 a entradas externas repetibles, P=3 a escenarios que requieren interacción o condiciones adicionales y P=2 al acceso previo al broker. En S1 se estima P=1 para recorridos bloqueados en las regresiones y P=2 cuando persisten mayor complejidad de red, concurrencia o dependencia del proveedor. Esta última valoración incorpora incertidumbre residual y no afirma que siga abierto el mismo fallo.
-
-Las condiciones de explotación importan. S-07 requiere abrir el CSV en una hoja de cálculo; S-08 presupone un archivo malicioso y un filtro tar permisivo, como \ruta{fully\_trusted}; S-09 afecta a la instalación de sistema; S-13 requiere poder leer y publicar mensajes en el broker. Los riesgos de sesión S-15 a S-17 dependen de la interacción con enlaces, cambios de cuenta o fallos del cierre de sesión. La matriz conserva esas diferencias de exposición.
+La probabilidad es una estimación ordinal. En S0 se asignó 4 a las entradas externas repetibles, 3 a las que requerían interacción u otras condiciones y 2 al acceso previo al broker. En S1 se asignó 1 a los recorridos bloqueados y 2 cuando persistía incertidumbre de red, concurrencia o dependencia del proveedor. El impacto se mantuvo fijo.
 
 \begin{table}[H]
 	\centering\small
@@ -293,9 +203,9 @@ Las condiciones de explotación importan. S-07 requiere abrir el CSV en una hoja
 			\textbf{P/I} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
 			\midrule
 			5 & --- & --- & --- & --- & --- \\
-			4 & --- & --- & 2 & 5 & 3 \\
-			3 & --- & --- & 1 & 8 & 4 \\
-			2 & --- & --- & --- & --- & 1 \\
+			4 & --- & --- & \cellcolor{bdAviso}\textbf{2} & \cellcolor{bdAlto}\textbf{5} & \cellcolor{bdAlto}\textbf{3} \\
+			3 & --- & --- & \cellcolor{bdAviso}\textbf{1} & \cellcolor{bdAviso}\textbf{8} & \cellcolor{bdAlto}\textbf{4} \\
+			2 & --- & --- & --- & --- & \cellcolor{bdAviso}\textbf{1} \\
 			1 & --- & --- & --- & --- & --- \\
 			\bottomrule
 		\end{tabular}
@@ -311,18 +221,17 @@ Las condiciones de explotación importan. S-07 requiere abrir el CSV en una hoja
 			5 & --- & --- & --- & --- & --- \\
 			4 & --- & --- & --- & --- & --- \\
 			3 & --- & --- & --- & --- & --- \\
-			2 & --- & --- & --- & 1 & 5 \\
-			1 & --- & --- & 3 & 12 & 3 \\
+			2 & --- & --- & --- & \cellcolor{bdAviso}\textbf{1} & \cellcolor{bdAviso}\textbf{5} \\
+			1 & --- & --- & \cellcolor{bdFondo}\textbf{3} & \cellcolor{bdFondo}\textbf{12} & \cellcolor{bdFondo}\textbf{3} \\
 			\bottomrule
 		\end{tabular}
 	\end{minipage}
-	\caption{Nueva matriz comparativa de seguridad. Cada celda indica el número de grupos con esa pareja (P,I); un guion indica ninguno. Cada corte contiene 24 grupos.}
+	\caption{Exposición estimada de los 24 grupos. Filas de probabilidad y columnas de impacto. Un guion indica cero casos.}
 	\label{tabla:matriz-seguridad-s0-s1}
 \end{table}
 
-El registro de la tabla~\ref{tabla:riesgos-seguridad-s0-s1} reúne los 24 grupos revalidados de ambos informes e identifica su posición en las matrices. Cada evaluación expresa \emph{(P,I); puntuación}. El nivel se obtiene con los mismos umbrales que en el registro general. Los códigos E-J, E-S, E-W, E-L y E-N remiten a las comprobaciones de la tabla~\ref{tabla:evidencia-seguridad-s1}.
+La tabla~\ref{tabla:riesgos-seguridad-s0-s1} detalla los valores de (P, I) y su producto. Los códigos de evidencia remiten a la tabla~\ref{tabla:evidencia-seguridad-s1}.
 
-\clearpage
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}p{0.13\textwidth}p{0.13\textwidth}p{0.12\textwidth}@{}}
 	\caption{Riesgos derivados de los hallazgos revalidados y avance de su mitigación local.}\label{tabla:riesgos-seguridad-s0-s1}\\
@@ -379,9 +288,9 @@ El registro de la tabla~\ref{tabla:riesgos-seguridad-s0-s1} reúne los 24 grupos
 	\label{tabla:evidencia-seguridad-s1}
 \end{table}
 
-El avance comprobado es la reparación local de los 24 grupos revalidados, con regresiones de los recorridos afectados. La estimación pasa de 12 riesgos altos y 12 medios en S0 a 18 bajos y 6 medios en S1. Los seis medios residuales son S-02, S-03, S-05, S-11, S-22 y S-24. La comparación muestra una reducción estimada de exposición bajo las condiciones ensayadas; no mide un porcentaje de reducción real del riesgo ni acredita ausencia de nuevas vulnerabilidades. No se ha repetido un análisis completo del repositorio ni completado el análisis cancelado de octubre.
+En S0 había doce riesgos altos y doce medios. En S1 quedaron dieciocho bajos y seis medios (S-02, S-03, S-05, S-11, S-22 y S-24). La reducción estimada se limita a los recorridos ensayados. Quedaron pendientes un nuevo análisis completo, la restauración integral, la carga sostenida y las operaciones nativas omitidas del instalador.
 
-S1 permanece en un commit local: no se ha publicado ni desplegado, por lo que la matriz residual no describe una mejora ya verificada en producción. Su publicación requiere actualizar Core y notificaciones de forma coordinada por el cambio a \ruta{enc:v2}; los sobres \ruta{enc:v1} aún en cola serán rechazados y sus destinatarios deberán solicitar un enlace nuevo. No se ha alterado la cola. Quedan fuera de estas evidencias el ensayo integral de restauración, la carga sostenida y las operaciones nativas omitidas del instalador. Esta actualización complementa el registro general; no cierra los riesgos legales u operativos que seguían pendientes en C2.
+S1 se verificó en local. El cambio a \ruta{enc:v2} requiere actualizar Core y notificaciones de forma coordinada. Los destinatarios de mensajes pendientes en \ruta{enc:v1} deberán pedir un nuevo enlace.
 
 \section{Estudio de viabilidad}
 

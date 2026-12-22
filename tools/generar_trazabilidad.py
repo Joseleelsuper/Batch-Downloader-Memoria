@@ -37,56 +37,52 @@ def generate(data: dict) -> str:
     lines = [
         "% Generado desde data/trazabilidad_requisitos.json. No editar a mano.",
         r"\subsection{Referencias de implementación y pruebas}",
-        "Las rutas son relativas al repositorio de la aplicación. Las abreviaturas "
-        "de la tabla siguiente se aplican únicamente a este inventario. Una referencia "
-        "localiza la evidencia; su existencia por sí sola no demuestra una ejecución.",
-        r"\begin{description}\small",
+        r"Cada fila cuenta los ficheros de código y pruebas citados por grupo. "
+        r"Las rutas completas se conservan en \path{data/trazabilidad_requisitos.json}. "
+        r"Una referencia permite localizar una prueba y no acredita su ejecución.",
+        r"\begingroup\small\setlength{\tabcolsep}{4pt}",
+        r"\begin{longtable}{@{}lp{.56\linewidth}rr@{}}",
+        r"\caption{Referencias de implementación y pruebas por grupo.}\\",
+        r"\toprule\textbf{Grupo} & \textbf{Funcionalidad} & \textbf{Código} & \textbf{Pruebas}\\\midrule\endhead",
     ]
-    for alias, prefix in data["pathPrefixes"].items():
-        if alias in {"CT", "WT", "NT", "TT"}:
-            continue
-        if "/src/main/java/" in prefix:
-            base, package = prefix.split("/src/main/java/", 1)
-            display = path_tex(base + "/src/main/java/") + r"\newline " + path_tex(package)
-        else:
-            display = path_tex(prefix)
-        lines.append(r"\item[" + tex(alias) + "] " + display)
-    lines.append(r"\item[Pruebas Java] CT, WT, NT y TT usan las rutas de C, W, N y T, "
-                 r"respectivamente, sustituyendo \texttt{src/main/java/} por \texttt{src/test/java/}.")
-    lines.append(r"\end{description}")
-
-    def short_path(path: str) -> str:
-        for alias, prefix in sorted(data["pathPrefixes"].items(), key=lambda item: -len(item[1])):
-            if path.startswith(prefix):
-                return alias + "/" + path[len(prefix):]
-        return path
-
     for group in data["groups"]:
-        lines.append(r"\noindent\hypertarget{traza-" + group["id"] + r"}{\textbf{"
-                     + group["id"] + ". " + tex(group["title"]) + r"}}\par\nobreak" + "\n")
-        for field, label in (("code", "Implementación"), ("tests", "Pruebas")):
-            paths = "; ".join(path_tex(short_path(path)) for path in group[field])
-            lines.append(r"{\small\raggedright\noindent " + label + ": " + paths + r".\par}")
+        anchor = r"\hypertarget{traza-" + group["id"] + "}{" + group["id"] + "}"
+        lines.append(" & ".join((anchor, tex(group["title"]), str(len(group["code"])),
+                                 str(len(group["tests"])))) + r"\\")
+    lines.extend([r"\bottomrule\end{longtable}", r"\textbf{Límites de la evidencia por grupo}\par"])
+    for group in data["groups"]:
         if group.get("limit"):
-            lines.append(r"{\small\noindent Alcance: " + tex(group["limit"]) + r"\par}")
-        lines.append(r"\medskip")
+            lines.append(r"\noindent\textbf{" + group["id"] + "}. " + tex(group["limit"]) + r"\par")
+    lines.append(r"\endgroup")
 
     lines.extend([
         r"\subsection{Matriz completa}",
+        r"Cada identificador de grupo enlaza con la tabla anterior. "
+        r"El balance distingue los requisitos verificados (V), parciales (P) y retirados (R).",
+        r"\begin{center}\small",
+        r"\begin{tabular}{@{}lrrr@{}}\toprule Tipo & V & P & R\\\midrule",
+    ])
+    for prefix, title in (("RF-", "Funcionales"), ("RNF-", "No funcionales")):
+        states = [item["status"] for item in data["requirements"] if item["id"].startswith(prefix)]
+        lines.append(title + " & " + " & ".join(str(states.count(state)) for state in "VPR") + r"\\")
+    lines.extend([
+        r"\bottomrule\end{tabular}\end{center}",
         r"\begingroup\small\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}p{0.14\textwidth}p{0.14\textwidth}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}",
-        r"\caption{Trazabilidad de los 47 RF y 27 RNF con referencias actualizadas para la entrega.}\label{tabla:trazabilidad-requisitos}\\",
+        r"\caption{Requisitos, casos de uso y alcance de la verificación.}\label{tabla:trazabilidad-requisitos}\\",
         r"\toprule\textbf{Requisito} & \textbf{CU} & \textbf{Grupo} & \textbf{Estado y alcance comprobado}\\\midrule",
         r"\endfirsthead",
         r"\toprule\textbf{Requisito} & \textbf{CU} & \textbf{Grupo} & \textbf{Estado y alcance comprobado}\\\midrule",
         r"\endhead",
     ])
+    colors = {"V": "bdMar", "P": "bdOcre", "R": "bdLinea"}
     for item in data["requirements"]:
         cases = ", ".join(case.removeprefix("CU-") for case in item["useCases"]) or "---"
         groups = ", ".join(r"\hyperlink{traza-" + group + "}{" + group + "}"
                            for group in item["groups"]) or "---"
-        lines.append(tex(item["id"]) + " & " + cases + " & " + groups + r" & \textbf{"
-                     + tex(item["status"]) + "}. " + tex(item["assessment"]) + r"\\")
+        lines.append(tex(item["id"]) + " & " + cases + " & " + groups
+                     + r" & \textcolor{" + colors[item["status"]] + r"}{\textbf{"
+                     + tex(item["status"]) + "}}. " + tex(item["assessment"]) + r"\\")
     lines.extend([r"\bottomrule\end{longtable}\endgroup", ""])
     return "\n".join(lines)
 

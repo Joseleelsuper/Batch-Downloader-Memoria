@@ -492,9 +492,9 @@ El 14 de noviembre se retiró este caso del alcance de enero. La búsqueda semá
 \section{Trazabilidad de requisitos, implementación y pruebas}
 \hypertarget{matriz-trazabilidad}{}
 
-La revisión de referencia de la aplicación es \ruta{22d160b1} de \ruta{main}. El generador de entornos y sus comprobaciones, incorporados después en la revisión local \ruta{f7264978}, se identifican en G25. Los grupos G01--G26 permiten localizar los ficheros sin repetir rutas largas en cada fila. Las referencias a pruebas anteriores conservan sus cortes de origen en el anexo~\ref{anexo:pruebas}.
+La revisión de referencia de la aplicación es \ruta{22d160b1} de \ruta{main}. El generador de entornos y sus comprobaciones, incorporados después en la revisión local \ruta{f7264978}, se identifican en G25. Los grupos G01--G26 relacionan cada funcionalidad con sus ficheros y pruebas. Las referencias a pruebas anteriores conservan sus cortes de origen en el anexo~\ref{anexo:pruebas}.
 
-De los 47 requisitos funcionales, 41 se verificaron en el alcance local descrito (\textbf{V}), tres conservan desarrollo o validación pendiente (\textbf{P}) y tres se retiraron o excluyeron (\textbf{R}). De los 27 no funcionales, 23 se verificaron y cuatro siguen pendientes en parte. Las limitaciones de cada grupo se aplican a las filas que lo citan. La columna CU remite a los casos de uso. Un guion indica que el requisito retirado carece de caso vigente.
+El alcance de cada prueba se aplica a los requisitos que citan su grupo. La columna CU identifica los casos de uso. Un guion indica que el requisito retirado carece de caso vigente.
 
 Los datos se conservan en \path{data/trazabilidad_requisitos.json}. El script \path{tools/generar_trazabilidad.py}, ejecutado con \path{--application-root} seguido de la ruta de la aplicación y la opción \path{--check}, comprueba los 74 identificadores, sus referencias y la correspondencia con la tabla generada. No ejecuta las suites ni calcula automáticamente los estados de cumplimiento.
 

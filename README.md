@@ -4,29 +4,30 @@ Trabajo de Fin de Grado de José Gallardo Caballero en la Universidad de Burgos.
 
 ## Compilar desde el código fuente
 
-Abre una terminal en `Batch-Downloader-Memoria/` y ejecuta **uno** de estos comandos con conexión a Internet. Las figuras ya están incluidas en [img/](img/).
+Coloca las carpetas `Batch-Downloader/` y `Batch-Downloader-Memoria/` una junto a la otra, como en el ZIP de entrega. Abre una terminal en `Batch-Downloader-Memoria/` y ejecuta **uno** de estos comandos con conexión a Internet. Las capturas del manual están en `Batch-Downloader/docs/tfg/capturas/`.
 
 | Terminal | Comando |
 | --- | --- |
 | PowerShell en Windows | `.\tools\compilar.ps1` |
 | Bash en Linux, macOS o Git Bash en Windows | `bash tools/compilar.sh` |
 
-Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. Mantén juntos **`build/memoria.pdf`** y **`build/anexos.pdf`** con esos nombres para conservar los enlaces entre ambos.
+Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. Mantén juntos **`build/memoria.pdf`**, **`build/anexos.pdf`** y **`build/manual_usuario.pdf`** con esos nombres para conservar los enlaces entre documentos.
 
 <details>
 <summary><strong>Obtener las fuentes y consultar los requisitos por sistema</strong></summary>
 
-Si has extraído el ZIP de entrega, las carpetas `Batch-Downloader-Memoria/` y `Batch-Downloader/` contienen la documentación y la aplicación, respectivamente. Para compilar los PDF basta con la primera. También puedes obtenerla con Git.
+Si has extraído el ZIP de entrega, las carpetas `Batch-Downloader-Memoria/` y `Batch-Downloader/` contienen la documentación y la aplicación, respectivamente. El manual se compila desde las fuentes de la aplicación. Si tus repositorios están en carpetas distintas, define la variable de entorno `BATCH_DOWNLOADER_ROOT` con la ruta a la raíz de la aplicación. Para obtener ambos proyectos con Git, ejecuta lo siguiente.
 
 ```bash
-git clone https://github.com/Joseleelsuper/Batch-Downloader-Memoria.git
+git clone -b development https://github.com/Joseleelsuper/Batch-Downloader.git
+git clone -b development https://github.com/Joseleelsuper/Batch-Downloader-Memoria.git
 cd Batch-Downloader-Memoria
 ```
 
 - **Windows 10 u 11.** [PowerShell](tools/compilar.ps1) utiliza `curl.exe` y `tar.exe`. Git Bash llama al mismo script.
 - **Linux x86-64 y macOS Intel o Apple Silicon.** [Bash](tools/compilar.sh) utiliza `curl`, `tar`, `gzip`, Perl y `sha256sum` en Linux o `shasum` en macOS.
 - **Descargas.** Cada ejecución verifica el SHA-256 de [TinyTeX-1 v2026.02](https://github.com/rstudio/tinytex-releases/releases/tag/v2026.02) antes de extraerlo. Su gestor de paquetes obtiene los complementos de [TeX Live 2025](https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2025/tlnet-final/). La instalación es temporal y se ejecuta con los permisos del usuario.
-- **Diagnóstico.** Si falla LaTeX, consulta `build/auxiliares/memoria.log` o `build/auxiliares/anexos.log`. Si falla la descarga, comprueba el acceso a GitHub y al servidor de TeX Live.
+- **Diagnóstico.** Si falla LaTeX, consulta `build/auxiliares/memoria.log`, `build/auxiliares/anexos.log` o `build/auxiliares/manual_usuario.log`. Si falla la descarga, comprueba el acceso a GitHub y al servidor de TeX Live.
 
 </details>
 
@@ -36,10 +37,10 @@ cd Batch-Downloader-Memoria
 Necesitas `latexmk`, pdfLaTeX, BibTeX, Latin Modern, TikZ y Babel con soporte para español. En Debian o Ubuntu puedes preparar el entorno con `sudo apt install latexmk texlive-latex-extra texlive-lang-spanish lmodern`.
 
 ```bash
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build memoria.tex anexos.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build
 ```
 
-[.latexmkrc](.latexmkrc) separa los dos PDF de los índices, la bibliografía y los registros guardados en `build/auxiliares/`. En VS Code, LaTeX Workshop abre las copias de trabajo junto a los datos de SyncTeX.
+[.latexmkrc](.latexmkrc) separa los tres PDF de los índices, la bibliografía y los registros guardados en `build/auxiliares/`. En VS Code, LaTeX Workshop abre las copias de trabajo junto a los datos de SyncTeX.
 
 </details>
 

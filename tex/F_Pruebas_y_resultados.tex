@@ -40,7 +40,7 @@ En el cliente de \path{services/webapp} se eligieron las siguientes pruebas. Los
 
 \section{Casos ligados a los riesgos}
 
-Cada caso especifica condición, acción, expectativa y resultado observado. La referencia CP coincide con la tabla de trazabilidad~\ref{tabla:trazabilidad} y con el registro de riesgos~\ref{tabla:respuestas-riesgos}. \emph{Superado localmente} significa que pasó la selección indicada; \emph{parcial} o \emph{pendiente} impiden inferir el cierre del riesgo completo.
+Cada caso especifica condición, acción, expectativa y resultado observado. El identificador CP enlaza cada caso con su riesgo en la tabla~\ref{tabla:riesgos}. \emph{Superado localmente} significa que pasó la selección indicada; \emph{parcial} o \emph{pendiente} impiden inferir el cierre del riesgo completo.
 
 \begingroup\small\setlength{\tabcolsep}{3pt}
 \begin{longtable}{p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}}
@@ -75,124 +75,60 @@ La consulta funcional de \url{https://batchdownloader.dev/} permitió observar l
 
 No se registraron fallos en las selecciones automatizadas anteriores. En C2 quedaron abiertas como incidencias de verificación: la comprobación integral de la purga y revisión de terceros (R-07), la restauración completa (R-09), las condiciones por editor (R-11), el backfill bilingüe (R-12) y la capacidad bajo carga (R-03). Los resultados históricos del informe cronológico se utilizan para localizar cambios, pero no se suman a los recuentos ejecutados ni se presentan como comprobaciones actuales.
 
-\section{Actualización de retención: 24 de octubre de 2026}
+\section{Retención y copias del 24 de octubre de 2026}
 \label{sec:pruebas-retencion}
 
-Esta selección posterior corresponde al árbol de trabajo de la rama \ruta{development}; se registra por separado de C1 y C2. Se ejecutaron pruebas Java con Maven, Temurin 25.0.5+8 y contenedores desechables, y pruebas Python de copias y Compose. Los recuentos de la tabla no duplican los casos repetidos durante la corrección.
+En \ruta{development} se ejecutó una selección independiente de C1 y C2. Con Maven, Temurin 25.0.5+8 y contenedores desechables pasaron 51 pruebas Java. De ellas, 29 correspondían a Core (22 con MySQL real), una a la limpieza del worker, nueve a notificaciones (una con H2 real) y doce a traducciones. En Python se verificaron siete casos de Restic y 18 de salud de Compose. Cada caso se cuenta una sola vez, aunque se repitiera durante la corrección.
 
-\begin{table}[H]
-\centering\small
-\begin{tabularx}{\textwidth}{p{0.20\textwidth}p{0.16\textwidth}X}
-\toprule
-\textbf{Selección} & \textbf{Superadas} & \textbf{Comprobación}\\
-\midrule
-Core & 29 & Retención, descarte de correo caducado, retirada de destinatarios, baja de cuenta y coordinador de almacenamiento; incluye 22 casos con MySQL real.\\
-Worker & 1 & Retirada de identificadores completados, conservando reservas asociadas a trabajos.\\
-Notificaciones & 9 & Clasificación de errores sin persistir su contenido personal y limpieza de mensajes procesados o fallidos; incluye una prueba con H2 real.\\
-Traducciones & 12 & Compilación y lectura de catálogos español e inglés y su contrato HTTP.\\
-Copias & 7 & Fechas, límites y rutas; integra el script Bash con repositorios Restic locales y verifica que un fallo de listado impide ejecutar el borrado.\\
-Compose & 18 & Agregación de salud, dependencias y capacidades de la composición.\\
-\bottomrule
-\end{tabularx}
-\caption{Pruebas focalizadas de la política de retención: 51 Java y 25 Python.}
-\end{table}
+La prueba de Core cubrió la baja de la cuenta y la eliminación de destinatarios y correos caducados. El worker conservó las reservas activas al retirar identificadores ya procesados. En las copias se verificó que, si Restic no podía listar los datos, el script Bash detenía el borrado.
 
-\section{Revisión de preparación: 6 de noviembre de 2026}
+\section{Revisión del 6 de noviembre de 2026}
 \label{sec:pruebas-noviembre}
 
-Este corte se registra separado de C1, C2 y la selección de octubre. El código de referencia está en \ruta{development}, revisión \ruta{ddc1592}. El archivo limpio usado por las pruebas Python y de configuración corresponde a \ruta{fc5028f}. Entre ambos solo cambian evidencias documentales. Los resultados se conservan en \path{docs/tfg/evidencias/validacion-2026-11-06.json} y describen el entorno y el código que se probaron entonces.
-
-\subsection{Pruebas automatizadas y contratos}
-
-Las suites Java se ejecutaron con Maven 3.9.16 y Temurin 25.0.5+8 en Docker, con MySQL, H2 o MinIO reales cuando lo solicita la prueba. Una última ejecución de \verb|clean verify| terminó correctamente con 553 casos, incluidos los añadidos después de las primeras suites de noviembre. Las selecciones focalizadas anteriores se solapan con este resultado y no se suman. La compilación limpia elimina los informes de clases retiradas y evita inflar el recuento.
+Las revisiones \ruta{ddc1592} y \ruta{fc5028f} solo diferían en la documentación. La tabla~\ref{tabla:pruebas-noviembre} compara esa ejecución con la versión publicada. Cada columna describe su propia selección de pruebas.
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\textwidth}{p{0.24\textwidth}p{0.16\textwidth}X}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}l*{2}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-\textbf{Suite} & \textbf{Superadas} & \textbf{Alcance y condiciones}\\
+\textbf{Componente} & \textbf{6 de noviembre} & \textbf{Versión 1.0.1}\\
 \midrule
-Contratos Java & 5 & Contratos compartidos.\\
-Core & 361 & Suite completa actual, incluidas las ampliaciones de bundles e inspecciones.\\
-Worker & 127 & Incluye almacenamiento, ZIP, red e idempotencia.\\
-Notificaciones & 45 & Correo de acceso, reintento e inbox.\\
-Traducciones & 15 & Catálogos y contrato HTTP.\\
-Scraper & 463 & Docker, dependencias fijadas y CPython 3.14.10t sin GIL.\\
-Servicio semántico & 54 & Docker con dependencias fijadas y modo offline.\\
-Interfaz & 363 & Suite actual: 58 ficheros, Node 24.22.1 y un worker de pruebas.\\
-Contratos HTTP y CI & 15 & Nueve casos de contratos y seis del selector de suites.\\
-Salud de Compose & 18 & Agregación de estado, dependencias y tiempos de arranque.\\
+Java & 553 pruebas con Maven 3.9.16 y Temurin 25.0.5+8. & 570 pruebas, cobertura, dependencias y SpotBugs.\\
+Scraper & 463 pruebas con CPython 3.14.10t sin GIL. & 463 con CPython 3.14.10, Chromium y 200 análisis concurrentes.\\
+Semántica & 54 pruebas sin conexión. & 54 sin proveedores externos.\\
+Interfaz & 363 pruebas en 58 ficheros con Node 24.22.1. & 357 pruebas en 57 ficheros desde un clon limpio.\\
+Integración & Nueve contratos HTTP, seis casos de CI y 18 de Compose. & 26 comprobaciones de contratos y flujos de calidad.\\
 \bottomrule
 \end{tabularx}
-\caption{Ejecuciones locales de noviembre. Ninguna de las suites indicadas registra fallos ni casos omitidos.}
+\caption{Pruebas superadas en las dos revisiones.}
 \label{tabla:pruebas-noviembre}
-\end{table}
-
-En el scraper, la cobertura de líneas es 77,03\% y la de ramas 59,97\%; el indicador combinado de \emph{coverage.py} es 73,25\%. En semántica son 72,43\%, 49,46\% y 68,91\%, respectivamente. No se presenta el indicador combinado como cobertura de líneas. En la interfaz, Vitest informa de 87,78\% de líneas y 81,30\% de ramas. La cobertura no demuestra por sí sola calidad funcional ni ausencia de defectos. Ruff y MyPy pasan con las dependencias declaradas de ambos servicios Python. La imagen del scraper probada el 6 de noviembre mantenía el GIL deshabilitado después de importar sus dependencias, analizar doscientas páginas concurrentemente e iniciar Chromium.
-
-Los controles Java de JaCoCo, SpotBugs y dependencias pasan en la verificación limpia completa. El alcance de ejecución de Flyway en el worker se había corregido tras una comprobación anterior; la nueva ejecución incluye de nuevo sus 127 casos y el análisis de dependencias. No se suman las repeticiones ni las verificaciones históricas con pruebas desactivadas.
-
-El contrato OpenAPI principal es válido, con un aviso preexistente sobre la respuesta 4xx de \path{sitemap}; el perfil anónimo de IA es válido sin avisos. La comprobación de contratos acompaña a las pruebas, pero no sustituye a una integración real de todos los endpoints.
-
-\subsection{Recuperación con réplicas y configuración limpia}
-
-Se ejecutó un ensayo aislado en un único host Docker con dos réplicas de Core y dos workers. Con dos trabajos activos se terminó mediante \path{SIGKILL} un worker ocupado. La nueva entrega del mensaje permitió al superviviente completar ambos trabajos y conservar dos entradas \emph{COMPLETED} en el inbox compartido. También se comprobó la entrega autorizada de un ZIP \emph{MANUAL\_ONLY}, su manifiesto y la exposición HTTP de métricas. El ensayo usó respuestas controladas y claves de proveedores vacías; sus contenedores y volúmenes se retiraron al finalizar. No demuestra tolerancia a la pérdida del servidor, escalado entre hosts ni capacidad sostenida bajo carga.
-
-Sobre un \verb|git archive| limpio se generaron los siete entornos de servicio desde sus ejemplos y se verificó su sincronización con el ejemplo raíz. Pasaron la validación de Compose local y GHCR, ambas con y sin el override de réplicas, y la paridad de salud. No se modificaron los entornos activos del autor. Docker Desktop avisó de que ignora \path{mode} de \emph{configs} fuera de Swarm; el aviso no impidió validar las composiciones.
-
-También se aplicaron las migraciones originales sobre bases vacías aisladas: Alembic hasta \path{20261012_0025}, Flyway de Core hasta V28 y del worker hasta V1 en MySQL 8.4.13, y el migrador semántico hasta 0011 en PostgreSQL 16.14 con pgvector. El esquema de notificaciones se ejecutó en memoria con su driver real H2 2.3.232. La introspección conserva 56 tablas funcionales y 499 campos, además de los historiales de migración separados, en \path{data/esquemas_2026-11-06.json} de esta memoria. Solo se exportaron metadatos; los contenedores, volúmenes y red del ensayo se eliminaron después. Esta comprobación no equivale a restaurar datos históricos o de producción.
-
-\subsection{Interfaz y límites pendientes}
-
-Se recorrieron con teclado los flujos de selección y confirmación, solicitudes de software, mantenimiento oficial, evidencia por fuente y traza del resolver en Chromium, a 1280\ensuremath{\times}800 y 390\ensuremath{\times}844 píxeles, con API simulada. Son pruebas de interacción y presentación: no sustituyen a la integración con los servicios reales ni a la revisión manual con NVDA. La compilación de producción cumple el presupuesto del proyecto para la entrada pública: 59,09 KiB gzip frente a un máximo de 112 KiB.
-
-En el corte del 6 de noviembre quedaron pendientes las siguientes comprobaciones, que deben interpretarse con su fecha de ejecución. La matriz~\ref{tabla:trazabilidad-requisitos} recoge el estado actualizado. En aquel corte faltaban filtros y paginación operativa de RF-24, evaluación de relevancia semántica frente a literal, instalación Linux y GPG con paquetes reales, distribución y rollback del modelo, límites de la auditoría, matriz de portabilidad, verificación operativa de derechos y revisión manual completa de las páginas. También quedan por ejecutar la carga, una restauración integral aislada y el CI del corte publicado. El cierre de estas comprobaciones exige nueva evidencia; no se deduce de las pruebas unitarias ni de que una issue estuviera cerrada.
-
-\section{Validación para la release v1.0.1}
-\label{sec:pruebas-release}
-
-La \href{https://github.com/Joseleelsuper/Batch-Downloader/releases/tag/v1.0.1}{release v1.0.1} fija esta revisión del repositorio:
-
-\noindent\texttt{\small 45d96acff115a29c150e9d0d69d5c5c2c0679460}
-
-Las pruebas locales se realizaron sobre el mismo código ejecutable en las revisiones \ruta{c366149} y \ruta{8ba27a7}. El corte etiquetado incorpora la corrección de finales de línea para MinIO en Windows y la publicación de imágenes por etiqueta. El primer corte etiquetado se utilizó para verificar la distribución. La versión final actualiza dos comprobaciones del contrato para que verifiquen la autenticación en el router interno del scraper. Pasaron las 26 comprobaciones de contratos y flujos de calidad.
-
-\begin{table}[H]
-\centering\small
-\begin{tabularx}{\textwidth}{@{}p{0.21\textwidth}X@{}}
-\toprule
-\textbf{Comprobación} & \textbf{Resultado observado}\\
-\midrule
-Java & 570 pruebas en Maven Verify, sin fallos ni omisiones. Se ejecutaron las comprobaciones de cobertura, dependencias y SpotBugs.\\
-Frontend & 357 pruebas Vitest en 57 archivos desde un clon limpio.\\
-Scraper & 463 pruebas con CPython 3.14.10 estándar. Ruff, MyPy y la ejecución de Chromium y 200 parseos concurrentes también pasaron.\\
-Semántica & 54 pruebas con proveedores externos desactivados. Ruff y MyPy superados.\\
-Windows y Docker & Los scripts prepararon ocho entornos. Se reprodujo y corrigió un error de CRLF en la inicialización de MinIO. La prueba en Chromium completó la descarga de un ZIP \emph{MANUAL\_ONLY}, su manifiesto y un enlace manual.\\
-GHCR & \href{https://github.com/Joseleelsuper/Batch-Downloader/actions/runs/46171840729}{Publicación completada}. Se comprobaron los manifiestos AMD64 y ARM64 de las siete imágenes. Con las imágenes publicadas se arrancaron Nginx, Core, scraper, traducciones y sus servicios de datos en un clon limpio. Devolvieron HTTP 200 las dos comprobaciones de salud, el catálogo, las traducciones y ambos contratos OpenAPI.\\
-\bottomrule
-\end{tabularx}
-\caption{Comprobaciones del código y del artefacto de distribución.}
 \label{tabla:release-verificacion}
 \end{table}
 
-El arranque de prueba se ejecutó en Windows con Docker Desktop y contenedores Linux AMD64. El manifiesto ARM64 acredita la disponibilidad de imágenes para esa arquitectura. El ZIP de prueba utilizó una fuente controlada. La evaluación de relevancia de embeddings, la restauración integral y la carga sostenida permanecen como comprobaciones separadas.
+En noviembre, Maven verificó cinco contratos y 361 casos de Core, 127 del worker, 45 de notificaciones y 15 de traducciones. La cobertura de líneas y ramas fue del 77,03\,\% y 59,97\,\% en el scraper, del 72,43\,\% y 49,46\,\% en semántica y del 87,78\,\% y 81,30\,\% en la interfaz. Los indicadores combinados de \emph{coverage.py} fueron del 73,25\,\% para el scraper y del 68,91\,\% para semántica. El esquema V28 tenía 56 tablas y 499 campos. El diccionario del anexo C incorpora la migración V29.
 
-\subsection{Tamaño y calidad del código}
+Con dos réplicas de Core y dos workers en un servidor Docker, se detuvo con \ruta{SIGKILL} un worker ocupado. RabbitMQ volvió a entregar el mensaje y el otro worker completó los dos trabajos. El registro compartido conservó dos entradas \ruta{COMPLETED}. También se verificaron las métricas HTTP y la descarga autorizada de un ZIP \ruta{MANUAL\_ONLY} con su manifiesto. El ensayo empleó fuentes controladas y cubre la pérdida de un proceso en un solo servidor.
 
-El árbol etiquetado tiene 497 archivos en las rutas de producción consideradas (Java, Python, TypeScript, TSX y CSS), con 72\,981 líneas no vacías. El recuento incluye comentarios y excluye las rutas y los sufijos de prueba. JaCoCo registró 7066 de 9166 líneas Java cubiertas (77,09\,\%) y 3971 unidades de complejidad ciclomática en los módulos Java evaluados. La última medición pública de SonarCloud disponible correspondía al 19 de septiembre, revisión \ruta{7aac469}. Registraba 60\,289 líneas de código, complejidad 8408 y 0,4\,\% de duplicación. Se conserva como referencia histórica, con el alcance de SonarCloud, y no se atribuye al tag de la release.
+En Chromium se recorrieron con teclado la selección, las solicitudes y el mantenimiento a 1280\(\times\)800 y 390\(\times\)844 píxeles con una API simulada. La entrada pública ocupó 59,09 KiB comprimida frente al límite de 112 KiB. La tabla~\ref{tabla:trazabilidad-requisitos} recoge las limitaciones de cada requisito, incluida la revisión de accesibilidad.
 
-\subsection{Cambios de identidad y despliegue}
+\section{Validación de la versión 1.0.1}
+\label{sec:pruebas-release}
 
-Se comprobó Flyway V29 en MySQL 8.4.13 con el esquema aislado descrito en el anexo de diseño. La revisión de despliegue anterior de \ruta{67f38e0} verificó el acceso administrativo, su canal WebSocket y el flujo de alta mediante enlace de correo. El control de calidad de Sonar quedó fallido en esa revisión y se registra por separado. La publicación de imágenes de \ruta{v1.0.1} no generó ejecuciones del workflow de producción.
+La \href{https://github.com/Joseleelsuper/Batch-Downloader/releases/tag/v1.0.1}{versión 1.0.1} corresponde a \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/45d96acff115a29c150e9d0d69d5c5c2c0679460}{\ruta{45d96ac}}. Las pruebas locales de \ruta{c366149} y \ruta{8ba27a7} usaron el mismo código ejecutable. Se corrigieron los finales de línea de MinIO en Windows y se ajustaron dos comprobaciones de autenticación del scraper. Pasaron Ruff y MyPy en los dos servicios Python.
+
+Los scripts prepararon ocho entornos. La \href{https://github.com/Joseleelsuper/Batch-Downloader/actions/runs/46171840729}{publicación en GHCR} generó siete imágenes con manifiestos AMD64 y ARM64. El arranque se probó en AMD64 con Docker Desktop en Windows. Desde un clon limpio se obtuvieron respuestas HTTP~200 de salud, catálogo, traducciones y ambos contratos OpenAPI. Chromium descargó un ZIP con un acceso manual a una fuente controlada.
+
+En el código de producción se contaron 497 archivos y 72\,981 líneas no vacías, incluidos los comentarios. JaCoCo registró 7066 de 9166 líneas Java cubiertas (77,09\,\%) y una complejidad ciclomática de 3971. La medición de SonarCloud del 19 de septiembre (\ruta{7aac469}) tenía otro alcance, con 60\,289 líneas, complejidad 8408 y un 0,4\,\% de duplicación.
+
+Se comprobó Flyway V29 en MySQL 8.4.13. En \ruta{67f38e0} se habían verificado el acceso administrativo, WebSocket y el alta por correo, pero falló el control de calidad de Sonar. La publicación de imágenes de la versión 1.0.1 no ejecutó el despliegue de producción. La carga sostenida y la restauración integral requieren ensayos específicos.
 
 \section{Prueba semántica desde main}
 \label{sec:prueba-semantica-main}
 
-El 1 de diciembre de 2026 se construyeron los servicios desde un clon limpio de \ruta{main} en la revisión \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/b4694fb81043cf3dd95e77db63ecf31ea230a53a}{\ruta{b4694fb}}. El modelo fue \emph{intfloat/multilingual-e5-base}, revisión \ruta{d1287505}~\cite{e5-tribunal}. Se verificó el SHA-256 de los pesos descargados. El catálogo aislado contenía tres fichas en español: Cofre para gestionar contraseñas, Onda para editar audio y Lente para editar fotografías. El indexador leyó las tres fichas del scraper y generó los tres vectores en PostgreSQL.
+El 1 de diciembre de 2026 se verificaron los pesos de E5 (\ruta{d1287505}) mediante SHA-256~\cite{e5-tribunal} en un clon de \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/b4694fb81043cf3dd95e77db63ecf31ea230a53a}{\ruta{b4694fb}}. El alta en \path{/api/v1/admin/apps} devolvió HTTP~500 al omitir \path{operating_systems_json}. Se cargaron las tres fichas de prueba mediante el scraper, como explica el anexo D, y se indexaron sus vectores en PostgreSQL.
 
-Se envió «custodiar las claves de mis cuentas» a \ruta{GET} \path{/api/v1/apps} con \ruta{status=all} para incluir fichas sin instaladores. La aplicación esperada era Cofre. La búsqueda literal devolvió cero coincidencias y la búsqueda semántica devolvió únicamente \ruta{tfg-cofre}. Core informó de \ruta{requestedMode=semantic} y \ruta{appliedMode=semantic}, con la revisión de E5 indicada y el índice \ruta{c3e290575a5e0e9e939d}, sin motivo de degradación. El identificador corresponde a los datos de esta ejecución. Este control sirve para comprobar el funcionamiento del servicio. El apartado~\ref{sec:comparacion-busqueda} amplía la comparación a treinta consultas sobre un catálogo de aplicaciones reales.
-
-Durante la preparación, el alta manual mediante \ruta{POST} \path{/api/v1/admin/apps} devolvió HTTP 500. La inserción de Core omite la columna obligatoria \path{operating_systems_json}. El procedimiento reproducible del anexo D introduce las fichas con el modelo de datos del scraper en una sola transacción. A partir de esas fichas se ejecutan el indexador y la API pública de la aplicación.
+Con \ruta{status=all}, la consulta «custodiar las claves de mis cuentas» no obtuvo coincidencias literales. En modo semántico solo apareció la ficha prevista, Cofre, frente a Onda y Lente. Este ensayo aislado verifica el recorrido de la consulta. El apartado~\ref{sec:comparacion-busqueda} evalúa la relevancia sobre el catálogo real.
 
 \section{Evidencias del scraper en el catálogo de diciembre}
 \label{sec:ensayo-scraper-diciembre}
@@ -279,9 +215,21 @@ La comparación se realizó entre las 18:13 y las 18:14 UTC. El índice \ruta{c2
 
 La consulta de control tardó 432,8~ms en modo literal y 4,1~ms al repetirla. En modo semántico se midieron 157,6 y 18,7~ms. La repetición permite observar el efecto conjunto del calentamiento y de la posible reutilización de resultados. El ensayo no instrumentó cada acceso a la caché. En las treinta consultas distintas de cada modo, las medianas fueron 357,2~ms en literal y 104,1~ms en semántico. Estos tiempos incluyen la consulta a MySQL y el transporte local. No miden por separado el coste de E5.
 
+\clearpage
 \subsection{Resultados por consulta}
 
-Las sesenta peticiones devolvieron HTTP~200 en el modo solicitado. Ninguna necesitó respaldo literal. La tabla~\ref{tab:posiciones-busqueda} permite comparar las dos respuestas a cada consulta y localizar tanto los aciertos como los casos que requieren examinar las fichas devueltas.
+Las 60 peticiones devolvieron HTTP~200 en el modo solicitado. La búsqueda literal acertó en 10 de las 30 consultas y E5 en 16. La figura~\ref{fig:mapa-busqueda} agrupa los aciertos por tipo de consulta. La tabla~\ref{tab:posiciones-busqueda} permite consultar la frase exacta y la posición alcanzada.
+
+\begin{figure}[H]
+\centering
+\input{diagrams/F_mapa_busqueda.tikz}
+\caption[Aciertos por modo de búsqueda y tipo de consulta.]{Aciertos entre los cinco primeros resultados por modo y grupo. Cada columna numerada corresponde a una consulta del grupo.}
+\label{fig:mapa-busqueda}
+\end{figure}
+
+El modo literal acertó las diez consultas por nombre, devolvió 18 listas vacías y en T02 y T08 mostró fichas ajenas a las listas de referencia. El modo semántico devolvió resultados para las 30 consultas y añadió cinco aciertos por tarea y uno por sinónimos.
+
+T07 y S07 permiten ver cómo afecta la redacción a una misma necesidad. Al pedir una memoria USB de arranque, Rufus fue tercero. Al reformular la petición con la palabra «pendrive», fue primero. Para S01, en cambio, el primer resultado fue Keeper Password Manager. Aunque su función encaja con la petición, esta aplicación no pertenecía a las seis aceptadas de antemano. Se conservó el criterio inicial. Así se puede reproducir el recuento y entender por qué una consulta sin acierto puede seguir siendo útil para el usuario.
 
 \begin{table}[H]
 \centering\small
@@ -290,26 +238,26 @@ Las sesenta peticiones devolvieron HTTP~200 en el modo solicitado. Ninguna neces
 \toprule
 \textbf{ID} & \textbf{Consulta} & \textbf{Literal} & \textbf{Semántica}\\
 \midrule
-N01 & NordPass & 1 & 1\\
-N02 & 7-Zip & 1 & 1\\
-N03 & Audacity & 1 & 1\\
-N04 & GIMP & 2 & 2\\
-N05 & VLC media player & 1 & 1\\
-N06 & OBS Studio & 1 & 1\\
-N07 & Rufus & 1 & 1\\
-N08 & WinDirStat & 1 & 1\\
-N09 & Inkscape & 1 & 1\\
-N10 & Greenshot & 1 & 1\\
+N01 & NordPass & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
+N02 & 7-Zip & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
+N03 & Audacity & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
+N04 & GIMP & \cellcolor{bdLinea!13}2 & \cellcolor{bdMar!15}2\\
+N05 & VLC media player & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
+N06 & OBS Studio & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
+N07 & Rufus & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
+N08 & WinDirStat & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
+N09 & Inkscape & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
+N10 & Greenshot & \cellcolor{bdLinea!13}1 & \cellcolor{bdMar!15}1\\
 \midrule
-T01 & guardar y gestionar mis contraseñas & -- & 5\\
-T02 & comprimir y descomprimir archivos & -- & 3\\
-T03 & grabar y editar audio & -- & 1\\
+T01 & guardar y gestionar mis contraseñas & -- & \cellcolor{bdMar!15}5\\
+T02 & comprimir y descomprimir archivos & -- & \cellcolor{bdMar!15}3\\
+T03 & grabar y editar audio & -- & \cellcolor{bdMar!15}1\\
 T04 & editar y retocar fotografías & -- & --\\
 T05 & reproducir vídeos y música & -- & --\\
 T06 & grabar la pantalla del ordenador & -- & --\\
-T07 & crear una memoria USB de arranque & -- & 3\\
+T07 & crear una memoria USB de arranque & -- & \cellcolor{bdMar!15}3\\
 T08 & analizar el uso del espacio en disco & -- & --\\
-T09 & dibujar gráficos vectoriales & -- & 5\\
+T09 & dibujar gráficos vectoriales & -- & \cellcolor{bdMar!15}5\\
 T10 & hacer capturas de pantalla & -- & --\\
 \midrule
 S01 & custodiar las claves de mis cuentas & -- & --\\
@@ -318,7 +266,7 @@ S03 & registrar mi voz y recortar la grabación & -- & --\\
 S04 & corregir imperfecciones de una foto & -- & --\\
 S05 & ver películas y escuchar canciones & -- & --\\
 S06 & capturar en vídeo lo que hago en el escritorio & -- & --\\
-S07 & preparar un pendrive para iniciar el equipo & -- & 1\\
+S07 & preparar un pendrive para iniciar el equipo & -- & \cellcolor{bdMar!15}1\\
 S08 & averiguar qué carpetas ocupan más almacenamiento & -- & --\\
 S09 & crear ilustraciones que se amplían sin perder calidad & -- & --\\
 S10 & sacar una instantánea del escritorio & -- & --\\
@@ -327,10 +275,6 @@ S10 & sacar una instantánea del escritorio & -- & --\\
 \caption{Posición de la primera ficha pertinente entre los cinco primeros resultados. El guion indica que no se encontró ninguna, incluso si la respuesta fue vacía.}
 \label{tab:posiciones-busqueda}
 \end{table}
-
-En las diez consultas por nombre acertaron ambos modos y la primera ficha pertinente ocupó la misma posición. En las otras veinte, el semántico añadió seis aciertos y catorce consultas quedaron sin acierto en ambos. El modo literal devolvió dieciocho listas vacías. En T02 y T08 encontró aplicaciones ajenas a las listas de referencia entre las primeras cinco. El semántico devolvió resultados en los treinta casos.
-
-T07 y S07 permiten ver cómo afecta la redacción a una misma necesidad. Al pedir una memoria USB de arranque, Rufus fue tercero. Al reformular la petición con la palabra «pendrive», fue primero. Para S01, en cambio, el primer resultado fue Keeper Password Manager. Aunque su función encaja con la petición, esta aplicación no pertenecía a las seis aceptadas de antemano. Se conservó el criterio inicial. Así se puede reproducir el recuento y entender por qué una consulta sin acierto puede seguir siendo útil para el usuario.
 
 \subsection{Cómo influye el umbral en la ficha de NordPass}
 
@@ -470,7 +414,16 @@ La única incidencia afectó a \path{Audacity-4.0.0-beta4-x86_64.msi}. En cada r
 
 La tabla~\ref{tab:fases-descarga} permite comparar la espera del usuario con el trabajo realizado por el servidor. Por ejemplo, en el primer lote de diez aplicaciones se acumularon 7,358~s al resolver las diez fuentes y 15,258~s al transferir nueve archivos. Con dos operaciones simultáneas, el cliente recibió el ZIP en 16,449~s desde la solicitud.
 
-La mediana de entrega del ZIP fue de 0,052~s para una aplicación, de 0,132~s para cinco y de 0,760~s para diez. El cliente y la aplicación compartían equipo. En una descarga desde Internet esta fase también dependería de la conexión del usuario. La espera inicial se situó en torno a un segundo incluso con el trabajador libre. El ensayo no mide el retraso adicional que causarían otros trabajos en cola.
+La mediana del tiempo total subió de 4,252~s para una aplicación a 5,523~s para cinco y 16,589~s para diez. La figura~\ref{fig:tiempos-descarga} compara ese tiempo con la preparación. El total ya incluye la preparación y la entrega del ZIP. Las operaciones simultáneas impiden sumar los tiempos por proveedor.
+
+El cliente y el servidor compartían equipo. La espera inicial rondó un segundo con el worker libre. En Internet influirían también la conexión y las peticiones en cola.
+
+\begin{figure}[H]
+\centering
+\input{diagrams/F_tiempos_descarga.tikz}
+\caption[Tiempo de preparación y tiempo total por lote.]{Medianas de preparación y tiempo total por lote, en segundos.}
+\label{fig:tiempos-descarga}
+\end{figure}
 
 Los nueve archivos de \path{data/ensayo_2026_12/descargas} conservan los estados, contadores y tiempos de cada ronda. Desde la raíz de la aplicación entregada, \verb|python scripts/tfg/resumir_ensayos.py| recalcula los resultados de búsqueda y descarga sin conexión. Los ZIP y los instaladores se descartaron tras la comprobación.
 
