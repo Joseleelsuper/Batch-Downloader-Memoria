@@ -1,0 +1,23 @@
+% Capturas de desarrollo. Los dos extremos muestran las mismas aplicaciones.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\definecolor{tinta}{HTML}{182E45}
+\definecolor{mar}{HTML}{006969}
+\definecolor{fondo}{HTML}{EDF7F6}
+\begin{document}
+\begin{tikzpicture}[inner sep=0pt,font=\sffamily\bfseries\large,text=tinta]
+\node at (2.80,1.48) {\includegraphics[width=5.56cm]{img/03_bundle_oficial.png}};
+% Del panel personal del manual se muestran solo las dos filas de colecciones.
+\node at (8.14,1.48) {\includegraphics[viewport=14 0 450 278,clip,width=4.64cm]{img/E_Manual_colecciones.png}};
+\node at (13.18,1.48) {\includegraphics[width=4.96cm]{img/03_seleccion_temporal.png}};
+
+\foreach \x/\ancho/\nombre in {0/5.60/Bundle oficial,5.80/4.68/Bundle propio,10.68/5.00/Selección temporal}{
+  \fill[fondo] (\x,2.96) rectangle ++(\ancho,.78);
+  \node at (\x+\ancho/2,3.35) {\strut\nombre};
+  \draw[mar,line width=.65pt,rounded corners=2pt] (\x,0) rectangle ++(\ancho,3.74);
+  \draw[mar,line width=.5pt] (\x,2.96) -- ++(\ancho,0);
+}
+\end{tikzpicture}
+\end{document}
