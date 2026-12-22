@@ -17,13 +17,20 @@ El concepto de \emph{fuente oficial} no se limita a la URL visible de una págin
 
 \section{Bundles administrados}
 
-Un \emph{bundle} agrupa aplicaciones bajo un nombre y ofrece un enlace estable para descargarlas juntas. La administración mantiene los \textbf{bundles oficiales}, como «Launchers de videojuegos». Cada usuario puede publicar sus \textbf{bundles propios} en el catálogo o conservarlos en privado. La captura de la derecha muestra una \textbf{selección temporal}. El usuario marca las dos aplicaciones del bundle oficial, Ubisoft Connect y Epic Games Launcher, para descargarlas una vez sin guardar la colección.
+Un \emph{bundle} agrupa aplicaciones bajo un nombre y un enlace estable.
 
-\begin{center}
-\includegraphics[width=\linewidth]{03_bundles_administrados.pdf}
+\begingroup
+\firmlists*
+\begin{description}
+	\item[Bundle oficial:] colección creada y mantenida desde la administración, consultable mediante la API pública cuando su estado lo permite.
+	\item[Bundle propio:] colección creada por una cuenta autenticada. Puede ser privada, accesible solo desde el panel personal, o pública, en cuyo caso aparece en el catálogo de bundles.
+	\item[Selección temporal:] conjunto de aplicaciones elegido directamente en el catálogo para una descarga concreta.
+\end{description}
+\endgroup
+
+\noindent\includegraphics[width=\linewidth]{03_bundles_administrados.pdf}
 
 \legend{Colecciones y selección temporal. Capturas propias en desarrollo.}
-\end{center}
 
 La API pública permite consultar y descargar las colecciones publicadas. En \ruta{/api/v1/users/me/bundles}, cada usuario autenticado puede crear, editar y eliminar sus colecciones. Core verifica la propiedad con el identificador de la cuenta y detecta ediciones concurrentes con la versión del bundle. El panel personal también muestra el historial de descargas.
 
