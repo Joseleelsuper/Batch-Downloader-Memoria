@@ -17,15 +17,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Obtener el manual y las capturas de la aplicación
-        uses: actions/checkout@v5
-        with:
-          repository: Joseleelsuper/Batch-Downloader
-          ref: af331bcc01cba68470803117e532aacd41d07152
-          path: Batch-Downloader
-          sparse-checkout: docs/tfg
-          persist-credentials: false
-
       - name: Comprobar la estructura de la plantilla UBU
         run: |
           curl --fail --silent --show-error --location --retry 3 \

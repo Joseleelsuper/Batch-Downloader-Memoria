@@ -4,7 +4,7 @@ Trabajo de Fin de Grado de José Gallardo Caballero en la Universidad de Burgos.
 
 ## Compilar desde el código fuente
 
-Coloca las carpetas `Batch-Downloader/` y `Batch-Downloader-Memoria/` una junto a la otra, como en el ZIP de entrega. Abre una terminal en `Batch-Downloader-Memoria/` y ejecuta **uno** de estos comandos con conexión a Internet. Las capturas del manual están en `Batch-Downloader/docs/tfg/capturas/`.
+La memoria, los anexos y el [manual de usuario](manual_usuario.tex) se compilan con este repositorio. Las siete capturas del manual están en [img/](img/). Abre una terminal en `Batch-Downloader-Memoria/` y ejecuta **uno** de estos comandos con conexión a Internet.
 
 | Terminal | Comando |
 | --- | --- |
@@ -16,10 +16,9 @@ Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. M
 <details>
 <summary><strong>Obtener las fuentes y consultar los requisitos por sistema</strong></summary>
 
-Si has extraído el ZIP de entrega, las carpetas `Batch-Downloader-Memoria/` y `Batch-Downloader/` contienen la documentación y la aplicación, respectivamente. El manual se compila desde las fuentes de la aplicación. Si tus repositorios están en carpetas distintas, define la variable de entorno `BATCH_DOWNLOADER_ROOT` con la ruta a la raíz de la aplicación. Para obtener ambos proyectos con Git, ejecuta lo siguiente.
+Si has extraído el ZIP de entrega, basta con la carpeta `Batch-Downloader-Memoria/`. Para obtener las fuentes con Git, ejecuta lo siguiente.
 
 ```bash
-git clone -b development https://github.com/Joseleelsuper/Batch-Downloader.git
 git clone -b development https://github.com/Joseleelsuper/Batch-Downloader-Memoria.git
 cd Batch-Downloader-Memoria
 ```
@@ -39,6 +38,8 @@ Necesitas `latexmk`, pdfLaTeX, BibTeX, Latin Modern, TikZ y Babel con soporte pa
 ```bash
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build
 ```
+
+Para compilar solo el manual, ejecuta `latexmk -pdf -outdir=build manual_usuario.tex`.
 
 [.latexmkrc](.latexmkrc) separa los tres PDF de los índices, la bibliografía y los registros guardados en `build/auxiliares/`. En VS Code, LaTeX Workshop abre las copias de trabajo junto a los datos de SyncTeX.
 
