@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -24,6 +25,13 @@ PRIMARY_LICENSES = {
 
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def csv_cell(value: object) -> object:
+    """Fuerza texto en celdas que una hoja de cálculo podría evaluar."""
+    if isinstance(value, str) and re.match(r"[\s\ufeff]*[=+@＝＋－＠\t\r\n-]", value):
+        return "'" + value
+    return value
 
 
 def npm_rows(application: Path):
@@ -128,7 +136,7 @@ def main() -> None:
     with (ROOT / "data/inventario_licencias.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(COLUMNS)
-        writer.writerows(sorted(rows))
+        writer.writerows([csv_cell(value) for value in row] for row in sorted(rows))
     missing = sorted({(kind, name, version) for kind, name, version, _, license_name, _ in rows if not license_name})
     print(f"{len(rows)} registros; {len(missing)} componentes sin declaración en sus metadatos.")
     for kind, name, version in missing:
