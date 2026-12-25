@@ -76,9 +76,15 @@ def pom_path(repository: Path, group: str, artifact: str, version: str) -> Path:
 
 
 def maven_license(repository: Path, pom: Path) -> tuple[str, str]:
+    repository = repository.resolve()
     ns = {"m": "http://maven.apache.org/POM/4.0.0"}
     checked = set()
-    while pom.is_file() and pom not in checked:
+    while True:
+        pom = pom.resolve()
+        if not pom.is_relative_to(repository):
+            raise SystemExit(f"POM fuera del repositorio Maven: {str(pom)!r}")
+        if pom in checked or not pom.is_file():
+            break
         checked.add(pom)
         project = ET.parse(pom).getroot()
         licenses = project.findall("m:licenses/m:license", ns)
