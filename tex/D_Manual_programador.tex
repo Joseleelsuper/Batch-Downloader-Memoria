@@ -78,27 +78,44 @@ Con el puerto predeterminado, abre \url{http://localhost:3000/} cuando la web es
 
 \section{Compilación y pruebas}
 
-Las comprobaciones se ejecutan por componente para aislar incidencias. En el scraper se instala primero el entorno declarado en \ruta{requirements.txt}, se instala Chromium para Playwright y se aplican migraciones antes de ejecutar el scheduler:
+Inicia cada bloque desde la raíz de la aplicación. Utiliza un entorno virtual de Python~3.14 para cada servicio Python y mantén Docker en ejecución para las pruebas de integración que crean contenedores.
+
+\textbf{Scraper.} El archivo \ruta{requirements-dev.txt} incluye las dependencias de ejecución y de pruebas. Para automatizar la navegación sin interfaz gráfica, instala solo Chromium Headless Shell con Playwright.
 
 \begin{verbatim}
 cd api/scraper
-pip install -r requirements-dev.txt
-playwright install chromium
-alembic upgrade head
-python -m ruff check app tests
+python -m pip install -r requirements-dev.txt
+python -m playwright install --only-shell chromium
+python -m ruff check .
+python -m mypy app --ignore-missing-imports
 python -m pytest -q
 \end{verbatim}
+
+Las pruebas de integración del scraper crean su propia base de datos. Para ejecutar el scraper fuera de Docker, configura la conexión a MySQL y ejecuta \verb|python -m alembic upgrade head| desde \path{api/scraper} antes de iniciar la API o el planificador. En Docker, el script de arranque aplica las migraciones automáticamente.
+
+\textbf{Servicio semántico.} Instala el servicio con sus dependencias de prueba y ejecuta las comprobaciones de estilo, tipos y comportamiento.
+
+\begin{verbatim}
+cd services/semantic-service
+python -m pip install -e ".[test]"
+python -m ruff check .
+python -m mypy app
+python -m pytest -q
+\end{verbatim}
+
+\textbf{Interfaz web.} Instala las dependencias, comprueba el código y genera la versión de producción.
 
 \begin{verbatim}
 cd services/webapp/src/main/resources/frontend
 npm ci
+npm run lint
 npm test -- --run
 npm run build
 \end{verbatim}
 
-Los servicios Java se comprueban con \ruta{mvn test} en los módulos implicados.
+\textbf{Servicios Java.} Ejecuta \verb|mvn -B verify| desde la raíz para que Maven compile los contratos compartidos antes de los servicios que los utilizan y ejecute las pruebas de todos los módulos.
 
-El flujo de calidad valida los contratos desde la raíz de la aplicación. En una terminal compatible con POSIX se ejecuta el bloque siguiente.
+\textbf{Contratos.} Para validar AsyncAPI y OpenAPI, ejecuta el siguiente bloque en una terminal compatible con POSIX.
 
 \begin{verbatim}
 npm ci --prefix scripts/quality --ignore-scripts
@@ -110,9 +127,9 @@ npx --yes --ignore-scripts @redocly/cli@1.34.22 lint \
 
 \subsection{Reproducir las pruebas de búsqueda semántica}
 
-La comparación de diciembre utiliza \ruta{22d160b1} de \ruta{main} y el modelo \emph{multilingual-e5-base} de revisión \ruta{d1287505}~\cite{e5-tribunal}. Para repetir el protocolo hay que preparar una instancia aislada con puertos propios, bases de datos nuevas y un volumen exclusivo en \path{SEMANTIC_MODELS_VOLUME_NAME}. El fichero de configuración se inicializa con los scripts que incluye la revisión elegida. En esta versión aún se utilizan las plantillas. El generador del apartado D.4 corresponde a una revisión posterior.
+La comparación de diciembre utiliza la revisión \ruta{22d160b1} de la aplicación y el modelo \emph{multilingual-e5-base} de revisión \ruta{d1287505}~\cite{e5-tribunal}. Prepara una copia limpia de esa revisión y ejecuta sus scripts de inicialización. Utiliza un proyecto de Compose con prefijo \ruta{tfg-}, puertos propios, bases de datos nuevas y un volumen exclusivo en \path{SEMANTIC_MODELS_VOLUME_NAME}. Mantén detenido el planificador del scraper para que el catálogo no cambie durante las mediciones.
 
-En la aplicación entregada, \path{scripts/tfg/preparar_modelo_e5.py} obtiene los pesos, verifica su SHA-256 y crea el manifiesto. La primera preparación requiere descargar alrededor de 1,1~GB. Una vez copiados los archivos en \ruta{/models/current}, el indexador puede generar los vectores a partir del catálogo de prueba. Desde el clon de la revisión ensayada se ejecuta \path{scripts/tfg/medir_busqueda.py} de la copia entregada para comparar ambos modos en la misma instancia. La consulta sobre la custodia de claves permite localizar la ficha de NordPass.
+En la aplicación entregada, \path{scripts/tfg/preparar_modelo_e5.py} obtiene los pesos, verifica su SHA-256 y crea el manifiesto. La primera preparación requiere descargar alrededor de 1,1~GB. Importa el catálogo de prueba, copia los archivos del modelo en \ruta{/models/current} y ejecuta el indexador hasta que el índice cubra todo el catálogo. Desde el clon de prueba, ejecuta \path{scripts/tfg/medir_busqueda.py} de la copia entregada con el nombre del proyecto y la ruta de un archivo JSON nuevo. La consulta sobre la custodia de claves permite localizar la ficha de NordPass.
 
 Para repetir la comprobación histórica de tres fichas del apartado~\ref{sec:prueba-semantica-main} se necesita una instancia distinta y vacía, con la revisión \ruta{b4694fb}. El \ruta{README.md} de la memoria separa los comandos de ese ensayo de los que corresponden al catálogo de diciembre.
 
