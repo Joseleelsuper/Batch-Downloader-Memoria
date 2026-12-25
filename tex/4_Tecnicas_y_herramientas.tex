@@ -4,7 +4,7 @@
 
 Cuando alguien busca una aplicación, el navegador envía la consulta a través de Nginx a Core, el servicio que coordina las peticiones. Core consulta el catálogo y, si se solicita una búsqueda semántica, pide al servicio de búsqueda los identificadores de las fichas relacionadas. Al confirmar una descarga intervienen otros dos componentes. El scraper localiza la fuente y el trabajador obtiene el archivo y prepara el ZIP.
 
-Esta división permite seguir consultando el catálogo mientras se revisa una página o se actualizan los vectores. La tabla~\ref{tabla:tecnologias-responsabilidad} asocia cada necesidad con las herramientas elegidas. La figura~\ref{fig:contenedores-implementados} detalla las conexiones entre servicios y el anexo D recoge las versiones y los pasos de instalación.
+Esta división permite seguir consultando el catálogo mientras se revisa una página o se actualizan los vectores. La tabla~\ref{tabla:tecnologias-responsabilidad} asocia cada necesidad con las herramientas elegidas. La figura~\ref{fig:contenedores-implementados} detalla las conexiones entre servicios y el \href{manual_programador.pdf\#entornos-instalacion}{manual del programador} recoge las versiones y los pasos de instalación.
 
 \begin{table}[htbp]
 	\centering
@@ -57,7 +57,7 @@ El planificador persiste cada tarea y la asigna a un trabajador por un tiempo li
 
 \textbf{Cómo se mantiene el índice.} Recalcular todos los vectores tras una edición resultaría costoso. El indexador compara la huella del texto de cada ficha con la almacenada y procesa los cambios. \hypertarget{postgresql}{PostgreSQL}~16 es el gestor de bases de datos que almacena el índice semántico. Su extensión \hypertarget{pgvector}{pgvector} permite guardar vectores y buscar los más próximos al de la consulta. Si se pierde el índice, se puede reconstruir a partir del catálogo.
 
-\textbf{Qué ocurre al cambiar de modelo.} Dos modelos pueden asignar coordenadas distintas al mismo texto, incluso con igual número de componentes. La biblioteca local permite conservar varias revisiones, con una sola activa para comparar consultas y fichas. El manifiesto de cada modelo fija la dimensión, los prefijos y el umbral. Al cambiarlo se reconstruyen los vectores de aplicaciones y colecciones. Volver a una revisión anterior exige conservar sus pesos y repetir la indexación. La prueba completa de esa vuelta queda pendiente en RF-45. El anexo D explica cómo preparar E5~\cite{e5-tribunal}.
+\textbf{Qué ocurre al cambiar de modelo.} Dos modelos pueden asignar coordenadas distintas al mismo texto, incluso con igual número de componentes. La biblioteca local permite conservar varias revisiones, con una sola activa para comparar consultas y fichas. El manifiesto de cada modelo fija la dimensión, los prefijos y el umbral. Al cambiarlo se reconstruyen los vectores de aplicaciones y colecciones. Volver a una revisión anterior exige conservar sus pesos y repetir la indexación. La prueba completa de esa vuelta queda pendiente en RF-45. El \href{manual_programador.pdf\#prueba-tres-fichas}{manual del programador} explica cómo preparar E5~\cite{e5-tribunal}.
 
 \textbf{De dónde salen las descripciones.} Una ficha breve puede omitir la función que el usuario quiere encontrar. Si se configura la API de OpenAI, el scraper puede ampliar el texto en español e inglés. La consulta web es opcional y está desactivada por defecto. El sistema valida el resultado, registra su procedencia y conserva las ediciones manuales. Una vez guardado, el texto puede formar parte del índice local.
 

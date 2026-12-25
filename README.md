@@ -4,14 +4,14 @@ Trabajo de Fin de Grado de José Gallardo Caballero en la Universidad de Burgos.
 
 ## Compilar desde el código fuente
 
-La memoria, los anexos y el [manual de usuario](manual_usuario.tex) se compilan con este repositorio. Las siete capturas del manual están en [img/](img/). Abre una terminal en `Batch-Downloader-Memoria/` y ejecuta **uno** de estos comandos con conexión a Internet.
+La memoria, los anexos, el [manual de usuario](manual_usuario.tex) y el [manual del programador](manual_programador.tex) se compilan con este repositorio. Las siete capturas del manual de usuario están en [img/](img/). Abre una terminal en `Batch-Downloader-Memoria/` y ejecuta **uno** de estos comandos con conexión a Internet.
 
 | Terminal | Comando |
 | --- | --- |
 | PowerShell en Windows | `.\tools\compilar.ps1` |
 | Bash en Linux, macOS o Git Bash en Windows | `bash tools/compilar.sh` |
 
-Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. Mantén juntos **`build/memoria.pdf`**, **`build/anexos.pdf`** y **`build/manual_usuario.pdf`** con esos nombres para conservar los enlaces entre documentos.
+Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. Mantén juntos **`build/memoria.pdf`**, **`build/anexos.pdf`**, **`build/manual_usuario.pdf`** y **`build/manual_programador.pdf`** con esos nombres para conservar los enlaces entre documentos.
 
 <details>
 <summary><strong>Obtener las fuentes y consultar los requisitos por sistema</strong></summary>
@@ -26,7 +26,7 @@ cd Batch-Downloader-Memoria
 - **Windows 10 u 11.** [PowerShell](tools/compilar.ps1) utiliza `curl.exe` y `tar.exe`. Git Bash llama al mismo script.
 - **Linux x86-64 y macOS Intel o Apple Silicon.** [Bash](tools/compilar.sh) utiliza `curl`, `tar`, `gzip`, Perl y `sha256sum` en Linux o `shasum` en macOS.
 - **Descargas.** Cada ejecución verifica el SHA-256 de [TinyTeX-1 v2026.02](https://github.com/rstudio/tinytex-releases/releases/tag/v2026.02) antes de extraerlo. Su gestor de paquetes obtiene los complementos de [TeX Live 2025](https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2025/tlnet-final/). La instalación es temporal y se ejecuta con los permisos del usuario.
-- **Diagnóstico.** Si falla LaTeX, consulta `build/auxiliares/memoria.log`, `build/auxiliares/anexos.log` o `build/auxiliares/manual_usuario.log`. Si falla la descarga, comprueba el acceso a GitHub y al servidor de TeX Live.
+- **Diagnóstico.** Si falla LaTeX, consulta `build/auxiliares/memoria.log`, `build/auxiliares/anexos.log`, `build/auxiliares/manual_usuario.log` o `build/auxiliares/manual_programador.log`. Si falla la descarga, comprueba el acceso a GitHub y al servidor de TeX Live.
 
 </details>
 
@@ -39,9 +39,9 @@ Necesitas `latexmk`, pdfLaTeX, BibTeX, Latin Modern, TikZ y Babel con soporte pa
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build
 ```
 
-Para compilar solo el manual, ejecuta `latexmk -pdf -outdir=build manual_usuario.tex`.
+Para compilar un solo manual, ejecuta `latexmk -pdf -outdir=build manual_usuario.tex` o `latexmk -pdf -outdir=build manual_programador.tex`.
 
-[.latexmkrc](.latexmkrc) separa los tres PDF de los índices, la bibliografía y los registros guardados en `build/auxiliares/`. En VS Code, LaTeX Workshop abre las copias de trabajo junto a los datos de SyncTeX.
+[.latexmkrc](.latexmkrc) separa los cuatro PDF de los índices, la bibliografía y los registros guardados en `build/auxiliares/`. En VS Code, LaTeX Workshop abre las copias de trabajo junto a los datos de SyncTeX.
 
 </details>
 
@@ -116,7 +116,7 @@ python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py
 - **Rutas.** Si las carpetas están separadas, sustituye `../Batch-Downloader` por la ruta de la aplicación y añade `--datos data/ensayo_2026_12`. Las herramientas de medición y diagnóstico también admiten `--datos`.
 - **Registros.** El archivo `ronda_02_tamano_05.json` corresponde a la segunda ronda de cinco aplicaciones. El lector admite los nombres anteriores y detecta duplicados. Los JSON incluyen las huellas de los ficheros verificados. Los ZIP, los instaladores, las direcciones firmadas y los datos de sesión quedan fuera de la entrega.
 - **Resultados.** El resumen coteja identificadores, primeras posiciones, revisiones, cobertura y fuentes. Calcula aciertos por grupo y modo, respuestas vacías, errores, respaldos, recuperaciones por aplicación y tiempos por fase. Conserva los valores ausentes.
-- **Versiones.** La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de medir sobre la aplicación `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. El generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en D.4 y F.11.
+- **Versiones.** La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de medir sobre la aplicación `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. El generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en el apartado 4 del manual del programador y en el anexo F.11.
 
 </details>
 
@@ -133,7 +133,7 @@ Para crear registros nuevos hacen falta el catálogo, las mismas fuentes identif
    ```
 
    Utiliza los iniciadores de esa revisión en `scripts/`, define credenciales propias y asigna puertos libres en la interfaz local y un nombre de volumen de modelos exclusivo en `SEMANTIC_MODELS_VOLUME_NAME`. Usa un nombre de proyecto nuevo con prefijo `tfg-` en todas las llamadas a Compose. Mantén detenido el planificador del scraper.
-2. Prepara E5 con `python ../Batch-Downloader/scripts/tfg/preparar_modelo_e5.py ../modelo-e5` desde la carpeta de la memoria. Inicializa los servicios de la aplicación, importa solo el catálogo de prueba y copia el modelo en `/models/current`. Sigue D.5 para preparar los servicios. El paso siguiente genera el índice y comprueba su cobertura. La web y el servicio semántico deben pertenecer al mismo proyecto.
+2. Prepara E5 con `python ../Batch-Downloader/scripts/tfg/preparar_modelo_e5.py ../modelo-e5` desde la carpeta de la memoria. Inicializa los servicios de la aplicación, importa solo el catálogo de prueba y copia el modelo en `/models/current`. Sigue el apartado 5 del manual del programador para preparar los servicios. El paso siguiente genera el índice y comprueba su cobertura. La web y el servicio semántico deben pertenecer al mismo proyecto.
 3. Desde la raíz de la memoria, entra en el clon de prueba y crea una carpeta de salida nueva. El script excluye de la comparación las cuatro solicitudes de control. Para evaluar el ejemplo de NordPass consulta después el servicio interno dentro de su contenedor.
 
    ```console

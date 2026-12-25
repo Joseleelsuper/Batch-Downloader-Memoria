@@ -1,5 +1,6 @@
 \apendice{Pruebas y resultados}
 \label{anexo:pruebas}
+\hypertarget{pruebas-resultados}{}
 
 \section{Alcance y método de repetición}
 
@@ -62,7 +63,7 @@ CP-06 & Dado MySQL real con historial de esquema, aplicar migraciones, cambiar f
 CP-07 & Inventariar datos, terceros y retenciones y comprobar purga efectiva en sesiones, autenticación y auditoría. & \textbf{Pendiente en C2.} En ese corte no se acreditó una comprobación integral de la purga. La actualización posterior se recoge en la sección~\ref{sec:pruebas-retencion}.\\
 CP-08 & Dado un índice ausente o incompleto, buscar y degradar la petición completa a literal; con índice sano, respetar filtros y página de MySQL. & \textbf{Superado local.} Pasaron búsqueda, indexador, PostgreSQL y clientes Core en C2. Incluye seis casos PostgreSQL reales; no mide latencia pública.\\
 CP-09 & Dada una copia de los datos y volúmenes de producción, restaurar en un entorno aislado, verificar migraciones y abrir un trabajo completo. & \textbf{Pendiente.} Existen procedimiento y scripts, pero no evidencia de restauración completa ejecutada.\\
-CP-10 & Dadas las dos revisiones, contrastar afirmaciones con código y pruebas, compilar fuentes y revisar páginas y referencias. & \textbf{Superado en documentación.} Los tres documentos compilan y se revisaron páginas clave; no se valida aquí el contrato OpenAPI.\\
+CP-10 & Dadas las dos revisiones, contrastar afirmaciones con código y pruebas, compilar fuentes y revisar páginas y referencias. & \textbf{Superado en documentación.} Se compilaron la memoria, los anexos y los dos manuales. Se revisaron páginas clave. El contrato OpenAPI se valida por separado.\\
 CP-11 & Para cada editor, comparar licencia y términos de descarga con la automatización prevista antes de incorporarlo. & \textbf{Pendiente.} Se revisó el marco general, pero no se acredita autorización individual para todas las fuentes.\\
 CP-12 & Dadas preferencias ES/EN y descripciones incompletas, cambiar idioma y detectar ausencia por idioma. & \textbf{Parcial.} Pasaron cuatro pruebas i18n en C1 y seis en C2, además de las de descripciones; faltan backfill completo y revisión humana.\\
 \bottomrule
@@ -125,8 +126,9 @@ Se comprobó Flyway V29 en MySQL 8.4.13. En \ruta{67f38e0} se habían verificado
 
 \section{Prueba semántica desde main}
 \label{sec:prueba-semantica-main}
+\hypertarget{prueba-semantica-main}{}
 
-El 1 de diciembre de 2026 se verificaron los pesos de E5 (\ruta{d1287505}) mediante SHA-256~\cite{e5-tribunal} en un clon de \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/b4694fb81043cf3dd95e77db63ecf31ea230a53a}{\ruta{b4694fb}}. El alta en \path{/api/v1/admin/apps} devolvió HTTP~500 al omitir \path{operating_systems_json}. Se cargaron las tres fichas de prueba mediante el scraper, como explica el anexo D, y se indexaron sus vectores en PostgreSQL.
+El 1 de diciembre de 2026 se verificaron los pesos de E5 (\ruta{d1287505}) mediante SHA-256~\cite{e5-tribunal} en un clon de \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/b4694fb81043cf3dd95e77db63ecf31ea230a53a}{\ruta{b4694fb}}. El alta en \path{/api/v1/admin/apps} devolvió HTTP~500 al omitir \path{operating_systems_json}. Se cargaron las tres fichas de prueba mediante el scraper, como explica el \href{manual_programador.pdf\#prueba-tres-fichas}{manual del programador}, y se indexaron sus vectores en PostgreSQL.
 
 Con \ruta{status=all}, la consulta «custodiar las claves de mis cuentas» no obtuvo coincidencias literales. En modo semántico solo apareció la ficha prevista, Cofre, frente a Onda y Lente. Este ensayo aislado verifica el recorrido de la consulta. El apartado~\ref{sec:comparacion-busqueda} evalúa la relevancia sobre el catálogo real.
 
@@ -473,7 +475,7 @@ Los nueve archivos de \path{data/ensayo_2026_12/descargas} conservan los estados
 \section{Generación de la configuración en una instalación nueva}
 \label{sec:ensayo-entornos}
 
-Los dos comandos del apartado D.4 ejecutan \path{scripts/init_env.py}. Este programa prepara los archivos de configuración que Docker Compose utiliza al arrancar los servicios.
+Los dos comandos de \href{manual_programador.pdf\#entornos-instalacion}{preparación del entorno} del manual del programador ejecutan \path{scripts/init_env.py}. Este programa prepara los archivos de configuración que Docker Compose utiliza al arrancar los servicios.
 
 \begin{enumerate}
 \item \textbf{Crear el \ruta{.env} raíz.} El programa guarda los puertos y los nombres de las bases de datos predeterminados. Con el módulo \ruta{secrets} de Python genera siete identificadores técnicos, siete contraseñas y cuatro secretos internos. Deja en blanco la contraseña del administrador y las claves de OpenAI y Resend.

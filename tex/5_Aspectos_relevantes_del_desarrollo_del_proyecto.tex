@@ -105,7 +105,7 @@ Core comprueba la propiedad del trabajo y transmite el ZIP desde MinIO. Admite c
 \section{Resolución de instaladores}
 \label{sec:resolucion-instaladores}
 
-Para elegir un instalador hay que conocer el sistema operativo, la arquitectura y, cuando corresponda, la versión y la región. Cada estrategia sabe interpretar una clase de página o servicio. Por ejemplo, ante una publicación de GitHub distingue el ejecutable del archivo de código fuente. Si los enlaces aparecen tras una interacción, el scraper puede recurrir a Playwright. El \href{anexos.pdf\#estrategias-scraper}{apartado D.7 del manual del programador} explica cómo añadir una estrategia y registrarla.
+Para elegir un instalador hay que conocer el sistema operativo, la arquitectura y, cuando corresponda, la versión y la región. Cada estrategia sabe interpretar una clase de página o servicio. Por ejemplo, ante una publicación de GitHub distingue el ejecutable del archivo de código fuente. Si los enlaces aparecen tras una interacción, el scraper puede recurrir a Playwright. El \href{manual_programador.pdf\#estrategias-scraper}{apartado 7 del manual del programador} explica cómo añadir una estrategia y registrarla.
 
 El validador comprueba por separado el destino, el formato, el tipo de contenido y el tamaño. Tras una comprobación satisfactoria, la resolución mantiene su vigencia durante 24 horas. Si el trabajador la solicita más tarde, el scraper vuelve a verificar el candidato antes de entregar el enlace. Un fallo definitivo invalida ese candidato y se vuelve a calcular el estado de la ficha. Ante un fallo transitorio se conserva el registro para que pueda reintentarse.
 
