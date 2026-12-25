@@ -473,14 +473,14 @@ Los nueve archivos de \path{data/ensayo_2026_12/descargas} conservan los estados
 \section{Generación de la configuración en una instalación nueva}
 \label{sec:ensayo-entornos}
 
-Este ensayo comprueba el cambio local \ruta{f7264978} del repositorio de la aplicación. La comparación de búsqueda y las descargas anteriores se ejecutaron con la revisión de \ruta{main} indicada en sus apartados.
+Los dos comandos del apartado D.4 ejecutan \path{scripts/init_env.py}. Este programa prepara los archivos de configuración que Docker Compose utiliza al arrancar los servicios.
 
-Se prepararon dos instalaciones vacías y se compararon los ficheros creados por los iniciadores de PowerShell y de \emph{shell}. Cada instalación obtuvo un archivo raíz y siete de servicio. Se conservaron las 217 variables de la raíz, los puertos, las bases de datos y el nombre del depósito de MinIO. Los siete identificadores técnicos configurables, las siete contraseñas de infraestructura y los cuatro secretos internos fueron distintos en cada instalación. La generación dejó sin establecer la contraseña de administración y las claves de proveedores externos.
+\begin{enumerate}
+\item \textbf{Crear el \ruta{.env} raíz.} El programa guarda los puertos y los nombres de las bases de datos predeterminados. Con el módulo \ruta{secrets} de Python genera siete identificadores técnicos, siete contraseñas y cuatro secretos internos. Deja en blanco la contraseña del administrador y las claves de OpenAI y Resend.
 
-Las dos variantes de Compose se validaron con \verb|config --quiet|. En cada una se contrastaron 49 asignaciones de credenciales entre la raíz y los servicios. Tras arrancar la variante local, se verificó la salud de once contenedores y la finalización correcta de las dos tareas de inicialización. Core, el trabajador de descarga y el servicio de notificaciones respondieron \ruta{UP} a la consulta de salud. Una nueva ejecución de los dos iniciadores conservó los ocho archivos byte a byte.
+\item \textbf{Crear los archivos de cada servicio.} El programa escribe siete archivos \ruta{.env} con los ajustes propios de cada componente. Si se vuelve a ejecutar, crea solo los archivos que faltan y conserva los cambios del usuario.
 
-Se probaron también la creación de archivos ausentes, la reutilización de credenciales compartidas cuando faltaba la raíz y la detección de valores incompatibles. Las 35 pruebas de \path{scripts/tests} pasaron al menos en uno de los dos sistemas. La integración con Restic se ejecutó en Linux y la comparación de los dos iniciadores en Windows. Las veinte pruebas de \path{scripts/deployment/tests} se ejecutaron localmente.
+\item \textbf{Compartir las credenciales al arrancar.} Docker Compose lee el \ruta{.env} raíz y entrega a cada contenedor las credenciales que necesita. Por ejemplo, MySQL y Core reciben la contraseña de la base de datos como \path{MYSQL_PASSWORD}. El scraper recibe el mismo valor como \path{SCRAPER_DATABASE_PASSWORD}. Así, la contraseña se genera una sola vez.
+\end{enumerate}
 
-En otro entorno aislado se ejecutó \ruta{npm run test:download-flow}. Con dos réplicas de Core y dos trabajadores, se interrumpió un trabajador ocupado. El otro terminó los dos encargos, incluido el mensaje entregado de nuevo. Chromium recibió un ZIP \ruta{MANUAL\_ONLY} con un acceso \ruta{.url} y el manifiesto esperado. Este caso usa una fuente invalidada de forma deliberada. Se excluye de las 48 solicitudes de la tabla de recuperación.
-
-El fichero \path{entorno.json} registra las comprobaciones de desarrollo sin incluir credenciales. La publicación de imágenes y el despliegue externo quedan fuera del ensayo.
+\textbf{Resultado del ensayo.} El 21 de diciembre de 2026 se compararon dos instalaciones nuevas. Ambas usaron los mismos puertos y nombres de bases de datos. Cada una recibió 18 credenciales distintas. Al repetir la inicialización, los ocho archivos permanecieron idénticos en cada instalación. El fichero \path{entorno.json} recoge los resultados sin revelar las credenciales.
