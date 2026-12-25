@@ -50,24 +50,31 @@ Solo se muestran números de versión cuando un POM, Dockerfile, imagen, manifie
 
 Para crear los archivos de configuración se necesita Python~3.9 o posterior, sin paquetes adicionales. Para arrancar la aplicación se necesita Docker con Compose y contenedores Linux. El desarrollo fuera de Docker utiliza además JDK~25, Maven, Python~3.14 y Node.js. Las imágenes y la integración continua incorporan la mitigación de certificados descrita en la memoria~\cite{oracle-cve-2026-91403,oracle-emudhra-mitigation}.
 
-En la revisión local \ruta{f7264978}, que incorpora el nuevo generador, ejecuta \verb|.\scripts\init-env.ps1| en PowerShell o \verb|sh scripts/init-env.sh| en Linux y macOS desde la raíz de la aplicación. Ambos lanzan \path{scripts/init_env.py}. El generador crea el \ruta{.env} raíz y los siete archivos de servicio que falten. En una instalación nueva genera los usuarios técnicos, las contraseñas de MySQL, PostgreSQL, RabbitMQ y MinIO y los secretos internos. El usuario del archivo H2 privado se mantiene igual en desarrollo y GHCR. Los nombres de las bases de datos, el bucket y los puertos se conservan.
+Si recuperas una instalación con datos, restaura el \ruta{.env} raíz desde una copia de seguridad antes de ejecutar el generador. Los volúmenes no permiten reconstruir las credenciales que solo figuraban en ese archivo.
 
-Compose comparte las credenciales de la raíz con los contenedores. El generador utiliza 32 bytes aleatorios codificados en Base64 para cada secreto interno, incluida la clave de notificaciones. Una segunda ejecución conserva los archivos existentes. Si se ha perdido el archivo raíz de un sistema con datos, hay que restaurarlo desde una copia segura antes de iniciar los servicios. Las credenciales perdidas no se deducen del contenido de los volúmenes.
+Desde la raíz de la aplicación, ejecuta \verb|.\scripts\init-env.ps1| en PowerShell o \verb|sh scripts/init-env.sh| en Linux y macOS. Ambos comandos llaman a \path{scripts/init_env.py}, que crea el \ruta{.env} raíz y los siete archivos de servicio que falten sin sobrescribir los existentes. En una instalación nueva genera los usuarios técnicos, las contraseñas de MySQL, PostgreSQL, RabbitMQ y MinIO y los secretos internos. Guarda una copia segura de estos archivos.
 
-Para crear el administrador, define expresamente \path{CORE_API_ADMIN_PASSWORD}. La contraseña exige al menos ocho caracteres y como máximo 72 bytes UTF-8, con mayúscula, minúscula, dígito y carácter especial. El envío de enlaces de acceso requiere configurar Resend. OpenAI y el modelo local pueden habilitarse por separado. Verifica primero la configuración sin imprimir sus valores.
+Antes del primer arranque, configura en el \ruta{.env} raíz las funciones opcionales que vayas a utilizar. Para crear el administrador, define \path{CORE_API_ADMIN_PASSWORD}. La contraseña exige al menos ocho caracteres y como máximo 72 bytes UTF-8, con mayúscula, minúscula, dígito y carácter especial. Para enviar enlaces de acceso mediante Resend, completa \path{RESEND_API_KEY} y \path{RESEND_FROM_EMAIL}. Para usar OpenAI en el scraper, define \path{SCRAPER_LLM_OPENAI_API_KEY}.
+
+Elige una de las dos formas de arranque. Ambas comparten los mismos puertos y volúmenes. En cada caso, el primer comando valida la configuración sin mostrar las credenciales. Si termina sin errores, ejecuta el segundo.
+
+\textbf{Compilación local.} Puedes arrancar sin instalar el modelo. En ese caso, la búsqueda semántica queda deshabilitada.
 
 \begin{verbatim}
 docker compose --env-file .env config --quiet
-docker compose --env-file .env up --build
+docker compose --env-file .env up -d --build
 \end{verbatim}
 
-Para probar una release publicada, utiliza su etiqueta de Git. El inicializador fija \path{GHCR_IMAGE_TAG} al identificador de la revisión cuando crea el archivo raíz desde una etiqueta de release. Los ensayos del anexo~\ref{anexo:pruebas} usan las revisiones indicadas en cada caso. La alternativa con imágenes publicadas se inicia con el comando siguiente.
+\textbf{Imágenes publicadas en GHCR.} Para probar una versión concreta, selecciona su etiqueta de Git antes de generar el \ruta{.env} raíz. Si la revisión tiene una etiqueta del tipo \ruta{v1.2.3}, el generador asigna a \path{GHCR_IMAGE_TAG} el prefijo \ruta{sha-} seguido del identificador completo de la revisión. Sin esa etiqueta o sin el directorio \ruta{.git}, utiliza \ruta{main}. Si el archivo ya existe o descargaste el código en ZIP, ajusta ese valor a mano para fijar la versión.
+
+Antes de arrancar con GHCR, instala el modelo en la carpeta \ruta{current} del volumen \path{batch-downloader_semantic_models}. El servicio busca el modelo y su manifiesto \path{batch-model.json} en \path{/models/current}. Sin un modelo válido, el servicio semántico no supera la comprobación de disponibilidad y el indexador no arranca.
 
 \begin{verbatim}
+docker compose -f docker-compose.ghcr.yml config --quiet
 docker compose -f docker-compose.ghcr.yml up -d
 \end{verbatim}
 
-La web local se abre en \url{http://localhost:3000/}. La configuración local y las imágenes de la release se pueden usar en un equipo independiente. Tailscale se utiliza para administrar SSH y Coolify del VPS, y GitHub Actions publica las imágenes. Antes de desplegar conviene consultar la guía \path{docs/deployment/produccion.md} de la misma revisión que se va a utilizar.
+Con el puerto predeterminado, abre \url{http://localhost:3000/} cuando la web esté lista. Para desplegar en el servidor, consulta la guía \path{docs/deployment/produccion.md} de la versión elegida.
 
 \section{Compilación y pruebas}
 
