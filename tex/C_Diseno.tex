@@ -6,9 +6,7 @@ Este anexo describe la arquitectura implementada y los contratos vigentes. Los n
 
 \section{Diseño de datos}
 
-La captura inicial se obtuvo el 6 de noviembre de 2026 con esquemas aislados creados desde \ruta{ddc1592}. Se aplicaron Alembic hasta \ruta{20261012\_0025}, Flyway de Core hasta V28, Flyway del worker hasta V1 y el migrador semántico hasta 0011. Para notificaciones se usó H2 2.3.232. El 28 de noviembre se verificaron las modificaciones de Flyway V29 en otra instancia aislada de MySQL 8.4.13. El inventario actualizado registra 57 tablas funcionales y 501 campos, con tipos, nulabilidad, claves, índices y restricciones.
-
-V29 incorpora la versión de credenciales de la cuenta administrativa, cambia la comparación del correo normalizado a una colación binaria y añade una fila de coordinación para emitir enlaces de acceso. Los dos triggers de identidad incrementan o inicializan la versión al escribir credenciales. El diccionario y el modelo de identidad se actualizaron a partir de las columnas y claves observadas en MySQL. La captura \path{data/esquemas_2026-11-06.json} conserva la procedencia de ambas comprobaciones.
+Los esquemas de las bases de datos corresponden al 6 de noviembre de 2026 e incluyen la actualización del 28 de ese mismo mes sobre la gestión de cuentas y accesos.
 
 \subsection{Modelo conceptual E/R}
 
