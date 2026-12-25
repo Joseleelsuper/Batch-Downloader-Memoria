@@ -21,7 +21,7 @@ Este anexo describe la estructura actual de Batch Downloader y los procedimiento
 
 Core y scraper comparten una instancia y una base MySQL. Flyway mantiene identidad, sesiones, bundles, trabajos, outbox y proyecciones de Core; Alembic mantiene aplicaciones, fuentes, resoluciones, colas del pipeline y la proyección incremental del catálogo. Las réplicas del worker comparten su \emph{inbox} en MySQL con un historial Flyway separado. Notificaciones utiliza un \emph{inbox} H2 en su volumen local.
 
-\section{Inventario tecnológico verificable}
+\section{Inventario tecnológico}
 
 \begin{longtable}{p{0.20\textwidth}p{0.70\textwidth}}
 	\caption{Tecnologías y herramientas por área.}\label{tabla:inventario-tecnologico}\\
