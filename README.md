@@ -6,7 +6,7 @@ Trabajo de Fin de Grado de José Gallardo Caballero en la Universidad de Burgos.
 
 Abre una terminal en la raíz de `Batch-Downloader-Memoria/`. Desde ahí puedes generar los cuatro PDF o compilar solo el manual que necesites.
 
-### Compilar los cuatro PDF
+### Compilar los PDFs
 
 Con conexión a Internet, ejecuta **uno** de estos comandos. Ambos generan la memoria, los anexos, el [manual de usuario](manual_usuario.tex) y el [manual del programador](manual_programador.tex).
 
@@ -16,24 +16,6 @@ Con conexión a Internet, ejecuta **uno** de estos comandos. Ambos generan la me
 | Bash en Linux, macOS o Git Bash en Windows | `bash tools/compilar.sh` |
 
 Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. Mantén juntos **`build/memoria.pdf`**, **`build/anexos.pdf`**, **`build/manual_usuario.pdf`** y **`build/manual_programador.pdf`** con esos nombres para conservar los enlaces entre documentos.
-
-### Compilar solo el manual del programador
-
-Si ya tienes LaTeX y `latexmk` instalados, ejecuta este comando desde la raíz del repositorio de la memoria.
-
-```bash
-latexmk -pdf -outdir=build manual_programador.tex
-```
-
-El resultado es **`build/manual_programador.pdf`**. Puedes generarlo sin compilar los anexos. Para abrir desde el manual los resultados de las pruebas, coloca `anexos.pdf` en la misma carpeta.
-
-### Compilar solo el manual de usuario
-
-El siguiente comando genera **`build/manual_usuario.pdf`** con las siete capturas de [img/](img/).
-
-```bash
-latexmk -pdf -outdir=build manual_usuario.tex
-```
 
 ### Requisitos y opciones de compilación
 
