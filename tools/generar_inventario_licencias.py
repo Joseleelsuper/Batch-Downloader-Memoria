@@ -17,7 +17,7 @@ PRIMARY_LICENSES = {
         "Bouncy Castle License (tipo MIT)", "https://www.bouncycastle.org/license.html",
     ),
     ("Python", "batch-downloader-semantic-service", "0.1.0"): (
-        "GNU GPLv3", "https://github.com/Joseleelsuper/Batch-Downloader/blob/v1.0.1/LICENSE",
+        "GNU GPLv3", "https://github.com/Joseleelsuper/Batch-Downloader/blob/7312133167d2bca3eb39a85c60402f07fa2cf3cc/LICENSE",
     ),
 }
 

@@ -1,0 +1,291 @@
+{
+  "fecha_consulta": "2026-12-25",
+  "plan": {
+    "original": "8791d0400d3b5ef51e8adb3ed9ac8eebccf73453",
+    "publico": "e63ccd5679185a9966d3708d3401c7328acf46c8",
+    "archivo": "tex/A_Plan_proyecto.tex",
+    "blob": "8fedc32e50812f5594362426fa2e2efd2f731b24",
+    "url": "https://github.com/Joseleelsuper/Batch-Downloader-Memoria/blob/e63ccd5679185a9966d3708d3401c7328acf46c8/tex/A_Plan_proyecto.tex"
+  },
+  "aplicacion": [
+    {
+      "referencia": "A.4 · Acceso por correo",
+      "original": "a7d88338d0cde9b1b6d7f08179f52884348d7fdb",
+      "publico": "1eb83538c7ed8d04a120c4a36e0c8b31da792a6b",
+      "tree": "96fc36b236941f532d289b16e4a2731ce65c9fce",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/1eb83538c7ed8d04a120c4a36e0c8b31da792a6b"
+    },
+    {
+      "referencia": "A.4 · Relevancia",
+      "original": "43408c1bff8904c9172d12ace018f7ef5d9a9985",
+      "publico": "9129d43b2f1ba0635222759947ed5000d467a34c",
+      "tree": "46432b1b7cc82e77f1dd5baaec865c158c4f656c",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/9129d43b2f1ba0635222759947ed5000d467a34c"
+    },
+    {
+      "referencia": "C1",
+      "original": "afb30bb6dddb584fabce86358ff679cd7a7e9aa7",
+      "publico": "94b567a11a3748ea3683171c1b9e51ecdd1f6ea1",
+      "tree": "100c1b4c60582807c68511a6f3818184f4dd392e",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/94b567a11a3748ea3683171c1b9e51ecdd1f6ea1"
+    },
+    {
+      "referencia": "C2 · ejecución",
+      "original": "cd55d96b15c1d3a83f47b26ed0e9e8d4f39c70c1",
+      "publico": "91b42ac75ae44a0544c696f7489cabb0a2e02bd6",
+      "tree": "f8f2e666547570026c645b84617e23a10a5e9864",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/91b42ac75ae44a0544c696f7489cabb0a2e02bd6"
+    },
+    {
+      "referencia": "C2 · integración",
+      "original": "79d3a3de401b757f92c4ee2d6360628cbe17a37e",
+      "publico": "5891d9b122256211f9d7cd58e7b1352a002c6ee9",
+      "tree": "f8f2e666547570026c645b84617e23a10a5e9864",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/5891d9b122256211f9d7cd58e7b1352a002c6ee9"
+    },
+    {
+      "referencia": "6 de noviembre · configuración limpia",
+      "original": "fc5028f55e214f4a4a908a25a48d97be71699791",
+      "publico": "9d130a7457896e631c0c25f20cf1644bb4f8243b",
+      "tree": "c400e4919c91cce62993b0b61d7da825e074804c",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/9d130a7457896e631c0c25f20cf1644bb4f8243b"
+    },
+    {
+      "referencia": "6 de noviembre · pruebas de componentes",
+      "original": "ddc15929db611e494aee6747aaaaf4bc78452c6c",
+      "publico": "66507ad5d193622839c99eab9bd29f04d37c05a0",
+      "tree": "a14a85f9c6e60d770855fd383adc3de5aa1c08de",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/66507ad5d193622839c99eab9bd29f04d37c05a0"
+    },
+    {
+      "referencia": "28 de noviembre · pruebas locales",
+      "original": "c366149c8f55cd43e59312c5b50c5357f5d43c8e",
+      "publico": "a294965e658e762b5e0c1a4c7e68019bc99dea70",
+      "tree": "573f64908fad64b95a8695ac2faca3fc895530f7",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/a294965e658e762b5e0c1a4c7e68019bc99dea70"
+    },
+    {
+      "referencia": "28 de noviembre · ajuste de MinIO",
+      "original": "8ba27a78952c6263a0a8cd6126ba6253b9149659",
+      "publico": "2b7298fff1a46e6174282d8a5f2436532b1a5a9d",
+      "tree": "d2d07d530d46384fd7826a28a04ff065b1e31f86",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/2b7298fff1a46e6174282d8a5f2436532b1a5a9d"
+    },
+    {
+      "referencia": "v1.0.0",
+      "original": "c196215cbddd593813a63c4ccb5371a5058c6815",
+      "publico": "36a57fd8437f0e2a5c43262531ccdbdf9757ee6e",
+      "tree": "0dbdd8a0957ea5a74e3d07a75545cde0f625d78d",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/36a57fd8437f0e2a5c43262531ccdbdf9757ee6e"
+    },
+    {
+      "referencia": "v1.0.1",
+      "original": "45d96acff115a29c150e9d0d69d5c5c2c0679460",
+      "publico": "7312133167d2bca3eb39a85c60402f07fa2cf3cc",
+      "tree": "bcf07b2ac44cc76f57dc521e0d6558f758aa33fa",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/7312133167d2bca3eb39a85c60402f07fa2cf3cc"
+    },
+    {
+      "referencia": "v1.0.2",
+      "original": "f046e3e9652f36b124f2eb941f08b7c1950298f2",
+      "publico": "c7cc7e2e63bec4a9160883477de5f5410eafe45a",
+      "tree": "c61236957c6c2faf69bb293f8ab5421da3d4758e",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/c7cc7e2e63bec4a9160883477de5f5410eafe45a"
+    },
+    {
+      "referencia": "Medición SonarCloud",
+      "original": "7aac469ab3b430e5e39d085c30b0b47af28658c2",
+      "publico": "9909d39774c6659f73487ab6bb3afe9b0b3ca197",
+      "tree": "ded65523e7c8023bb04da0a271f3809ce9447579",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/9909d39774c6659f73487ab6bb3afe9b0b3ca197"
+    },
+    {
+      "referencia": "Autenticación y WebSocket",
+      "original": "67f38e07797fde7f9b665bcd103e6fefdc508514",
+      "publico": "03c58e29c6a45782fb59336ddaafad074f105fd6",
+      "tree": "10d28edb24c67b807dd5a1b6d2ddc6c40c62998f",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/03c58e29c6a45782fb59336ddaafad074f105fd6"
+    },
+    {
+      "referencia": "Demostración con tres fichas",
+      "original": "b4694fb81043cf3dd95e77db63ecf31ea230a53a",
+      "publico": "f9ce3d6346c375bc5e3b1df683f9048b197f1a48",
+      "tree": "c61236957c6c2faf69bb293f8ab5421da3d4758e",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/f9ce3d6346c375bc5e3b1df683f9048b197f1a48"
+    },
+    {
+      "referencia": "Catálogo del 21 de diciembre",
+      "original": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+      "publico": "22d160b1a93d67a99043ebdc5d0f96d0ee9f311f",
+      "tree": "f7fb2ae0bb5dafa944da7dafd616ea20f0a39cd3",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/22d160b1a93d67a99043ebdc5d0f96d0ee9f311f"
+    },
+    {
+      "referencia": "Generación de entornos",
+      "original": "f72649786f8598ef8e47b6b18b0a6bf909754195",
+      "publico": "f72649786f8598ef8e47b6b18b0a6bf909754195",
+      "tree": "bb2410d33003cefc11cf12d0b09848ca2a82bf43",
+      "url": "https://github.com/Joseleelsuper/Batch-Downloader/commit/f72649786f8598ef8e47b6b18b0a6bf909754195"
+    }
+  ],
+  "acciones": [
+    {
+      "url": "https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46170522588",
+      "id": 46170522588,
+      "name": "Publish GHCR images",
+      "head_branch": "v1.0.0",
+      "head_sha": "c196215cbddd593813a63c4ccb5371a5058c6815",
+      "event": "push",
+      "created_at": "2026-11-28T17:26:54Z",
+      "conclusion": "success",
+      "jobs_url": "https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46170522588/jobs?per_page=100",
+      "trabajos": [
+        {"id": 141057669506, "name": "Infrastructure images", "conclusion": "success"},
+        {"id": 141057669856, "name": "Build notification-service (amd64)", "conclusion": "success"},
+        {"id": 141057669974, "name": "Build webapp (amd64)", "conclusion": "success"},
+        {"id": 141057669976, "name": "Build scraper (amd64)", "conclusion": "success"},
+        {"id": 141057670055, "name": "Build scraper (arm64)", "conclusion": "success"},
+        {"id": 141057670058, "name": "Build core-api (amd64)", "conclusion": "success"},
+        {"id": 141057670061, "name": "Build semantic-service (arm64)", "conclusion": "success"},
+        {"id": 141057670069, "name": "Build core-api (arm64)", "conclusion": "success"},
+        {"id": 141057670078, "name": "Build translation-service (amd64)", "conclusion": "success"},
+        {"id": 141057670079, "name": "Build webapp (arm64)", "conclusion": "success"},
+        {"id": 141057670106, "name": "Build notification-service (arm64)", "conclusion": "success"},
+        {"id": 141057670111, "name": "Build semantic-service (amd64)", "conclusion": "success"},
+        {"id": 141057670119, "name": "Build translation-service (arm64)", "conclusion": "success"},
+        {"id": 141057670133, "name": "Build download-worker (amd64)", "conclusion": "success"},
+        {"id": 141057670178, "name": "Build download-worker (arm64)", "conclusion": "success"},
+        {"id": 141057829101, "name": "Publish scraper manifest", "conclusion": "success"},
+        {"id": 141057829130, "name": "Publish translation-service manifest", "conclusion": "success"},
+        {"id": 141057829151, "name": "Publish webapp manifest", "conclusion": "success"},
+        {"id": 141057829160, "name": "Publish core-api manifest", "conclusion": "success"},
+        {"id": 141057829169, "name": "Publish semantic-service manifest", "conclusion": "success"},
+        {"id": 141057829175, "name": "Publish notification-service manifest", "conclusion": "success"},
+        {"id": 141057829200, "name": "Publish download-worker manifest", "conclusion": "success"},
+        {"id": 141057953659, "name": "Container images", "conclusion": "success"}
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46171840729",
+      "id": 46171840729,
+      "name": "Publish GHCR images",
+      "head_branch": "v1.0.1",
+      "head_sha": "45d96acff115a29c150e9d0d69d5c5c2c0679460",
+      "event": "push",
+      "created_at": "2026-11-28T17:41:41Z",
+      "conclusion": "success",
+      "jobs_url": "https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46171840729/jobs?per_page=100",
+      "trabajos": [
+        {"id": 141061782503, "name": "Infrastructure images", "conclusion": "success"},
+        {"id": 141061782679, "name": "Build scraper (arm64)", "conclusion": "success"},
+        {"id": 141061782807, "name": "Build translation-service (amd64)", "conclusion": "success"},
+        {"id": 141061782926, "name": "Build semantic-service (amd64)", "conclusion": "success"},
+        {"id": 141061782930, "name": "Build translation-service (arm64)", "conclusion": "success"},
+        {"id": 141061782935, "name": "Build webapp (amd64)", "conclusion": "success"},
+        {"id": 141061782944, "name": "Build semantic-service (arm64)", "conclusion": "success"},
+        {"id": 141061782954, "name": "Build scraper (amd64)", "conclusion": "success"},
+        {"id": 141061782964, "name": "Build download-worker (amd64)", "conclusion": "success"},
+        {"id": 141061782969, "name": "Build download-worker (arm64)", "conclusion": "success"},
+        {"id": 141061782985, "name": "Build notification-service (arm64)", "conclusion": "success"},
+        {"id": 141061782999, "name": "Build notification-service (amd64)", "conclusion": "success"},
+        {"id": 141061783014, "name": "Build core-api (arm64)", "conclusion": "success"},
+        {"id": 141061783051, "name": "Build webapp (arm64)", "conclusion": "success"},
+        {"id": 141061783065, "name": "Build core-api (amd64)", "conclusion": "success"},
+        {"id": 141061921599, "name": "Publish download-worker manifest", "conclusion": "success"},
+        {"id": 141061921612, "name": "Publish notification-service manifest", "conclusion": "success"},
+        {"id": 141061921641, "name": "Publish semantic-service manifest", "conclusion": "success"},
+        {"id": 141061921652, "name": "Publish scraper manifest", "conclusion": "success"},
+        {"id": 141061921660, "name": "Publish webapp manifest", "conclusion": "success"},
+        {"id": 141061921669, "name": "Publish translation-service manifest", "conclusion": "success"},
+        {"id": 141061921672, "name": "Publish core-api manifest", "conclusion": "success"},
+        {"id": 141062040914, "name": "Container images", "conclusion": "success"}
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46449496229",
+      "id": 46449496229,
+      "name": "Publish GHCR images",
+      "head_branch": "v1.0.2",
+      "head_sha": "f046e3e9652f36b124f2eb941f08b7c1950298f2",
+      "event": "push",
+      "created_at": "2026-11-30T15:22:08Z",
+      "conclusion": "success",
+      "jobs_url": "https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46449496229/jobs?per_page=100",
+      "trabajos": [
+        {"id": 141955801384, "name": "Infrastructure images", "conclusion": "success"},
+        {"id": 141955801949, "name": "Build download-worker (amd64)", "conclusion": "success"},
+        {"id": 141955802224, "name": "Build notification-service (arm64)", "conclusion": "success"},
+        {"id": 141955802278, "name": "Build webapp (arm64)", "conclusion": "success"},
+        {"id": 141955802355, "name": "Build translation-service (amd64)", "conclusion": "success"},
+        {"id": 141955802401, "name": "Build scraper (amd64)", "conclusion": "success"},
+        {"id": 141955802431, "name": "Build download-worker (arm64)", "conclusion": "success"},
+        {"id": 141955802434, "name": "Build translation-service (arm64)", "conclusion": "success"},
+        {"id": 141955802464, "name": "Build semantic-service (amd64)", "conclusion": "success"},
+        {"id": 141955802499, "name": "Build scraper (arm64)", "conclusion": "success"},
+        {"id": 141955802502, "name": "Build webapp (amd64)", "conclusion": "success"},
+        {"id": 141955802536, "name": "Build semantic-service (arm64)", "conclusion": "success"},
+        {"id": 141955802544, "name": "Build core-api (amd64)", "conclusion": "success"},
+        {"id": 141955802642, "name": "Build core-api (arm64)", "conclusion": "success"},
+        {"id": 141955802660, "name": "Build notification-service (amd64)", "conclusion": "success"},
+        {"id": 141956262736, "name": "Publish semantic-service manifest", "conclusion": "success"},
+        {"id": 141956262774, "name": "Publish webapp manifest", "conclusion": "success"},
+        {"id": 141956262861, "name": "Publish notification-service manifest", "conclusion": "success"},
+        {"id": 141956262877, "name": "Publish translation-service manifest", "conclusion": "success"},
+        {"id": 141956262882, "name": "Publish scraper manifest", "conclusion": "success"},
+        {"id": 141956262893, "name": "Publish download-worker manifest", "conclusion": "success"},
+        {"id": 141956262905, "name": "Publish core-api manifest", "conclusion": "success"},
+        {"id": 141956561672, "name": "Container images", "conclusion": "success"}
+      ]
+    }
+  ],
+  "validacion_noviembre": "https://github.com/Joseleelsuper/Batch-Downloader/blob/525298a45f2b9210bdc54f9eb1f14888e106c337/docs/tfg/evidencias/validacion-2026-11-06.json",
+  "comprobacion_local": {
+    "fecha": "2026-12-25",
+    "sistema": "Windows, Python 3.14.5, PyYAML 6.0.3, JDK 26.0.1, PowerShell 7.7.0 y sh de Git para Windows",
+    "origen": "Clones temporales de las etiquetas locales originales con core.autocrlf=false. Cada inicializador se probó sin archivos .env previos.",
+    "comandos": [
+      "python -B -m unittest discover -s scripts/quality/tests -v",
+      "pwsh -NoProfile -File init-env.ps1",
+      "sh init-env.sh"
+    ],
+    "resultados": [
+      {
+        "version": "v1.0.0",
+        "revision": "c196215cbddd593813a63c4ccb5371a5058c6815",
+        "pruebas": 26,
+        "superadas": 24,
+        "fallos": [
+          "test_http_contract.HttpContractTest.test_scraper_size_probe_matches_python_route_and_model",
+          "test_http_contract.HttpContractTest.test_semantic_source_status_matches_python_route_and_nullable_model"
+        ],
+        "archivos_env_por_inicializador": 8,
+        "GHCR_IMAGE_TAG": "main"
+      },
+      {
+        "version": "v1.0.1",
+        "revision": "45d96acff115a29c150e9d0d69d5c5c2c0679460",
+        "pruebas": 26,
+        "superadas": 26,
+        "fallos": [],
+        "archivos_env_por_inicializador": 8,
+        "GHCR_IMAGE_TAG": "main"
+      },
+      {
+        "version": "v1.0.2",
+        "revision": "f046e3e9652f36b124f2eb941f08b7c1950298f2",
+        "pruebas": 26,
+        "superadas": 26,
+        "fallos": [],
+        "archivos_env_por_inicializador": 8,
+        "GHCR_IMAGE_TAG": "sha-f046e3e9652f36b124f2eb941f08b7c1950298f2"
+      }
+    ],
+    "prueba_adicional": {
+      "version": "v1.0.2",
+      "revision": "f046e3e9652f36b124f2eb941f08b7c1950298f2",
+      "directorio": "api/scraper",
+      "comando": "python -B -m pytest -q -p no:cacheprovider tests/test_description_enricher.py::test_openai_responses_is_first_and_supports_web_search",
+      "resultado": "1 prueba superada con respuesta HTTP simulada."
+    }
+  }
+}

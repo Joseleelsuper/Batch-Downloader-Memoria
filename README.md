@@ -107,6 +107,24 @@ Ejecuta estas comprobaciones desde `Batch-Downloader-Memoria/` con Python 3.10 o
 </details>
 
 <details>
+<summary><strong>Verificar las revisiones históricas de los anexos A y F</strong></summary>
+
+El [registro de evidencias](data/referencias_historicas.json) conserva las revisiones originales, sus equivalentes públicos y una selección de los datos de GitHub Actions consultados el 25 de diciembre de 2026. Para el plan de junio se comparó el archivo de planificación (`blob`). Para el código de la aplicación se comparó el árbol completo de archivos (`tree`).
+
+Por ejemplo, desde un clon de la aplicación puedes comprobar la versión 1.0.1 y repetir sus pruebas de contratos y flujos de calidad en una carpeta nueva. Necesitas Python con PyYAML, Bash y un JDK.
+
+```bash
+git rev-parse "73121331^{tree}"
+git worktree add --detach ../prueba-101 73121331
+cd ../prueba-101
+python -B -m unittest discover -s scripts/quality/tests -v
+```
+
+El primer comando debe devolver `bcf07b2ac44cc76f57dc521e0d6558f758aa33fa`. En el registro, `acciones` recoge la publicación de imágenes de noviembre y `comprobacion_local` recoge las pruebas repetidas en diciembre. Para comprobar la selección de imágenes de la versión 1.0.2 hace falta una etiqueta local en la revisión de prueba. El inicializador utiliza el identificador de esa revisión, que difiere del original en la copia pública.
+
+</details>
+
+<details>
 <summary><strong>Recalcular sin conexión los ensayos del 21 de diciembre de 2026</strong></summary>
 
 Los [datos del ensayo](data/ensayo_2026_12) separan la observación de la web pública, la búsqueda sobre un índice local, nueve lotes de Windows y las pruebas de componentes. Las nueve herramientas están en `Batch-Downloader/scripts/tfg/`.
@@ -172,11 +190,11 @@ docker run --rm --network none --entrypoint python -i "$imagen" - < ../Batch-Dow
 
 Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para preparar las imágenes y el modelo. El ensayo usa la API pública de Core, MySQL y PostgreSQL/pgvector. Los pesos de E5 ocupan unos 1,1 GB. Los scripts solo requieren la biblioteca estándar de Python.
 
-1. Desde la raíz de la memoria, prepara otro clon para la demostración histórica de `main`. Mantén las herramientas en la copia entregada y guarda el modelo en una carpeta nueva.
+1. La demostración del 1 de diciembre se ejecutó con `b4694fb`. Desde la raíz de la memoria, prepara un clon de la revisión pública `f9ce3d6`, que contiene los mismos archivos. Mantén las herramientas en la copia entregada y guarda el modelo en una carpeta nueva.
 
    ```console
    git clone https://github.com/Joseleelsuper/Batch-Downloader.git ../Batch-Downloader-demo
-   git -C ../Batch-Downloader-demo checkout --detach b4694fb81043cf3dd95e77db63ecf31ea230a53a
+   git -C ../Batch-Downloader-demo checkout --detach f9ce3d6346c375bc5e3b1df683f9048b197f1a48
    python ../Batch-Downloader/scripts/tfg/preparar_modelo_e5.py ../modelo-e5-demo
    cd ../Batch-Downloader-demo
    ```
