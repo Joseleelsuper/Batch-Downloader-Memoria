@@ -4,22 +4,27 @@ Trabajo de Fin de Grado de José Gallardo Caballero en la Universidad de Burgos.
 
 ## Compilar desde el código fuente
 
-Coloca las carpetas `Batch-Downloader/` y `Batch-Downloader-Memoria/` una junto a la otra, como en el ZIP de entrega. Abre una terminal en `Batch-Downloader-Memoria/` y ejecuta **uno** de estos comandos con conexión a Internet. Las capturas del manual están en `Batch-Downloader/docs/tfg/capturas/`.
+Abre una terminal en la raíz de `Batch-Downloader-Memoria/`. Desde ahí puedes generar los cuatro PDF o compilar solo el manual que necesites.
+
+### Compilar los PDFs
+
+Con conexión a Internet, ejecuta **uno** de estos comandos. Ambos generan la memoria, los anexos, el [manual de usuario](manual_usuario.tex) y el [manual del programador](manual_programador.tex).
 
 | Terminal | Comando |
 | --- | --- |
 | PowerShell en Windows | `.\tools\compilar.ps1` |
 | Bash en Linux, macOS o Git Bash en Windows | `bash tools/compilar.sh` |
 
-Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. Mantén juntos **`build/memoria.pdf`**, **`build/anexos.pdf`** y **`build/manual_usuario.pdf`** con esos nombres para conservar los enlaces entre documentos.
+Los scripts descargan LaTeX en una carpeta temporal y la eliminan al terminar. Mantén juntos **`build/memoria.pdf`**, **`build/anexos.pdf`**, **`build/manual_usuario.pdf`** y **`build/manual_programador.pdf`** con esos nombres para conservar los enlaces entre documentos.
+
+### Requisitos y opciones de compilación
 
 <details>
 <summary><strong>Obtener las fuentes y consultar los requisitos por sistema</strong></summary>
 
-Si has extraído el ZIP de entrega, las carpetas `Batch-Downloader-Memoria/` y `Batch-Downloader/` contienen la documentación y la aplicación, respectivamente. El manual se compila desde las fuentes de la aplicación. Si tus repositorios están en carpetas distintas, define la variable de entorno `BATCH_DOWNLOADER_ROOT` con la ruta a la raíz de la aplicación. Para obtener ambos proyectos con Git, ejecuta lo siguiente.
+Si has extraído el ZIP de entrega, basta con la carpeta `Batch-Downloader-Memoria/`. Para obtener las fuentes con Git, ejecuta lo siguiente.
 
 ```bash
-git clone -b development https://github.com/Joseleelsuper/Batch-Downloader.git
 git clone -b development https://github.com/Joseleelsuper/Batch-Downloader-Memoria.git
 cd Batch-Downloader-Memoria
 ```
@@ -27,7 +32,7 @@ cd Batch-Downloader-Memoria
 - **Windows 10 u 11.** [PowerShell](tools/compilar.ps1) utiliza `curl.exe` y `tar.exe`. Git Bash llama al mismo script.
 - **Linux x86-64 y macOS Intel o Apple Silicon.** [Bash](tools/compilar.sh) utiliza `curl`, `tar`, `gzip`, Perl y `sha256sum` en Linux o `shasum` en macOS.
 - **Descargas.** Cada ejecución verifica el SHA-256 de [TinyTeX-1 v2026.02](https://github.com/rstudio/tinytex-releases/releases/tag/v2026.02) antes de extraerlo. Su gestor de paquetes obtiene los complementos de [TeX Live 2025](https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2025/tlnet-final/). La instalación es temporal y se ejecuta con los permisos del usuario.
-- **Diagnóstico.** Si falla LaTeX, consulta `build/auxiliares/memoria.log`, `build/auxiliares/anexos.log` o `build/auxiliares/manual_usuario.log`. Si falla la descarga, comprueba el acceso a GitHub y al servidor de TeX Live.
+- **Diagnóstico.** Si falla LaTeX, consulta `build/auxiliares/memoria.log`, `build/auxiliares/anexos.log`, `build/auxiliares/manual_usuario.log` o `build/auxiliares/manual_programador.log`. Si falla la descarga, comprueba el acceso a GitHub y al servidor de TeX Live.
 
 </details>
 
@@ -40,7 +45,7 @@ Necesitas `latexmk`, pdfLaTeX, BibTeX, Latin Modern, TikZ y Babel con soporte pa
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build
 ```
 
-[.latexmkrc](.latexmkrc) separa los tres PDF de los índices, la bibliografía y los registros guardados en `build/auxiliares/`. En VS Code, LaTeX Workshop abre las copias de trabajo junto a los datos de SyncTeX.
+[.latexmkrc](.latexmkrc) separa los cuatro PDF de los índices, la bibliografía y los registros guardados en `build/auxiliares/`. En VS Code, LaTeX Workshop abre las copias de trabajo junto a los datos de SyncTeX.
 
 </details>
 
@@ -102,6 +107,24 @@ Ejecuta estas comprobaciones desde `Batch-Downloader-Memoria/` con Python 3.10 o
 </details>
 
 <details>
+<summary><strong>Verificar las revisiones históricas de los anexos A y F</strong></summary>
+
+El [registro de evidencias](data/referencias_historicas.json) conserva las revisiones originales, sus equivalentes públicos y una selección de los datos de GitHub Actions consultados el 25 de diciembre de 2026. Para el plan de junio se comparó el archivo de planificación (`blob`). Para el código de la aplicación se comparó el árbol completo de archivos (`tree`).
+
+Por ejemplo, desde un clon de la aplicación puedes comprobar la versión 1.0.1 y repetir sus pruebas de contratos y flujos de calidad en una carpeta nueva. Necesitas Python con PyYAML, Bash y un JDK.
+
+```bash
+git rev-parse "73121331^{tree}"
+git worktree add --detach ../prueba-101 73121331
+cd ../prueba-101
+python -B -m unittest discover -s scripts/quality/tests -v
+```
+
+El primer comando debe devolver `bcf07b2ac44cc76f57dc521e0d6558f758aa33fa`. En el registro, `acciones` recoge la publicación de imágenes de noviembre y `comprobacion_local` recoge las pruebas repetidas en diciembre. Para comprobar la selección de imágenes de la versión 1.0.2 hace falta una etiqueta local en la revisión de prueba. El inicializador utiliza el identificador de esa revisión, que difiere del original en la copia pública.
+
+</details>
+
+<details>
 <summary><strong>Recalcular sin conexión los ensayos del 21 de diciembre de 2026</strong></summary>
 
 Los [datos del ensayo](data/ensayo_2026_12) separan la observación de la web pública, la búsqueda sobre un índice local, nueve lotes de Windows y las pruebas de componentes. Las nueve herramientas están en `Batch-Downloader/scripts/tfg/`.
@@ -115,7 +138,7 @@ python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py
 - **Rutas.** Si las carpetas están separadas, sustituye `../Batch-Downloader` por la ruta de la aplicación y añade `--datos data/ensayo_2026_12`. Las herramientas de medición y diagnóstico también admiten `--datos`.
 - **Registros.** El archivo `ronda_02_tamano_05.json` corresponde a la segunda ronda de cinco aplicaciones. El lector admite los nombres anteriores y detecta duplicados. Los JSON incluyen las huellas de los ficheros verificados. Los ZIP, los instaladores, las direcciones firmadas y los datos de sesión quedan fuera de la entrega.
 - **Resultados.** El resumen coteja identificadores, primeras posiciones, revisiones, cobertura y fuentes. Calcula aciertos por grupo y modo, respuestas vacías, errores, respaldos, recuperaciones por aplicación y tiempos por fase. Conserva los valores ausentes.
-- **Versiones.** La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de medir sobre la aplicación `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. El generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en D.4 y F.11.
+- **Versiones.** La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de medir sobre la aplicación `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. El generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en el apartado 4 del manual del programador y en el anexo F.11.
 
 </details>
 
@@ -132,7 +155,7 @@ Para crear registros nuevos hacen falta el catálogo, las mismas fuentes identif
    ```
 
    Utiliza los iniciadores de esa revisión en `scripts/`, define credenciales propias y asigna puertos libres en la interfaz local y un nombre de volumen de modelos exclusivo en `SEMANTIC_MODELS_VOLUME_NAME`. Usa un nombre de proyecto nuevo con prefijo `tfg-` en todas las llamadas a Compose. Mantén detenido el planificador del scraper.
-2. Prepara E5 con `python ../Batch-Downloader/scripts/tfg/preparar_modelo_e5.py ../modelo-e5` desde la carpeta de la memoria. Inicializa los servicios de la aplicación, importa solo el catálogo de prueba y copia el modelo en `/models/current`. Sigue D.5 para preparar los servicios. El paso siguiente genera el índice y comprueba su cobertura. La web y el servicio semántico deben pertenecer al mismo proyecto.
+2. Prepara E5 con `python ../Batch-Downloader/scripts/tfg/preparar_modelo_e5.py ../modelo-e5` desde la carpeta de la memoria. Inicializa los servicios de la aplicación, importa solo el catálogo de prueba y copia el modelo en `/models/current`. Sigue el apartado 5 del manual del programador para preparar los servicios. El paso siguiente genera el índice y comprueba su cobertura. La web y el servicio semántico deben pertenecer al mismo proyecto.
 3. Desde la raíz de la memoria, entra en el clon de prueba y crea una carpeta de salida nueva. El script excluye de la comparación las cuatro solicitudes de control. Para evaluar el ejemplo de NordPass consulta después el servicio interno dentro de su contenedor.
 
    ```console
@@ -167,11 +190,11 @@ docker run --rm --network none --entrypoint python -i "$imagen" - < ../Batch-Dow
 
 Se necesitan Docker con Compose, Python 3.10 o posterior e Internet para preparar las imágenes y el modelo. El ensayo usa la API pública de Core, MySQL y PostgreSQL/pgvector. Los pesos de E5 ocupan unos 1,1 GB. Los scripts solo requieren la biblioteca estándar de Python.
 
-1. Desde la raíz de la memoria, prepara otro clon para la demostración histórica de `main`. Mantén las herramientas en la copia entregada y guarda el modelo en una carpeta nueva.
+1. La demostración del 1 de diciembre se ejecutó con `b4694fb`. Desde la raíz de la memoria, prepara un clon de la revisión pública `f9ce3d6`, que contiene los mismos archivos. Mantén las herramientas en la copia entregada y guarda el modelo en una carpeta nueva.
 
    ```console
    git clone https://github.com/Joseleelsuper/Batch-Downloader.git ../Batch-Downloader-demo
-   git -C ../Batch-Downloader-demo checkout --detach b4694fb81043cf3dd95e77db63ecf31ea230a53a
+   git -C ../Batch-Downloader-demo checkout --detach f9ce3d6346c375bc5e3b1df683f9048b197f1a48
    python ../Batch-Downloader/scripts/tfg/preparar_modelo_e5.py ../modelo-e5-demo
    cd ../Batch-Downloader-demo
    ```

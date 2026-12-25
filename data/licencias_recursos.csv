@@ -1,5 +1,5 @@
 ecosistema,componente,version,uso,licencia_declarada,evidencia
-Código,Batch Downloader,v1.0.1,Código propio,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/v1.0.1/LICENSE
+Código,Batch Downloader,v1.0.1,Código propio,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/7312133167d2bca3eb39a85c60402f07fa2cf3cc/LICENSE
 Documentación,Memoria y anexos,,PDF y fuentes propias,CC BY-NC-ND 4.0,https://github.com/Joseleelsuper/Batch-Downloader-Memoria/blob/development/LICENSE
 Contenedor,MySQL Community Server,8.4.13,Datos transaccionales,GPL-2.0,https://github.com/mysql/mysql-server/blob/mysql-8.4.13/LICENSE
 Contenedor,PostgreSQL,16,Base para la proyección semántica,PostgreSQL,https://www.postgresql.org/about/licence/

@@ -13,7 +13,7 @@ Contenedor,PostgreSQL,16,Base para la proyección semántica,PostgreSQL,https://
 Contenedor,RabbitMQ,3.13-management,Intercambio de mensajes,MPL-2.0,https://github.com/rabbitmq/rabbitmq-server/blob/v3.13.x/LICENSE
 Contenedor,Ubuntu en Temurin,,Base del runtime Java,Por paquete,https://packages.ubuntu.com/
 Contenedor,pgvector,pg16,Extensión de PostgreSQL,PostgreSQL,https://github.com/pgvector/pgvector/blob/master/LICENSE
-Código,Batch Downloader,v1.0.1,Código propio,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/v1.0.1/LICENSE
+Código,Batch Downloader,v1.0.1,Código propio,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/7312133167d2bca3eb39a85c60402f07fa2cf3cc/LICENSE
 Documentación,Memoria y anexos,,PDF y fuentes propias,CC BY-NC-ND 4.0,https://github.com/Joseleelsuper/Batch-Downloader-Memoria/blob/development/LICENSE
 Maven,ch.qos.logback:logback-classic,1.5.34,services/core-api (compile),EPL-2.0 | LGPL-2.1-only,ch\qos\logback\logback-parent\1.5.34\logback-parent-1.5.34.pom | https://www.eclipse.org/legal/epl-v20.html | https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 Maven,ch.qos.logback:logback-classic,1.5.34,services/download-worker (compile),EPL-2.0 | LGPL-2.1-only,ch\qos\logback\logback-parent\1.5.34\logback-parent-1.5.34.pom | https://www.eclipse.org/legal/epl-v20.html | https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
@@ -584,8 +584,8 @@ Python,anyio,4.16.0,scraper-pruebas,MIT,METADATA de anyio-4.16.0 (LICENSE)
 Python,anyio,4.16.0,semantico,MIT,METADATA de anyio-4.16.0 (LICENSE)
 Python,ast_serialize,0.13.1,scraper-pruebas,MIT,"METADATA de ast_serialize-0.13.1 (LICENSE, crates/LICENSE)"
 Python,ast_serialize,0.13.1,semantico-pruebas,MIT,"METADATA de ast_serialize-0.13.1 (LICENSE, crates/LICENSE)"
-Python,batch-downloader-semantic-service,0.1.0,semantico,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/v1.0.1/LICENSE
-Python,batch-downloader-semantic-service,0.1.0,semantico-pruebas,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/v1.0.1/LICENSE
+Python,batch-downloader-semantic-service,0.1.0,semantico,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/7312133167d2bca3eb39a85c60402f07fa2cf3cc/LICENSE
+Python,batch-downloader-semantic-service,0.1.0,semantico-pruebas,GNU GPLv3,https://github.com/Joseleelsuper/Batch-Downloader/blob/7312133167d2bca3eb39a85c60402f07fa2cf3cc/LICENSE
 Python,certifi,2026.10.23,semantico-pruebas,MPL-2.0,METADATA de certifi-2026.10.23 (LICENSE)
 Python,certifi,2026.11.20,scraper,MPL-2.0,METADATA de certifi-2026.11.20 (LICENSE)
 Python,certifi,2026.11.20,scraper-pruebas,MPL-2.0,METADATA de certifi-2026.11.20 (LICENSE)

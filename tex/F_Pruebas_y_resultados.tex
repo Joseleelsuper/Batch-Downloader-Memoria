@@ -1,18 +1,22 @@
 \apendice{Pruebas y resultados}
 \label{anexo:pruebas}
+\hypertarget{pruebas-resultados}{}
 
 \section{Alcance y método de repetición}
 
 Este anexo conserva las pruebas por fecha y revisión. Los apartados~\ref{sec:prueba-semantica-main} y~\ref{sec:ensayo-scraper-diciembre} corresponden a comprobaciones distintas. La primera utiliza un catálogo de tres fichas de prueba y la segunda examina el scraper de diciembre. Las mediciones de búsqueda y descarga del capítulo~7 se detallan al final del anexo.
 
-En el primer ciclo se compararon dos árboles Git de la aplicación:
-\begin{description}
-\item[C1] 19 de septiembre de 2026; \ruta{afb30bb6dddb584fabce86358ff679cd7a7e9aa7}.
-\item[C2] 14 de octubre de 2026; \ruta{79d3a3de401b757f92c4ee2d6360628cbe17a37e}.
-\end{description}
-Las ejecuciones se efectuaron el 15 de octubre de 2026 en Windows, con Python 3.14, Node y Vitest para la interfaz, y Maven dentro de la imagen \ruta{maven:3.9.16-eclipse-temurin-26} para Java. Las pruebas de persistencia usaron contenedores locales reales de MySQL y PostgreSQL/pgvector. C1 se ejecutó en un worktree del commit indicado. C2 se ejecutó en el checkout \ruta{cd55d96}; se comprobó que su objeto Git \ruta{tree} coincide con el de \ruta{79d3a3d}. Así, los resultados C2 corresponden al mismo contenido, aunque no al mismo objeto de commit. No se modificó el producto para esta memoria.
+Los identificadores del texto corresponden al código que se utilizó en cada ensayo. Cuando la revisión original ya no está disponible en GitHub, el enlace lleva a una copia pública con el mismo árbol de archivos. El fichero \path{data/referencias_historicas.json} recoge ambos identificadores y el del árbol Git que comparten.
 
-Para repetir el ciclo, se obtiene un árbol limpio de cada SHA y se ejecutan las suites seleccionadas de la tabla~\ref{tabla:ciclos-prueba}. En Python se invoca \ruta{py -3.14 -m pytest -q} con los ficheros indicados; en la interfaz, \ruta{npx vitest run} con los ficheros indicados; en Java, \ruta{mvn test} con selección \ruta{-Dtest} para los módulos Core y worker, después de disponer de sus dependencias Maven. La integración de MySQL y PostgreSQL requiere Docker operativo. El nombre de cada fichero de prueba y el SHA hacen reproducible la selección; los XML de Surefire y la salida de pytest/Vitest son la evidencia de ejecución local, no una medición de producción.
+El 15 de octubre de 2026 se ejecutaron dos selecciones de pruebas en Windows.
+\begin{description}
+\item[C1] Se probó la revisión \ruta{afb30bb6} del 19 de septiembre (\href{https://github.com/Joseleelsuper/Batch-Downloader/commit/94b567a11a3748ea3683171c1b9e51ecdd1f6ea1}{código público}).
+\item[C2] Se probó la revisión \ruta{cd55d96} (\href{https://github.com/Joseleelsuper/Batch-Downloader/commit/91b42ac75ae44a0544c696f7489cabb0a2e02bd6}{código público}). Su contenido coincide con el de la integración \ruta{79d3a3d} del 14 de octubre.
+\end{description}
+
+Se utilizó Python 3.14 para el scraper y la búsqueda semántica, Node y Vitest para la interfaz y Maven dentro de la imagen \ruta{maven:3.9.16-eclipse-temurin-26} para Java. Las pruebas de persistencia usaron contenedores locales de MySQL y PostgreSQL/pgvector.
+
+Para repetir el ciclo, parte de una copia limpia de cada revisión pública y ejecuta la selección de la tabla~\ref{tabla:ciclos-prueba}. En Python se invoca \ruta{py -3.14 -m pytest -q} con los ficheros indicados; en la interfaz, \ruta{npx vitest run} con los ficheros indicados; en Java, \ruta{mvn test} con selección \ruta{-Dtest} para los módulos Core y worker, después de disponer de sus dependencias Maven. La integración de MySQL y PostgreSQL requiere Docker operativo. El nombre de cada fichero de prueba y el SHA hacen reproducible la selección; los XML de Surefire y la salida de pytest/Vitest son la evidencia de ejecución local, no una medición de producción.
 
 \begin{table}[H]
 \centering\small
@@ -62,7 +66,7 @@ CP-06 & Dado MySQL real con historial de esquema, aplicar migraciones, cambiar f
 CP-07 & Inventariar datos, terceros y retenciones y comprobar purga efectiva en sesiones, autenticación y auditoría. & \textbf{Pendiente en C2.} En ese corte no se acreditó una comprobación integral de la purga. La actualización posterior se recoge en la sección~\ref{sec:pruebas-retencion}.\\
 CP-08 & Dado un índice ausente o incompleto, buscar y degradar la petición completa a literal; con índice sano, respetar filtros y página de MySQL. & \textbf{Superado local.} Pasaron búsqueda, indexador, PostgreSQL y clientes Core en C2. Incluye seis casos PostgreSQL reales; no mide latencia pública.\\
 CP-09 & Dada una copia de los datos y volúmenes de producción, restaurar en un entorno aislado, verificar migraciones y abrir un trabajo completo. & \textbf{Pendiente.} Existen procedimiento y scripts, pero no evidencia de restauración completa ejecutada.\\
-CP-10 & Dadas las dos revisiones, contrastar afirmaciones con código y pruebas, compilar fuentes y revisar páginas y referencias. & \textbf{Superado en documentación.} Los tres documentos compilan y se revisaron páginas clave; no se valida aquí el contrato OpenAPI.\\
+CP-10 & Dadas las dos revisiones, contrastar afirmaciones con código y pruebas, compilar fuentes y revisar páginas y referencias. & \textbf{Superado en documentación.} Se compilaron la memoria, los anexos y los dos manuales. Se revisaron páginas clave. El contrato OpenAPI se valida por separado.\\
 CP-11 & Para cada editor, comparar licencia y términos de descarga con la automatización prevista antes de incorporarlo. & \textbf{Pendiente.} Se revisó el marco general, pero no se acredita autorización individual para todas las fuentes.\\
 CP-12 & Dadas preferencias ES/EN y descripciones incompletas, cambiar idioma y detectar ausencia por idioma. & \textbf{Parcial.} Pasaron cuatro pruebas i18n en C1 y seis en C2, además de las de descripciones; faltan backfill completo y revisión humana.\\
 \bottomrule
@@ -78,21 +82,21 @@ No se registraron fallos en las selecciones automatizadas anteriores. En C2 qued
 \section{Retención y copias del 24 de octubre de 2026}
 \label{sec:pruebas-retencion}
 
-En \ruta{development} se ejecutó una selección independiente de C1 y C2. Con Maven, Temurin 25.0.5+8 y contenedores desechables pasaron 51 pruebas Java. De ellas, 29 correspondían a Core (22 con MySQL real), una a la limpieza del worker, nueve a notificaciones (una con H2 real) y doce a traducciones. En Python se verificaron siete casos de Restic y 18 de salud de Compose. Cada caso se cuenta una sola vez, aunque se repitiera durante la corrección.
+Estas pruebas se ejecutaron sobre la copia de trabajo de \ruta{development} del 24 de octubre. El registro conserva la rama y la fecha, sin identificar una revisión exacta. Con Maven, Temurin 25.0.5+8 y contenedores desechables pasaron 51 pruebas Java. De ellas, 29 correspondían a Core (22 con MySQL real), una a la limpieza del worker, nueve a notificaciones (una con H2 real) y doce a traducciones. En Python se verificaron siete casos de Restic y 18 de salud de Compose. Cada caso se cuenta una sola vez, aunque se repitiera durante la corrección.
 
 La prueba de Core cubrió la baja de la cuenta y la eliminación de destinatarios y correos caducados. El worker conservó las reservas activas al retirar identificadores ya procesados. En las copias se verificó que, si Restic no podía listar los datos, el script Bash detenía el borrado.
 
 \section{Revisión del 6 de noviembre de 2026}
 \label{sec:pruebas-noviembre}
 
-Las revisiones \ruta{ddc1592} y \ruta{fc5028f} solo diferían en la documentación. La tabla~\ref{tabla:pruebas-noviembre} compara esa ejecución con la versión publicada. Cada columna describe su propia selección de pruebas.
+El \href{https://github.com/Joseleelsuper/Batch-Downloader/blob/525298a45f2b9210bdc54f9eb1f14888e106c337/docs/tfg/evidencias/validacion-2026-11-06.json}{registro del 6 de noviembre} identifica \ruta{ddc1592} como la revisión de las pruebas de componentes y \ruta{fc5028f} como la utilizada para comprobar la configuración desde una copia limpia. Solo cambiaba la documentación. La tabla~\ref{tabla:pruebas-noviembre} compara las selecciones de ambos días.
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.13}
 \begin{tabularx}{\linewidth}{@{}l*{2}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-\textbf{Componente} & \textbf{6 de noviembre} & \textbf{Versión 1.0.1}\\
+\textbf{Componente} & \textbf{6 de noviembre} & \textbf{28 de noviembre}\\
 \midrule
 Java & 553 pruebas con Maven 3.9.16 y Temurin 25.0.5+8. & 570 pruebas, cobertura, dependencias y SpotBugs.\\
 Scraper & 463 pruebas con CPython 3.14.10t sin GIL. & 463 con CPython 3.14.10, Chromium y 200 análisis concurrentes.\\
@@ -101,7 +105,7 @@ Interfaz & 363 pruebas en 58 ficheros con Node 24.22.1. & 357 pruebas en 57 fich
 Integración & Nueve contratos HTTP, seis casos de CI y 18 de Compose. & 26 comprobaciones de contratos y flujos de calidad.\\
 \bottomrule
 \end{tabularx}
-\caption{Pruebas superadas en las dos revisiones.}
+\caption{Pruebas superadas en noviembre de 2026. El apartado~\ref{sec:pruebas-release} identifica el código utilizado el día 28.}
 \label{tabla:pruebas-noviembre}
 \label{tabla:release-verificacion}
 \end{table}
@@ -112,21 +116,50 @@ Con dos réplicas de Core y dos workers en un servidor Docker, se detuvo con \ru
 
 En Chromium se recorrieron con teclado la selección, las solicitudes y el mantenimiento a 1280\(\times\)800 y 390\(\times\)844 píxeles con una API simulada. La entrada pública ocupó 59,09 KiB comprimida frente al límite de 112 KiB. La tabla~\ref{tabla:trazabilidad-requisitos} recoge las limitaciones de cada requisito, incluida la revisión de accesibilidad.
 
-\section{Validación de la versión 1.0.1}
+\section{Evolución y validación de tres versiones}
 \label{sec:pruebas-release}
 
-La \href{https://github.com/Joseleelsuper/Batch-Downloader/releases/tag/v1.0.1}{versión 1.0.1} corresponde a \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/45d96acff115a29c150e9d0d69d5c5c2c0679460}{\ruta{45d96ac}}. Las pruebas locales de \ruta{c366149} y \ruta{8ba27a7} usaron el mismo código ejecutable. Se corrigieron los finales de línea de MinIO en Windows y se ajustaron dos comprobaciones de autenticación del scraper. Pasaron Ruff y MyPy en los dos servicios Python.
+El 28 y el 30 de noviembre de 2026 se publicaron imágenes de tres versiones en GitHub Container Registry (GHCR). El 25 de diciembre las etiquetas ya no aparecían en el repositorio público. La API de GitHub conserva las ejecuciones de publicación. En la tabla, cada versión enlaza al código equivalente y cada fecha a la ejecución original.
 
-Los scripts prepararon ocho entornos. La \href{https://github.com/Joseleelsuper/Batch-Downloader/actions/runs/46171840729}{publicación en GHCR} generó siete imágenes con manifiestos AMD64 y ARM64. El arranque se probó en AMD64 con Docker Desktop en Windows. Desde un clon limpio se obtuvieron respuestas HTTP~200 de salud, catálogo, traducciones y ambos contratos OpenAPI. Chromium descargó un ZIP con un acceso manual a una fuente controlada.
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.145\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Versión} & \textbf{Cambio introducido} & \textbf{Comprobación del 25 de diciembre}\\
+\midrule
+\href{https://github.com/Joseleelsuper/Batch-Downloader/commit/36a57fd8437f0e2a5c43262531ccdbdf9757ee6e}{v1.0.0}\newline \ruta{c196215}\newline \href{https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46170522588}{28 nov.} &
+Se publican imágenes por versión sin sustituir la imagen de \ruta{main}. &
+Pasaron 24 de 26 pruebas. Dos fallaron al buscar la autenticación en cada operación del scraper.\\
+\addlinespace
+\href{https://github.com/Joseleelsuper/Batch-Downloader/commit/7312133167d2bca3eb39a85c60402f07fa2cf3cc}{v1.0.1}\newline \ruta{45d96ac}\newline \href{https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46171840729}{28 nov.} &
+Se corrigieron las dos pruebas para comprobar la autenticación en el enrutador que comparten las operaciones. &
+Pasaron las 26 pruebas. El cambio afectó a las comprobaciones y mantuvo la política de acceso del servicio.\\
+\addlinespace
+\href{https://github.com/Joseleelsuper/Batch-Downloader/commit/c7cc7e2e63bec4a9160883477de5f5410eafe45a}{v1.0.2}\newline \ruta{f046e3e}\newline \href{https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46449496229}{30 nov.} &
+Al crear el \ruta{.env} desde una etiqueta, los dos inicializadores seleccionan la imagen de esa versión. &
+Pasaron las 26 pruebas. PowerShell y \emph{sh} fijaron \path{GHCR_IMAGE_TAG} al identificador de la revisión con prefijo \ruta{sha-}.\\
+\bottomrule
+\end{tabularx}
+\caption{Código original y comprobaciones repetidas en copias aisladas de las tres versiones.}
+\label{tabla:versiones-verificadas}
+\end{table}
 
-En el código de producción se contaron 497 archivos y 72\,981 líneas no vacías, incluidos los comentarios. JaCoCo registró 7066 de 9166 líneas Java cubiertas (77,09\,\%) y una complejidad ciclomática de 3971. La medición de SonarCloud del 19 de septiembre (\ruta{7aac469}) tenía otro alcance, con 60\,289 líneas, complejidad 8408 y un 0,4\,\% de duplicación.
+\textbf{Pruebas originales del 28 de noviembre.} Las pruebas locales de los componentes de la tabla~\ref{tabla:pruebas-noviembre} se realizaron sobre \ruta{c366149} y \ruta{8ba27a7}. La segunda revisión corrigió los finales de línea de MinIO en Windows. El código de los servicios coincidía en ambas y en \ruta{45d96ac}. El registro local agrupa los resultados de las dos primeras sin desglosarlos por revisión. Las 26 comprobaciones de contratos y flujos de calidad corresponden a esta última revisión. Ruff y mypy pasaron en los dos servicios Python.
 
-Se comprobó Flyway V29 en MySQL 8.4.13. En \ruta{67f38e0} se habían verificado el acceso administrativo, WebSocket y el alta por correo, pero falló el control de calidad de Sonar. La publicación de imágenes de la versión 1.0.1 no ejecutó el despliegue de producción. La carga sostenida y la restauración integral requieren ensayos específicos.
+La \href{https://api.github.com/repos/Joseleelsuper/Batch-Downloader/actions/runs/46171840729}{ejecución 46171840729} de \ruta{45d96ac} publicó siete imágenes para AMD64 y ARM64. El arranque se probó en AMD64 con Docker Desktop en Windows. Desde un clon limpio se obtuvieron respuestas HTTP~200 de salud, catálogo, traducciones y ambos contratos OpenAPI. Chromium descargó un ZIP con un acceso manual a una fuente controlada.
+
+\textbf{Comprobación del 25 de diciembre.} Se repitieron las mismas 26 pruebas de \path{scripts/quality/tests} sobre las tres etiquetas locales. Cada inicializador creó ocho archivos en una copia limpia. Las dos primeras versiones seleccionaban \ruta{main}. En la tercera también se verificó con una respuesta simulada que el generador de descripciones solicitaba la herramienta de búsqueda web.
+
+En el código de producción de \ruta{45d96ac} se contaron 497 archivos y 72\,981 líneas no vacías, incluidos los comentarios. JaCoCo registró 7066 de 9166 líneas Java cubiertas (77,09\,\%) y una complejidad ciclomática de 3971. La medición de SonarCloud del 19 de septiembre (\ruta{7aac469}) tenía otro alcance, con 60\,289 líneas, complejidad 8408 y un 0,4\,\% de duplicación.
+
+La validación de la versión 1.0.1 incluyó Flyway V29 en MySQL 8.4.13. En \ruta{67f38e0} se habían verificado el acceso administrativo, WebSocket y el alta por correo, pero falló el control de calidad de Sonar. La publicación de imágenes de la versión 1.0.1 no ejecutó el despliegue de producción. La carga sostenida y la restauración integral requieren ensayos específicos.
 
 \section{Prueba semántica desde main}
 \label{sec:prueba-semantica-main}
+\hypertarget{prueba-semantica-main}{}
 
-El 1 de diciembre de 2026 se verificaron los pesos de E5 (\ruta{d1287505}) mediante SHA-256~\cite{e5-tribunal} en un clon de \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/b4694fb81043cf3dd95e77db63ecf31ea230a53a}{\ruta{b4694fb}}. El alta en \path{/api/v1/admin/apps} devolvió HTTP~500 al omitir \path{operating_systems_json}. Se cargaron las tres fichas de prueba mediante el scraper, como explica el anexo D, y se indexaron sus vectores en PostgreSQL.
+El 1 de diciembre de 2026 se ejecutó la prueba sobre \ruta{b4694fb} de \ruta{main} con el modelo E5 (\ruta{d1287505}), cuyos pesos se verificaron mediante SHA-256~\cite{e5-tribunal}. Para repetirla se puede usar la \href{https://github.com/Joseleelsuper/Batch-Downloader/tree/f9ce3d6346c375bc5e3b1df683f9048b197f1a48}{copia pública \ruta{f9ce3d6}}, que contiene los mismos archivos. El alta en \path{/api/v1/admin/apps} devolvió HTTP~500 al omitir \path{operating_systems_json}. Se cargaron las tres fichas de prueba mediante el scraper, como explica el \href{manual_programador.pdf\#prueba-tres-fichas}{manual del programador}, y se indexaron sus vectores en PostgreSQL.
 
 Con \ruta{status=all}, la consulta «custodiar las claves de mis cuentas» no obtuvo coincidencias literales. En modo semántico solo apareció la ficha prevista, Cofre, frente a Onda y Lente. Este ensayo aislado verifica el recorrido de la consulta. El apartado~\ref{sec:comparacion-busqueda} evalúa la relevancia sobre el catálogo real.
 
@@ -473,14 +506,14 @@ Los nueve archivos de \path{data/ensayo_2026_12/descargas} conservan los estados
 \section{Generación de la configuración en una instalación nueva}
 \label{sec:ensayo-entornos}
 
-Este ensayo comprueba el cambio local \ruta{f7264978} del repositorio de la aplicación. La comparación de búsqueda y las descargas anteriores se ejecutaron con la revisión de \ruta{main} indicada en sus apartados.
+Los dos comandos de \href{manual_programador.pdf\#entornos-instalacion}{preparación del entorno} del manual del programador ejecutan \path{scripts/init_env.py}. Este programa prepara los archivos de configuración que Docker Compose utiliza al arrancar los servicios.
 
-Se prepararon dos instalaciones vacías y se compararon los ficheros creados por los iniciadores de PowerShell y de \emph{shell}. Cada instalación obtuvo un archivo raíz y siete de servicio. Se conservaron las 217 variables de la raíz, los puertos, las bases de datos y el nombre del depósito de MinIO. Los siete identificadores técnicos configurables, las siete contraseñas de infraestructura y los cuatro secretos internos fueron distintos en cada instalación. La generación dejó sin establecer la contraseña de administración y las claves de proveedores externos.
+\begin{enumerate}
+\item \textbf{Crear el \ruta{.env} raíz.} El programa guarda los puertos y los nombres de las bases de datos predeterminados. Con el módulo \ruta{secrets} de Python genera siete identificadores técnicos, siete contraseñas y cuatro secretos internos. Deja en blanco la contraseña del administrador y las claves de OpenAI y Resend.
 
-Las dos variantes de Compose se validaron con \verb|config --quiet|. En cada una se contrastaron 49 asignaciones de credenciales entre la raíz y los servicios. Tras arrancar la variante local, se verificó la salud de once contenedores y la finalización correcta de las dos tareas de inicialización. Core, el trabajador de descarga y el servicio de notificaciones respondieron \ruta{UP} a la consulta de salud. Una nueva ejecución de los dos iniciadores conservó los ocho archivos byte a byte.
+\item \textbf{Crear los archivos de cada servicio.} El programa escribe siete archivos \ruta{.env} con los ajustes propios de cada componente. Si se vuelve a ejecutar, crea solo los archivos que faltan y conserva los cambios del usuario.
 
-Se probaron también la creación de archivos ausentes, la reutilización de credenciales compartidas cuando faltaba la raíz y la detección de valores incompatibles. Las 35 pruebas de \path{scripts/tests} pasaron al menos en uno de los dos sistemas. La integración con Restic se ejecutó en Linux y la comparación de los dos iniciadores en Windows. Las veinte pruebas de \path{scripts/deployment/tests} se ejecutaron localmente.
+\item \textbf{Compartir las credenciales al arrancar.} Docker Compose lee el \ruta{.env} raíz y entrega a cada contenedor las credenciales que necesita. Por ejemplo, MySQL y Core reciben la contraseña de la base de datos como \path{MYSQL_PASSWORD}. El scraper recibe el mismo valor como \path{SCRAPER_DATABASE_PASSWORD}. Así, la contraseña se genera una sola vez.
+\end{enumerate}
 
-En otro entorno aislado se ejecutó \ruta{npm run test:download-flow}. Con dos réplicas de Core y dos trabajadores, se interrumpió un trabajador ocupado. El otro terminó los dos encargos, incluido el mensaje entregado de nuevo. Chromium recibió un ZIP \ruta{MANUAL\_ONLY} con un acceso \ruta{.url} y el manifiesto esperado. Este caso usa una fuente invalidada de forma deliberada. Se excluye de las 48 solicitudes de la tabla de recuperación.
-
-El fichero \path{entorno.json} registra las comprobaciones de desarrollo sin incluir credenciales. La publicación de imágenes y el despliegue externo quedan fuera del ensayo.
+\textbf{Resultado del ensayo.} El 21 de diciembre de 2026 se compararon dos instalaciones nuevas creadas con \ruta{f7264978}. Ambas usaron los mismos puertos y nombres de bases de datos. Cada una recibió 18 credenciales distintas. Al repetir la inicialización, los ocho archivos permanecieron idénticos en cada instalación. El fichero \path{entorno.json} recoge los resultados sin revelar las credenciales.

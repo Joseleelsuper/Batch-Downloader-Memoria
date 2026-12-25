@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila los tres documentos con una copia temporal de TinyTeX.
+# Compila los cuatro documentos con una copia temporal de TinyTeX.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
@@ -52,10 +52,10 @@ echo "Preparando los paquetes de LaTeX..."
 mktexlsr >/dev/null
 fmtutil-sys --quiet --byfmt pdflatex >/dev/null
 
-echo "Compilando la memoria, los anexos y el manual de usuario..."
+echo "Compilando la memoria, los anexos y los dos manuales..."
 mkdir -p build/auxiliares/tex
 "$tmp/$bin/latexmk" -pdf -g -silent -interaction=nonstopmode -halt-on-error -outdir=build
-for pdf in build/memoria.pdf build/anexos.pdf build/manual_usuario.pdf; do
+for pdf in build/memoria.pdf build/anexos.pdf build/manual_usuario.pdf build/manual_programador.pdf; do
     [[ -s "$pdf" ]] || { echo "No se ha generado $pdf." >&2; exit 1; }
 done
-echo "PDF generados en build/memoria.pdf, build/anexos.pdf y build/manual_usuario.pdf."
+echo "PDF generados en build/memoria.pdf, build/anexos.pdf, build/manual_usuario.pdf y build/manual_programador.pdf."
