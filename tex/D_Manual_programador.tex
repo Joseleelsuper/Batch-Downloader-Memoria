@@ -78,7 +78,7 @@ Con el puerto predeterminado, abre \url{http://localhost:3000/} cuando la web es
 
 \section{Compilación y pruebas}
 
-Inicia cada bloque desde la raíz de la aplicación. Utiliza un entorno virtual de Python~3.14 para cada servicio Python y mantén Docker en ejecución para las pruebas de integración que crean contenedores.
+Para comprobar un componente, abre una terminal en la raíz de la aplicación y sigue su bloque. En los dos servicios Python, entra primero en la carpeta indicada por \ruta{cd}. Allí crea un entorno con \verb|python -m venv .venv| usando Python~3.14 y actívalo con \verb|.\.venv\Scripts\Activate.ps1| en PowerShell o \verb|source .venv/bin/activate| en Bash de Linux o macOS. En las siguientes ejecuciones basta con activar el entorno. Mantén Docker en marcha para las pruebas de integración.
 
 \textbf{Scraper.} El archivo \ruta{requirements-dev.txt} incluye las dependencias de ejecución y de pruebas. Para automatizar la navegación sin interfaz gráfica, instala solo Chromium Headless Shell con Playwright.
 
@@ -93,7 +93,7 @@ python -m pytest -q
 
 Las pruebas de integración del scraper crean su propia base de datos. Para ejecutar el scraper fuera de Docker, configura la conexión a MySQL y ejecuta \verb|python -m alembic upgrade head| desde \path{api/scraper} antes de iniciar la API o el planificador. En Docker, el script de arranque aplica las migraciones automáticamente.
 
-\textbf{Servicio semántico.} Instala el servicio con sus dependencias de prueba y ejecuta las comprobaciones de estilo, tipos y comportamiento.
+\textbf{Servicio semántico.} Instala las dependencias de prueba. Ruff revisa el código, mypy comprueba los tipos y pytest ejecuta las pruebas. Las de integración crean un contenedor de PostgreSQL con pgvector.
 
 \begin{verbatim}
 cd services/semantic-service
@@ -102,6 +102,15 @@ python -m ruff check .
 python -m mypy app
 python -m pytest -q
 \end{verbatim}
+
+Desde esa misma carpeta puedes probar la búsqueda, el estado del servicio y la indexación sin descargar E5.
+
+\begin{verbatim}
+python -m pytest -q tests/test_search.py \
+  tests/test_health.py tests/test_indexer.py
+\end{verbatim}
+
+En PowerShell, escribe el comando en una línea y omite la barra invertida final. Si pytest indica \ruta{failed}, ejecuta \verb|python -m pytest --lf -x -v| para repetir los casos fallidos y detenerte en el primer error. Las pruebas marcadas como \ruta{skipped} no se han ejecutado.
 
 \textbf{Interfaz web.} Instala las dependencias, comprueba el código y genera la versión de producción.
 
@@ -125,13 +134,101 @@ npx --yes --ignore-scripts @redocly/cli@1.34.22 lint \
   batch-downloader-api.yaml batch-downloader-ai-api.json
 \end{verbatim}
 
-\subsection{Reproducir las pruebas de búsqueda semántica}
+\subsection{Probar la búsqueda semántica con tres fichas}
 
-La comparación de diciembre utiliza la revisión \ruta{22d160b1} de la aplicación y el modelo \emph{multilingual-e5-base} de revisión \ruta{d1287505}~\cite{e5-tribunal}. Prepara una copia limpia de esa revisión y ejecuta sus scripts de inicialización. Utiliza un proyecto de Compose con prefijo \ruta{tfg-}, puertos propios, bases de datos nuevas y un volumen exclusivo en \path{SEMANTIC_MODELS_VOLUME_NAME}. Mantén detenido el planificador del scraper para que el catálogo no cambie durante las mediciones.
+Esta prueba permite comprobar si el buscador entiende una petición que no coincide literalmente con la descripción de una aplicación. El programa crea tres fichas, Cofre, Onda y Lente, y busca «custodiar las claves de mis cuentas» en ambos modos. No hace falta disponer de un catálogo previo.
 
-En la aplicación entregada, \path{scripts/tfg/preparar_modelo_e5.py} obtiene los pesos, verifica su SHA-256 y crea el manifiesto. La primera preparación requiere descargar alrededor de 1,1~GB. Importa el catálogo de prueba, copia los archivos del modelo en \ruta{/models/current} y ejecuta el indexador hasta que el índice cubra todo el catálogo. Desde el clon de prueba, ejecuta \path{scripts/tfg/medir_busqueda.py} de la copia entregada con el nombre del proyecto y la ruta de un archivo JSON nuevo. La consulta sobre la custodia de claves permite localizar la ficha de NordPass.
+\textbf{1. Preparar el modelo y la copia de prueba.} Abre Bash en la raíz del repositorio \ruta{Batch-Downloader}. El primer comando descarga \emph{multilingual-e5-base}~\cite{e5-tribunal} (unos 1,1~GB), verifica los pesos y crea el manifiesto. Si ya tienes la carpeta \ruta{modelo-e5} preparada, omite ese comando. Los demás crean una copia independiente para el ensayo del apartado~\ref{sec:prueba-semantica-main}.
 
-Para repetir la comprobación histórica de tres fichas del apartado~\ref{sec:prueba-semantica-main} se necesita una instancia distinta y vacía, con la revisión \ruta{b4694fb}. El \ruta{README.md} de la memoria separa los comandos de ese ensayo de los que corresponden al catálogo de diciembre.
+\begin{verbatim}
+python scripts/tfg/preparar_modelo_e5.py ../modelo-e5
+git clone . ../demo
+cd ../demo
+git switch --detach b4694fb
+sh init-env.sh
+\end{verbatim}
+
+\textbf{2. Aislar los datos.} En el \ruta{.env} de \ruta{demo}, asigna a \path{SEMANTIC_MODELS_VOLUME_NAME} el valor \ruta{tfg-demo-modelo}. Usa puertos libres y credenciales propias. Define una contraseña de administrador según D.4. Para la clave \path{NOTIFICATION_TOKEN_ENCRYPTION_KEY} utiliza 32 bytes aleatorios codificados en Base64. Asigna un secreto aleatorio distinto a cada una de estas variables del mismo archivo.
+
+\begin{verbatim}
+CORE_API_DOWNLOAD_OWNER_SECRET
+SCRAPER_INTERNAL_SERVICE_TOKEN
+SCRAPER_URL_PROTECTION_SECRET
+\end{verbatim}
+
+\textbf{3. Arrancar y consultar.} Continúa en \ruta{demo}. Arranca los servicios, copia el contenido de la carpeta del modelo y espera a que estén disponibles. El último comando carga las fichas, genera el índice y consulta la API. Usa un catálogo vacío o uno que contenga únicamente las tres fichas originales.
+
+\begin{verbatim}
+docker compose -p tfg-demo up -d --build \
+  postgres rabbitmq core-api semantic-service
+docker compose -p tfg-demo cp ../modelo-e5/. \
+  semantic-service:/models/current
+docker compose -p tfg-demo up -d --wait \
+  postgres rabbitmq core-api semantic-service
+tfg=../Batch-Downloader/scripts/tfg
+python "$tfg/probar_busqueda_semantica.py" tfg-demo
+\end{verbatim}
+
+\textbf{4. Interpretar la respuesta.} En el JSON, \ruta{lexicalTotal} debe valer 0, \ruta{appliedMode} debe ser \ruta{semantic} y \ruta{results} debe contener solo \ruta{tfg-cofre}. Si se aplica la búsqueda literal como respaldo, consulta \ruta{degradedReason} y revisa que el modelo esté en \path{/models/current}. Al terminar, ejecuta \verb|docker compose -p tfg-demo down| para liberar los puertos y conservar los datos.
+
+\subsection{Comparar los dos modos con treinta consultas}
+
+Para comprobar los resultados del apartado~\ref{sec:comparacion-busqueda} con los datos entregados, abre Bash en la raíz de la aplicación. Si ambos repositorios no comparten la misma carpeta padre, asigna a \ruta{datos} la ruta absoluta de la carpeta del ensayo. Este paso funciona sin Docker ni el modelo.
+
+\begin{verbatim}
+datos=../Batch-Downloader-Memoria/data/ensayo_2026_12
+python scripts/tfg/resumir_ensayos.py --datos "$datos"
+\end{verbatim}
+
+En el apartado \ruta{total} de \ruta{busqueda}, comprueba el campo \ruta{aciertos}. Con los datos de diciembre, la búsqueda literal encuentra una ficha pertinente entre las cinco primeras en 10 de las 30 consultas y la semántica en 16.
+
+\textbf{1. Preparar una medición nueva.} Para repetir las consultas con el modelo real, conserva la variable \ruta{datos} en la misma terminal Bash. Si aún no tienes \ruta{modelo-e5}, ejecuta el comando de descarga de la demostración. La herramienta comprueba que la copia de la aplicación coincide con la versión indicada en \path{consultas.json} y que no se ha modificado.
+
+\begin{verbatim}
+git clone . ../pruebas
+cd ../pruebas
+git switch --detach 22d160b1
+sh scripts/init-env.sh
+\end{verbatim}
+
+Configura en el \ruta{.env} de \ruta{pruebas} credenciales propias, puertos libres y \path{SEMANTIC_MODELS_VOLUME_NAME} con el valor \ruta{tfg-pruebas-modelo}. Mantén el planificador detenido para que el catálogo permanezca estable.
+
+\begin{verbatim}
+docker compose -p tfg-pruebas up -d --build \
+  postgres rabbitmq webapp semantic-service
+docker compose -p tfg-pruebas cp ../modelo-e5/. \
+  semantic-service:/models/current
+docker compose -p tfg-pruebas up -d --wait \
+  postgres rabbitmq webapp semantic-service
+\end{verbatim}
+
+\textbf{2. Cargar el catálogo.} Si dispones de una copia de los metadatos de las aplicaciones y sus fuentes, impórtala en el MySQL de prueba. La entrega incluye las mediciones, pero no la base de datos original. Si partes de un catálogo vacío, ejecuta una sola vez el siguiente comando para importar las fichas actuales. Los resultados pueden variar respecto a los de diciembre.
+
+\begin{verbatim}
+docker compose -p tfg-pruebas exec -T scraper-api \
+  python -m app.worker scrape-once
+\end{verbatim}
+
+\textbf{3. Medir.} Ejecuta el indexador y espera a que termine. El programa de medición comprueba que el índice cubre todas las fichas antes de enviar las consultas. Guarda los resultados en un archivo nuevo para cada ejecución.
+
+\begin{verbatim}
+docker compose -p tfg-pruebas run --rm --build \
+  --no-deps -T semantic-indexer python -m app.indexer
+mkdir -p ../mediciones
+tfg=../Batch-Downloader/scripts/tfg
+python "$tfg/medir_busqueda.py" tfg-pruebas \
+  ../mediciones/busqueda.json --datos "$datos"
+\end{verbatim}
+
+\textbf{4. Leer los resultados.} En \path{busqueda.json}, las 30 consultas producen 60 respuestas, una por modo y consulta. Las cuatro peticiones de control se guardan aparte. Compara las dos filas con el mismo \ruta{id}. El campo \ruta{posicion} indica el primer acierto entre las cinco primeras fichas. Si vale \ruta{null}, ninguna de ellas era pertinente. Si \ruta{solicitado} es \ruta{semantic} y \ruta{aplicado} es \ruta{lexical}, consulta \ruta{motivo} para saber por qué se utilizó el respaldo literal.
+
+Para examinar cómo afecta el umbral de similitud a la posición de NordPass, ejecuta el diagnóstico antes de detener los servicios. El resultado se guarda en \path{nordpass.json} junto a las mediciones.
+
+\begin{verbatim}
+python "$tfg/diagnostico_nordpass.py" tfg-pruebas \
+  ../mediciones/busqueda.json --datos "$datos"
+docker compose -p tfg-pruebas down
+\end{verbatim}
 
 \section{Migraciones y datos}
 
