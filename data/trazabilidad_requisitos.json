@@ -501,7 +501,7 @@
         "G08"
       ],
       "status": "V",
-      "assessment": "Selección local y revalidación antes de enviar IDs."
+      "assessment": "Selección local y revalidación antes de enviar los identificadores."
     },
     {
       "id": "RF-05",
@@ -843,7 +843,7 @@
         "G07"
       ],
       "status": "V",
-      "assessment": "Composición resuelta en servidor; no se confía en los IDs del cliente."
+      "assessment": "Composición resuelta en servidor; no se confía en los identificadores del cliente."
     },
     {
       "id": "RF-35",

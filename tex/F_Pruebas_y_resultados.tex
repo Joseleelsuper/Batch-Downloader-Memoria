@@ -179,7 +179,7 @@ La tabla~\ref{tab:scraper-diciembre} distingue las respuestas simuladas de la pe
 \toprule
 \textbf{Caso} & \textbf{Entrada} & \textbf{Resultado esperado} & \textbf{Observación}\\
 \midrule
-Navegación (1) & Producto, plataforma y versión en Chromium. & Hallar el enlace después de dos interacciones. & Recorrió las tres páginas y identificó el enlace al ejecutable x64.\\
+Navegación (1) & Producto, plataforma y versión en Chromium. & Hallar el enlace después de dos interacciones. & Recorrió las tres páginas e identificó el enlace al ejecutable x64.\\
 \addlinespace
 Extracción (2) & Página simulada de SourceForge con enlace firmado. & Conservar la página estable de origen. & El candidato mantuvo como referencia la página de descarga.\\
 \addlinespace
@@ -321,7 +321,7 @@ S10 & sacar una instantánea del escritorio & -- & --\\
 
 El servicio semántico ordena las fichas por similitud antes de que Core aplique los filtros. Para saber en qué paso quedaba fuera NordPass se consultó el servicio después del ensayo. El programa \path{scripts/tfg/diagnostico_nordpass.py} comparó para N01, T01 y S01 dos respuestas. En la primera se aplicó el umbral configurado. En la segunda se pidió el intervalo completo de similitudes, a partir de \(-1\). El índice y el umbral de la aplicación se mantuvieron intactos. Las lecturas de \path{nordpass.json} quedan fuera de las sesenta peticiones anteriores.
 
-La tabla~\ref{tab:nordpass-coseno} distingue dos motivos por los que puede faltar una ficha en la primera página. En T01, NordPass superó el umbral pero otras 25 aplicaciones la precedieron. El acierto de la quinta posición correspondió a 1Password. En S01, la similitud de NordPass quedó por debajo del umbral. Incluso al admitir todas las fichas habría ocupado la posición 74.
+La tabla~\ref{tab:nordpass-coseno} distingue dos motivos por los que puede faltar una ficha en la primera página. En T01, NordPass superó el umbral, pero otras 25 aplicaciones la precedieron. El acierto de la quinta posición correspondió a 1Password. En S01, la similitud de NordPass quedó por debajo del umbral. Incluso al admitir todas las fichas habría ocupado la posición 74.
 
 \begin{table}[H]
 \centering\small

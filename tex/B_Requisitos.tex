@@ -17,7 +17,7 @@ Este documento recoge los requisitos del proyecto. Sus identificadores se relaci
 
 \section{Límites y propiedad de trabajos}
 
-Un trabajo de descarga acepta exactamente una selección de \ruta{appIds} o un \ruta{bundleId}. El servidor resuelve el contenido real del bundle, aplica un máximo de cien aplicaciones y devuelve los contadores solicitadas, aceptadas y omitidas. Cuando no hay ninguna aplicación descargable responde con el error estable \ruta{no\_downloadable\_apps}.
+Un trabajo de descarga acepta exactamente una selección de \ruta{appIds} o un \ruta{bundleId}. El servidor resuelve el contenido real del bundle, aplica un máximo de cien aplicaciones y devuelve los contadores de aplicaciones solicitadas, aceptadas y omitidas. Cuando no hay ninguna aplicación descargable, responde con el error estable \ruta{no\_downloadable\_apps}.
 
 Los usuarios anónimos pueden descargar selecciones y bundles públicos u oficiales. El servidor entrega una cookie \ruta{BATCH\_DOWNLOAD\_OWNER} aleatoria, \emph{HttpOnly} y \emph{SameSite=Lax}; solo guarda su HMAC-SHA-256. El acceso al estado, SSE, cancelación y ZIP exige el usuario propietario o dicha cookie. Las cuotas horarias se aplican por navegador y huella HMAC de la IP. Core admite trabajos mediante una reserva global de diez GiB y FIFO estricta, sin un máximo fijo de trabajos simultáneos. La configuración de referencia permite cuatro GiB por archivo, dos transferencias por trabajo y dos empaquetados en el conjunto de workers del servidor. Los avisos de finalización por correo quedan fuera de enero; el acceso USER conserva el envío de magic links mediante Resend.
 
