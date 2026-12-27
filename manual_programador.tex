@@ -39,7 +39,7 @@
 
 \section{Propósito y alcance}
 
-Este manual explica cómo preparar un entorno de desarrollo de Batch Downloader, ejecutar las pruebas y modificar los servicios. El \href{https://github.com/Joseleelsuper/Batch-Downloader}{repositorio de la aplicación} contiene el código y los archivos de Docker Compose. Los resultados de las pruebas se recogen en el \href{anexos.pdf\#pruebas-resultados}{anexo F}.
+Este manual explica cómo preparar un entorno de desarrollo de Batch Downloader, ejecutar las pruebas y modificar los servicios. El \href{https://github.com/Joseleelsuper/Batch-Downloader}{repositorio de la aplicación} contiene el código y los archivos de Docker Compose. Los resultados de las pruebas se recogen en el \href{anexos.pdf\#pruebas-resultados}{apartado D.5}.
 
 \subsection*{Guía de consulta}
 
@@ -200,7 +200,7 @@ npx --yes --ignore-scripts @redocly/cli@1.34.22 lint \
 
 Esta prueba permite comprobar si el buscador entiende una petición que no coincide literalmente con la descripción de una aplicación. El programa crea tres fichas, Cofre, Onda y Lente, y busca «custodiar las claves de mis cuentas» en ambos modos. No hace falta disponer de un catálogo previo.
 
-\textbf{1. Preparar el modelo y la copia de prueba.} Abre Bash en la raíz del repositorio \ruta{Batch-Downloader}. El primer comando descarga \emph{multilingual-e5-base}~\cite{e5-tribunal} (unos 1,1~GB), verifica los pesos y crea el manifiesto. Si ya tienes la carpeta \ruta{modelo-e5} preparada, omite ese comando. Los demás crean una copia independiente para el ensayo del \href{anexos.pdf\#prueba-semantica-main}{apartado F.7 de los anexos}.
+\textbf{1. Preparar el modelo y la copia de prueba.} Abre Bash en la raíz del repositorio \ruta{Batch-Downloader}. El primer comando descarga \emph{multilingual-e5-base}~\cite{e5-tribunal} (unos 1,1~GB), verifica los pesos y crea el manifiesto. Si ya tienes la carpeta \ruta{modelo-e5} preparada, omite ese comando. Los demás crean una copia independiente para el ensayo del \href{anexos.pdf\#prueba-semantica-main}{apartado D.5.7 de los anexos}.
 
 \begin{verbatim}
 python scripts/tfg/preparar_modelo_e5.py ../modelo-e5
@@ -237,7 +237,7 @@ python "$tfg/probar_busqueda_semantica.py" tfg-demo
 \subsection{Comparar los dos modos con treinta consultas}
 \label{guia-consultas}
 
-Para comprobar los resultados del \href{anexos.pdf\#comparacion-busqueda}{apartado F.9 de los anexos} con los datos entregados, abre Bash en la raíz de la aplicación. Si ambos repositorios no comparten la misma carpeta padre, asigna a \ruta{datos} la ruta absoluta de la carpeta del ensayo. Este paso funciona sin Docker ni el modelo.
+Para comprobar los resultados del \href{anexos.pdf\#comparacion-busqueda}{apartado D.5.9 de los anexos} con los datos entregados, abre Bash en la raíz de la aplicación. Si ambos repositorios no comparten la misma carpeta padre, asigna a \ruta{datos} la ruta absoluta de la carpeta del ensayo. Este paso funciona sin Docker ni el modelo.
 
 \begin{verbatim}
 datos=../Batch-Downloader-Memoria/data/ensayo_2026_12

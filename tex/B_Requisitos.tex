@@ -4,7 +4,7 @@
 
 Este documento recoge los requisitos del proyecto. Sus identificadores se relacionan con casos de uso, riesgos y pruebas ejecutadas o pendientes; la existencia de un requisito no implica que se haya verificado completamente.
 
-\section{Actores}
+\subsection{Actores}
 
 \begin{description}
 	\item[Usuario anónimo:] consulta el catálogo, crea selecciones temporales y descarga bundles públicos dentro de cuotas.
@@ -15,9 +15,9 @@ Este documento recoge los requisitos del proyecto. Sus identificadores se relaci
 	\item[Servicio de correo:] Resend, utilizado para entregar el enlace de acceso; no envía avisos de finalización de descargas en el alcance de enero.
 \end{description}
 
-\section{Límites y propiedad de trabajos}
+\subsection{Límites y propiedad de trabajos}
 
-Un trabajo de descarga acepta exactamente una selección de \ruta{appIds} o un \ruta{bundleId}. El servidor resuelve el contenido real del bundle, aplica un máximo de cien aplicaciones y devuelve los contadores solicitadas, aceptadas y omitidas. Cuando no hay ninguna aplicación descargable responde con el error estable \ruta{no\_downloadable\_apps}.
+Un trabajo de descarga acepta exactamente una selección de \ruta{appIds} o un \ruta{bundleId}. El servidor resuelve el contenido real del bundle, aplica un máximo de cien aplicaciones y devuelve los contadores de aplicaciones solicitadas, aceptadas y omitidas. Cuando no hay ninguna aplicación descargable, responde con el error estable \ruta{no\_downloadable\_apps}.
 
 Los usuarios anónimos pueden descargar selecciones y bundles públicos u oficiales. El servidor entrega una cookie \ruta{BATCH\_DOWNLOAD\_OWNER} aleatoria, \emph{HttpOnly} y \emph{SameSite=Lax}; solo guarda su HMAC-SHA-256. El acceso al estado, SSE, cancelación y ZIP exige el usuario propietario o dicha cookie. Las cuotas horarias se aplican por navegador y huella HMAC de la IP. Core admite trabajos mediante una reserva global de diez GiB y FIFO estricta, sin un máximo fijo de trabajos simultáneos. La configuración de referencia permite cuatro GiB por archivo, dos transferencias por trabajo y dos empaquetados en el conjunto de workers del servidor. Los avisos de finalización por correo quedan fuera de enero; el acceso USER conserva el envío de magic links mediante Resend.
 
@@ -32,7 +32,9 @@ Los usuarios anónimos pueden descargar selecciones y bundles públicos u oficia
 	\item Proteger la infraestructura frente a URL maliciosas y uso abusivo.
 \end{itemize}
 
-\section{Requisitos funcionales}
+\section{Catálogo de requisitos}
+
+\subsection{Requisitos funcionales}
 
 Los identificadores RF-01 a RF-30 corresponden al registro original de requisitos de GitHub. Las extensiones RF-31 a RF-47 separan decisiones incorporadas después: perfiles Linux, proyecciones, indexación, idiomas y admisión FIFO. La revisión del 6 de noviembre recupera esa correspondencia porque el apéndice anterior había reutilizado varios números con otro significado. La tabla~\ref{tabla:correspondencia-rf} conserva la equivalencia del corte \ruta{d3d791d}. El estado de verificación se registra por separado. RF-22 conserva la retirada histórica de listas de dominios y RF-29 queda excluido de enero, por decisiones expresas del autor.
 
@@ -122,7 +124,7 @@ RF-28 & RF-37 &  & \\
 \label{tabla:correspondencia-rf}
 \end{table}
 
-\section{Requisitos no funcionales}
+\subsection{Requisitos no funcionales}
 
 {\small
 \setlength{\tabcolsep}{4pt}
@@ -167,7 +169,9 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 \end{longtable}
 }
 
-\section{Reglas de negocio}
+\section{Especificación de requisitos}
+
+\subsection{Reglas de negocio}
 
 \begin{enumerate}
 	\item Una selección directa y un bundle son dos entradas alternativas para crear un trabajo. La API exige exactamente una.
@@ -181,7 +185,7 @@ RNF-27 & La entrega del ZIP registrará actividad y recibos, admitirá un rango 
 	\item La ruta autorizada de Core entrega el ZIP por streaming. El resultado deja de estar disponible tras confirmarse el guardado, cancelarse o cumplirse el límite de inactividad.
 \end{enumerate}
 
-\section{Especificación de casos de uso}
+\subsection{Especificación de casos de uso}
 
 La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cuentas USER y ADMIN conservan las interacciones comunes y disponen de las operaciones de su rol. El correo participa en el acceso y los proveedores LLM en las descripciones. La búsqueda semántica se ejecuta dentro del sistema con el modelo local.
 
@@ -192,7 +196,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{fig:casos-uso-general}
 \end{figure}
 
-\subsection{CU-01 Generar ZIP}
+\subsubsection{CU-01 Generar ZIP}
 
 \begin{table}[H]
 \centering
@@ -216,7 +220,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-generar-zip}
 \end{table}
 
-\subsection{CU-02 Mantener un bundle}
+\subsubsection{CU-02 Mantener un bundle}
 
 \begin{table}[H]
 \centering
@@ -238,7 +242,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-crear-bundle}
 \end{table}
 
-\subsection{CU-03 Descargar un bundle público}
+\subsubsection{CU-03 Descargar un bundle público}
 
 \begin{table}[H]
 \centering
@@ -258,7 +262,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-descargar-bundle}
 \end{table}
 
-\subsection{CU-04 Auditar la proyección del catálogo}
+\subsubsection{CU-04 Auditar la proyección del catálogo}
 
 \begin{table}[H]
 \centering
@@ -276,7 +280,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-proyeccion-catalogo}
 \end{table}
 
-\subsection{CU-05 Mantener una fuente}
+\subsubsection{CU-05 Mantener una fuente}
 
 \begin{table}[H]
 \centering
@@ -298,7 +302,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-mantener-fuente}
 \end{table}
 
-\subsection{CU-06 Enriquecer una descripción}
+\subsubsection{CU-06 Enriquecer una descripción}
 
 \begin{table}[H]
 \centering
@@ -320,7 +324,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-enriquecer-descripcion}
 \end{table}
 
-\subsection{CU-07 Buscar en modo semántico}
+\subsubsection{CU-07 Buscar en modo semántico}
 
 \begin{table}[H]
 \centering
@@ -342,7 +346,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-busqueda-semantica}
 \end{table}
 
-\subsection{CU-08 Acceder mediante enlace de correo}
+\subsubsection{CU-08 Acceder mediante enlace de correo}
 
 \begin{table}[H]
 \centering
@@ -362,7 +366,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-enlace-acceso}
 \end{table}
 
-\subsection{CU-09 Mantener un bundle propio}
+\subsubsection{CU-09 Mantener un bundle propio}
 
 \begin{table}[H]
 \centering
@@ -382,7 +386,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-bundle-propio}
 \end{table}
 
-\subsection{CU-10 Cambiar el idioma de la interfaz}
+\subsubsection{CU-10 Cambiar el idioma de la interfaz}
 
 \begin{table}[H]
 \centering
@@ -402,7 +406,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-idioma}
 \end{table}
 
-\subsection{CU-11 Personalizar una selección}
+\subsubsection{CU-11 Personalizar una selección}
 
 \begin{table}[H]
 \centering
@@ -422,7 +426,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-personalizar}
 \end{table}
 
-\subsection{CU-12 Clonar un bundle}
+\subsubsection{CU-12 Clonar un bundle}
 
 \begin{table}[H]
 \centering
@@ -442,7 +446,7 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-clonar}
 \end{table}
 
-\subsection{CU-13 Valorar un bundle público}
+\subsubsection{CU-13 Valorar un bundle público}
 
 \begin{table}[H]
 \centering
@@ -462,11 +466,11 @@ La figura~\ref{fig:casos-uso-general} recoge los catorce casos vigentes. Las cue
 \label{tabla:cu-estrella}
 \end{table}
 
-\subsection{CU-14 Propuesta automática de bundles (retirado)}
+\subsubsection{CU-14 Propuesta automática de bundles (retirado)}
 
 El 14 de noviembre se retiró este caso del alcance de enero. La búsqueda semántica y la personalización manual se mantienen en sus respectivos casos de uso.
 
-\subsection{CU-15 Solicitar la incorporación de software}
+\subsubsection{CU-15 Solicitar la incorporación de software}
 
 \begin{table}[H]
 \centering
@@ -489,10 +493,10 @@ El 14 de noviembre se retiró este caso del alcance de enero. La búsqueda semá
 
 \input{tex/fragmentos/flujos_casos_uso}
 
-\section{Trazabilidad de requisitos, implementación y pruebas}
+\subsection{Trazabilidad de requisitos, implementación y pruebas}
 \hypertarget{matriz-trazabilidad}{}
 
-La revisión de referencia de la aplicación es \ruta{22d160b1} de \ruta{main}. El generador de entornos y sus comprobaciones, incorporados después en la revisión local \ruta{f7264978}, se identifican en G25. Los grupos G01--G26 relacionan cada funcionalidad con sus ficheros y pruebas. Las referencias a pruebas anteriores conservan sus cortes de origen en el anexo~\ref{anexo:pruebas}.
+La revisión de referencia de la aplicación es \ruta{22d160b1} de \ruta{main}. El generador de entornos y sus comprobaciones, incorporados después en la revisión local \ruta{f7264978}, se identifican en G25. Los grupos G01--G26 relacionan cada funcionalidad con sus ficheros y pruebas. Las referencias a pruebas anteriores conservan sus cortes de origen en el apartado~\ref{sec:pruebas}.
 
 El alcance de cada prueba se aplica a los requisitos que citan su grupo. La columna CU identifica los casos de uso. Un guion indica que el requisito retirado carece de caso vigente.
 

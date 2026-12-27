@@ -17,45 +17,68 @@ El proveedor indica que prueba la detección e instalación de las actualizacion
 
 Windows Toolbox amplía el alcance de la preparación de un equipo. Además de instalar varios programas con un clic, permite aplicar ajustes de Windows y generar una ISO MicroWin personalizada para una instalación limpia~\cite{windows-toolbox}.
 
+\section{WinGet}
+
+El gestor de paquetes de Windows permite separar la descarga de la instalación. Con \ruta{winget download} se puede obtener un instalador y sus dependencias para una versión y arquitectura concretas~\cite{winget-download}. Para reproducir la selección de un equipo en otro, \ruta{winget export} guarda una lista en JSON y \ruta{winget import} instala los paquetes de esa lista~\cite{winget-export,winget-import}. En Batch Downloader se puede compartir la selección por enlace. Al solicitar el ZIP, el servidor intenta recuperar los archivos y deja constancia del resultado en el manifiesto.
+
 \section{Acceso institucional con UBULabs}
 
 UBULabs proporciona a la comunidad de la Universidad de Burgos acceso a aplicaciones para prácticas y laboratorios. El catálogo depende de las credenciales del usuario, el sistema operativo y la red desde la que se conecta. Algunas licencias limitan el acceso a la red universitaria~\cite{ubulabs}.
 
 El servicio puede desplegar una aplicación preconfigurada para ejecutarla en el equipo del usuario mediante \emph{streaming}. También ofrece virtualización, en cuyo caso el programa se ejecuta en un servidor y el usuario interactúa con él a distancia. Esta distinción entre acceso y entrega de un instalador resulta especialmente relevante para el software sujeto a licencias institucionales~\cite{ubulabs}.
 
+\section{Trabajos de fin de grado de la Universidad de Burgos}
+
+\textbf{Tiktik.} García Ballesteros combina la similitud textual de RapidFuzz con la similitud del coseno entre vectores para localizar productos de supermercado en un asistente de compra~\cite[págs.~32--33]{tiktik}. En Batch Downloader el usuario elige entre búsqueda literal y semántica. Si el servicio semántico falla, se repite la consulta en modo literal. Una lista vacía tras aplicar los filtros se respeta.
+
+\textbf{DeltaOffers.} Ubierna Gutiérrez reúne ofertas de empleo de universidades públicas de Castilla y León. Algunas páginas siguen mostrando «en plazo» una vez vencida la convocatoria, por lo que contrasta ese estado con la fecha de cierre~\cite[págs.~27--28]{deltaoffers}. El problema también afecta a un catálogo de software. Un enlace que funcionaba al registrar la ficha puede haber caducado cuando se prepara el ZIP.
+
+\textbf{PythIA.} Blanco Ruiz evalúa por separado la recuperación de fragmentos de pliegos y la respuesta que genera el asistente a partir de ellos~\cite[págs.~55--58]{pythia}. En este proyecto también conviene distinguir dos resultados. Audacity ocupó el primer puesto al buscar «grabar y editar audio». En un ensayo independiente, las tres solicitudes de su instalador terminaron con un enlace de descarga manual.
+
 \section{Comparación funcional}
 
-La tabla~\ref{tabla:comparacion-trabajos-relacionados} compara qué recibe el usuario y quién ejecuta el software. «No indicado» identifica capacidades que la ficha consultada no permite confirmar.
+La tabla~\ref{tabla:comparacion-trabajos-relacionados} distingue qué selecciona el usuario, qué recibe y qué comprobaciones realiza cada solución. Los tres TFG de la UBU se incluyen por sus métodos de búsqueda y validación.
 
-\begin{table}[htbp]
-\centering
-\scriptsize
-\begin{tabularx}{\textwidth}{p{0.17\textwidth}XXXX}
-\toprule
-\textbf{Característica} & \textbf{Ninite / Patch My PC} & \textbf{Windows Toolbox~\cite{windows-toolbox}} & \textbf{UBULabs} & \textbf{Batch Downloader}\\
-\midrule
-Finalidad principal & Instalación y mantenimiento automatizados & Instalación de programas, optimización de Windows y creación de ISO & Acceso académico a software con licencia & Descarga conjunta de instaladores oficiales\\
-Selección múltiple & Sí & Sí; varios programas con un clic & No & Sí\\
-Forma de entrega & Instalador o agente local & Herramienta para Windows e ISO MicroWin personalizada & \emph{Streaming}, descarga o escritorio virtual & ZIP temporal con instaladores y manifiesto\\
-Ejecución automática & Sí & Instala programas y aplica ajustes automáticamente & Sí, local o remota según la aplicación & No; el usuario decide qué ejecutar\\
-Control de acceso & Servicio general, con oferta profesional & No indicado & Credenciales, permisos y condiciones de red & Catálogo público y funciones asociadas a cuentas\\
-Persistencia de binarios & Gestionada por cada servicio & No indicado & Aplicaciones alojadas o desplegadas por la Universidad & Temporales hasta el guardado o la caducidad\\
-Colecciones compartibles & Selección de aplicaciones & No indicado & No es su objetivo & Bundles oficiales y públicos consultables y descargables\\
-Participación comunitaria & Sugerencia de aplicaciones & No indicado & Catálogo institucional mantenido & Bundles propios públicos o privados y mantenimiento de bundles oficiales\\
-Sistemas operativos & Principalmente Windows & Windows & Depende de la aplicación y del método de acceso & Windows, Linux y macOS cuando exista instalador validado\\
-Búsqueda semántica & No & No indicado & No & Sí; modo semántico local con fallback literal\\
-Uso de LLM & No es central & No indicado & No & Solo enriquecimiento de descripciones; el ranking usa embeddings locales\\
-\bottomrule
-\end{tabularx}
-\caption{Comparación conceptual de las soluciones relacionadas con Batch Downloader.}
-\label{tabla:comparacion-trabajos-relacionados}
+\begin{landscape}
+\begin{table}[p]
+    \centering\footnotesize
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{0.16\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+        \toprule
+        Solución & \textbf{Selección o consulta} & \textbf{Resultado} & \textbf{Ejecución o comprobación}\\
+        \midrule
+        Ninite & Varias aplicaciones elegidas en la web. & Instalador personalizado para Windows. & Verifica los archivos e instala los programas pendientes.\\
+        \addlinespace
+        Patch My PC Home Updater & Programas de Windows y exclusiones del usuario. & Actualizaciones programadas o cambios bajo demanda. & El agente local detecta, instala y desinstala programas.\\
+        \addlinespace
+        Windows Toolbox & Aplicaciones y ajustes de Windows. & Equipo configurado o imagen ISO MicroWin. & Aplica los cambios en el equipo o prepara la imagen.\\
+        \addlinespace
+        WinGet & Paquete, versión y arquitectura o lista en JSON. & Instalador y dependencias o lista de paquetes. & \ruta{download} guarda archivos. \ruta{import} instala la selección.\\
+        \addlinespace
+        UBULabs & Aplicaciones según las credenciales y la red. & Acceso a software con licencia institucional. & Ejecución local o remota según la aplicación.\\
+        \midrule
+        Tiktik & Consulta de productos de supermercado. & Productos para el asistente de compra. & Combina similitud textual y vectorial.\\
+        \addlinespace
+        DeltaOffers & Ofertas de empleo de universidades públicas. & Convocatorias y estado de sus plazos. & Contrasta el estado publicado con la fecha de cierre.\\
+        \addlinespace
+        PythIA & Pregunta sobre los pliegos de contratación. & Respuesta basada en los fragmentos recuperados. & Evalúa la recuperación y la respuesta por separado.\\
+        \midrule
+        \rowcolor{bdFondo}
+        Batch Downloader & Búsqueda literal o semántica y selección de aplicaciones o de un bundle. & ZIP temporal con instaladores, accesos manuales y manifiesto. & El servidor revalida las fuentes. El usuario decide qué ejecutar.\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Selección, entrega y comprobaciones en las soluciones estudiadas.}
+    \label{tabla:comparacion-trabajos-relacionados}
 \end{table}
+\end{landscape}
 \FloatBarrier
 
 \section{Decisiones derivadas de la comparación}
 
 De Ninite y Patch My PC se tomó la idea de reunir varias aplicaciones en una sola selección. En Batch Downloader el resultado es un ZIP y el usuario decide qué ejecutar. El manifiesto permite revisar cada archivo antes de instalarlo y explica las omisiones. La interfaz mantiene un recorrido breve, desde la selección hasta la descarga, mientras el servidor resuelve y valida las fuentes.
 
-UBULabs ilustra por qué la presencia de una aplicación en un catálogo no garantiza que pueda utilizarse en cualquier equipo. Batch Downloader publica los sistemas compatibles y distingue los estados \emph{Disponible}, \emph{En revisión} y \emph{Sin instalador}. La comprobación previa a la descarga permite detectar si el editor ha cambiado un enlace desde que se clasificó la fuente.
+UBULabs ilustra por qué la presencia de una aplicación en un catálogo no garantiza que pueda utilizarse en cualquier equipo. Batch Downloader indica si hay instaladores para Windows, Linux o macOS y distingue los estados \emph{Disponible}, \emph{En revisión} y \emph{Sin instalador}. La comprobación previa a la descarga permite detectar si el editor ha cambiado un enlace desde que se clasificó la fuente.
 
-Los bundles permiten reutilizar una selección y compartirla por enlace. Un visitante puede personalizar temporalmente una colección pública y una cuenta puede guardar su propia copia privada o marcar la colección con una estrella. La búsqueda por intención ayuda a descubrir aplicaciones por su función cuando el usuario desconoce el nombre. En ambos recorridos, Core aplica la visibilidad y los filtros vigentes del catálogo.
+Los bundles oficiales y los públicos permiten reutilizar una selección y compartirla por enlace. Un visitante puede personalizar temporalmente una colección pública y una cuenta puede guardar su propia copia privada o marcar la colección con una estrella.
+
+El catálogo se puede consultar sin cuenta. Cuando el usuario desconoce el nombre de una aplicación, puede describir su función. El modelo generativo solo interviene al enriquecer las descripciones. La búsqueda semántica ordena las fichas mediante vectores calculados localmente. Tanto al buscar como al abrir un bundle, Core aplica los filtros y las reglas de visibilidad del catálogo.

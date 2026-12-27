@@ -1,4 +1,4 @@
-\capitulo{7}{Conclusiones y líneas de trabajo futuras}
+\capitulo{7}{Conclusiones y Líneas de trabajo futuras}
 
 \section{Resultados frente a los objetivos}
 
@@ -32,9 +32,9 @@ Core respondió con un identificador en un tiempo de entre 29,4 y 80,1~ms. La ta
     \label{tab:lotes-memoria}
 \end{table}
 
-En el lote de diez, preparar el ZIP llevó 15,82~s de mediana y entregarlo al cliente, 0,76~s. El \href{anexos.pdf\#descargas-diciembre}{apartado F.10} desglosa las fases. El cliente compartía equipo con los servicios y los lotes diferían en tamaño y procedencia. Por ello, estos tiempos y el porcentaje de recuperación solo describen el ensayo.
+En el lote de diez, preparar el ZIP llevó 15,82~s de mediana y entregarlo al cliente, 0,76~s. El \href{anexos.pdf\#descargas-diciembre}{apartado D.5.10} desglosa las fases. El cliente compartía equipo con los servicios y los lotes diferían en tamaño y procedencia. Por ello, estos tiempos y el porcentaje de recuperación solo describen el ensayo.
 
-Ambos valores de preparación y entrega pueden variar dependiendo de la carga del servidor y la red, y esta prueba fue hecha en local con 1Gbps de velocidad.
+Los tiempos de preparación y entrega pueden variar según la carga del servidor y de la red. Esta prueba se realizó en local con una conexión de 1~Gbit/s.
 
 \subsection{Búsqueda por nombre y por función (objetivo 2.4)}
 
@@ -58,9 +58,23 @@ En la copia de desarrollo se indexaron las 14\,711 fichas con E5. Cada una de la
     \label{tab:aciertos-modos}
 \end{table}
 
-Ambos modos acertaron en las diez búsquedas por nombre. La diferencia se concentró en las otras veinte. En cinco descripciones de tareas y una reformulación, solo el modo semántico recuperó una aplicación de la lista de referencia. Por ejemplo, al pedir «preparar un pendrive para iniciar el equipo», Rufus fue el primer resultado. La consulta literal quedó vacía.
+Ambos modos acertaron en las diez búsquedas por nombre. Sin mencionar el programa, la búsqueda literal no acertó en ninguna de las veinte consultas y E5 acertó en seis. Estas corresponden a cinco necesidades distintas. Solo en la creación de un USB de arranque hubo acierto con ambas formulaciones. Rufus pasó del tercer puesto al primero al reformular la tarea como «preparar un pendrive para iniciar el equipo».
 
-En conjunto, la proporción de aciertos pasó del 33,33\,\% al 53,33\,\%. En las catorce consultas restantes, el modo semántico ofreció resultados sin situar ninguna de las aplicaciones previstas entre las cinco primeras. El \href{anexos.pdf\#comparacion-busqueda}{apartado F.9} muestra por qué la lista de referencia puede dejar fuera alternativas útiles y cómo intervino el umbral en el caso de NordPass.
+\begin{table}[H]
+    \centering\small
+    \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+        \toprule
+        \textbf{Modo} & \textbf{Primera} & \textbf{Tres primeras} & \textbf{Cinco primeras} & \textbf{MRR@5}\\
+        \midrule
+        Literal   & 9/30  & 10/30 & 10/30 & 0,317\\
+        Semántico & 11/30 & 14/30 & 16/30 & 0,419\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Aciertos acumulados según el número de fichas consultadas y media de la posición recíproca del primer acierto (MRR@5).}
+    \label{tab:busqueda-por-corte}
+\end{table}
+
+Si el usuario solo mira la primera ficha, E5 aporta dos aciertos más. Al revisar cinco, la ventaja aumenta a seis y la tasa de acierto pasa del 33,33\,\% al 53,33\,\% (tabla~\ref{tab:busqueda-por-corte}). El MRR@5 da más peso a los primeros puestos y asigna cero a cada consulta sin acierto. El \href{anexos.pdf\#comparacion-busqueda}{apartado D.5.9} detalla el cálculo y explica por qué las listas de referencia pueden dejar fuera alternativas útiles.
 
 Para localizar un programa conocido, la búsqueda literal bastó en los diez casos. Cuando se desconoce el nombre, describir la tarea puede ayudar, aunque el resultado depende de la formulación y de los textos indexados. En otra prueba, Core respondió en modo literal durante una interrupción del servicio semántico y volvió a aplicar E5 al recuperarlo.
 
@@ -69,42 +83,7 @@ Para localizar un programa conocido, la búsqueda literal bastó en los diez cas
 
 El objetivo~2.5 incluye mantener el servicio ante fallos y limitar el uso de recursos. Se comprobó que la interrupción de un trabajador permitía a otra réplica atender el mensaje pendiente. También se ensayaron el rechazo de destinos privados y la conservación de la parte ya indexada cuando falla el cálculo de un lote de vectores. La prueba de reentrega utilizó una fuente controlada y se contabilizó por separado.
 
-La \href{anexos.pdf\#matriz-trazabilidad}{matriz de trazabilidad de B.10} recoge 64 requisitos verificados en su alcance local, siete parciales y tres retirados o excluidos. Entre los aspectos abiertos están la restauración de los datos y la revisión de accesibilidad. También quedan por medir la capacidad bajo carga sostenida y el consumo energético.
-
-\section{Sostenibilidad y responsabilidad del proyecto}
-\label{sec:sostenibilidad}
-
-La CRUE propone cuatro competencias para valorar las consecuencias ambientales, sociales y económicas de un proyecto~\cite{crue2012}. En Batch Downloader se pueden examinar a partir de una decisión cotidiana, la de descargar varios programas para preparar un equipo.
-
-\subsection{SOS1. Contextualización crítica}
-
-Reunir los instaladores en un catálogo puede ahorrar búsquedas y reducir el riesgo de acabar en una página ajena al editor. A cambio, el servicio concentra la responsabilidad de elegir las fuentes y explicar qué se entrega. Una descarga puede fallar por una restricción regional, un cambio comercial del editor o una barrera de accesibilidad. La persona que prepara el equipo necesita poder distinguir estos casos y decidir si continúa por su cuenta. Por eso se indica la procedencia de los archivos y se ofrece el enlace oficial cuando la descarga exige intervención.
-
-La búsqueda semántica se limita a las fichas del catálogo. El lector puede revisar el editor, la plataforma y el estado de cada resultado, cambiar los filtros y repetir la consulta en modo literal. Una buena posición en la lista expresa afinidad con el texto de la consulta y deja en manos del usuario la decisión de instalar el programa.
-
-\subsection{SOS2. Uso sostenible de los recursos}
-
-Mantener una copia de cada versión consumiría espacio incluso si nadie volviese a pedirla. La plataforma guarda los metadatos y obtiene los ejecutables al preparar un lote. Después libera los archivos temporales y retira el ZIP tras la confirmación del guardado, la cancelación o la caducidad que corresponda.
-
-La contrapartida es el tráfico. Si dos personas piden el mismo instalador, puede ser necesario transferirlo dos veces desde el editor. Además, una colección preparada de antemano puede incluir programas innecesarios. Revisar la selección antes de confirmar permite reducir ese coste. La revalidación de las fuentes caducadas se aplaza hasta que se solicitan. En una futura actualización mejoraré el manejo de los recursos para que, si dos usuarios piden el mismo instalador en el mismo espacio de tiempo, no se descargue 2 veces, sino que se reutilice el yá descargado.
-
-El cálculo local de vectores también consume recursos. Comparar la huella de cada ficha evita repetir el cálculo cuando el contenido sigue igual. Las llamadas opcionales a OpenAI se reservan para las descripciones y tienen límites de concurrencia. El catálogo y la búsqueda literal siguen disponibles sin esos cálculos.
-
-\subsection{SOS3. Participación y accesibilidad}
-
-Los usuarios pueden proponer aplicaciones y seguir la revisión de sus solicitudes. También pueden compartir colecciones, valorar las de otras personas o adaptar una selección a sus necesidades. La incorporación de fuentes queda en manos de la administración. Así se mantiene un responsable de revisar el origen del software.
-
-La posibilidad de participar depende de que se pueda completar el recorrido. La navegación por teclado, los estados ARIA de los filtros y los avisos de progreso ayudan a seguir una descarga. Para evaluar su utilidad queda por observar a personas que utilicen tecnologías de apoyo e incorporar sus dificultades y las incidencias comunicadas a la priorización de mejoras.
-
-\subsection{SOS4. Principios éticos y protección de datos}
-
-La descarga básica está disponible sin crear una cuenta. El servicio identifica los trabajos anónimos y aplica cuotas mediante huellas HMAC de la cookie y de la dirección IP. Los archivos proceden de terceros, se procesan temporalmente y se entregan sin ejecutarlos. El manifiesto permite comprobar qué se incluyó y qué quedó pendiente.
-
-La minimización de datos exige revisar las cuentas, los correos y los registros. La política pública señala que algunos registros carecen de purga automática uniforme y que puede haber tratamientos fuera del Espacio Económico Europeo. El contexto enviado al proveedor de descripciones se limita a metadatos de la ficha. Las consultas semánticas se procesan localmente y la validación de enlaces sigue a cargo del software de descarga.
-
-\subsection{Reflexión personal}
-
-Al diseñar el proyecto pude comprobar qué archivos se retiran y en qué casos se reutiliza el trabajo de indexación. Me resulta más difícil valorar el balance entre el espacio que se ahorra y el tráfico que supone volver a pedir un instalador. Para sostener que la plataforma reduce el impacto ambiental tendría que medir las transferencias y el consumo energético con una carga representativa. Puedo medir el consumo en desarrollo, pero esto no sería apropiado ya que el servidor tiene otras especificaciones y sistema operativo.
+La \href{anexos.pdf\#matriz-trazabilidad}{matriz de trazabilidad de B.4} recoge 64 requisitos verificados en su alcance local, siete parciales y tres retirados o excluidos. Entre los aspectos abiertos están la restauración de los datos y la revisión de accesibilidad. También quedan por medir la capacidad bajo carga sostenida y el consumo energético. El \href{anexos.pdf\#sostenibilidad}{apéndice F} analiza el coste de volver a descargar los instaladores y las implicaciones sociales y éticas del servicio.
 
 \section{Líneas de trabajo futuras}
 
@@ -112,6 +91,6 @@ La siguiente campaña debería medir disco, memoria y tiempos de respuesta duran
 
 En el catálogo quedan por priorizar las fuentes que requieren intervención y ampliar los resolvers de los editores más frecuentes. En búsqueda interesa ampliar la evaluación a consultas de usuarios independientes y comparar varios modelos con los mismos criterios de pertinencia.
 
-La interfaz ofrece textos en español e inglés. Me gustaría añadir más idiomas, pero eso incrementa enormemente el número de cadenas a traducir y mantener, además de tener que reservar cada vez más espacio para cada tipo de vectores de cada idioma, y tener que probar cómo funciona el modelo de embedding con cada idioma.
+La interfaz ofrece textos en español e inglés. Me gustaría añadir más idiomas, pero eso incrementa enormemente el número de cadenas que hay que traducir y mantener. Además, tendría que reservar más espacio para los vectores y probar cómo funciona el modelo de \emph{embeddings} en cada idioma.
 
-A medio plazo, también añadiré la posibilidad de un pago único a cambio de eliminar anuncios y permitir más cotenido, como creación de más bundles privados, añadir más aplicaciones a un bundle, etc. Esto me permitirá mantener el proyecto y seguir añadiendo mejoras y nuevas funcionalidades mientras recibo apoyo económico.
+A medio plazo, también añadiré la posibilidad de un pago único a cambio de eliminar anuncios y permitir más contenido, como la creación de más bundles privados o la inclusión de más aplicaciones en cada uno. Esto me permitirá mantener el proyecto y seguir añadiendo mejoras y nuevas funcionalidades mientras recibo apoyo económico.

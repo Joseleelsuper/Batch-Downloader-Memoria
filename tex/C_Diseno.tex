@@ -289,7 +289,7 @@ La cancelación fija una marca persistente y publica una señal para los workers
 \begin{enumerate}
 	\item Un cambio de \ruta{resolved\_sources.catalog\_downloadable} suma o resta un candidato en su \ruta{download\_source}.
 	\item La columna generada \ruta{download\_sources.catalog\_available} combina estado directo o \emph{fallback}, validación y número de candidatos.
-	\item Los triggers de fuente ajustan las contribuciones disponible y revisión de la aplicación; un movimiento resta en el origen y suma en el destino.
+	\item Los triggers de fuente ajustan las contribuciones de la aplicación a los contadores de \emph{Disponible} y \emph{En revisión}. Un movimiento resta en el origen y suma en el destino.
 	\item \ruta{software\_apps.catalog\_status} aplica la precedencia disponible, revisión y sin instalador, o \ruta{NULL} si la aplicación no está activa.
 	\item Los triggers de aplicación aplican incrementos y decrementos atómicos a la fila singleton y aumentan su versión.
 \end{enumerate}
@@ -327,6 +327,6 @@ Los secretos se proporcionan mediante el entorno. Se hace una diferencia entre l
 
 Docker Compose inicia los servicios de datos y comprueba su disponibilidad. El scraper, Core y el worker comparten MySQL. La búsqueda y el indexador usan PostgreSQL con pgvector y un volumen para el modelo y el índice. Notificaciones utiliza H2. Tras las migraciones, Core espera a \ruta{scraper-api} y \ruta{semantic-service}. RabbitMQ distribuye las tareas y MinIO almacena temporalmente los ZIP.
 
-La combinación de \path{docker-compose.yml} y \path{docker-compose.scale.yml} permite replicar Core y el worker en un servidor sin colisiones de puertos. Las réplicas comparten la autenticación, el registro de mensajes y los límites de reserva y empaquetado. Los bloqueos de archivos exigen un volumen temporal común. El anexo~\ref{anexo:pruebas} recoge el ensayo con dos réplicas por servicio.
+La combinación de \path{docker-compose.yml} y \path{docker-compose.scale.yml} permite replicar Core y el worker en un servidor sin colisiones de puertos. Las réplicas comparten la autenticación, el registro de mensajes y los límites de reserva y empaquetado. Los bloqueos de archivos exigen un volumen temporal común. El apartado~\ref{sec:pruebas} recoge el ensayo con dos réplicas por servicio.
 
 El planificador usa un bloqueo persistente para evitar ejecuciones simultáneas. La configuración limita los recursos de Playwright, restringe el acceso entre servicios y mantiene los secretos fuera de las imágenes. El repositorio incluye la configuración para Coolify. El escalado automático y el reparto entre servidores quedan fuera del alcance del ensayo.

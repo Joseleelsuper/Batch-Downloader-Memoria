@@ -86,7 +86,7 @@ LaTeX utiliza las figuras en PDF. Para renovar las copias de consulta en SVG, ca
 
 Ejecuta estas comprobaciones desde `Batch-Downloader-Memoria/` con Python 3.10 o posterior y Poppler.
 
-1. Comprueba que cada requisito de la matriz B.10 remite a archivos de código y pruebas existentes. Usa la copia de `Batch-Downloader/` incluida en el ZIP o una revisión que incorpore el generador de entornos de `f7264978`. Ajusta la ruta si las dos carpetas están separadas.
+1. Comprueba que cada requisito de la matriz de trazabilidad de B.4 remite a archivos de código y pruebas existentes. Usa la copia de `Batch-Downloader/` incluida en el ZIP o una revisión que incorpore el generador de entornos de `f7264978`. Ajusta la ruta si las dos carpetas están separadas.
 
    ```bash
    python tools/generar_trazabilidad.py --application-root ../Batch-Downloader --check
@@ -107,7 +107,7 @@ Ejecuta estas comprobaciones desde `Batch-Downloader-Memoria/` con Python 3.10 o
 </details>
 
 <details>
-<summary><strong>Verificar las revisiones históricas de los anexos A y F</strong></summary>
+<summary><strong>Verificar las revisiones históricas de los anexos A y D</strong></summary>
 
 El [registro de evidencias](data/referencias_historicas.json) conserva las revisiones originales, sus equivalentes públicos y una selección de los datos de GitHub Actions consultados el 25 de diciembre de 2026. Para el plan de junio se comparó el archivo de planificación (`blob`). Para el código de la aplicación se comparó el árbol completo de archivos (`tree`).
 
@@ -138,7 +138,7 @@ python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py
 - **Rutas.** Si las carpetas están separadas, sustituye `../Batch-Downloader` por la ruta de la aplicación y añade `--datos data/ensayo_2026_12`. Las herramientas de medición y diagnóstico también admiten `--datos`.
 - **Registros.** El archivo `ronda_02_tamano_05.json` corresponde a la segunda ronda de cinco aplicaciones. El lector admite los nombres anteriores y detecta duplicados. Los JSON incluyen las huellas de los ficheros verificados. Los ZIP, los instaladores, las direcciones firmadas y los datos de sesión quedan fuera de la entrega.
 - **Resultados.** El resumen coteja identificadores, primeras posiciones, revisiones, cobertura y fuentes. Calcula aciertos por grupo y modo, respuestas vacías, errores, respaldos, recuperaciones por aplicación y tiempos por fase. Conserva los valores ausentes.
-- **Versiones.** La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de medir sobre la aplicación `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. El generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en el apartado 4 del manual del programador y en el anexo F.11.
+- **Versiones.** La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de medir sobre la aplicación `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. El generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en el apartado 4 del manual del programador y en el apartado D.5.11.
 
 </details>
 
@@ -166,9 +166,9 @@ Para crear registros nuevos hacen falta el catálogo, las mismas fuentes identif
    python ../Batch-Downloader/scripts/tfg/diagnostico_nordpass.py tfg-pruebas ../mediciones/busqueda.json
    ```
 
-   El segundo programa genera `nordpass.json` al lado de los resultados. Para las tres formulaciones de la primera necesidad compara la posición de NordPass antes y después de aplicar el umbral del modelo. El valor alternativo afecta solo a las peticiones de diagnóstico. El control de respaldo que se describe al final de F.9 se hizo por separado tras las tres rondas de descargas.
+   El segundo programa genera `nordpass.json` al lado de los resultados. Para las tres formulaciones de la primera necesidad compara la posición de NordPass antes y después de aplicar el umbral del modelo. El valor alternativo afecta solo a las peticiones de diagnóstico. El control de respaldo que se describe al final de D.5.9 se hizo por separado tras las tres rondas de descargas.
 
-4. Para repetir las descargas se requiere un único trabajador sin otros encargos, acceso a las webs de los editores y las tres colecciones oficiales `tfg-windows-1`, `tfg-windows-5` y `tfg-windows-10` con las aplicaciones de cada lote. El script comprueba la composición y fija la fuente de cada solicitud. Guarda una instantánea de los metadatos de las fuentes antes de la primera ronda. Ejecuta el siguiente comando una vez para cada ronda, cambiando el segundo argumento por `2` y `3` después de reponer el estado de la muestra según F.10. Cada ronda genera tráfico de descarga real.
+4. Para repetir las descargas se requiere un único trabajador sin otros encargos, acceso a las webs de los editores y las tres colecciones oficiales `tfg-windows-1`, `tfg-windows-5` y `tfg-windows-10` con las aplicaciones de cada lote. El script comprueba la composición y fija la fuente de cada solicitud. Guarda una instantánea de los metadatos de las fuentes antes de la primera ronda. Ejecuta el siguiente comando una vez para cada ronda, cambiando el segundo argumento por `2` y `3` después de reponer el estado de la muestra según D.5.10. Cada ronda genera tráfico de descarga real.
 
    ```console
    python ../Batch-Downloader/scripts/tfg/medir_descargas.py tfg-pruebas 1 ../mediciones/descargas
@@ -176,7 +176,7 @@ Para crear registros nuevos hacen falta el catálogo, las mismas fuentes identif
 
 5. Copia `consultas.json` y `muestra.json` desde `../Batch-Downloader-Memoria/data/ensayo_2026_12/` a `../mediciones/`. Desde el clon de prueba, utiliza `python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py --datos ../mediciones`. Conserva por separado los resultados de cada ejecución.
 
-Para repetir la navegación controlada de F.8, desde la raíz del clon de prueba en Bash y con la imagen del scraper construida, ejecuta el siguiente bloque. El navegador recibe tres páginas de prueba sin acceso a Internet.
+Para repetir la navegación controlada de D.5.8, desde la raíz del clon de prueba en Bash y con la imagen del scraper construida, ejecuta el siguiente bloque. El navegador recibe tres páginas de prueba sin acceso a Internet.
 
 ```bash
 imagen=$(docker compose -p tfg-pruebas images -q scraper-api)

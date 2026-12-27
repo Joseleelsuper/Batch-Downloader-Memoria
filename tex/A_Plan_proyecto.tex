@@ -6,7 +6,7 @@ Este anexo distingue el plan inicial conservado en Git, la actividad reconstruid
 
 El trabajo ha evolucionado de forma iterativa, pero el tablero de tareas no se mantuvo con regularidad durante todo el desarrollo debido a una planificación inicial insuficiente por mi parte.
 
-\section{Metodología}
+\subsection{Metodología}
 
 El seguimiento se realiza en \href{https://github.com/users/Joseleelsuper/projects/6}{GitHub Projects}, enlazado con las incidencias y los cambios de código. La vista RoadMap incorpora Inicio y Fecha objetivo; las vistas de trabajo filtran las incidencias abiertas y la tabla conserva el historial. La propuesta \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/91}{PR \#91}, cerrada sin integrar, se identifica como descartada. Una tarea terminada en desarrollo debe cumplir estos criterios:
 
@@ -19,7 +19,10 @@ El seguimiento se realiza en \href{https://github.com/users/Joseleelsuper/projec
 
 La publicación de imágenes y el despliegue se acreditan por separado. Trabajar en una rama o superar pruebas locales no demuestra que producción ejecute esa revisión. Desde el 5 de noviembre, por decisión del autor, los cambios de este cierre se realizan directamente en \ruta{development}; no se inventan PR para commits incorporados de esa forma.
 
-\section{Planificación inicial}
+\section{Planificación temporal}
+\hypertarget{planificacion-temporal}{}
+
+\subsection{Planificación inicial}
 
 El 16 de junio de 2026 el anexo contenía solo el esquema. El 20 de junio se redactó el \href{https://github.com/Joseleelsuper/Batch-Downloader-Memoria/blob/e63ccd5679185a9966d3708d3401c7328acf46c8/tex/A_Plan_proyecto.tex}{primer plan de trabajo} (\ruta{8791d04}). Abarcaba dieciocho semanas y dejaba abierta la fecha de depósito. El enlace permite consultar el mismo fichero en la revisión pública \ruta{e63ccd5}. La tabla recoge los objetivos previstos entonces.
 
@@ -46,7 +49,7 @@ El 16 de junio de 2026 el anexo contenía solo el esquema. El 20 de junio se red
 	\bottomrule
 \end{longtable}
 
-\section{Planificación final}
+\subsection{Planificación final}
 
 El calendario académico facilitado fija el depósito entre el 12 y el 14 de enero de 2027 y la defensa entre el 18 y el 22. Se adopta el 8 de enero como objetivo interno, con margen para preparar la entrega. Estas fechas son previsiones: no acreditan que se haya realizado ningún trámite.
 
@@ -131,13 +134,13 @@ Amplio & 120 min & 45 min & 12 h & 410 h\\
 
 El escenario central contiene actividad en 99 días. Con solo commits, el mismo criterio daría unas 180 horas, frente a 320 al incorporar interacciones. La diferencia muestra que el número de commits no basta para estimar la dedicación. El intervalo 205--410 horas es una sensibilidad metodológica, no un intervalo estadístico ni un parte certificado: puede incluir esperas y omitir lectura, diseño o trabajo sin registro. La actividad posterior al corte debe contabilizarse aparte.
 
-\section{Estado de ejecución}
+\subsection{Estado de ejecución}
 
 La revisión de desarrollo incorpora catálogo con filtros combinados, acceso mediante enlace de un uso, trabajos asíncronos, reserva FIFO, bundles propios y oficiales, estrellas, selecciones editables, clonación y solicitudes de software con revisión. La previsualización de Linux informa de compatibilidad, dependencias y alternativas antes de crear el trabajo. La búsqueda semántica utiliza un modelo local y pgvector; admite cobertura parcial válida y aplica respaldo literal ante ausencia de vectores, fallos o truncamiento. En la revisión \ruta{22d160b1} el enriquecimiento automático se realiza con OpenAI si se configura la clave. Los costes históricos incluyen los proveedores utilizados en etapas anteriores. La interfaz ofrece español e inglés.
 
-Las pruebas locales focalizadas de ambos cortes se detallan en el anexo~\ref{anexo:pruebas}; incluyen MySQL real para la proyección y PostgreSQL/pgvector real para el servicio semántico.
+Las pruebas locales focalizadas de ambos cortes se detallan en el apartado~\ref{sec:pruebas}; incluyen MySQL real para la proyección y PostgreSQL/pgvector real para el servicio semántico.
 
-\section{Hitos}
+\subsection{Hitos}
 
 \begin{description}
 	\item[H1 - Catálogo utilizable:] un administrador puede registrar aplicaciones y un usuario puede buscarlas.
@@ -147,9 +150,9 @@ Las pruebas locales focalizadas de ambos cortes se detallan en el anexo~\ref{ane
 	\item[H5 - Entrega:] el sistema se despliega, se prueba y los manuales reflejan el comportamiento real.
 \end{description}
 
-\section{Gestión de riesgos}
+\subsection{Gestión de riesgos}
 
-La tabla~\ref{tabla:riesgos} enlaza cada riesgo con los requisitos del apéndice B y una prueba del apéndice~\ref{anexo:pruebas} siguiendo el método de análisis de riesgos~\cite{riskTestingGuide}. La probabilidad (P) y el impacto (I) se puntúan de 1 a 5. Su producto mide la exposición. Los valores de 1 a 5 son bajos, de 6 a 12 medios y de 15 a 25 altos.
+La tabla~\ref{tabla:riesgos} enlaza cada riesgo con los requisitos del apéndice B y una prueba del apartado~\ref{sec:pruebas} siguiendo el método de análisis de riesgos~\cite{riskTestingGuide}. La probabilidad (P) y el impacto (I) se puntúan de 1 a 5. Su producto mide la exposición. Los valores de 1 a 5 son bajos, de 6 a 12 medios y de 15 a 25 altos.
 
 La columna de evolución muestra la puntuación inicial y los cortes C1 y C2, en ese orden. El impacto se mantiene fijo. El estado describe la situación en C2. Los riesgos de producto afectan al servicio o a los usuarios y los de proyecto afectan a la entrega o a la operación.
 
@@ -185,7 +188,7 @@ La columna de evolución muestra la puntuación inicial y los cortes C1 y C2, en
 
 En C2, R-07 y R-09 siguen altos por las dudas sobre retención de datos y recuperación. R-04 se acepta porque los editores pueden cambiar sus páginas sin previo aviso. En R-08 se documenta la respuesta de aquel momento. En la versión actual, un índice parcial válido conserva los candidatos semánticos. Si faltan el modelo o los vectores, los datos son incoherentes o la enumeración se trunca, se repite la búsqueda en modo literal.
 
-\subsection{Actualización de seguridad: 27 de octubre de 2026}
+\subsubsection{Actualización de seguridad: 27 de octubre de 2026}
 \label{sec:riesgos-seguridad-octubre}
 
 El informe del 27 de octubre de Codex Security~\cite{codexSecurity} registró diez vulnerabilidades. Se revalidaron 24 grupos de hallazgos de dos informes. La tabla~\ref{tabla:matriz-seguridad-s0-s1} sitúa cada grupo antes de la corrección (S0) y tras las pruebas locales (S1). El color indica la exposición según los umbrales anteriores. Las cifras cuentan grupos con la misma probabilidad e impacto.
@@ -292,7 +295,12 @@ En S0 había doce riesgos altos y doce medios. En S1 quedaron dieciocho bajos y 
 
 S1 se verificó en local. El cambio a \ruta{enc:v2} requiere actualizar Core y notificaciones de forma coordinada. Los destinatarios de mensajes pendientes en \ruta{enc:v1} deberán pedir un nuevo enlace.
 
+\subsection{Criterios de seguimiento}
+
+El avance se medirá por hitos demostrables y cobertura de riesgos. En cada revisión se registrarán tareas completadas, incidencias abiertas, pruebas fallidas, decisiones pendientes y desviación respecto a la planificación.
+
 \section{Estudio de viabilidad}
+\settocdepth{subsection}
 
 \subsection{Viabilidad técnica}
 
@@ -399,7 +407,4 @@ Los instaladores y sus marcas pertenecen a sus titulares. La ausencia de archivo
 El repositorio de aplicación declara GNU GPL versión 3 para el código propio. Este repositorio documental incorpora una licencia Creative Commons BY-NC-ND 4.0 para la memoria~\cite{cc-by-nc-nd}. Ninguna de las dos licencias modifica los derechos sobre los instaladores de terceros.
 
 \input{tex/fragmentos/licencias_entrega}
-
-\section{Criterios de seguimiento}
-
-El avance se medirá por hitos demostrables y cobertura de riesgos. En cada revisión se registrarán tareas completadas, incidencias abiertas, pruebas fallidas, decisiones pendientes y desviación respecto a la planificación.
+\settocdepth{section}

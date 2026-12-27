@@ -265,7 +265,7 @@
         "services/semantic-service/tests/test_store_postgres.py",
         "services/semantic-service/tests/test_http_policies.py"
       ],
-      "limit": "F.9 compara 30 consultas con E5 y búsqueda literal sobre 14 711 fichas. Se comprueban el umbral, los filtros y el respaldo. La pertinencia se limita a diez necesidades."
+      "limit": "D.5.9 compara 30 consultas con E5 y búsqueda literal sobre 14 711 fichas. Se comprueban el umbral, los filtros y el respaldo. La pertinencia se limita a diez necesidades."
     },
     {
       "id": "G16",
@@ -501,7 +501,7 @@
         "G08"
       ],
       "status": "V",
-      "assessment": "Selección local y revalidación antes de enviar IDs."
+      "assessment": "Selección local y revalidación antes de enviar los identificadores."
     },
     {
       "id": "RF-05",
@@ -756,7 +756,7 @@
         "G15"
       ],
       "status": "V",
-      "assessment": "F.9 registra 16 aciertos de 30 con E5 y 10 de 30 en literal. Se verifican filtros y respaldo en desarrollo."
+      "assessment": "D.5.9 registra 16 aciertos de 30 con E5 y 10 de 30 en literal. Se verifican filtros y respaldo en desarrollo."
     },
     {
       "id": "RF-27",
@@ -843,7 +843,7 @@
         "G07"
       ],
       "status": "V",
-      "assessment": "Composición resuelta en servidor; no se confía en los IDs del cliente."
+      "assessment": "Composición resuelta en servidor; no se confía en los identificadores del cliente."
     },
     {
       "id": "RF-35",

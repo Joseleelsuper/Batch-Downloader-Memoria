@@ -1,7 +1,36 @@
-\apendice{Manual del programador}
+\apendice{Documentación técnica de programación}
 
-El \href{manual_programador.pdf\#manual-inicio}{manual del programador} explica cómo está organizada la aplicación, qué herramientas utiliza y cómo modificar sus servicios.
+\section{Introducción}
 
-Para empezar, consulta la \href{manual_programador.pdf\#entornos-instalacion}{preparación del entorno} y sigue las instrucciones de \href{manual_programador.pdf\#compilacion-pruebas}{compilación y pruebas}. La \href{manual_programador.pdf\#prueba-tres-fichas}{prueba de búsqueda semántica con tres fichas} permite comprobar el funcionamiento del buscador sin disponer de un catálogo previo.
+Esta guía permite arrancar Batch Downloader en local y comprobar el buscador. El \href{manual_programador.pdf\#manual-inicio}{manual completo} se entrega en \ruta{manual\_programador.pdf} junto a estos anexos.
 
-Si el visor bloquea los enlaces, abre \ruta{manual\_programador.pdf} en la misma carpeta que \ruta{anexos.pdf}.
+\section{Estructura de directorios}
+
+En \path{services/} están la interfaz web, la API principal y los servicios de descarga, notificaciones, traducción y búsqueda. El scraper se encuentra en \path{api/scraper/} y los contratos de intercambio, en \path{shared/contracts/}.
+
+\section{Manual del programador}
+
+Para incorporar una fuente, identifica cómo publica el editor sus instaladores y sigue el apartado sobre \href{manual_programador.pdf\#estrategias-scraper}{estrategias del scraper}. Para modificar la entrega, consulta el \href{manual_programador.pdf\#zip-entrega}{flujo de descarga y empaquetado}. Antes de integrar los cambios, ejecuta las \href{manual_programador.pdf\#compilacion-pruebas}{pruebas del servicio afectado}.
+
+\section{Compilación, instalación y ejecución del proyecto}
+
+Para \href{manual_programador.pdf\#entornos-instalacion}{preparar el entorno} necesitas Python~3.9 o posterior y Docker con Compose y contenedores Linux. Para una instalación nueva, ejecuta \verb|.\scripts\init-env.ps1| en PowerShell o \verb|sh scripts/init-env.sh| en Linux y macOS desde la raíz de la aplicación. Valida la configuración antes de arrancar los servicios.
+
+\begin{verbatim}
+docker compose --env-file .env config --quiet
+docker compose --env-file .env up -d --build
+\end{verbatim}
+
+Abre \url{http://localhost:3000/} y prueba la búsqueda literal.
+
+\section{Pruebas del sistema}
+\label{sec:pruebas}
+\hypertarget{pruebas-resultados}{}
+
+En una copia aislada con E5 y el catálogo vacío, sigue la \href{manual_programador.pdf\#prueba-tres-fichas}{prueba con tres fichas}. Al buscar «custodiar las claves de mis cuentas», el modo literal debe devolver cero resultados y el semántico, solo Cofre. Comprueba que \ruta{appliedMode} sea \ruta{semantic}.
+
+\setsecnumdepth{subsection}
+\settocdepth{subsection}
+\input{tex/fragmentos/pruebas_y_resultados}
+\settocdepth{section}
+\setsecnumdepth{section}

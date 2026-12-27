@@ -2,6 +2,8 @@
 
 \section{Criterios de selección}
 
+El desarrollo fue iterativo. Cada ampliación del catálogo o del proceso de descarga exigía comprobar que los recorridos anteriores seguían funcionando. Por eso se combinaron pruebas de componentes, de integración y de navegador. El \href{anexos.pdf\#planificacion-temporal}{apartado A.2} reconstruye las iteraciones a partir del historial de Git y de las tareas registradas en GitHub Projects.
+
 Cuando alguien busca una aplicación, el navegador envía la consulta a través de Nginx a Core, el servicio que coordina las peticiones. Core consulta el catálogo y, si se solicita una búsqueda semántica, pide al servicio de búsqueda los identificadores de las fichas relacionadas. Al confirmar una descarga intervienen otros dos componentes. El scraper localiza la fuente y el trabajador obtiene el archivo y prepara el ZIP.
 
 Esta división permite seguir consultando el catálogo mientras se revisa una página o se actualizan los vectores. La tabla~\ref{tabla:tecnologias-responsabilidad} asocia cada necesidad con las herramientas elegidas. La figura~\ref{fig:contenedores-implementados} detalla las conexiones entre servicios y el \href{manual_programador.pdf\#entornos-instalacion}{manual del programador} recoge las versiones y los pasos de instalación.

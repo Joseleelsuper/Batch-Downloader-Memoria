@@ -1,10 +1,6 @@
-\apendice{Pruebas y resultados}
-\label{anexo:pruebas}
-\hypertarget{pruebas-resultados}{}
+\subsection{Alcance y método de repetición}
 
-\section{Alcance y método de repetición}
-
-Este anexo conserva las pruebas por fecha y revisión. Los apartados~\ref{sec:prueba-semantica-main} y~\ref{sec:ensayo-scraper-diciembre} corresponden a comprobaciones distintas. La primera utiliza un catálogo de tres fichas de prueba y la segunda examina el scraper de diciembre. Las mediciones de búsqueda y descarga del capítulo~7 se detallan al final del anexo.
+Las pruebas se organizan por fecha y revisión del código. Los apartados~\ref{sec:prueba-semantica-main} y~\ref{sec:ensayo-scraper-diciembre} corresponden a comprobaciones distintas. La primera utiliza un catálogo de tres fichas de prueba y la segunda examina el scraper de diciembre. Las mediciones de búsqueda y descarga del capítulo~7 se detallan en los apartados~\ref{sec:comparacion-busqueda} y~\ref{sec:recuperacion-instaladores}.
 
 Los identificadores del texto corresponden al código que se utilizó en cada ensayo. Cuando la revisión original ya no está disponible en GitHub, el enlace lleva a una copia pública con el mismo árbol de archivos. El fichero \path{data/referencias_historicas.json} recoge ambos identificadores y el del árbol Git que comparten.
 
@@ -42,7 +38,7 @@ En el cliente de \path{services/webapp} se eligieron las siguientes pruebas. Los
 \item[C2] Las anteriores, más \path{account.test.ts} y \path{AdminScraperPage.test.tsx}.
 \end{description}
 
-\section{Casos ligados a los riesgos}
+\subsection{Casos ligados a los riesgos}
 
 Cada caso especifica condición, acción, expectativa y resultado observado. El identificador CP enlaza cada caso con su riesgo en la tabla~\ref{tabla:riesgos}. \emph{Superado localmente} significa que pasó la selección indicada; \emph{parcial} o \emph{pendiente} impiden inferir el cierre del riesgo completo.
 
@@ -73,20 +69,20 @@ CP-12 & Dadas preferencias ES/EN y descripciones incompletas, cambiar idioma y d
 \end{longtable}
 \endgroup
 
-\section{Observación pública, incidencias y límites}
+\subsection{Observación pública, incidencias y límites}
 
 La consulta funcional de \url{https://batchdownloader.dev/} permitió observar la interfaz, el acceso por correo y las páginas \ruta{/privacy} y \ruta{/terms}.
 
 No se registraron fallos en las selecciones automatizadas anteriores. En C2 quedaron abiertas como incidencias de verificación: la comprobación integral de la purga y revisión de terceros (R-07), la restauración completa (R-09), las condiciones por editor (R-11), el backfill bilingüe (R-12) y la capacidad bajo carga (R-03). Los resultados históricos del informe cronológico se utilizan para localizar cambios, pero no se suman a los recuentos ejecutados ni se presentan como comprobaciones actuales.
 
-\section{Retención y copias del 24 de octubre de 2026}
+\subsection{Retención y copias del 24 de octubre de 2026}
 \label{sec:pruebas-retencion}
 
 Estas pruebas se ejecutaron sobre la copia de trabajo de \ruta{development} del 24 de octubre. El registro conserva la rama y la fecha, sin identificar una revisión exacta. Con Maven, Temurin 25.0.5+8 y contenedores desechables pasaron 51 pruebas Java. De ellas, 29 correspondían a Core (22 con MySQL real), una a la limpieza del worker, nueve a notificaciones (una con H2 real) y doce a traducciones. En Python se verificaron siete casos de Restic y 18 de salud de Compose. Cada caso se cuenta una sola vez, aunque se repitiera durante la corrección.
 
 La prueba de Core cubrió la baja de la cuenta y la eliminación de destinatarios y correos caducados. El worker conservó las reservas activas al retirar identificadores ya procesados. En las copias se verificó que, si Restic no podía listar los datos, el script Bash detenía el borrado.
 
-\section{Revisión del 6 de noviembre de 2026}
+\subsection{Revisión del 6 de noviembre de 2026}
 \label{sec:pruebas-noviembre}
 
 El \href{https://github.com/Joseleelsuper/Batch-Downloader/blob/525298a45f2b9210bdc54f9eb1f14888e106c337/docs/tfg/evidencias/validacion-2026-11-06.json}{registro del 6 de noviembre} identifica \ruta{ddc1592} como la revisión de las pruebas de componentes y \ruta{fc5028f} como la utilizada para comprobar la configuración desde una copia limpia. Solo cambiaba la documentación. La tabla~\ref{tabla:pruebas-noviembre} compara las selecciones de ambos días.
@@ -116,7 +112,7 @@ Con dos réplicas de Core y dos workers en un servidor Docker, se detuvo con \ru
 
 En Chromium se recorrieron con teclado la selección, las solicitudes y el mantenimiento a 1280\(\times\)800 y 390\(\times\)844 píxeles con una API simulada. La entrada pública ocupó 59,09 KiB comprimida frente al límite de 112 KiB. La tabla~\ref{tabla:trazabilidad-requisitos} recoge las limitaciones de cada requisito, incluida la revisión de accesibilidad.
 
-\section{Evolución y validación de tres versiones}
+\subsection{Evolución y validación de tres versiones}
 \label{sec:pruebas-release}
 
 El 28 y el 30 de noviembre de 2026 se publicaron imágenes de tres versiones en GitHub Container Registry (GHCR). El 25 de diciembre las etiquetas ya no aparecían en el repositorio público. La API de GitHub conserva las ejecuciones de publicación. En la tabla, cada versión enlaza al código equivalente y cada fecha a la ejecución original.
@@ -155,7 +151,7 @@ En el código de producción de \ruta{45d96ac} se contaron 497 archivos y 72\,98
 
 La validación de la versión 1.0.1 incluyó Flyway V29 en MySQL 8.4.13. En \ruta{67f38e0} se habían verificado el acceso administrativo, WebSocket y el alta por correo, pero falló el control de calidad de Sonar. La publicación de imágenes de la versión 1.0.1 no ejecutó el despliegue de producción. La carga sostenida y la restauración integral requieren ensayos específicos.
 
-\section{Prueba semántica desde main}
+\subsection{Prueba semántica desde main}
 \label{sec:prueba-semantica-main}
 \hypertarget{prueba-semantica-main}{}
 
@@ -163,7 +159,7 @@ El 1 de diciembre de 2026 se ejecutó la prueba sobre \ruta{b4694fb} de \ruta{ma
 
 Con \ruta{status=all}, la consulta «custodiar las claves de mis cuentas» no obtuvo coincidencias literales. En modo semántico solo apareció la ficha prevista, Cofre, frente a Onda y Lente. Este ensayo aislado verifica el recorrido de la consulta. El apartado~\ref{sec:comparacion-busqueda} evalúa la relevancia sobre el catálogo real.
 
-\section{Evidencias del scraper en el catálogo de diciembre}
+\subsection{Evidencias del scraper en el catálogo de diciembre}
 \label{sec:ensayo-scraper-diciembre}
 \hypertarget{scraper-diciembre}{}
 
@@ -179,7 +175,7 @@ La tabla~\ref{tab:scraper-diciembre} distingue las respuestas simuladas de la pe
 \toprule
 \textbf{Caso} & \textbf{Entrada} & \textbf{Resultado esperado} & \textbf{Observación}\\
 \midrule
-Navegación (1) & Producto, plataforma y versión en Chromium. & Hallar el enlace después de dos interacciones. & Recorrió las tres páginas y identificó el enlace al ejecutable x64.\\
+Navegación (1) & Producto, plataforma y versión en Chromium. & Hallar el enlace después de dos interacciones. & Recorrió las tres páginas e identificó el enlace al ejecutable x64.\\
 \addlinespace
 Extracción (2) & Página simulada de SourceForge con enlace firmado. & Conservar la página estable de origen. & El candidato mantuvo como referencia la página de descarga.\\
 \addlinespace
@@ -210,13 +206,13 @@ Los números de la tabla identifican los siguientes casos. El registro \path{dat
 
 El caso de navegación demuestra que el enlace se descubre tras cambiar de página. Para acreditar la recuperación hay que comprobar además que el instalador se transfiere y se incluye en el ZIP. Ese criterio se aplica en el ensayo de descargas.
 
-\section{Comparación de la búsqueda literal y la semántica}
+\subsection{Comparación de la búsqueda literal y la semántica}
 \label{sec:comparacion-busqueda}
 \hypertarget{comparacion-busqueda}{}
 
 El ensayo plantea dos preguntas. Cuando se conoce el nombre de una aplicación, ¿se encuentra entre los cinco primeros resultados? Cuando se describe una tarea sin mencionar el programa, ¿aparece alguna herramienta que permita resolverla? Para comparar los dos modos, cada consulta se envía dos veces a la misma API y solo se cambia el modo solicitado.
 
-\subsection{Funcionamiento del servicio e índice de prueba}
+\subsubsection{Funcionamiento del servicio e índice de prueba}
 
 En la revisión \ruta{22d160b1} pasaron las 75 pruebas del servicio de búsqueda. Se ejecutaron desde \path{services/semantic-service} con CPython~3.14.10 y pytest~9.2.0. Siete de ellas usaron PostgreSQL~16.14 y pgvector~0.8.3 en una base de datos de prueba. Entre otros casos, se comprobó que un cambio de modelo retira los vectores anteriores, que se conserva la parte confirmada del índice si falla un lote y que los candidatos y la versión de una respuesta proceden de la misma instantánea. El registro \path{servicio_semantico.json} identifica cada prueba. Para medir la relevancia se empleó el modelo real en otro entorno.
 
@@ -226,7 +222,7 @@ El 21 de diciembre de 2026 a las 17:01 UTC se tomó una copia del catálogo de d
 
 El cliente se ejecutó en Windows~11 con Python~3.12.14 y un procesador Intel Core i7-13620H. Docker Desktop disponía de 16 procesadores lógicos y 15,47~GiB de memoria para contenedores Linux. Se utilizó MySQL~8.4.13 para el catálogo. El archivo \path{condiciones.json} recoge las versiones y los parámetros de ejecución. Las peticiones del cliente pasaron por Nginx en la interfaz local.
 
-\subsection{Consultas y criterio de acierto}
+\subsubsection{Consultas y criterio de acierto}
 
 Las consultas y las listas de fichas pertinentes se fijaron en \path{data/ensayo_2026_12/consultas.json} antes de ejecutar la comparación local. La revisión \ruta{9bbbac8} del repositorio de la memoria conserva esa selección. Se eligieron diez necesidades y se formularon tres consultas para cada una.
 
@@ -240,7 +236,15 @@ Se considera acierto que aparezca al menos una ficha de la lista entre los cinco
 
 Los conjuntos de referencia son deliberadamente acotados. El lector puede encontrar útil una herramienta que no se incluyó en ellos. Además, S01 ya se había utilizado en la demostración y en la web pública. Los treinta textos representan diez necesidades elegidas por el autor y carecen de independencia estadística. Los resultados describen esta muestra.
 
-\subsection{Ejecución y control de la caché}
+\subsubsection{Posición del primer acierto}
+
+Para medir cuánto cambia el resultado si el usuario solo revisa las primeras fichas, se volvió a analizar el campo \ruta{posicion} de las 60 respuestas guardadas en \path{busqueda.json}. Para cada modo se contaron los aciertos hasta las posiciones 1, 3 y 5. Una ficha pertinente en tercer lugar suma un acierto en los dos últimos recuentos.
+
+La media de la posición recíproca (\emph{mean reciprocal rank}, MRR) pondera cada consulta por la posición de su primer resultado pertinente~\cite{mitra-craswell-2018}. Aquí se limita a las cinco fichas observadas. Si la primera ficha pertinente ocupa el puesto \(r\), la consulta aporta \(1/r\). Si no aparece ninguna, aporta cero. La suma se divide entre las 30 consultas de cada modo, incluidas las que no tuvieron acierto.
+
+La tabla~\ref{tab:posiciones-busqueda} permite reconstruir el cálculo. En modo literal hubo nueve primeros puestos y un segundo. En modo semántico hubo once primeros puestos, un segundo, dos terceros y dos quintos. Por tanto, el MRR@5 fue \((9+1/2)/30 \approx 0{,}317\) en literal y \((11+1/2+2/3+2/5)/30 \approx 0{,}419\) en semántico.
+
+\subsubsection{Ejecución y control de la caché}
 
 El programa \path{scripts/tfg/medir_busqueda.py} solicita la primera página de \path{/api/v1/apps} con todos los estados, orden de relevancia y cinco filas por página. Alterna qué modo se ejecuta primero. Registra el modo pedido y el aplicado, el motivo de un posible respaldo literal, las versiones comunicadas por Core y los identificadores de las primeras fichas. Para cada modo se lanza antes una consulta de control, «diseñar diagramas de flujo», y se repite de inmediato. Estas cuatro peticiones quedan fuera de la evaluación. El tiempo del cliente incluye la petición y la lectura de la respuesta.
 
@@ -249,13 +253,13 @@ La comparación se realizó entre las 18:13 y las 18:14 UTC. El índice \ruta{c2
 La consulta de control tardó 432,8~ms en modo literal y 4,1~ms al repetirla. En modo semántico se midieron 157,6 y 18,7~ms. La repetición permite observar el efecto conjunto del calentamiento y de la posible reutilización de resultados. El ensayo no instrumentó cada acceso a la caché. En las treinta consultas distintas de cada modo, las medianas fueron 357,2~ms en literal y 104,1~ms en semántico. Estos tiempos incluyen la consulta a MySQL y el transporte local. No miden por separado el coste de E5.
 
 \clearpage
-\subsection{Resultados por consulta}
+\subsubsection{Resultados por consulta}
 
 Las 60 peticiones devolvieron HTTP~200 en el modo solicitado. La búsqueda literal acertó en 10 de las 30 consultas y E5 en 16. La figura~\ref{fig:mapa-busqueda} agrupa los aciertos por tipo de consulta. La tabla~\ref{tab:posiciones-busqueda} permite consultar la frase exacta y la posición alcanzada.
 
 \begin{figure}[H]
 \centering
-\input{diagrams/F_mapa_busqueda.tikz}
+\input{diagrams/D_mapa_busqueda.tikz}
 \caption[Aciertos por modo de búsqueda y tipo de consulta.]{Aciertos entre los cinco primeros resultados por modo y grupo. Cada columna numerada corresponde a una consulta del grupo.}
 \label{fig:mapa-busqueda}
 \end{figure}
@@ -309,11 +313,11 @@ S10 & sacar una instantánea del escritorio & -- & --\\
 \label{tab:posiciones-busqueda}
 \end{table}
 
-\subsection{Cómo influye el umbral en la ficha de NordPass}
+\subsubsection{Cómo influye el umbral en la ficha de NordPass}
 
 El servicio semántico ordena las fichas por similitud antes de que Core aplique los filtros. Para saber en qué paso quedaba fuera NordPass se consultó el servicio después del ensayo. El programa \path{scripts/tfg/diagnostico_nordpass.py} comparó para N01, T01 y S01 dos respuestas. En la primera se aplicó el umbral configurado. En la segunda se pidió el intervalo completo de similitudes, a partir de \(-1\). El índice y el umbral de la aplicación se mantuvieron intactos. Las lecturas de \path{nordpass.json} quedan fuera de las sesenta peticiones anteriores.
 
-La tabla~\ref{tab:nordpass-coseno} distingue dos motivos por los que puede faltar una ficha en la primera página. En T01, NordPass superó el umbral pero otras 25 aplicaciones la precedieron. El acierto de la quinta posición correspondió a 1Password. En S01, la similitud de NordPass quedó por debajo del umbral. Incluso al admitir todas las fichas habría ocupado la posición 74.
+La tabla~\ref{tab:nordpass-coseno} distingue dos motivos por los que puede faltar una ficha en la primera página. En T01, NordPass superó el umbral, pero otras 25 aplicaciones la precedieron. El acierto de la quinta posición correspondió a 1Password. En S01, la similitud de NordPass quedó por debajo del umbral. Incluso al admitir todas las fichas habría ocupado la posición 74.
 
 \begin{table}[H]
 \centering\small
@@ -333,19 +337,19 @@ S01 & 0,8183 & 58 & -- & 74\\
 
 En la web pública, S01 devolvió 45 resultados y NordPass fue segundo. En la copia local se obtuvieron 58. Las respuestas identifican la misma revisión de E5, pero el índice público tenía la versión \ruta{94018718138d275896e0}. La API pública no aporta el contenido exacto que se vectorizó para cada ficha ni el umbral empleado. Por ello, el diagnóstico explica la exclusión local sin atribuir la diferencia entre ambos entornos a una causa única.
 
-\subsection{Respaldo literal y filtro de plataforma}
+\subsubsection{Respaldo literal y filtro de plataforma}
 
 Como comprobación independiente se detuvo el servicio semántico de la instancia de prueba. Se solicitó «NordPass» en modo semántico, con estado disponible y sistema Windows. Core comunicó \ruta{semantic\_service\_unavailable} y devolvió la misma ficha que una consulta literal con esos filtros. Tras arrancar el servicio, la primera petición aún se atendió en modo literal. La siguiente volvió a usar E5 y recuperó NordPass. Al cambiar únicamente Windows por Linux, el modo siguió siendo semántico y se recibieron cero fichas.
 
 El registro \path{control_respaldo.json} conserva los modos, los filtros y las horas de estas comprobaciones. Una respuesta vacía después de filtrar por plataforma es un resultado válido de la búsqueda. El respaldo se activa cuando el servicio no puede resolver la consulta.
 
-\section{Recuperación y tiempos de los instaladores}
+\subsection{Recuperación y tiempos de los instaladores}
 \label{sec:recuperacion-instaladores}
 \hypertarget{descargas-diciembre}{}
 
 Que una ficha aparezca como disponible indica que el catálogo le atribuye una fuente de descarga. Para comprobar qué recibe el usuario hay que seguir la solicitud hasta el ZIP. Se fijaron dieciséis aplicaciones de Windows x86\_64 en tres colecciones disjuntas de una, cinco y diez aplicaciones. Cada colección se solicitó tres veces. Así se obtuvieron nueve trabajos y 48 solicitudes individuales.
 
-\subsection{Selección de fuentes}
+\subsubsection{Selección de fuentes}
 
 El archivo \path{muestra.json} de la revisión \ruta{9bbbac8} identifica de antemano cada aplicación y su fuente, el editor, la versión, el dominio y el tamaño previsto. Los tamaños de la tabla~\ref{tab:muestra-diciembre} proceden de los metadatos iniciales y se expresan en MiB, donde \(1\,\mathrm{MiB}=1\,048\,576\) bytes. El editor puede actualizar el archivo durante su vigencia.
 
@@ -384,7 +388,7 @@ Las dieciséis fuentes tenían la validación caducada. Antes de cada ronda se r
 \label{tab:muestra-diciembre}
 \end{table}
 
-\subsection{Verificación del ZIP}
+\subsubsection{Verificación del ZIP}
 
 Antes de los lotes reales pasaron 23 pruebas del trabajador en tres clases. Incluyen la creación de un ZIP con su manifiesto, el rechazo de una dirección privada entre las respuestas DNS y la generación de un acceso manual sin transferir un ejecutable. El archivo \path{catalogo_y_descarga_java.json} conserva la selección de Core y del trabajador, el comando de Maven y los resultados de Surefire.
 
@@ -394,7 +398,7 @@ Para contar una recuperación, el instalador debe figurar como completado en el 
 
 Un acceso manual facilita que el usuario termine la descarga en la web del editor y aporta cero instaladores al recuento. Lo mismo sucede con una omisión o un fallo sin ZIP. El denominador de 48 solicitudes se mantiene en todos los casos. Se presenta además el número de aplicaciones con tres recuperaciones de tres posibles sobre las dieciséis distintas.
 
-\subsection{Medición de los tiempos}
+\subsubsection{Medición de los tiempos}
 
 La duración total se mide en el cliente desde el envío de la solicitud hasta la recepción y escritura temporal del último byte del ZIP. Se registran por separado la aceptación inicial, el tiempo desde el envío hasta que el cliente observa el estado final de preparación y la transferencia del ZIP. Se consulta el estado cada 200~ms, de modo que la detección del final incluye un retardo de sondeo. La comprobación de las huellas y la confirmación posterior del guardado quedan fuera del tiempo total.
 
@@ -402,7 +406,7 @@ En el único trabajador de descarga se leen los contadores de \path{/actuator/pr
 
 Se permitió procesar hasta dos archivos simultáneamente por trabajo. Los tiempos acumulados de resolución y transferencia pueden por ello superar el tiempo de reloj. Las tablas muestran las tres observaciones por lote y, para las fases medidas, la mediana y el intervalo entre el mínimo y el máximo. Se registraron todas las fases de los nueve trabajos. Los tres lotes difieren en contenido y tamaño, y las condiciones de la red y de los editores pueden cambiar entre rondas.
 
-\subsection{Resultado de las tres rondas}
+\subsubsection{Resultado de las tres rondas}
 
 Entre las 18:15 y las 18:17 UTC se admitieron los nueve trabajos con HTTP~202. Se recibieron y comprobaron los nueve ZIP. Core aceptó las nueve confirmaciones de guardado con HTTP~204. Los seis lotes de una y cinco aplicaciones terminaron completos. Los tres de diez terminaron en estado \ruta{PARTIAL}.
 
@@ -443,7 +447,7 @@ De las 48 solicitudes se recuperaron 45 instaladores, un 93,75\,\%. Quince de la
 
 La única incidencia afectó a \path{Audacity-4.0.0-beta4-x86_64.msi}. En cada revalidación el scraper registró \path{source_revalidation_http_618}. El trabajador preparó un acceso manual en lugar del instalador. El código identifica la etapa y la respuesta recibida. Por sí solo no permite conocer la causa de la respuesta remota. El resultado corresponde a esa fuente y a las condiciones de la copia de prueba. Otra versión de Audacity podría comportarse de forma distinta.
 
-\subsection{Tiempo de preparación y entrega}
+\subsubsection{Tiempo de preparación y entrega}
 
 La tabla~\ref{tab:fases-descarga} permite comparar la espera del usuario con el trabajo realizado por el servidor. Por ejemplo, en el primer lote de diez aplicaciones se acumularon 7,358~s al resolver las diez fuentes y 15,258~s al transferir nueve archivos. Con dos operaciones simultáneas, el cliente recibió el ZIP en 16,449~s desde la solicitud.
 
@@ -453,7 +457,7 @@ El cliente y el servidor compartían equipo. La espera inicial rondó un segundo
 
 \begin{figure}[H]
 \centering
-\input{diagrams/F_tiempos_descarga.tikz}
+\input{diagrams/D_tiempos_descarga.tikz}
 \caption[Tiempo de preparación y tiempo total por lote.]{Medianas de preparación y tiempo total por lote, en segundos.}
 \label{fig:tiempos-descarga}
 \end{figure}
@@ -503,7 +507,7 @@ Los nueve archivos de \path{data/ensayo_2026_12/descargas} conservan los estados
 \end{table}
 
 \clearpage
-\section{Generación de la configuración en una instalación nueva}
+\subsection{Generación de la configuración inicial}
 \label{sec:ensayo-entornos}
 
 Los dos comandos de \href{manual_programador.pdf\#entornos-instalacion}{preparación del entorno} del manual del programador ejecutan \path{scripts/init_env.py}. Este programa prepara los archivos de configuración que Docker Compose utiliza al arrancar los servicios.
