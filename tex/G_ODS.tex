@@ -1,0 +1,35 @@
+\apendice{Sostenibilidad y responsabilidad del proyecto}
+\label{sec:sostenibilidad}
+\hypertarget{sostenibilidad}{}
+
+La CRUE propone cuatro competencias para valorar las consecuencias ambientales, sociales y económicas de un proyecto~\cite{crue2012}. En Batch Downloader se pueden examinar a partir de una decisión cotidiana, la de descargar varios programas para preparar un equipo.
+
+\section{SOS1. Contextualización crítica}
+
+Reunir los instaladores en un catálogo puede ahorrar búsquedas y reducir el riesgo de acabar en una página ajena al editor. A cambio, el servicio concentra la responsabilidad de elegir las fuentes y explicar qué se entrega. Una descarga puede fallar por una restricción regional, un cambio comercial del editor o una barrera de accesibilidad. La persona que prepara el equipo necesita poder distinguir estos casos y decidir si continúa por su cuenta. Por eso se indica la procedencia de los archivos y se ofrece el enlace oficial cuando la descarga exige intervención.
+
+La búsqueda semántica se limita a las fichas del catálogo. El lector puede revisar el editor, la plataforma y el estado de cada resultado, cambiar los filtros y repetir la consulta en modo literal. Una buena posición en la lista expresa afinidad con el texto de la consulta y deja en manos del usuario la decisión de instalar el programa.
+
+\section{SOS2. Uso sostenible de los recursos}
+
+Mantener una copia de cada versión consumiría espacio incluso si nadie volviese a pedirla. La plataforma guarda los metadatos y obtiene los ejecutables al preparar un lote. Después libera los archivos temporales y retira el ZIP tras la confirmación del guardado, la cancelación o la caducidad que corresponda.
+
+La contrapartida es el tráfico. Si dos personas piden el mismo instalador, puede ser necesario transferirlo dos veces desde el editor. Además, una colección preparada de antemano puede incluir programas innecesarios. Revisar la selección antes de confirmar permite reducir ese coste. La revalidación de las fuentes caducadas se aplaza hasta que se solicitan. En una futura actualización mejoraré el manejo de los recursos para que, si dos usuarios piden el mismo instalador en el mismo espacio de tiempo, no se descargue 2 veces, sino que se reutilice el yá descargado.
+
+El cálculo local de vectores también consume recursos. Comparar la huella de cada ficha evita repetir el cálculo cuando el contenido sigue igual. Las llamadas opcionales a OpenAI se reservan para las descripciones y tienen límites de concurrencia. El catálogo y la búsqueda literal siguen disponibles sin esos cálculos.
+
+\section{SOS3. Participación y accesibilidad}
+
+Los usuarios pueden proponer aplicaciones y seguir la revisión de sus solicitudes. También pueden compartir colecciones, valorar las de otras personas o adaptar una selección a sus necesidades. La incorporación de fuentes queda en manos de la administración. Así se mantiene un responsable de revisar el origen del software.
+
+La posibilidad de participar depende de que se pueda completar el recorrido. La navegación por teclado, los estados ARIA de los filtros y los avisos de progreso ayudan a seguir una descarga. Para evaluar su utilidad queda por observar a personas que utilicen tecnologías de apoyo e incorporar sus dificultades y las incidencias comunicadas a la priorización de mejoras.
+
+\section{SOS4. Principios éticos y protección de datos}
+
+La descarga básica está disponible sin crear una cuenta. El servicio identifica los trabajos anónimos y aplica cuotas mediante huellas HMAC de la cookie y de la dirección IP. Los archivos proceden de terceros, se procesan temporalmente y se entregan sin ejecutarlos. El manifiesto permite comprobar qué se incluyó y qué quedó pendiente.
+
+La minimización de datos exige revisar las cuentas, los correos y los registros. La política pública señala que algunos registros carecen de purga automática uniforme y que puede haber tratamientos fuera del Espacio Económico Europeo. El contexto enviado al proveedor de descripciones se limita a metadatos de la ficha. Las consultas semánticas se procesan localmente y la validación de enlaces sigue a cargo del software de descarga.
+
+\section{Reflexión personal}
+
+Al diseñar el proyecto pude comprobar qué archivos se retiran y en qué casos se reutiliza el trabajo de indexación. Me resulta más difícil valorar el balance entre el espacio que se ahorra y el tráfico que supone volver a pedir un instalador. Para sostener que la plataforma reduce el impacto ambiental tendría que medir las transferencias y el consumo energético con una carga representativa. Puedo medir el consumo en desarrollo, pero esto no sería apropiado ya que el servidor tiene otras especificaciones y sistema operativo.
