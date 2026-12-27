@@ -32,7 +32,7 @@ Core respondió con un identificador en un tiempo de entre 29,4 y 80,1~ms. La ta
     \label{tab:lotes-memoria}
 \end{table}
 
-En el lote de diez, preparar el ZIP llevó 15,82~s de mediana y entregarlo al cliente, 0,76~s. El \href{anexos.pdf\#descargas-diciembre}{apartado F.10} desglosa las fases. El cliente compartía equipo con los servicios y los lotes diferían en tamaño y procedencia. Por ello, estos tiempos y el porcentaje de recuperación solo describen el ensayo.
+En el lote de diez, preparar el ZIP llevó 15,82~s de mediana y entregarlo al cliente, 0,76~s. El \href{anexos.pdf\#descargas-diciembre}{apartado D.5.10} desglosa las fases. El cliente compartía equipo con los servicios y los lotes diferían en tamaño y procedencia. Por ello, estos tiempos y el porcentaje de recuperación solo describen el ensayo.
 
 Los tiempos de preparación y entrega pueden variar según la carga del servidor y de la red. Esta prueba se realizó en local con una conexión de 1~Gbit/s.
 
@@ -74,7 +74,7 @@ Ambos modos acertaron en las diez búsquedas por nombre. Sin mencionar el progra
     \label{tab:busqueda-por-corte}
 \end{table}
 
-Si el usuario solo mira la primera ficha, E5 aporta dos aciertos más. Al revisar cinco, la ventaja aumenta a seis y la tasa de acierto pasa del 33,33\,\% al 53,33\,\% (tabla~\ref{tab:busqueda-por-corte}). El MRR@5 da más peso a los primeros puestos y asigna cero a cada consulta sin acierto. El \href{anexos.pdf\#comparacion-busqueda}{apartado F.9} detalla el cálculo y explica por qué las listas de referencia pueden dejar fuera alternativas útiles.
+Si el usuario solo mira la primera ficha, E5 aporta dos aciertos más. Al revisar cinco, la ventaja aumenta a seis y la tasa de acierto pasa del 33,33\,\% al 53,33\,\% (tabla~\ref{tab:busqueda-por-corte}). El MRR@5 da más peso a los primeros puestos y asigna cero a cada consulta sin acierto. El \href{anexos.pdf\#comparacion-busqueda}{apartado D.5.9} detalla el cálculo y explica por qué las listas de referencia pueden dejar fuera alternativas útiles.
 
 Para localizar un programa conocido, la búsqueda literal bastó en los diez casos. Cuando se desconoce el nombre, describir la tarea puede ayudar, aunque el resultado depende de la formulación y de los textos indexados. En otra prueba, Core respondió en modo literal durante una interrupción del servicio semántico y volvió a aplicar E5 al recuperarlo.
 
@@ -83,7 +83,7 @@ Para localizar un programa conocido, la búsqueda literal bastó en los diez cas
 
 El objetivo~2.5 incluye mantener el servicio ante fallos y limitar el uso de recursos. Se comprobó que la interrupción de un trabajador permitía a otra réplica atender el mensaje pendiente. También se ensayaron el rechazo de destinos privados y la conservación de la parte ya indexada cuando falla el cálculo de un lote de vectores. La prueba de reentrega utilizó una fuente controlada y se contabilizó por separado.
 
-La \href{anexos.pdf\#matriz-trazabilidad}{matriz de trazabilidad de B.10} recoge 64 requisitos verificados en su alcance local, siete parciales y tres retirados o excluidos. Entre los aspectos abiertos están la restauración de los datos y la revisión de accesibilidad. También quedan por medir la capacidad bajo carga sostenida y el consumo energético. El \href{anexos.pdf\#sostenibilidad}{apéndice G} analiza el coste de volver a descargar los instaladores y las implicaciones sociales y éticas del servicio.
+La \href{anexos.pdf\#matriz-trazabilidad}{matriz de trazabilidad de B.10} recoge 64 requisitos verificados en su alcance local, siete parciales y tres retirados o excluidos. Entre los aspectos abiertos están la restauración de los datos y la revisión de accesibilidad. También quedan por medir la capacidad bajo carga sostenida y el consumo energético. El \href{anexos.pdf\#sostenibilidad}{apéndice F} analiza el coste de volver a descargar los instaladores y las implicaciones sociales y éticas del servicio.
 
 \section{Líneas de trabajo futuras}
 

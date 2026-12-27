@@ -6,7 +6,7 @@ El desarrollo comenzó con el catálogo, la búsqueda por texto y la selección 
 
 La variabilidad de las páginas de descarga llevó a incorporar estrategias por editor, colas persistentes y una última comprobación del enlace antes de transferirlo. El catálogo conserva el estado de cada ficha y actualiza sus contadores al cambiar las fuentes. La búsqueda semántica se incorporó después, con un modelo local y un índice que puede reconstruirse.
 
-Este capítulo recorre esas decisiones desde los permisos del usuario hasta la comprobación de los resultados. El anexo de pruebas reúne las evidencias de las sucesivas versiones. La integración continua comprueba los contratos OpenAPI y AsyncAPI y configura SonarQube Community Build para revisar el código nuevo~\cite{sonarqube}.
+Este capítulo recorre esas decisiones desde los permisos del usuario hasta la comprobación de los resultados. El \href{anexos.pdf\#pruebas-resultados}{apartado D.5} reúne las evidencias de las sucesivas versiones. La integración continua comprueba los contratos OpenAPI y AsyncAPI y configura SonarQube Community Build para revisar el código nuevo~\cite{sonarqube}.
 
 \section{Actores y permisos}
 
@@ -114,7 +114,7 @@ El validador comprueba por separado el destino, el formato, el tipo de contenido
 
 Un cambio de página y una interrupción de red requieren respuestas diferentes. Para comprobar la navegación, preparé tres páginas controladas y ejecuté Chromium sin conexión exterior. El scraper pasó de la ficha del producto a la selección de Windows y, desde allí, a la versión que contenía el enlace. El ensayo terminó al identificar el ejecutable.
 
-En la revisión \ruta{22d160b1} pasaron las 476 pruebas automatizadas del scraper, ocho de ellas con MySQL en Testcontainers. Entre otras comprobaciones, un error HTTP~503 simulado conservó la fuente para un nuevo intento y una actualización en MySQL mantuvo los contadores coherentes. El \href{anexos.pdf\#scraper-diciembre}{apartado F.8} documenta las entradas, los resultados y la prueba adicional de navegación. La recuperación de binarios de los editores se midió por separado.
+En la revisión \ruta{22d160b1} pasaron las 476 pruebas automatizadas del scraper, ocho de ellas con MySQL en Testcontainers. Entre otras comprobaciones, un error HTTP~503 simulado conservó la fuente para un nuevo intento y una actualización en MySQL mantuvo los contadores coherentes. El \href{anexos.pdf\#scraper-diciembre}{apartado D.5.8} documenta las entradas, los resultados y la prueba adicional de navegación. La recuperación de binarios de los editores se midió por separado.
 
 \section{Bundles}
 
@@ -215,7 +215,7 @@ Spring Boot Actuator~\cite{actuator} permite comprobar si Core está activo (\ru
 \label{fig:actuator-core}
 \end{figure}
 
-Durante una descarga, los eventos enviados al navegador mediante SSE informan del progreso. Las métricas del trabajador permiten medir por separado la espera, la resolución, la transferencia y el empaquetado. El anexo de pruebas explica cómo se relacionan estos tiempos con la espera percibida por el usuario.
+Durante una descarga, los eventos enviados al navegador mediante SSE informan del progreso. Las métricas del trabajador permiten medir por separado la espera, la resolución, la transferencia y el empaquetado. El \href{anexos.pdf\#pruebas-resultados}{apartado D.5} explica cómo se relacionan estos tiempos con la espera percibida por el usuario.
 
 \section{Comparación de runtimes del scraper}
 
