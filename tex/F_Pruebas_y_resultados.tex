@@ -240,6 +240,14 @@ Se considera acierto que aparezca al menos una ficha de la lista entre los cinco
 
 Los conjuntos de referencia son deliberadamente acotados. El lector puede encontrar útil una herramienta que no se incluyó en ellos. Además, S01 ya se había utilizado en la demostración y en la web pública. Los treinta textos representan diez necesidades elegidas por el autor y carecen de independencia estadística. Los resultados describen esta muestra.
 
+\subsection{Posición del primer acierto}
+
+Para medir cuánto cambia el resultado si el usuario solo revisa las primeras fichas, se volvió a analizar el campo \ruta{posicion} de las 60 respuestas guardadas en \path{busqueda.json}. Para cada modo se contaron los aciertos hasta las posiciones 1, 3 y 5. Una ficha pertinente en tercer lugar suma un acierto en los dos últimos recuentos.
+
+La media de la posición recíproca (\emph{mean reciprocal rank}, MRR) pondera cada consulta por la posición de su primer resultado pertinente~\cite{mitra-craswell-2018}. Aquí se limita a las cinco fichas observadas. Si la primera ficha pertinente ocupa el puesto \(r\), la consulta aporta \(1/r\). Si no aparece ninguna, aporta cero. La suma se divide entre las 30 consultas de cada modo, incluidas las que no tuvieron acierto.
+
+La tabla~\ref{tab:posiciones-busqueda} permite reconstruir el cálculo. En modo literal hubo nueve primeros puestos y un segundo. En modo semántico hubo once primeros puestos, un segundo, dos terceros y dos quintos. Por tanto, el MRR@5 fue \((9+1/2)/30 \approx 0{,}317\) en literal y \((11+1/2+2/3+2/5)/30 \approx 0{,}419\) en semántico.
+
 \subsection{Ejecución y control de la caché}
 
 El programa \path{scripts/tfg/medir_busqueda.py} solicita la primera página de \path{/api/v1/apps} con todos los estados, orden de relevancia y cinco filas por página. Alterna qué modo se ejecuta primero. Registra el modo pedido y el aplicado, el motivo de un posible respaldo literal, las versiones comunicadas por Core y los identificadores de las primeras fichas. Para cada modo se lanza antes una consulta de control, «diseñar diagramas de flujo», y se repite de inmediato. Estas cuatro peticiones quedan fuera de la evaluación. El tiempo del cliente incluye la petición y la lectura de la respuesta.

@@ -58,9 +58,23 @@ En la copia de desarrollo se indexaron las 14\,711 fichas con E5. Cada una de la
     \label{tab:aciertos-modos}
 \end{table}
 
-Ambos modos acertaron en las diez búsquedas por nombre. La diferencia se concentró en las otras veinte. En cinco descripciones de tareas y una reformulación, solo el modo semántico recuperó una aplicación de la lista de referencia. Por ejemplo, al pedir «preparar un pendrive para iniciar el equipo», Rufus fue el primer resultado. La consulta literal quedó vacía.
+Ambos modos acertaron en las diez búsquedas por nombre. Sin mencionar el programa, la búsqueda literal no acertó en ninguna de las veinte consultas y E5 acertó en seis. Estas corresponden a cinco necesidades distintas. Solo en la creación de un USB de arranque hubo acierto con ambas formulaciones. Rufus pasó del tercer puesto al primero al reformular la tarea como «preparar un pendrive para iniciar el equipo».
 
-En conjunto, la proporción de aciertos pasó del 33,33\,\% al 53,33\,\%. En las catorce consultas restantes, el modo semántico ofreció resultados sin situar ninguna de las aplicaciones previstas entre las cinco primeras. El \href{anexos.pdf\#comparacion-busqueda}{apartado F.9} muestra por qué la lista de referencia puede dejar fuera alternativas útiles y cómo intervino el umbral en el caso de NordPass.
+\begin{table}[H]
+    \centering\small
+    \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+        \toprule
+        \textbf{Modo} & \textbf{Primera} & \textbf{Tres primeras} & \textbf{Cinco primeras} & \textbf{MRR@5}\\
+        \midrule
+        Literal   & 9/30  & 10/30 & 10/30 & 0,317\\
+        Semántico & 11/30 & 14/30 & 16/30 & 0,419\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Aciertos acumulados según el número de fichas consultadas y media de la posición recíproca del primer acierto (MRR@5).}
+    \label{tab:busqueda-por-corte}
+\end{table}
+
+Si el usuario solo mira la primera ficha, E5 aporta dos aciertos más. Al revisar cinco, la ventaja aumenta a seis y la tasa de acierto pasa del 33,33\,\% al 53,33\,\% (tabla~\ref{tab:busqueda-por-corte}). El MRR@5 da más peso a los primeros puestos y asigna cero a cada consulta sin acierto. El \href{anexos.pdf\#comparacion-busqueda}{apartado F.9} detalla el cálculo y explica por qué las listas de referencia pueden dejar fuera alternativas útiles.
 
 Para localizar un programa conocido, la búsqueda literal bastó en los diez casos. Cuando se desconoce el nombre, describir la tarea puede ayudar, aunque el resultado depende de la formulación y de los textos indexados. En otra prueba, Core respondió en modo literal durante una interrupción del servicio semántico y volvió a aplicar E5 al recuperarlo.
 
