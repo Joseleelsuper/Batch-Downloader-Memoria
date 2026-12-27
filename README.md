@@ -86,7 +86,7 @@ LaTeX utiliza las figuras en PDF. Para renovar las copias de consulta en SVG, ca
 
 Ejecuta estas comprobaciones desde `Batch-Downloader-Memoria/` con Python 3.10 o posterior y Poppler.
 
-1. Comprueba que cada requisito de la matriz B.10 remite a archivos de código y pruebas existentes. Usa la copia de `Batch-Downloader/` incluida en el ZIP o una revisión que incorpore el generador de entornos de `f7264978`. Ajusta la ruta si las dos carpetas están separadas.
+1. Comprueba que cada requisito de la matriz de trazabilidad de B.4 remite a archivos de código y pruebas existentes. Usa la copia de `Batch-Downloader/` incluida en el ZIP o una revisión que incorpore el generador de entornos de `f7264978`. Ajusta la ruta si las dos carpetas están separadas.
 
    ```bash
    python tools/generar_trazabilidad.py --application-root ../Batch-Downloader --check
