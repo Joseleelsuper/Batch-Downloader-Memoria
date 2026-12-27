@@ -1,7 +1,18 @@
 \apendice{Manual del programador}
 
-El \href{manual_programador.pdf\#manual-inicio}{manual del programador} explica cómo está organizada la aplicación, qué herramientas utiliza y cómo modificar sus servicios.
+\section{Preparación y arranque local}
 
-Para empezar, consulta la \href{manual_programador.pdf\#entornos-instalacion}{preparación del entorno} y sigue las instrucciones de \href{manual_programador.pdf\#compilacion-pruebas}{compilación y pruebas}. La \href{manual_programador.pdf\#prueba-tres-fichas}{prueba de búsqueda semántica con tres fichas} permite comprobar el funcionamiento del buscador sin disponer de un catálogo previo.
+Necesitas Python~3.9 o posterior y Docker con Compose y contenedores Linux. Para una instalación nueva, ejecuta \verb|.\scripts\init-env.ps1| en PowerShell o \verb|sh scripts/init-env.sh| en Linux y macOS desde la raíz de la aplicación. Valida la configuración antes de arrancar los servicios.
 
-Si el visor bloquea los enlaces, abre \ruta{manual\_programador.pdf} en la misma carpeta que \ruta{anexos.pdf}.
+\begin{verbatim}
+docker compose --env-file .env config --quiet
+docker compose --env-file .env up -d --build
+\end{verbatim}
+
+Abre \url{http://localhost:3000/} y prueba la búsqueda literal.
+
+\section{Comprobación del buscador}
+
+En una copia aislada con E5 y el catálogo vacío, sigue la \href{manual_programador.pdf\#prueba-tres-fichas}{prueba con tres fichas}. Al buscar «custodiar las claves de mis cuentas», el modo literal debe devolver cero resultados y el semántico, solo Cofre. Comprueba que \ruta{appliedMode} sea \ruta{semantic}.
+
+El \href{manual_programador.pdf\#manual-inicio}{manual completo} detalla la \href{manual_programador.pdf\#entornos-instalacion}{configuración del entorno} y las \href{manual_programador.pdf\#compilacion-pruebas}{pruebas de cada servicio}. Si el visor bloquea los enlaces, abre \ruta{manual\_programador.pdf} junto a \ruta{anexos.pdf}.
