@@ -17,11 +17,23 @@ El proveedor indica que prueba la detección e instalación de las actualizacion
 
 Windows Toolbox amplía el alcance de la preparación de un equipo. Además de instalar varios programas con un clic, permite aplicar ajustes de Windows y generar una ISO MicroWin personalizada para una instalación limpia~\cite{windows-toolbox}.
 
+\section{WinGet}
+
+El gestor de paquetes de Windows permite separar la descarga de la instalación. Con \ruta{winget download} se puede obtener un instalador y sus dependencias para una versión y arquitectura concretas~\cite{winget-download}. Para reproducir la selección de un equipo en otro, \ruta{winget export} guarda una lista en JSON y \ruta{winget import} instala los paquetes de esa lista~\cite{winget-export,winget-import}. En Batch Downloader se puede compartir la selección por enlace. Al solicitar el ZIP, el servidor intenta recuperar los archivos y deja constancia del resultado en el manifiesto.
+
 \section{Acceso institucional con UBULabs}
 
 UBULabs proporciona a la comunidad de la Universidad de Burgos acceso a aplicaciones para prácticas y laboratorios. El catálogo depende de las credenciales del usuario, el sistema operativo y la red desde la que se conecta. Algunas licencias limitan el acceso a la red universitaria~\cite{ubulabs}.
 
 El servicio puede desplegar una aplicación preconfigurada para ejecutarla en el equipo del usuario mediante \emph{streaming}. También ofrece virtualización, en cuyo caso el programa se ejecuta en un servidor y el usuario interactúa con él a distancia. Esta distinción entre acceso y entrega de un instalador resulta especialmente relevante para el software sujeto a licencias institucionales~\cite{ubulabs}.
+
+\section{Trabajos de fin de grado de la Universidad de Burgos}
+
+\textbf{Tiktik.} García Ballesteros combina la similitud textual de RapidFuzz con la similitud del coseno entre vectores para localizar productos de supermercado en un asistente de compra~\cite[págs.~32--33]{tiktik}. En Batch Downloader el usuario elige entre búsqueda literal y semántica. Si el servicio semántico falla, se repite la consulta en modo literal. Una lista vacía tras aplicar los filtros se respeta.
+
+\textbf{DeltaOffers.} Ubierna Gutiérrez reúne ofertas de empleo de universidades públicas de Castilla y León. Algunas páginas siguen mostrando «en plazo» una vez vencida la convocatoria, por lo que contrasta ese estado con la fecha de cierre~\cite[págs.~27--28]{deltaoffers}. El problema también afecta a un catálogo de software. Un enlace que funcionaba al registrar la ficha puede haber caducado cuando se prepara el ZIP.
+
+\textbf{PythIA.} Blanco Ruiz evalúa por separado la recuperación de fragmentos de pliegos y la respuesta que genera el asistente a partir de ellos~\cite[págs.~55--58]{pythia}. En este proyecto también conviene distinguir dos resultados. Audacity ocupó el primer puesto al buscar «grabar y editar audio». En un ensayo independiente, las tres solicitudes de su instalador terminaron con un enlace de descarga manual.
 
 \section{Comparación funcional}
 
