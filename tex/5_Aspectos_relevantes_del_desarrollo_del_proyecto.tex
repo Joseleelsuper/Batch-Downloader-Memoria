@@ -34,25 +34,19 @@ Un visitante puede buscar un editor de audio y pedir su instalador. Si quiere re
 
 \section{Arquitectura implementada}
 
-Desde el inicio elegí una arquitectura de microservicios por la escala prevista del catálogo y por el mantenimiento a largo plazo. Una aplicación única habría simplificado el despliegue y las llamadas internas. Separar el scraper permite adaptar la navegación a un cambio del editor sin modificar la API. A su vez, añadir trabajadores aumenta el número de transferencias que se pueden atender sin replicar todo el cliente y la lógica de cuentas.
+Elegí los microservicios desde el principio por la escala prevista y el mantenimiento a largo plazo. Una aplicación única simplificaría el despliegue. Separar el scraper permite adaptar la navegación a cada editor sin modificar la API y replicar solo los trabajadores cuando aumentan las descargas.
 
-La fila central de la figura~\ref{fig:contenedores-implementados} sigue una solicitud de descarga. Nginx sirve el cliente y dirige las peticiones de la API a Core. Este comprueba la identidad, los permisos y las cuotas, registra el trabajo y coordina la entrega. El trabajador se ocupa de obtener los archivos y comprimirlos.
+En la figura~\ref{fig:contenedores-implementados}, Nginx sirve el cliente y dirige las peticiones a Core, que comprueba permisos y cuotas. El trabajador obtiene los archivos y guarda el ZIP en MinIO. Compartir MySQL exige coordinar las migraciones de Alembic y Flyway. La búsqueda en PostgreSQL requiere mantener el índice sincronizado con las fichas y colecciones.
 
-La parte superior agrupa los servicios que traducen la interfaz, buscan por significado y envían enlaces de acceso. La inferior muestra cómo se prepara el índice y dónde se guarda el ZIP. El indexador lee las fichas del scraper y las colecciones de Core. Así, una consulta puede reutilizar los vectores calculados anteriormente.
-
-Core, el scraper y el trabajador comparten MySQL. Esto obliga a ordenar las migraciones de Alembic y Flyway y a mantener contratos compatibles entre versiones. PostgreSQL aísla el cálculo de similitudes y requiere vigilar el desfase del índice. MinIO conserva el ZIP temporal y H2 registra los mensajes tratados por notificaciones.
-
-RabbitMQ permite reasignar un mensaje si se detiene un trabajador. A cambio, hay que desplegar y supervisar el intermediario, gestionar reintentos y evitar que una segunda entrega duplique el trabajo. En D.5, tras detener un trabajador, otro terminó los dos encargos en el mismo servidor. La capacidad bajo carga sostenida sigue pendiente de medición.
+RabbitMQ permite reasignar mensajes, pero exige supervisar las colas y evitar duplicados. Al detener un trabajador, otro terminó los dos encargos en el mismo servidor (D.5). Falta medir la capacidad bajo carga sostenida.
 
 \diagramaapaisado{05_arquitectura_contenedores.pdf}{Contenedores implementados y dependencias principales.}{fig:contenedores-implementados}
 
 \section{Clasificación materializada del catálogo}
 
-Al consultar una ficha, el usuario necesita saber si puede incluirla en un lote. Una aplicación está disponible si tiene al menos una fuente directa o alternativa con un candidato descargable. Sin esa opción, se clasifica en revisión cuando hay una fuente pendiente de intervención y, en los demás casos, sin instalador.
+El catálogo clasifica cada ficha activa como disponible si tiene algún candidato descargable, en revisión si solo queda una fuente pendiente de intervención y sin instalador en los demás casos. Los disparadores de MySQL mantienen los tres contadores en la misma transacción. Aunque caduque la comprobación, la categoría se conserva hasta que se revisa la fuente al preparar la descarga.
 
-MySQL conserva el estado calculado y los totales de estas tres categorías. Cuando cambia un candidato, los disparadores actualizan los contadores afectados dentro de la misma transacción. La suma de las tres categorías debe coincidir con el número de fichas activas. La fecha de la última comprobación puede caducar sin cambiar la categoría. El sistema revisa esa fuente al preparar una descarga.
-
-El 21 de diciembre de 2026 a las 14:14 UTC, el catálogo público mostraba 17\,115 aplicaciones disponibles de 17\,577 (97,37\,\%) y 462 en revisión. A las 14:17, la consulta del apartado~\ref{sec:conceptos-semantica} devolvió cero coincidencias literales y 45 resultados semánticos. La captura muestra las tres primeras fichas por relevancia. NordPass ocupa el segundo lugar.
+El 21 de diciembre de 2026 a las 14:14 UTC había 17\,115 fichas disponibles de 17\,577 (97,37\,\%) y 462 en revisión. A las 14:17, la búsqueda del apartado~\ref{sec:conceptos-semantica} dio cero coincidencias literales y 45 semánticas. NordPass aparece en segundo lugar.
 
 \begin{center}
 \includegraphics[width=\linewidth]{05_catalogo_nordpass.png}
@@ -63,11 +57,9 @@ El 21 de diciembre de 2026 a las 14:14 UTC, el catálogo público mostraba 17\,1
 \section{Flujo general de descarga}
 \label{sec:flujo-descarga}
 
-La figura~\ref{fig:secuencia-general} sigue un lote que termina con todos sus instaladores. Core valida la selección y las cuotas, guarda el trabajo con sus elementos y responde con HTTP~202 y un identificador~\cite{rfc9110}. En ese momento el navegador ya puede consultar el progreso. La preparación del archivo continúa por separado.
+Core valida la selección y las cuotas, registra el trabajo y devuelve HTTP~202 con un identificador~\cite{rfc9110}. Antes de enviar el encargo a RabbitMQ, reserva espacio por orden de llegada. El mensaje espera en cola hasta que se libera un trabajador (figura~\ref{fig:secuencia-general}).
 
-Antes de publicar el encargo, Core reserva el espacio necesario. Si los primeros trabajos todavía ocupan el almacenamiento, los siguientes esperan por orden de llegada. Una vez publicado el mensaje, RabbitMQ puede mantenerlo en cola hasta que quede libre un trabajador. Por tanto, incluso en este caso ideal, el usuario puede esperar mientras terminan otras peticiones.
-
-El trabajador solicita al scraper los enlaces validados, obtiene los archivos y escribe el ZIP en MinIO. Los eventos de progreso vuelven a Core a través de RabbitMQ. El navegador recibe los cambios mediante eventos enviados por el servidor (SSE) y recurre a consultas periódicas si se interrumpe el canal. Al recibir el aviso de disponibilidad, solicita el archivo a Core.
+El trabajador pide los enlaces al scraper, obtiene los archivos y escribe el ZIP en MinIO. Informa a Core mediante RabbitMQ. El navegador recibe el progreso por SSE o, si se interrumpe el canal, por consultas periódicas. Cuando el archivo está disponible, lo solicita a Core.
 
 \diagramaapaisado{05_secuencia_descarga.pdf}{Descarga completa desde la aceptación del trabajo hasta la limpieza.}{fig:secuencia-general}
 
