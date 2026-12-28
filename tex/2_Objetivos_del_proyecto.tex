@@ -33,30 +33,27 @@ La separación entre la API, el scraper y los workers permite adaptar cada proce
 
 La protección de los trabajos exige controlar la propiedad y las cuotas, impedir conexiones a redes privadas y comprobar los nombres de los archivos del ZIP. La eliminación de ejecutables temporales y la reutilización de metadatos vigentes limitan el almacenamiento y el tráfico. La interfaz en español e inglés debe explicar los errores y permitir acceder a las funciones básicas sin cuenta.
 
-\section{Criterios de evaluación de los objetivos}
+\section{Estado de consecución de los objetivos}
 \label{sec:objetivos-evidencias}
 
-Cada objetivo se evalúa mediante una acción observable. Por ejemplo, una ficha disponible cuenta con un enlace de descarga, pero el editor puede haber retirado el archivo. Para considerar recuperado el instalador hay que localizarlo en el ZIP y contrastarlo con el manifiesto.
-
-La tabla~\ref{tab:objetivos-evidencia} resume qué evidencias permiten evaluar los cuatro grupos de objetivos. El anexo B relaciona cada requisito con su implementación y el \href{anexos.pdf\#pruebas-resultados}{apartado D.5} detalla las condiciones de los ensayos.
+La tabla~\ref{tab:objetivos-evidencia} resume los resultados locales. El capítulo~7 interpreta las cifras. La matriz B.4 relaciona los requisitos con las pruebas y el \href{anexos.pdf\#ensayo-ampliado}{apartado D.5.12} describe la ampliación del 28 de diciembre.
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.225\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.30\textwidth}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Objetivo} & \textbf{Evidencia} & \textbf{Alcance}\\
+\textbf{Objetivo} & \textbf{Resultado} & \textbf{Evidencia} & \textbf{Limitación}\\
 \midrule
-2.2. Funciones & Filtrado del catálogo y personalización de colecciones (RF-03 y RF-16). & La compatibilidad depende de la fuente elegida.\\
-\addlinespace[3pt]
-2.3. Descargas & Contenido del ZIP y resultado de cada elemento (RF-10 y RF-11). & Un acceso manual requiere intervención.\\
-\addlinespace[3pt]
-2.4. Búsqueda & Posición de la primera aplicación pertinente en cada modo (RF-26). & Depende del catálogo, el modelo y la consulta.\\
-\addlinespace[3pt]
-2.5. Calidad y sostenibilidad & Control de acceso y limpieza de archivos temporales (RF-12). & No se puede medir el consumo energético con estas pruebas.\\
+2.2. Funciones & Se filtraron fichas, se reutilizaron colecciones y se corrigió el alta. & RF-03, RF-16 y alta HTTP~201 en D.5.7. & Falta probar las listas de administración a gran escala.\\
+\addlinespace[4pt]
+2.3. Descargas & 25 archivos y 2 accesos manuales en 27 ZIP. & Manifiestos y huellas en D.5.12. & Muestra de archivos pequeños, sin instalación.\\
+\addlinespace[4pt]
+2.4. Búsqueda & E5 acertó en 19 de 44 consultas y el modo literal en 11. & Primeras cinco fichas en D.5.12. & E5 dio resultados en 4 de 6 casos sin respuesta.\\
+\addlinespace[4pt]
+2.5. Calidad y sostenibilidad & Se recuperaron dos trabajos al detener un proceso. & Reentrega en D.5 y limpieza en RF-12. & Un solo servidor, sin medir carga sostenida ni energía.\\
 \bottomrule
 \end{tabularx}
-\caption{Evidencias y alcance de la evaluación por objetivo.}
+\caption{Resultados, evidencias y límites por objetivo.}
 \label{tab:objetivos-evidencia}
 \end{table}
-
-El capítulo~7 muestra qué consultas dieron un resultado pertinente y qué instaladores recibió el usuario. Queda por ampliar la muestra y medir el comportamiento bajo carga.
