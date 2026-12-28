@@ -1,0 +1,728 @@
+{
+  "revision": "d7a7586c4aa8899e7e0ac371bf94a4e652b0b88d",
+  "inicioUTC": "2026-12-28T18:22:47.217+00:00",
+  "resultados": [
+    {
+      "slug": "tutanota-tutanota",
+      "appId": "da4b4228-f8e4-43be-993d-eb3a05bab45f",
+      "previo": "available",
+      "estrategia": "github_releases",
+      "s": 3.479665,
+      "trazas": {
+        "direct": {
+          "discovered": 0,
+          "eligible": 0,
+          "attempted": 0,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 3.47339
+        },
+        "fallback": {
+          "discovered": 80,
+          "eligible": 80,
+          "attempted": 16,
+          "valid": 15,
+          "skipped": {
+            "validation_budget_exhausted": 32
+          },
+          "rejected": {
+            "http_404": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 2.861478
+        },
+        "publication": {
+          "observed": 12,
+          "publishable": 12,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {
+        "windows": 12
+      },
+      "vias": {
+        "fallback": 12
+      }
+    },
+    {
+      "slug": "winix-when",
+      "appId": "e48a684f-4c7e-4a49-91ed-c28a0b629a46",
+      "previo": "available",
+      "estrategia": "github_releases",
+      "s": 2.874668,
+      "trazas": {
+        "direct": {
+          "discovered": 232,
+          "eligible": 232,
+          "attempted": 12,
+          "valid": 12,
+          "skipped": {
+            "validation_budget_exhausted": 84
+          },
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 2.873474
+        },
+        "fallback": {
+          "discovered": 2,
+          "eligible": 2,
+          "attempted": 2,
+          "valid": 2,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 0.538814
+        },
+        "publication": {
+          "observed": 13,
+          "publishable": 13,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {
+        "linux": 4,
+        "windows": 9
+      },
+      "vias": {
+        "direct": 11,
+        "fallback": 2
+      }
+    },
+    {
+      "slug": "joyhak-quickswitch",
+      "appId": "b8bd1095-5764-49f1-a57d-a4e855b57a52",
+      "previo": "available",
+      "estrategia": "github_releases",
+      "s": 1.071005,
+      "trazas": {
+        "direct": {
+          "discovered": 3,
+          "eligible": 3,
+          "attempted": 3,
+          "valid": 3,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 1.070646
+        },
+        "fallback": {
+          "discovered": 4,
+          "eligible": 4,
+          "attempted": 4,
+          "valid": 4,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 0.786462
+        },
+        "publication": {
+          "observed": 5,
+          "publishable": 5,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {
+        "windows": 5
+      },
+      "vias": {
+        "fallback": 4,
+        "direct": 1
+      }
+    },
+    {
+      "slug": "bitwarden-directoryconnector",
+      "appId": "4d39246a-5781-4922-80c5-50f9a3dc7d5d",
+      "previo": "available",
+      "estrategia": "github_releases",
+      "s": 2.258481,
+      "trazas": {
+        "direct": {
+          "discovered": 8,
+          "eligible": 8,
+          "attempted": 8,
+          "valid": 8,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 2.257498
+        },
+        "fallback": {
+          "discovered": 5,
+          "eligible": 5,
+          "attempted": 5,
+          "valid": 5,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 1.420182
+        },
+        "publication": {
+          "observed": 11,
+          "publishable": 11,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {
+        "macos": 2,
+        "windows": 7,
+        "linux": 2
+      },
+      "vias": {
+        "direct": 6,
+        "fallback": 5
+      }
+    },
+    {
+      "slug": "brak-beaclientsecurity",
+      "appId": "9fc6870f-e2dc-43ae-a8ef-16e77ecb4f88",
+      "previo": "available",
+      "estrategia": "html_landing_playwright",
+      "s": 1.810954,
+      "trazas": {
+        "direct": {
+          "discovered": 5,
+          "eligible": 0,
+          "attempted": 0,
+          "valid": 0,
+          "skipped": {
+            "no_platform_or_download_intent": 5
+          },
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 1.810853
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 1,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 0.262538
+        },
+        "publication": {
+          "observed": 1,
+          "publishable": 1,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {
+        "windows": 1
+      },
+      "vias": {
+        "fallback": 1
+      }
+    },
+    {
+      "slug": "robware-rvtools",
+      "appId": "4696171a-a458-432d-a2c5-5fa136fb5f29",
+      "previo": "available",
+      "estrategia": "html_landing_playwright",
+      "s": 1.865964,
+      "trazas": {
+        "direct": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {
+            "http_403": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 1.021996
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {
+            "http_404": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 1.848407
+        },
+        "publication": {
+          "observed": 0,
+          "publishable": 0,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    },
+    {
+      "slug": "digitalvolcanosoftware-hashtool",
+      "appId": "29746941-4d0b-4b1d-9a99-af308e2341a9",
+      "previo": "available",
+      "estrategia": "html_landing_playwright",
+      "s": 3.381417,
+      "trazas": {
+        "direct": {
+          "discovered": 36,
+          "eligible": 9,
+          "attempted": 9,
+          "valid": 5,
+          "skipped": {
+            "no_platform_or_download_intent": 27
+          },
+          "rejected": {
+            "unsupported_extension:.html": 3,
+            "non_binary_installer_reference": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 3.38069
+        },
+        "fallback": {
+          "discovered": 2,
+          "eligible": 2,
+          "attempted": 2,
+          "valid": 2,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 0.628841
+        },
+        "publication": {
+          "observed": 6,
+          "publishable": 2,
+          "attested_or_non_public": 0,
+          "incompatible": {
+            "product_identity_mismatch": 4
+          }
+        }
+      },
+      "sistemas": {
+        "windows": 2
+      },
+      "vias": {
+        "fallback": 2
+      }
+    },
+    {
+      "slug": "syndicode-infekt",
+      "appId": "83c7d469-6b48-432c-a788-8bb3e4cc2f9f",
+      "previo": "available",
+      "estrategia": "html_landing_playwright",
+      "s": 1.853129,
+      "trazas": {
+        "direct": {
+          "discovered": 31,
+          "eligible": 9,
+          "attempted": 8,
+          "valid": 1,
+          "skipped": {
+            "no_platform_or_download_intent": 22,
+            "non_positive_score": 1
+          },
+          "rejected": {
+            "missing_installer_extension": 2,
+            "unsupported_extension:.html": 3,
+            "html_response": 2
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 1.852781
+        },
+        "fallback": {
+          "discovered": 3,
+          "eligible": 3,
+          "attempted": 3,
+          "valid": 3,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 0.249509
+        },
+        "publication": {
+          "observed": 3,
+          "publishable": 3,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {
+        "windows": 3
+      },
+      "vias": {
+        "fallback": 3
+      }
+    },
+    {
+      "slug": "matvelloso-electron-office-365",
+      "appId": "49440762-46cc-4121-ad8b-d8cf560eb740",
+      "previo": "review",
+      "estrategia": "github_releases",
+      "s": 2.82266,
+      "trazas": {
+        "direct": {
+          "discovered": 0,
+          "eligible": 0,
+          "attempted": 0,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 2.822591
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {
+            "http_404": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 0.412943
+        },
+        "publication": {
+          "observed": 0,
+          "publishable": 0,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    },
+    {
+      "slug": "jasko-480pownloader",
+      "appId": "c99a971d-6a4a-4034-b0f6-9fa18540ed36",
+      "previo": "review",
+      "estrategia": "github_releases",
+      "s": 2.519264,
+      "trazas": {
+        "direct": {
+          "discovered": 0,
+          "eligible": 0,
+          "attempted": 0,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 2.5192
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {
+            "http_404": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 0.408278
+        },
+        "publication": {
+          "observed": 0,
+          "publishable": 0,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    },
+    {
+      "slug": "maka-maka",
+      "appId": "e89ee6dc-8870-45cd-a04a-241ae439bae0",
+      "previo": "review",
+      "estrategia": "github_releases",
+      "s": 2.856547,
+      "trazas": {
+        "direct": {
+          "discovered": 6,
+          "eligible": 6,
+          "attempted": 6,
+          "valid": 6,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 2.855764
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {
+            "http_404": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 0.813798
+        },
+        "publication": {
+          "observed": 6,
+          "publishable": 0,
+          "attested_or_non_public": 0,
+          "incompatible": {
+            "version_not_declared_for_app": 6
+          }
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    },
+    {
+      "slug": "p1nk0-mrrogers",
+      "appId": "07eeb5d9-52b9-4e5b-9a7f-3a2562daf4a3",
+      "previo": "review",
+      "estrategia": "github_releases",
+      "s": 2.476863,
+      "trazas": {
+        "direct": {
+          "discovered": 0,
+          "eligible": 0,
+          "attempted": 0,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 2.476782
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {
+            "http_404": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 0.438671
+        },
+        "publication": {
+          "observed": 0,
+          "publishable": 0,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    },
+    {
+      "slug": "craftware-keyhac",
+      "appId": "51a6d783-93c3-47db-a958-9deff8e00191",
+      "previo": "review",
+      "estrategia": "html_landing_playwright",
+      "s": 4.169418,
+      "trazas": {
+        "direct": {
+          "discovered": 44,
+          "eligible": 8,
+          "attempted": 8,
+          "valid": 0,
+          "skipped": {
+            "no_platform_or_download_intent": 36
+          },
+          "rejected": {
+            "missing_installer_extension": 2,
+            "html_response": 3,
+            "non_binary_installer_reference": 1,
+            "unsupported_extension:.html": 2
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 4.169371
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {
+            "http_404": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 0.501305
+        },
+        "publication": {
+          "observed": 0,
+          "publishable": 0,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    },
+    {
+      "slug": "silverlakesoftware-velocity",
+      "appId": "2d0aed19-3296-4f0b-8e47-ed084536f9a5",
+      "previo": "review",
+      "estrategia": "html_landing_playwright",
+      "s": 1.096031,
+      "trazas": {
+        "direct": {
+          "discovered": 1,
+          "eligible": 0,
+          "attempted": 0,
+          "valid": 0,
+          "skipped": {
+            "no_platform_or_download_intent": 1
+          },
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 1.09597
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {},
+          "rejected": {
+            "dns_not_public": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 0.089307
+        },
+        "publication": {
+          "observed": 0,
+          "publishable": 0,
+          "attested_or_non_public": 0,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    },
+    {
+      "slug": "tumic0-gpxsee",
+      "appId": "1b32ac82-0e4f-4d40-9a0a-8432b38e7042",
+      "previo": "review",
+      "estrategia": "html_landing_playwright",
+      "s": 18.243993,
+      "trazas": {
+        "direct": {
+          "discovered": 70,
+          "eligible": 8,
+          "attempted": 8,
+          "valid": 1,
+          "skipped": {
+            "no_platform_or_download_intent": 62
+          },
+          "rejected": {
+            "dns_not_public": 1,
+            "unsupported_extension:.html": 2,
+            "http_404": 2,
+            "html_response": 1,
+            "http_403": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 18.243766
+        },
+        "fallback": {
+          "discovered": 6,
+          "eligible": 6,
+          "attempted": 6,
+          "valid": 6,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 9.334748
+        },
+        "publication": {
+          "observed": 7,
+          "publishable": 0,
+          "attested_or_non_public": 6,
+          "incompatible": {
+            "version_not_declared_for_app": 1
+          }
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    },
+    {
+      "slug": "audius-audius",
+      "appId": "71cf5331-bd92-4729-ac9e-318bf4e91ec9",
+      "previo": "review",
+      "estrategia": "html_landing_playwright",
+      "s": 1.632478,
+      "trazas": {
+        "direct": {
+          "discovered": 42,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 0,
+          "skipped": {
+            "no_platform_or_download_intent": 41
+          },
+          "rejected": {
+            "html_response": 1
+          },
+          "errors": {},
+          "agotado": false,
+          "s": 1.632403
+        },
+        "fallback": {
+          "discovered": 1,
+          "eligible": 1,
+          "attempted": 1,
+          "valid": 1,
+          "skipped": {},
+          "rejected": {},
+          "errors": {},
+          "agotado": false,
+          "s": 0.462568
+        },
+        "publication": {
+          "observed": 1,
+          "publishable": 0,
+          "attested_or_non_public": 1,
+          "incompatible": {}
+        }
+      },
+      "sistemas": {},
+      "vias": {}
+    }
+  ],
+  "finUTC": "2026-12-28T18:23:43.045+00:00"
+}

@@ -185,6 +185,7 @@
       "id": "G11",
       "title": "Administración e inspección de fuentes",
       "code": [
+        "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminAppRepository.java",
         "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminAppService.java",
         "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminScraperController.java",
         "services/core-api/src/main/java/es/ubu/batchdownloader/admin/AdminScraperRepository.java",
@@ -192,6 +193,7 @@
         "services/webapp/src/main/resources/frontend/src/pages/admin/AdminAppsSupport.tsx"
       ],
       "tests": [
+        "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAppCreationMySqlTest.java",
         "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAppSecurityTest.java",
         "services/core-api/src/test/java/es/ubu/batchdownloader/admin/AdminAppControllerTest.java",
         "services/core-api/src/test/java/es/ubu/batchdownloader/admin/ScraperInternalClientTest.java",
@@ -699,7 +701,7 @@
         "G12"
       ],
       "status": "V",
-      "assessment": "Mantenimiento y permisos con fuentes y peticiones controladas."
+      "assessment": "Alta HTTP 201 en MySQL tras corregir el error de D.5.7. Permisos y mantenimiento en local."
     },
     {
       "id": "RF-22",

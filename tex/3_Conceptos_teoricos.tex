@@ -13,7 +13,7 @@ La figura~\ref{fig:arquitectura-general} relaciona cada caso de uso con la infra
 
 Una plataforma de descarga puede almacenar los binarios o limitarse a mantener información para encontrarlos. Batch Downloader conserva metadatos y reglas de resolución. Obtiene los instaladores solo cuando se solicitan. Esta separación reduce la duplicación de ejecutables y evita que el catálogo se convierta en una fuente desactualizada respecto al editor original.
 
-El concepto de \emph{fuente oficial} no se limita a la URL visible de una página. Una descarga puede atravesar redirecciones o terminar en una red de distribución de contenidos. La URL final se comprueba antes de aceptar el archivo y la interfaz muestra la página oficial, el estado y la fecha de la última comprobación disponible.
+Una \emph{fuente oficial} parte de la página o del repositorio que la ficha atribuye al editor. El enlace puede conducir a una red de distribución. El trabajador comprueba el destino antes de aceptar el archivo. La interfaz muestra la página de referencia, el estado y la fecha de la última comprobación disponible.
 
 \section{Bundles administrados}
 
@@ -41,8 +41,8 @@ Las URL de descarga cambian por versiones, regiones, sistemas operativos o decis
 La resolución combina datos estructurados y navegación controlada en una secuencia de pasos.
 
 \begin{enumerate}
-	\item Consultar las API y datos JSON de Winstall.
-	\item Priorizar la web oficial y resolvers específicos, como GitHub Releases.
+	\item Consultar las fichas y los datos JSON de Winstall, un catálogo de paquetes de WinGet~\cite{winstall}.
+	\item Explorar la página del editor o los archivos de una versión en GitHub Releases~\cite{github-releases}.
 	\item Analizar el HTML y comprobar los enlaces candidatos con el cliente de red del scraper.
 	\item Navegar por la página oficial mediante Playwright inspeccionando enlaces, botones, redirecciones y tráfico de red.
 	\item Marcar la fuente para revisión manual si no se obtiene un resultado seguro.
@@ -89,7 +89,7 @@ El ejemplo de «\nameref{sec:contenido-zip}» (apartado~\ref{sec:contenido-zip})
 
 Quien escribe «custodiar las claves de mis cuentas» puede estar buscando un gestor de contraseñas sin conocer el nombre de ninguno. Una búsqueda literal necesita coincidencias en los campos de la ficha. Para relacionar la petición con una aplicación como \hyperlink{cite.nordpass}{NordPass}~\cite{nordpass} también se puede comparar el significado de ambos textos.
 
-Un \emph{embedding} es un vector de números que un modelo calcula a partir de un texto. Durante el entrenamiento, el modelo aprende a relacionar preguntas con pasajes que pueden responderlas. Al usarlo en el catálogo, el significado se representa mediante el conjunto de componentes del vector. Ninguna posición tiene asignada de antemano una etiqueta como «contraseña» o «seguridad».
+Un \emph{embedding} es un vector de números que un modelo calcula a partir de un texto. El entrenamiento permite relacionar consultas con pasajes que emplean otro vocabulario~\cite{mitra-craswell-2018,wang-e5}. Al usarlo en el catálogo, el significado se representa mediante el conjunto de componentes del vector. Ninguna posición tiene asignada de antemano una etiqueta como «contraseña» o «seguridad».
 
 En el ensayo se empleó \emph{multilingual-e5-base}~\cite{e5-tribunal}. El indexador reúne en un texto el nombre, el editor, las etiquetas, las descripciones y otros datos públicos de la aplicación. Anteponer \ruta{passage:} indica a E5 que está codificando una ficha. Al recibir la petición, el servicio antepone \ruta{query:} para indicar que se trata de una consulta. El mismo modelo genera dos vectores de 768 componentes, \(d\) para el documento y \(q\) para la consulta. El primero se guarda en PostgreSQL y puede reutilizarse en muchas búsquedas.
 

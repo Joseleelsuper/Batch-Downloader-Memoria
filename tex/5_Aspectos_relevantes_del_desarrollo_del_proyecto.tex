@@ -34,21 +34,19 @@ Un visitante puede buscar un editor de audio y pedir su instalador. Si quiere re
 
 \section{Arquitectura implementada}
 
-La fila central de la figura~\ref{fig:contenedores-implementados} sigue una solicitud de descarga en el despliegue web. Nginx sirve el cliente y dirige las peticiones de la API a Core. Este comprueba la identidad, los permisos y las cuotas, registra el trabajo y coordina la entrega. El trabajador se ocupa de obtener los archivos y comprimirlos.
+Elegí los microservicios desde el principio por la escala prevista y el mantenimiento a largo plazo. Una aplicación única simplificaría el despliegue. Separar el scraper permite adaptar la navegación a cada editor sin modificar la API y replicar solo los trabajadores cuando aumentan las descargas.
 
-La parte superior agrupa los servicios que traducen la interfaz, buscan por significado y envían enlaces de acceso. La inferior muestra cómo se prepara el índice y dónde se guarda el ZIP. El indexador lee las fichas del scraper y las colecciones de Core. Así, una consulta puede reutilizar los vectores calculados anteriormente.
+En la figura~\ref{fig:contenedores-implementados}, Nginx sirve el cliente y dirige las peticiones a Core, que comprueba permisos y cuotas. El trabajador obtiene los archivos y guarda el ZIP en MinIO. Compartir MySQL exige coordinar las migraciones de Alembic y Flyway. La búsqueda en PostgreSQL requiere mantener el índice sincronizado con las fichas y colecciones.
 
-Core, el scraper y el trabajador comparten MySQL. Cada servicio gestiona sus tablas y su historial de migraciones. El servicio de notificaciones usa H2 para recordar qué mensajes ha tratado. PostgreSQL conserva el índice que se puede reconstruir a partir del catálogo y MinIO almacena temporalmente los resultados.
+RabbitMQ permite reasignar mensajes, pero exige supervisar las colas y evitar duplicados. Al detener un trabajador, otro terminó los dos encargos en el mismo servidor (D.5). Falta medir la capacidad bajo carga sostenida.
 
 \diagramaapaisado{05_arquitectura_contenedores.pdf}{Contenedores implementados y dependencias principales.}{fig:contenedores-implementados}
 
 \section{Clasificación materializada del catálogo}
 
-Al consultar una ficha, el usuario necesita saber si puede incluirla en un lote. Una aplicación está disponible si tiene al menos una fuente directa o alternativa con un candidato descargable. Sin esa opción, se clasifica en revisión cuando hay una fuente pendiente de intervención y, en los demás casos, sin instalador.
+El catálogo clasifica cada ficha activa como disponible si tiene algún candidato descargable, en revisión si solo queda una fuente pendiente de intervención y sin instalador en los demás casos. Los disparadores de MySQL mantienen los tres contadores en la misma transacción. Aunque caduque la comprobación, la categoría se conserva hasta que se revisa la fuente al preparar la descarga.
 
-MySQL conserva el estado calculado y los totales de estas tres categorías. Cuando cambia un candidato, los disparadores actualizan los contadores afectados dentro de la misma transacción. La suma de las tres categorías debe coincidir con el número de fichas activas. La fecha de la última comprobación puede caducar sin cambiar la categoría. El sistema revisará esa fuente al preparar una descarga.
-
-El 21 de diciembre de 2026 a las 14:14 UTC, el catálogo público mostraba 17\,115 aplicaciones disponibles de 17\,577 (97,37\,\%) y 462 en revisión. A las 14:17, la consulta del apartado~\ref{sec:conceptos-semantica} devolvió cero coincidencias literales y 45 resultados semánticos. La captura muestra las tres primeras fichas por relevancia. NordPass ocupa el segundo lugar.
+El 21 de diciembre de 2026 a las 14:14 UTC había 17\,115 fichas disponibles de 17\,577 (97,37\,\%) y 462 en revisión. A las 14:17, la búsqueda del apartado~\ref{sec:conceptos-semantica} dio cero coincidencias literales y 45 semánticas. NordPass aparece en segundo lugar.
 
 \begin{center}
 \includegraphics[width=\linewidth]{05_catalogo_nordpass.png}
@@ -59,11 +57,9 @@ El 21 de diciembre de 2026 a las 14:14 UTC, el catálogo público mostraba 17\,1
 \section{Flujo general de descarga}
 \label{sec:flujo-descarga}
 
-La figura~\ref{fig:secuencia-general} sigue un lote que termina con todos sus instaladores. Core valida la selección y las cuotas, guarda el trabajo con sus elementos y responde con HTTP~202 y un identificador~\cite{rfc9110}. En ese momento el navegador ya puede consultar el progreso. La preparación del archivo continúa por separado.
+Core valida la selección y las cuotas, registra el trabajo y devuelve HTTP~202 con un identificador~\cite{rfc9110}. Antes de enviar el encargo a RabbitMQ, reserva espacio por orden de llegada. El mensaje espera en cola hasta que se libera un trabajador (figura~\ref{fig:secuencia-general}).
 
-Antes de publicar el encargo, Core reserva el espacio necesario. Si los primeros trabajos todavía ocupan el almacenamiento, los siguientes esperan por orden de llegada. Una vez publicado el mensaje, RabbitMQ puede mantenerlo en cola hasta que quede libre un trabajador. Por tanto, incluso en este caso ideal, el usuario puede esperar mientras terminan otras peticiones.
-
-El trabajador solicita al scraper los enlaces validados, obtiene los archivos y escribe el ZIP en MinIO. Los eventos de progreso vuelven a Core a través de RabbitMQ. El navegador recibe los cambios mediante eventos enviados por el servidor (SSE) y recurre a consultas periódicas si se interrumpe el canal. Al recibir el aviso de disponibilidad, solicita el archivo a Core.
+El trabajador pide los enlaces al scraper, obtiene los archivos y escribe el ZIP en MinIO. Informa a Core mediante RabbitMQ. El navegador recibe el progreso por SSE o, si se interrumpe el canal, por consultas periódicas. Cuando el archivo está disponible, lo solicita a Core.
 
 \diagramaapaisado{05_secuencia_descarga.pdf}{Descarga completa desde la aceptación del trabajo hasta la limpieza.}{fig:secuencia-general}
 
@@ -170,13 +166,19 @@ El proxy de Playwright admite navegación HTTP y HTTPS hacia direcciones públic
 
 \subsection{Validación de los enlaces y del binario}
 
-El validador del scraper exige HTTPS por defecto y vuelve a comprobar cada redirección. Para candidatos identificados como procedentes de Winstall admite excepcionalmente HTTP, incluso como reintento tras un error de verificación del certificado. Esa evidencia se marca y se excluye de los candidatos descargables. También se excluyen las respuestas que solo acreditan la existencia del recurso sin comprobar el archivo.
+El validador del scraper exige HTTPS por defecto y vuelve a comprobar cada redirección. Para candidatos procedentes de Winstall~\cite{winstall} admite excepcionalmente HTTP, incluso como reintento tras un error de verificación del certificado. Esa evidencia se marca y se excluye de los candidatos descargables. También se excluyen las respuestas que solo acreditan la existencia del recurso sin comprobar el archivo.
 
 El trabajador exige HTTPS, rechaza credenciales en la URL y comprueba la resolución DNS en cada salto. Descarta los destinos locales, privados y otros rangos excluidos. Su política de URI no restringe todas las conexiones al puerto 443. La descarga queda además sujeta a límites de tiempo, tamaño y redirecciones.
 
+\textbf{Procedencia e integridad.} Para justificar la relación con el editor se contrasta la página de la ficha con el enlace que ofrece o con los archivos del repositorio enlazado. La traza conserva la vía de descubrimiento (\path{candidate_source}), el dominio final y el grado de validación. Un enlace alternativo de Winstall requiere contrastar esa relación antes de atribuirlo al editor.
+
+HTTPS autentica al servidor de destino. El formato y el tamaño permiten descartar respuestas inadecuadas. La huella SHA-256 del manifiesto permite comprobar que se recibió el archivo empaquetado. Acreditar la autoría exige evidencia adicional, como una firma verificada con una clave del editor. La plataforma no comprueba esa firma de forma general.
+
 \subsection{Límites y protección frente a abuso}
 
-El perfil de producción versionado admite hasta 100 aplicaciones por trabajo, archivos de hasta 4~GiB (\ruta{4GB} en Spring~\cite{spring-datasize}), cinco redirecciones y, ante fallos temporales, hasta dos reintentos de descarga. Cada trabajo descarga como máximo dos archivos en paralelo y el worker puede empaquetar dos trabajos simultáneamente. Para usuarios anónimos se configuran diez creaciones por hora y navegador y treinta por hora e IP. No se fija un máximo de 20 GiB por trabajo ni un tope de trabajos no terminales por navegador: Core reserva un máximo global de 10 GiB para temporales, ZIP y transferencias multipart, y los trabajos que no caben esperan en FIFO. El worker mantiene 8 GB libres en el host y el bucket de ZIP tiene una cuota de 10 GB. Estos valores describen la configuración versionada; no acreditan por sí solos las variables efectivas del contenedor en producción.
+El perfil de producción versionado admite hasta 100 aplicaciones por trabajo, cinco redirecciones y dos reintentos ante fallos temporales. Cada trabajo descarga hasta dos archivos en paralelo y el trabajador puede empaquetar dos trabajos simultáneamente. Para usuarios anónimos se admiten diez creaciones por hora y navegador y treinta por hora e IP.
+
+Spring interpreta \ruta{4GB} y \ruta{8GB} como 4 y 8~GiB~\cite{spring-datasize}. El primer valor limita cada archivo y el segundo fija el espacio que debe quedar libre en el equipo. Core reserva hasta 10~GiB en total para temporales, ZIP y transferencias por partes. Los trabajos que no caben esperan por orden de llegada. La cuota del contenedor de ZIP se configura por separado con el argumento \ruta{10GB} de MinIO. Estos valores corresponden al perfil del repositorio. La configuración efectiva del despliegue puede variar.
 
 Los usuarios anónimos conservan la funcionalidad básica mediante una cookie de propiedad y cuotas inferiores.
 
@@ -200,7 +202,7 @@ La fase en la que se interrumpe el trabajo orienta la respuesta. Por ejemplo, re
 	\item[Enriquecimiento:] proveedor no disponible, cuota agotada, respuesta inválida o contexto insuficiente.
 \end{description}
 
-El usuario recibirá una explicación comprensible y un identificador de incidencia, mientras que el registro técnico conservará detalles para el administrador en caso de que se requiera una revisión.
+El usuario recibe una explicación y un identificador de incidencia. El registro técnico conserva los detalles que necesita el administrador para revisarla.
 
 \section{Observabilidad}
 

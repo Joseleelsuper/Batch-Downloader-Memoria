@@ -1,0 +1,428 @@
+{
+  "fichas": [
+    {
+      "slug": "tutanota-tutanota",
+      "appId": "da4b4228-f8e4-43be-993d-eb3a05bab45f",
+      "previo": "available",
+      "estrategia": "github_releases"
+    },
+    {
+      "slug": "winix-when",
+      "appId": "e48a684f-4c7e-4a49-91ed-c28a0b629a46",
+      "previo": "available",
+      "estrategia": "github_releases"
+    },
+    {
+      "slug": "joyhak-quickswitch",
+      "appId": "b8bd1095-5764-49f1-a57d-a4e855b57a52",
+      "previo": "available",
+      "estrategia": "github_releases"
+    },
+    {
+      "slug": "bitwarden-directoryconnector",
+      "appId": "4d39246a-5781-4922-80c5-50f9a3dc7d5d",
+      "previo": "available",
+      "estrategia": "github_releases"
+    },
+    {
+      "slug": "brak-beaclientsecurity",
+      "appId": "9fc6870f-e2dc-43ae-a8ef-16e77ecb4f88",
+      "previo": "available",
+      "estrategia": "html_landing_playwright"
+    },
+    {
+      "slug": "robware-rvtools",
+      "appId": "4696171a-a458-432d-a2c5-5fa136fb5f29",
+      "previo": "available",
+      "estrategia": "html_landing_playwright"
+    },
+    {
+      "slug": "digitalvolcanosoftware-hashtool",
+      "appId": "29746941-4d0b-4b1d-9a99-af308e2341a9",
+      "previo": "available",
+      "estrategia": "html_landing_playwright"
+    },
+    {
+      "slug": "syndicode-infekt",
+      "appId": "83c7d469-6b48-432c-a788-8bb3e4cc2f9f",
+      "previo": "available",
+      "estrategia": "html_landing_playwright"
+    },
+    {
+      "slug": "matvelloso-electron-office-365",
+      "appId": "49440762-46cc-4121-ad8b-d8cf560eb740",
+      "previo": "review",
+      "estrategia": "github_releases"
+    },
+    {
+      "slug": "jasko-480pownloader",
+      "appId": "c99a971d-6a4a-4034-b0f6-9fa18540ed36",
+      "previo": "review",
+      "estrategia": "github_releases"
+    },
+    {
+      "slug": "maka-maka",
+      "appId": "e89ee6dc-8870-45cd-a04a-241ae439bae0",
+      "previo": "review",
+      "estrategia": "github_releases"
+    },
+    {
+      "slug": "p1nk0-mrrogers",
+      "appId": "07eeb5d9-52b9-4e5b-9a7f-3a2562daf4a3",
+      "previo": "review",
+      "estrategia": "github_releases"
+    },
+    {
+      "slug": "craftware-keyhac",
+      "appId": "51a6d783-93c3-47db-a958-9deff8e00191",
+      "previo": "review",
+      "estrategia": "html_landing_playwright"
+    },
+    {
+      "slug": "silverlakesoftware-velocity",
+      "appId": "2d0aed19-3296-4f0b-8e47-ed084536f9a5",
+      "previo": "review",
+      "estrategia": "html_landing_playwright"
+    },
+    {
+      "slug": "tumic0-gpxsee",
+      "appId": "1b32ac82-0e4f-4d40-9a0a-8432b38e7042",
+      "previo": "review",
+      "estrategia": "html_landing_playwright"
+    },
+    {
+      "slug": "audius-audius",
+      "appId": "71cf5331-bd92-4729-ac9e-318bf4e91ec9",
+      "previo": "review",
+      "estrategia": "html_landing_playwright"
+    }
+  ],
+  "fuentes": [
+    {
+      "sourceRef": "539c01aa-3e70-4c5c-b92b-70e1e42713d1",
+      "appId": "81572bc2-ffdd-4f62-86bf-e315cf03d889",
+      "slug": "orwell-coder-goshare",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "goshare.exe",
+      "version": "0.3.1",
+      "bytesPrevistos": 9423872,
+      "vigenteHastaUTC": "2026-09-03 05:34:09",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "8f5aa7e4-b777-418e-a0b3-0d6f0a5ffc50",
+      "appId": "547e6014-de2d-4324-bc9c-fc5ef8e47d52",
+      "slug": "dig-pwautologin",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "pwal-setup-64b.msi",
+      "version": "0.2.4",
+      "bytesPrevistos": 2629632,
+      "vigenteHastaUTC": "2026-09-02 15:49:33",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "bbba7c04-ac78-47f8-b0fa-a9b200c0e7d6",
+      "appId": "3ad068bf-09df-4634-ba50-1c1d8ae8a1bb",
+      "slug": "microsoft-directx-toolkit-xwbtool",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "XWBTool.exe",
+      "version": "2026.3.31",
+      "bytesPrevistos": 127864,
+      "vigenteHastaUTC": "2026-09-03 03:58:37",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "15136b34-94c2-4b97-a112-7b0c05fdc9f7",
+      "appId": "4696171a-a458-432d-a2c5-5fa136fb5f29",
+      "slug": "robware-rvtools",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "rvtools4.8.1.msi",
+      "version": "4.8.1",
+      "bytesPrevistos": 8454144,
+      "vigenteHastaUTC": "2026-09-02 17:24:54",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "9c5691c7-b242-446d-bc87-395403aa1304",
+      "appId": "3214cf8b-413e-49c2-90a1-cd60e28d130d",
+      "slug": "scs-alpha",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "ET5_30.exe",
+      "version": "5.30",
+      "bytesPrevistos": 6459210,
+      "vigenteHastaUTC": "2026-09-03 04:00:58",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "4fe16f83-4b54-4edd-8e3b-2b12842b42b6",
+      "appId": "97ecda25-12e2-4371-b3e4-4a7bf1ad5b51",
+      "slug": "oire-sic",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "sic-v1.1.0.22-setup.exe",
+      "version": "1.1.0.22",
+      "bytesPrevistos": 11249469,
+      "vigenteHastaUTC": "2026-09-03 04:23:33",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "36beac53-78d5-4af3-b7a2-e98103377b6c",
+      "appId": "83c7d469-6b48-432c-a788-8bb3e4cc2f9f",
+      "slug": "syndicode-infekt",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "iNFekt-v1.3.0-setup.exe",
+      "version": "1.3.0",
+      "bytesPrevistos": 3657990,
+      "vigenteHastaUTC": "2026-09-02 19:43:01",
+      "estrategia": "winstall_page"
+    },
+    {
+      "sourceRef": "f768c264-f857-4a95-8a4d-a21834bc61dd",
+      "appId": "85efd774-7c73-4036-a090-e8a0a69c27cb",
+      "slug": "vovsoft-regexextractor",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "regex-extractor.exe",
+      "version": "3.0.0.0",
+      "bytesPrevistos": 3650760,
+      "vigenteHastaUTC": "2026-09-03 03:37:18",
+      "estrategia": "winstall_page"
+    },
+    {
+      "sourceRef": "a1fc4ee1-35af-4ac6-a81a-5cdbe1fa70e3",
+      "appId": "0aac8452-53df-4044-9d63-92f85d5c94d1",
+      "slug": "falcosoft-vstmididriver",
+      "sistema": "windows",
+      "arquitectura": "x86_64",
+      "archivo": "vstmididrv.exe",
+      "version": "2.6.0",
+      "bytesPrevistos": 594560,
+      "vigenteHastaUTC": "2026-09-02 16:00:46",
+      "estrategia": "winstall_page"
+    },
+    {
+      "sourceRef": "9a2c8ffd-5b9f-4b4b-80d4-b07de588b55a",
+      "appId": "7bffcd70-ec26-489b-8908-d16e3b0543e3",
+      "slug": "jetbrains-teamcitycli",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "teamcity_linux_amd64.rpm",
+      "version": "1.4.0",
+      "bytesPrevistos": 7160882,
+      "vigenteHastaUTC": "2026-09-03 04:12:43",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "ee34c139-4666-41d0-9c7d-849228620ad6",
+      "appId": "b30e9aa0-43da-43e7-b45a-65a31d297d61",
+      "slug": "excelano-xsync",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "xsync_1.7.0_amd64.deb",
+      "version": "1.7.0",
+      "bytesPrevistos": 3119240,
+      "vigenteHastaUTC": "2026-09-03 05:17:56",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "cfb307b6-ca31-41ad-981e-fcd4f9a4dc1f",
+      "appId": "2bf200b4-8cb7-4f02-8b31-61d77fd97526",
+      "slug": "openclicollective-slack-chat-cli",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "slck_3.2.68_linux_amd64.deb",
+      "version": "3.2.68",
+      "bytesPrevistos": 4161192,
+      "vigenteHastaUTC": "2026-09-03 04:05:07",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "3414f3b9-71fd-4554-a13c-eb54f8666c87",
+      "appId": "ead53770-d422-43e8-9ef7-81df24ad82c3",
+      "slug": "fceux-fceux",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "fceux-ubuntu-x64.deb",
+      "version": "2.6.6",
+      "bytesPrevistos": 5561532,
+      "vigenteHastaUTC": "2026-09-03 03:16:06",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "8032d31d-058d-4dd9-8567-0439b13d01c3",
+      "appId": "54d74484-dcac-4894-a4ea-8c5f5a0c0fc4",
+      "slug": "nicesoftware-amazondcvvirtualdisplay",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "nice-dcv-session-manager-agent-2025.0.902-1.el7.x86_64.rpm",
+      "version": "2025.0.902",
+      "bytesPrevistos": 2268704,
+      "vigenteHastaUTC": "2026-09-03 03:43:31",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "30040b21-3b13-4f94-83e0-bd7141dc0322",
+      "appId": "24864905-270e-416d-8da2-a60fa49335d7",
+      "slug": "pypa-hatch",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "hatch-x86_64-unknown-linux-gnu.tar.gz",
+      "version": "1.18.0",
+      "bytesPrevistos": 1888005,
+      "vigenteHastaUTC": "2026-09-03 03:42:15",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "9903c8e9-f905-44a4-ba16-9569db5f38e1",
+      "appId": "86b67d64-ba66-4188-9038-7ffe5f00c17e",
+      "slug": "goptics-vizb",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "vizb@0.18.2-linux-amd64.tar.gz",
+      "version": "0.18.2",
+      "bytesPrevistos": 5193056,
+      "vigenteHastaUTC": "2026-09-03 05:05:23",
+      "estrategia": "official_download_page"
+    },
+    {
+      "sourceRef": "13fb0ffd-c99d-4d9c-bf72-366d71c8bbeb",
+      "appId": "52dbae7b-b9b3-4804-99c6-f9e1e9771483",
+      "slug": "mongodb-mongodbcli",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "mongocli_2.0.7_linux_x86_64.deb",
+      "version": "2.0.7",
+      "bytesPrevistos": 6443942,
+      "vigenteHastaUTC": "2026-09-02 16:52:56",
+      "estrategia": "official_download_page"
+    },
+    {
+      "sourceRef": "c390a82c-5715-4cb4-8851-cd3ecb119c5a",
+      "appId": "0ce2d360-8c31-45e2-8d2b-12069d464cd3",
+      "slug": "electronicteam-serialoverethernet",
+      "sistema": "linux",
+      "arquitectura": "x86_64",
+      "archivo": "serial_ethernet_connector_64.rpm",
+      "version": "9.0.1259",
+      "bytesPrevistos": 3250918,
+      "vigenteHastaUTC": "2026-09-03 02:59:39",
+      "estrategia": "official_download_page"
+    },
+    {
+      "sourceRef": "6b8de160-4958-4f2a-acb8-f0549669e308",
+      "appId": "122ec5b1-017a-40be-9983-83b19e1ae44e",
+      "slug": "cycl0o0-opendeezer",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "OpenDeezer-macos-universal.zip",
+      "version": "3.1.4",
+      "bytesPrevistos": 9915011,
+      "vigenteHastaUTC": "2026-09-03 05:31:42",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "7eb76a2b-a8a5-4e78-9059-d9f8535ac0d4",
+      "appId": "c19c58c9-9a8e-49c1-8b99-2885e273f367",
+      "slug": "eladser-mtop",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "mtop_1.3.0_darwin_amd64.zip",
+      "version": "1.3.0",
+      "bytesPrevistos": 3356389,
+      "vigenteHastaUTC": "2026-09-03 05:14:01",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "bae4187a-e6bd-4225-84e9-4b7d5ba277c2",
+      "appId": "457b89fd-95d0-4b50-9fdd-25d4357a6a34",
+      "slug": "snesnopic-flacoutcpp",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "flacoutcpp-darwin-x64.zip",
+      "version": "1.2.0",
+      "bytesPrevistos": 110344,
+      "vigenteHastaUTC": "2026-09-03 05:27:20",
+      "estrategia": "github_release_expanded_assets"
+    },
+    {
+      "sourceRef": "4b57c796-acf1-4b15-b821-702e541c835a",
+      "appId": "23cd5581-085b-4e4d-b758-040c12d49adc",
+      "slug": "eshare-eshare-exe",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "EShare_macOS_v7.7.0722.dmg",
+      "version": "10.11",
+      "bytesPrevistos": 7781951,
+      "vigenteHastaUTC": "2026-09-03 03:42:44",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "dab4db5a-7618-4129-8761-4a737b29240b",
+      "appId": "905dd122-25e9-4460-af83-10d0494a99aa",
+      "slug": "eshare-eshare",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "EShare_macOS_v7.7.0722.dmg",
+      "version": "10.11",
+      "bytesPrevistos": 7781951,
+      "vigenteHastaUTC": "2026-09-03 03:42:46",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "85267381-53a5-4b15-ad1c-a947a1f449f8",
+      "appId": "f5615597-2fab-4b0a-8f93-fa36989e0468",
+      "slug": "opensourcephysics-tracker",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "TrackerUpgrade-5.5.2-osx-installer.dmg",
+      "version": "5.5.2",
+      "bytesPrevistos": 14628716,
+      "vigenteHastaUTC": "2026-09-03 03:11:43",
+      "estrategia": "href"
+    },
+    {
+      "sourceRef": "37ecc5ae-3208-4328-a974-d657eb0a1622",
+      "appId": "11f36c89-1af6-4dcf-a690-0c2d04b7c7d2",
+      "slug": "transmission-transmission",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "Transmission-4.1.3.dmg",
+      "version": "4.1.3",
+      "bytesPrevistos": 11186296,
+      "vigenteHastaUTC": "2026-09-02 19:47:55",
+      "estrategia": "official_download_page"
+    },
+    {
+      "sourceRef": "6a3a2b7e-8eea-4fb4-8e3e-baec637090de",
+      "appId": "de6ac550-43ce-4c47-a976-fdd7798a9b8f",
+      "slug": "rojetto-reneo-bone",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "neo-layouts.dmg",
+      "version": "1.6.0",
+      "bytesPrevistos": 5421861,
+      "vigenteHastaUTC": "2026-09-03 02:07:38",
+      "estrategia": "official_download_page"
+    },
+    {
+      "sourceRef": "a3ac6196-633d-47a6-b723-cd1755b1afdf",
+      "appId": "af855f49-6f4b-43f1-a3f8-fe84bfa7652a",
+      "slug": "bartelsmedia-sharemouse",
+      "sistema": "macos",
+      "arquitectura": "x86_64",
+      "archivo": "ShareMouseSetup.dmg",
+      "version": "7.0.26",
+      "bytesPrevistos": 1709568,
+      "vigenteHastaUTC": "2026-09-03 05:36:37",
+      "estrategia": "official_download_page"
+    }
+  ],
+  "revision": "d7a7586c4aa8899e7e0ac371bf94a4e652b0b88d",
+  "fijadoUTC": "2026-12-28T18:22:07.541+00:00"
+}

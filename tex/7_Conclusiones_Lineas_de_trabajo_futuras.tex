@@ -2,7 +2,7 @@
 
 \section{Resultados frente a los objetivos}
 
-El objetivo general era reunir en un ZIP instaladores de distintos editores sin conservar un repositorio permanente de ejecutables. En los nueve trabajos de prueba se pudo descargar un ZIP e identificar el resultado de cada elemento. La tabla~\ref{tab:objetivos-evidencia} permite valorar por separado la selección, la entrega y la búsqueda.
+El objetivo general era reunir en un ZIP instaladores de distintos editores sin conservar un repositorio permanente de ejecutables. En los nueve lotes iniciales de Windows se pudo descargar un ZIP e identificar el resultado de cada elemento. La tabla~\ref{tab:objetivos-evidencia} permite valorar por separado la selección, la entrega y la búsqueda.
 
 \subsection{Consulta y selección de aplicaciones (objetivo 2.2)}
 
@@ -12,7 +12,7 @@ En la instancia de desarrollo se comprobó el filtrado por plataforma, la selecc
 
 \subsection{Recuperación de instaladores (objetivo 2.3)}
 
-En desarrollo se eligieron dieciséis aplicaciones de Windows y se repitieron tres veces los mismos lotes. Se recibieron y verificaron 45 de los 48 instaladores solicitados (93,75\,\%). Quince aplicaciones se recuperaron en las tres rondas. En las tres solicitudes de Audacity falló la revalidación de la fuente y el ZIP incluyó un acceso manual. El manifiesto permitió distinguirlo de los archivos recibidos.
+En la revisión \ruta{22d160b1} se eligieron dieciséis aplicaciones de Windows y se repitieron tres veces los mismos lotes. Se recibieron y verificaron 45 de los 48 instaladores solicitados (93,75\,\%). Quince aplicaciones se recuperaron en las tres rondas. En las tres solicitudes de Audacity falló la revalidación de la fuente y el ZIP incluyó un acceso manual. El manifiesto permitió distinguirlo de los archivos recibidos.
 
 Core respondió con un identificador en un tiempo de entre 29,4 y 80,1~ms. La tabla~\ref{tab:lotes-memoria} distingue el tiempo hasta observar que el ZIP estaba preparado de la entrega al cliente. El total se midió desde la solicitud hasta recibir el último byte.
 
@@ -34,54 +34,37 @@ Core respondió con un identificador en un tiempo de entre 29,4 y 80,1~ms. La ta
 
 En el lote de diez, preparar el ZIP llevó 15,82~s de mediana y entregarlo al cliente, 0,76~s. El \href{anexos.pdf\#descargas-diciembre}{apartado D.5.10} desglosa las fases. El cliente compartía equipo con los servicios y los lotes diferían en tamaño y procedencia. Por ello, estos tiempos y el porcentaje de recuperación solo describen el ensayo.
 
-Los tiempos de preparación y entrega pueden variar según la carga del servidor y de la red. Esta prueba se realizó en local con una conexión de 1~Gbit/s.
+El 28 de diciembre, en \ruta{d7a7586c}, se midieron dos etapas por separado. El scraper encontró candidatos aptos en siete de dieciséis fichas, ocho disponibles y ocho en revisión. Las siete procedían del primer grupo. Ninguna de las ocho en revisión proporcionó un archivo apto en esa pasada.
+
+En una muestra distinta de 27 fuentes que el catálogo anunciaba como descargables, llegaron al ZIP ocho de nueve archivos de Windows, ocho de nueve de Linux y los nueve de macOS. El 92,59\,\% describe esas 25 entregas. RVTools y FCEUX requirieron accesos manuales. Las dos fichas de EShare entregaron el mismo archivo. La selección de fuentes de pequeño tamaño y el reparto por estrategia impiden extrapolar esa tasa al catálogo completo.
 
 \subsection{Búsqueda por nombre y por función (objetivo 2.4)}
 
-En la copia de desarrollo se indexaron las 14\,711 fichas con E5. Cada una de las treinta consultas se envió en modo literal y en modo semántico. Se consideró acierto encontrar alguna de las aplicaciones previstas entre las cinco primeras. La tabla~\ref{tab:aciertos-modos} compara las dos respuestas a cada tipo de consulta.
+En las treinta consultas del 21 de diciembre, el modo literal acertó en diez y E5 en dieciséis entre las cinco primeras fichas. El \href{anexos.pdf\#comparacion-busqueda}{apartado D.5.9} recoge los resultados de \ruta{22d160b1}. La ampliación del día 28 reutilizó esas consultas y el índice de 14\,711 fichas. Añadió diez tareas en inglés, cuatro consultas ambiguas y seis casos sin respuesta esperada. Estos últimos se evaluaron por separado.
 
 \begin{table}[H]
     \centering\small
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
         \toprule
-        \textbf{Consulta} & \textbf{Literal} & \textbf{Semántica} & \textbf{Pos. literal} & \textbf{Pos. semántica} \\
+        \textbf{Modo} & \textbf{Puesto 1} & \textbf{Hasta 3} & \textbf{Hasta 5} & \textbf{MRR@5} & \textbf{Mediana}\\
         \midrule
-        Nombre            & 10/10            & 10/10              & 1,0                   & 1,0                     \\
-        Tarea             & 0/10             & 5/10               & --                    & 3,0                     \\
-        Sinónimos         & 0/10             & 1/10               & --                    & 1,0                     \\
-        \midrule
-        Total             & 10/30            & 16/30              & 1,0                   & 1,0                     \\
+        Literal   & 9/44  & 10/44 & 11/44 & 0,220 & 383,7~ms\\
+        E5 & 11/44 & 16/44 & 19/44 & 0,314 & 101,4~ms\\
         \bottomrule
     \end{tabularx}
-    \caption{Consultas con acierto entre las cinco primeras fichas y mediana de la primera posición pertinente cuando hubo acierto.}
-    \label{tab:aciertos-modos}
-\end{table}
-
-Ambos modos acertaron en las diez búsquedas por nombre. Sin mencionar el programa, la búsqueda literal no acertó en ninguna de las veinte consultas y E5 acertó en seis. Estas corresponden a cinco necesidades distintas. Solo en la creación de un USB de arranque hubo acierto con ambas formulaciones. Rufus pasó del tercer puesto al primero al reformular la tarea como «preparar un pendrive para iniciar el equipo».
-
-\begin{table}[H]
-    \centering\small
-    \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
-        \toprule
-        \textbf{Modo} & \textbf{Primera} & \textbf{Tres primeras} & \textbf{Cinco primeras} & \textbf{MRR@5}\\
-        \midrule
-        Literal   & 9/30  & 10/30 & 10/30 & 0,317\\
-        Semántico & 11/30 & 14/30 & 16/30 & 0,419\\
-        \bottomrule
-    \end{tabularx}
-    \caption{Aciertos acumulados según el número de fichas consultadas y media de la posición recíproca del primer acierto (MRR@5).}
+    \caption{Aciertos acumulados, media de la posición recíproca del primer acierto y latencia local en las 44 consultas con respuesta prevista.}
     \label{tab:busqueda-por-corte}
 \end{table}
 
-Si el usuario solo mira la primera ficha, E5 aporta dos aciertos más. Al revisar cinco, la ventaja aumenta a seis y la tasa de acierto pasa del 33,33\,\% al 53,33\,\% (tabla~\ref{tab:busqueda-por-corte}). El MRR@5 da más peso a los primeros puestos y asigna cero a cada consulta sin acierto. El \href{anexos.pdf\#comparacion-busqueda}{apartado D.5.9} detalla el cálculo y explica por qué las listas de referencia pueden dejar fuera alternativas útiles.
+Los dos modos acertaron los diez nombres. E5 resolvió cinco tareas en español y tres de sus traducciones, frente a ninguna en modo literal. También acertó una reformulación. Al pedir «editor de imágenes», solo el modo literal situó una ficha prevista entre las cinco primeras. La tasa de acierto fue del 25,00\,\% en modo literal y del 43,18\,\% con E5. El MRR@5 da más peso a los primeros puestos y asigna cero a los fallos.
 
-Para localizar un programa conocido, la búsqueda literal bastó en los diez casos. Cuando se desconoce el nombre, describir la tarea puede ayudar, aunque el resultado depende de la formulación y de los textos indexados. En otra prueba, Core respondió en modo literal durante una interrupción del servicio semántico y volvió a aplicar E5 al recuperarlo.
+La mejora tiene un límite. Para seis marcas inventadas, el modo literal devolvió siempre una lista vacía. E5 devolvió resultados en los cuatro casos en que la marca iba acompañada de una función. Por tanto, conviene conservar la búsqueda literal cuando el nombre sea imprescindible. Las cien peticiones se atendieron sin errores ni cambios de modo. El \href{anexos.pdf\#ensayo-ampliado}{apartado D.5.12} detalla los criterios y las limitaciones de las dos muestras.
 
 \section{Calidad, verificación y límites}
 \label{sec:calidad-verificacion}
 
-El objetivo~2.5 incluye mantener el servicio ante fallos y limitar el uso de recursos. Se comprobó que la interrupción de un trabajador permitía a otra réplica atender el mensaje pendiente. También se ensayaron el rechazo de destinos privados y la conservación de la parte ya indexada cuando falla el cálculo de un lote de vectores. La prueba de reentrega utilizó una fuente controlada y se contabilizó por separado.
+El \href{anexos.pdf\#alta-rf21}{ensayo del alta administrativa} reprodujo el HTTP~500 de RF-21. Desde \ruta{e716ccf9}, Core guarda una lista de plataformas vacía hasta disponer de evidencia. La misma petición devolvió HTTP~201. La prueba de recuperación del objetivo~2.5 cubre la pérdida de un trabajador en un único servidor.
 
 La \href{anexos.pdf\#matriz-trazabilidad}{matriz de trazabilidad de B.4} recoge 64 requisitos verificados en su alcance local, siete parciales y tres retirados o excluidos. Entre los aspectos abiertos están la restauración de los datos y la revisión de accesibilidad. También quedan por medir la capacidad bajo carga sostenida y el consumo energético. El \href{anexos.pdf\#sostenibilidad}{apéndice F} analiza el coste de volver a descargar los instaladores y las implicaciones sociales y éticas del servicio.
 
