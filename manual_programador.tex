@@ -42,8 +42,11 @@
 Este manual explica cómo preparar un entorno de desarrollo de Batch Downloader, ejecutar las pruebas y modificar los servicios. El \href{https://github.com/Joseleelsuper/Batch-Downloader}{repositorio de la aplicación} contiene el código y los archivos de Docker Compose. Los resultados de las pruebas se recogen en el \href{anexos.pdf\#pruebas-resultados}{apartado D.5}.
 
 \hypertarget{revision-tribunal}{}
-\textbf{Código para el tribunal.} La revisión local de \ruta{development} es
-\path{d7a7586c4aa8899e7e0ac371bf94a4e652b0b88d}. Comprueba el identificador con \verb|git rev-parse HEAD| en la copia con historial. Para ejecutar este código, construye las imágenes desde las fuentes de la entrega. Las imágenes publicadas pueden corresponder a otra revisión.
+\textbf{Código para el tribunal.} En la copia local de \ruta{development}, comprueba que \verb|git rev-parse HEAD| devuelve el identificador de la entrega.
+
+\noindent\path{d7a7586c4aa8899e7e0ac371bf94a4e652b0b88d}
+
+Construye las imágenes desde las fuentes entregadas. Las imágenes publicadas pueden corresponder a otra revisión.
 
 \subsection*{Guía de consulta}
 
@@ -311,6 +314,39 @@ python "$tfg/diagnostico_nordpass.py" tfg-pruebas \
   ../mediciones/busqueda.json --datos "$datos"
 docker compose -p tfg-pruebas down
 \end{verbatim}
+
+\subsection{Recalcular la ampliación del 28 de diciembre}
+\hypertarget{manual-ampliacion}{}
+
+Desde la revisión \ruta{d7a7586c} de la aplicación, ejecuta en Bash los dos comandos siguientes. Para recalcular los resultados solo necesitas Python~3.10 o posterior y los registros entregados.
+
+\begin{verbatim}
+d=../Batch-Downloader-Memoria/data/ensayo_2026_12_28
+python scripts/tfg/resumir_ensayos.py --datos "$d"
+\end{verbatim}
+
+En \ruta{busqueda}, comprueba que \ruta{total} se calcula con 44 consultas. Las otras seis figuran en \path{sin_respuesta}. En \ruta{descargas}, la resolución de 16 fichas y la entrega de 27 fuentes tienen denominadores distintos. El \href{anexos.pdf\#ensayo-ampliado}{apartado D.5.12} explica las diferencias.
+
+\textbf{Nueva ejecución.} Usa una copia limpia de la revisión indicada, con puertos locales, credenciales y volúmenes exclusivos. Prepara el modelo y el índice como en la prueba anterior. Mantén el planificador detenido. La resolución consulta páginas externas y la entrega solicita archivos reales. La copia debe contener las fichas y referencias de la muestra, con las URL protegidas mediante la clave del entorno de prueba. Los registros no contienen estas URL ni la base de datos. El README de la memoria detalla cómo seleccionar una muestra nueva si el catálogo ha cambiado.
+
+\begin{verbatim}
+p=tfg-ampliacion
+t=scripts/tfg
+out=../mediciones-28
+mkdir "$out"
+cp "$d/consultas.json" "$d/muestra.json" "$out/"
+docker compose -p "$p" up -d --wait --build \
+  translation-service webapp semantic-service download-worker
+python "$t/medir_busqueda.py" "$p" "$out/busqueda.json" \
+  --datos "$out"
+python "$t/medir_plataformas.py" "$p" resolucion "$out" \
+  "$out/resolucion.json"
+python "$t/medir_plataformas.py" "$p" entrega "$out" \
+  "$out/entrega.json"
+python "$t/resumir_ensayos.py" --datos "$out"
+\end{verbatim}
+
+Usa una carpeta nueva en cada ejecución. Si la comprobación inicial detecta fuentes distintas, conserva los registros anteriores y prepara otro protocolo antes de medir. Los scripts leen los archivos del ZIP sin instalarlos.
 
 \Needspace{10\baselineskip}
 \section{Migraciones y datos}

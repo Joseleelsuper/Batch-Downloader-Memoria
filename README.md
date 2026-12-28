@@ -127,7 +127,7 @@ El primer comando debe devolver `bcf07b2ac44cc76f57dc521e0d6558f758aa33fa`. En e
 <details>
 <summary><strong>Recalcular sin conexión los ensayos del 21 de diciembre de 2026</strong></summary>
 
-Los [datos del ensayo](data/ensayo_2026_12) separan la observación de la web pública, la búsqueda sobre un índice local, nueve lotes de Windows y las pruebas de componentes. Las nueve herramientas están en `Batch-Downloader/scripts/tfg/`.
+Los [datos del ensayo](data/ensayo_2026_12) separan la observación de la web pública, la búsqueda sobre un índice local, nueve lotes de Windows y las pruebas de componentes. Las herramientas están en `Batch-Downloader/scripts/tfg/`.
 
 Desde la carpeta de la memoria, con las dos carpetas de la entrega una junto a la otra, ejecuta el resumen con Python 3.10 o posterior. Solo usa la biblioteca estándar.
 
@@ -139,6 +139,27 @@ python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py
 - **Registros.** El archivo `ronda_02_tamano_05.json` corresponde a la segunda ronda de cinco aplicaciones. El lector admite los nombres anteriores y detecta duplicados. Los JSON incluyen las huellas de los ficheros verificados. Los ZIP, los instaladores, las direcciones firmadas y los datos de sesión quedan fuera de la entrega.
 - **Resultados.** El resumen coteja identificadores, primeras posiciones, revisiones, cobertura y fuentes. Calcula aciertos por grupo y modo, respuestas vacías, errores, respaldos, recuperaciones por aplicación y tiempos por fase. Conserva los valores ausentes.
 - **Versiones.** La revisión `9bbbac8` de la memoria fijó las 30 consultas y los 16 instaladores antes de medir sobre la aplicación `22d160b1a93d67a99043ebdc5d0f96d0ee9f311f`. El generador de entornos se ensayó por separado en `f72649786f8598ef8e47b6b18b0a6bf909754195` y se documenta en el apartado 4 del manual del programador y en el apartado D.5.11.
+
+</details>
+
+<details>
+<summary><strong>Verificar la entrega y los ensayos del 28 de diciembre de 2026</strong></summary>
+
+La aplicación entregada corresponde a `d7a7586c4aa8899e7e0ac371bf94a4e652b0b88d` en la rama local `development`. Los cambios posteriores a `e716ccf9` afectan a los instrumentos de medida y sus pruebas. La memoria queda abierta hasta el depósito. La revisión `0340ce5` fijó [consultas y fuentes](data/ensayo_2026_12_28) antes de ejecutar la ampliación.
+
+Desde la memoria se pueden recalcular las tablas de D.5.12 con Python 3.10 o posterior, sin acceso a la red.
+
+```bash
+python ../Batch-Downloader/scripts/tfg/resumir_ensayos.py --datos data/ensayo_2026_12_28
+```
+
+El archivo `alta.json` resume por separado el POST de RF-21, sus dos revisiones y la simulación de compatibilidad. El apartado 5 del manual del programador reproduce la selección de Maven y detalla la ejecución en línea. El recálculo comprueba los registros conservados. Para volver a observar el servicio hay que preparar un entorno de prueba, un solo trabajador y un índice completo.
+
+- **Entorno.** Se usó Docker Desktop con contenedores Linux, puertos de bucle local, modelo E5-base `d1287505`, índice `c2946a7c8debd8a995e3` y umbral 0,82. La copia del catálogo contenía aplicaciones, etiquetas, fuentes y resoluciones. Las URL se protegieron con la clave del entorno aislado. Se reutilizaron los documentos y vectores correspondientes. El campo `huellaDocumentos` identifica los pares ordenados de UUID y huella de contenido. Los servicios se construyeron desde las fuentes, con el planificador y el indexador detenidos durante la medición.
+- **Búsqueda.** `consultas.json` enumera las 30 consultas anteriores, 10 tareas traducidas, 4 textos ambiguos y 6 controles de ausencia. Antes de medir se comprobó que existían todas las fichas aceptadas. Se buscaron las seis marcas en identificadores, nombre, editor, descripciones y etiquetas. Si se usa otra copia, hay que repetir estas comprobaciones antes de cerrar las listas. `busqueda.json` conserva 4 controles y 100 respuestas. Los aciertos se calculan por modo solicitado, incluidos los errores como fallos. Las consultas sin respuesta distinguen lista vacía, falso positivo y error.
+- **Resolución.** Se eligieron cuatro fichas por cada combinación de `available` o `review` y GitHub u otra URL HTTPS. Se requirieron identificador y versiones de Winstall. Dentro de cada grupo se tomaron las primeras por `CRC32(slug), slug`. El script utiliza las estrategias reales y los datos de Winstall ya guardados. Limita la recopilación directa a 30 segundos, la validación a 96 candidatos directos y 48 alternativos, con hasta 12 resultados por vía. Las respuestas vacías de los colectores no siempre permiten conocer la causa. Las incidencias cuentan intentos de validación, no aplicaciones.
+- **Entrega.** Se recorrieron Windows, Linux y macOS en ese orden. Por sistema se tomaron tres referencias de `github_release_expanded_assets`, tres de `href` y tres de `winstall_page` (Windows) o `official_download_page` (Linux y macOS). Se ordenaron por `CRC32(a.slug), a.slug, r.id`, omitiendo fichas ya seleccionadas. Se exigieron `x86_64`, `catalog_available=1`, `catalog_downloadable=1`, `is_latest=1`, caducidad anterior a la medición, versión, nombre, direcciones inicial y protegida y entre 65 536 y 15 000 000 bytes. Se admitieron EXE o MSI, DEB, RPM, AppImage o tar comprimido con gzip, xz o bzip2, y DMG, PKG o ZIP, respectivamente. `candidate_source` describe cómo se descubrió la referencia guardada. No implica que esa estrategia se ejecutara otra vez al pedir el ZIP.
+- **Cambio de catálogo.** Para otra muestra se copian los dos protocolos a una carpeta nueva y se actualizan las fichas, las fuentes y los juicios antes de ejecutar los programas. Se mantienen los campos y tamaños de grupo, se fija `revision` al código de la medición y se registra `fijadoUTC` en ISO 8601 con zona UTC. Se versionan esos dos archivos antes del primer intento. No se distribuyen credenciales, URL protegidas, pesos, ZIP ni la base de datos de desarrollo.
 
 </details>
 
