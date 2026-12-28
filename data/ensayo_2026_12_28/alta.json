@@ -1,0 +1,57 @@
+{
+  "fecha": "2026-12-28",
+  "entorno": "Compose aislado, MySQL 8.4.13, Alembic 20261222_0026, Flyway V30",
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/api/v1/admin/apps",
+    "sesion": "administrador con CSRF",
+    "cuerpo": {
+      "name": "TFG Editor",
+      "slug": "tfg-editor",
+      "officialUrl": "https://example.org",
+      "tags": [
+        "Audio"
+      ]
+    }
+  },
+  "antes": {
+    "revision": "0b54f37204aaec314619c6b874dab5916eb63ebe",
+    "utc": "2026-12-28T18:16:31.522+00:00",
+    "http": 500,
+    "mysql": 1364,
+    "columna": "operating_systems_json",
+    "test": "AdminAppCreationMySqlTest"
+  },
+  "despues": {
+    "revision": "e716ccf95054b7c9b352fd1f4dea6849552cd30c",
+    "incidencia": "Tiempo agotado durante la importación. Se observó una espera al actualizar catalog_counters. Se comprobó que la ficha no existía antes de repetir.",
+    "utc": "2026-12-28T18:19:56.992+00:00",
+    "http": 201,
+    "lecturaMySQL": {
+      "slug": "tfg-editor",
+      "operating_systems_json": [],
+      "tag": "Audio",
+      "source": "admin",
+      "operating_system": "windows",
+      "resolution_status": "requires_manual_review",
+      "validation_status": "unchecked"
+    },
+    "simulacion": {
+      "metodo": "refresh_operating_systems",
+      "estado": "direct",
+      "validacion": "valid",
+      "confianza": "verified",
+      "plataformas": [
+        "windows"
+      ],
+      "rollback": true
+    },
+    "pruebas": {
+      "seleccion": "AdminApp*Test,CatalogArchitectureMySqlTest,CoreMySqlMigrationTest",
+      "ejecutadas": 41,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    }
+  }
+}

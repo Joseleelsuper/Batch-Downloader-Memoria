@@ -159,6 +159,13 @@ El 1 de diciembre de 2026 se ejecutó la prueba sobre \ruta{b4694fb} de \ruta{ma
 
 Con \ruta{status=all}, la consulta «custodiar las claves de mis cuentas» no obtuvo coincidencias literales. En modo semántico solo apareció la ficha prevista, Cofre, frente a Onda y Lente. Este ensayo aislado verifica el recorrido de la consulta. El apartado~\ref{sec:comparacion-busqueda} evalúa la relevancia sobre el catálogo real.
 
+\hypertarget{alta-rf21}{}
+\textbf{Comprobación posterior del alta (RF-21).} El 28 de diciembre, en la revisión \ruta{0b54f372}, se reprodujo el HTTP~500 con un administrador autenticado. MySQL~8.4.13 devolvió el error 1364. La migración de Alembic exige una lista de plataformas y el alta omitía esa columna. La petición contenía nombre, identificador legible, página oficial y la etiqueta «Audio». El administrador todavía carece de evidencia sobre los sistemas compatibles.
+
+Desde \ruta{e716ccf9}, Core inserta una lista vacía con \ruta{JSON\_ARRAY()}. En una instancia aislada con Alembic \ruta{20261222\_0026} y Flyway V30, la misma petición devolvió HTTP~201 una vez terminada la importación. Se descartó un intento intermedio que agotó la espera del cliente durante el bloqueo de los contadores del catálogo. La lectura en MySQL confirmó la lista vacía, la etiqueta y una fuente Windows pendiente de revisión y sin validar. En una transacción de prueba se simuló la evidencia de un binario válido. El recálculo del scraper añadió Windows y después se revirtió la transacción.
+
+Antes del cambio, \ruta{AdminAppCreationMySqlTest} reprodujo el error 1364. Con la corrección pasaron las 41 pruebas seleccionadas de administración, catálogo y migraciones, sin omisiones. El registro \path{data/ensayo_2026_12_28/alta.json} recoge la petición y las comprobaciones. RF-21 queda verificado en local para esta revisión. La prueba de tres fichas del 1 de diciembre conserva su procedimiento original.
+
 \subsection{Evidencias del scraper en el catálogo de diciembre}
 \label{sec:ensayo-scraper-diciembre}
 \hypertarget{scraper-diciembre}{}

@@ -41,6 +41,10 @@
 
 Este manual explica cómo preparar un entorno de desarrollo de Batch Downloader, ejecutar las pruebas y modificar los servicios. El \href{https://github.com/Joseleelsuper/Batch-Downloader}{repositorio de la aplicación} contiene el código y los archivos de Docker Compose. Los resultados de las pruebas se recogen en el \href{anexos.pdf\#pruebas-resultados}{apartado D.5}.
 
+\hypertarget{revision-tribunal}{}
+\textbf{Código para el tribunal.} La revisión local de \ruta{development} es
+\path{d7a7586c4aa8899e7e0ac371bf94a4e652b0b88d}. Comprueba el identificador con \verb|git rev-parse HEAD| en la copia con historial. Para ejecutar este código, construye las imágenes desde las fuentes de la entrega. Las imágenes publicadas pueden corresponder a otra revisión.
+
 \subsection*{Guía de consulta}
 
 \newcommand{\acceso}[1]{%
@@ -193,6 +197,17 @@ cd shared/contracts/openapi
 npx --yes --ignore-scripts @redocly/cli@1.34.22 lint \
   batch-downloader-api.yaml batch-downloader-ai-api.json
 \end{verbatim}
+
+\textbf{Alta administrativa (RF-21).} Con Docker activo, ejecuta en Bash desde la raíz de la aplicación el conjunto de pruebas del \href{anexos.pdf\#alta-rf21}{apartado D.5.7}. Comprueba que Maven no omite los casos de MySQL.
+
+\begin{verbatim}
+casos='AdminApp*Test,CatalogArchitectureMySqlTest'
+mvn -pl services/core-api -am test \
+  "-Dtest=$casos,CoreMySqlMigrationTest" \
+  -Dsurefire.failIfNoSpecifiedTests=false
+\end{verbatim}
+
+En una instancia de prueba, inicia sesión como administrador y envía a \path{POST /api/v1/admin/apps} el cuerpo de \path{data/ensayo_2026_12_28/alta.json} con la sesión y el token CSRF vigentes. Comprueba el HTTP~201, la etiqueta «Audio» y la lista vacía en \path{software_apps.operating_systems_json}. La fuente inicial queda pendiente de revisión. El formulario no pide al administrador que declare compatibilidad.
 
 \subsection{Probar la búsqueda semántica con tres fichas}
 \label{guia-demo}
