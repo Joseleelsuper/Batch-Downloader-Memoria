@@ -528,3 +528,102 @@ Los dos comandos de \href{manual_programador.pdf\#entornos-instalacion}{preparac
 \end{enumerate}
 
 \textbf{Resultado del ensayo.} El 21 de diciembre de 2026 se compararon dos instalaciones nuevas creadas con \ruta{f7264978}. Ambas usaron los mismos puertos y nombres de bases de datos. Cada una recibió 18 credenciales distintas. Al repetir la inicialización, los ocho archivos permanecieron idénticos en cada instalación. El fichero \path{entorno.json} recoge los resultados sin revelar las credenciales.
+
+\subsection{Ampliación bilingüe y recuperación por plataforma}
+\label{sec:ampliacion-diciembre}
+\hypertarget{ensayo-ampliado}{}
+
+El 28 de diciembre de 2026 se ejecutó el código de \ruta{d7a7586c} en un proyecto Docker Compose aislado. La revisión \ruta{0340ce5} de la memoria fijó las consultas, los juicios de pertinencia, las fichas y las fuentes antes de medir. Los registros están en \path{data/ensayo_2026_12_28/}. Se conservan por separado las mediciones de \ruta{22d160b1} del 21 de diciembre.
+
+La copia incluía 14\,711 aplicaciones, 66\,035 etiquetas, 44\,419 fuentes y 117\,754 resoluciones históricas. De las fichas, 14\,127 figuraban disponibles y 584 en revisión. El índice \ruta{c2946a7c8debd8a995e3} cubría todas las aplicaciones. Coincidían con el ensayo anterior la huella de los documentos activos, la revisión de E5 y el umbral de 0,82. La comprobación de esos valores antes y después de buscar permite detectar un cambio de índice durante la prueba.
+
+\subsubsection{Búsqueda en español e inglés}
+
+Se conservaron los treinta textos de D.5.9 y se tradujeron al inglés las diez tareas sin cambiar las respuestas admitidas. Se añadieron cuatro consultas ambiguas. Para «capturar el escritorio» y \emph{desktop capture} se aceptaron tanto grabadores como capturadores de imágenes. Para «editor de imágenes» e \emph{image editor} se admitieron editores de fotografías y de gráficos vectoriales. Las listas de \path{consultas.json} contienen los identificadores aceptados en cada caso.
+
+Se alternó el orden de los modos entre consultas tras cuatro peticiones de control. Cada modo recibió una vez cada texto con los mismos filtros y cinco plazas en la primera página. La tabla~\ref{tab:ampliacion-busqueda} usa el primer acierto y el MRR@5 definidos en D.5.9. La mediana mide la petición completa desde el cliente local. El registro \path{busqueda.json} permite comprobar cada posición.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Grupo & \(n\) & Puesto 1 & Hasta 3 & Hasta 5 & MRR@5\\
+\midrule
+Nombres & 10 & 9/9 & 10/10 & 10/10 & 0,950/0,950\\
+Tareas en español & 10 & 0/1 & 0/3 & 0/5 & 0,000/0,207\\
+Tareas en inglés & 10 & 0/0 & 0/2 & 0/3 & 0,000/0,125\\
+Reformulaciones & 10 & 0/1 & 0/1 & 0/1 & 0,000/0,100\\
+Ambiguas & 4 & 0/0 & 0/0 & 1/0 & 0,050/0,000\\
+\midrule
+Total & 44 & 9/11 & 10/16 & 11/19 & 0,220/0,314\\
+\bottomrule
+\end{tabularx}
+\caption{Aciertos acumulados y MRR@5. Cada pareja indica el valor literal a la izquierda y el semántico a la derecha.}
+\label{tab:ampliacion-busqueda}
+\end{table}
+
+Los dos modos acertaron en diez consultas. E5 acertó en otras nueve y el modo literal en una que E5 perdió, «editor de imágenes», con GIMP en quinto lugar. En 24 consultas ninguno alcanzó una ficha de referencia. La mediana fue de 383,7~ms en literal y 101,4~ms en semántico. Una observación por texto y modo no permite extrapolar la latencia a un servicio con usuarios concurrentes. Las veinte tareas expresan diez necesidades emparejadas. La diferencia entre idiomas puede depender de la traducción y de las descripciones del catálogo.
+
+\textbf{Consultas sin respuesta esperada.} En seis textos adicionales se exigió una marca ficticia. Se comprobó su ausencia en identificadores, nombre, editor, descripciones y etiquetas. El éxito requería cero resultados. Estos casos se excluyeron del MRR y de los aciertos por rango. El modo literal devolvió seis listas vacías y E5 dos. E5 no propuso coincidencias para las dos marcas aisladas, pero sí para las cuatro acompañadas de una función, como \emph{Velsorqa audio editor}. Son cuatro falsos positivos a nivel de consulta. La mediana de estos seis casos fue de 378,3 y 99,6~ms, respectivamente. Las cien peticiones evaluadas devolvieron HTTP~200. Ninguna de las cincuenta consultas semánticas activó el respaldo literal.
+
+\subsubsection{Resolución de fichas sin exigir una descarga previa}
+
+Se eligieron cuatro fichas por combinación de estado inicial (disponible o en revisión) y página de partida (repositorio de GitHub u otra página HTTPS). Se ordenaron por el CRC32 del identificador legible y, en caso de empate, por dicho identificador. Se exigieron datos de versiones de Winstall. La selección equilibrada sobrerrepresenta las fichas en revisión y permite estudiar qué ocurre cuando falta un candidato previamente aceptado.
+
+Para cada ficha se ejecutaron en paralelo dos vías del scraper. La directa examinó las publicaciones de GitHub o el HTML y sus páginas de descarga, con Playwright si era necesario. La alternativa validó los enlaces de las versiones guardadas de Winstall. Se aplicaron los filtros de compatibilidad y publicación tras eliminar duplicados. Se midió una pasada sin guardar resultados en el catálogo, renovar candidatos ni programar reintentos. Un candidato apto en esta fase todavía puede fallar en la transferencia.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+Página inicial & Fichas & Con archivo & Windows & Linux & macOS & Mediana\\
+\midrule
+GitHub & 8 & 4 & 4 & 2 & 1 & 2,67~s\\
+Otras webs & 8 & 3 & 3 & 0 & 0 & 1,86~s\\
+\midrule
+Total & 16 & 7 & 7 & 2 & 1 & 2,50~s\\
+\bottomrule
+\end{tabularx}
+\caption{Fichas con algún candidato apto por plataforma y tiempo de resolución por ficha. Las columnas de plataformas se solapan.}
+\label{tab:resolucion-plataformas}
+\end{table}
+
+Se obtuvo algún candidato en siete de las ocho fichas disponibles y en ninguna de las ocho en revisión. La vía alternativa aportó resultados en siete fichas y la directa en tres de esas mismas siete. De las 111 validaciones intentadas, 64 correspondieron a la vía directa y 47 a la alternativa. Los motivos de rechazo más frecuentes fueron la extensión \ruta{.html} (10), el estado HTTP~404 (9) y la recepción de HTML en lugar del archivo (7). Una ficha puede acumular varios rechazos y terminar con un candidato apto. Las trazas de \path{resolucion.json} distinguen descartes previos, rechazos y errores. La falta de candidatos por sí sola no acredita que el editor carezca de instalador.
+
+\subsubsection{Entrega de fuentes anunciadas como descargables}
+
+La segunda muestra parte de 27 referencias concretas de \path{muestra.json}, nueve por plataforma. Se exigió arquitectura \ruta{x86\_64}, marca de última versión, tamaño anunciado entre 65\,536 y 15\,000\,000 bytes y validación caducada para forzar la comprobación al solicitar el archivo. Se tomaron tres referencias por vía de descubrimiento y sistema, sin repetir ficha. La selección favorece archivos pequeños y fuentes ya conocidas. No constituye una segunda fase sobre las mismas 16 fichas.
+
+Un solo trabajador procesó los encargos individuales de forma sucesiva con una sesión por plataforma. Se comprobaron los 27 ZIP mediante el procedimiento de D.5.10. Para Linux se contrastaron además el componente, la receta, la lista de recursos y las huellas de \path{checksums.sha256}. Los accesos \ruta{.url} se comprobaron sin seguirlos. No se extrajo, ejecutó ni instaló ningún programa.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lXrrrrr@{}}
+\toprule
+Sistema & Origen del enlace & \(n\) & Archivo & Acceso & Fallo & Mediana\\
+\midrule
+Windows & GitHub & 3 & 3 & 0 & 0 & 5,87~s\\
+ & Enlace HTML & 3 & 2 & 1 & 0 & 4,09~s\\
+ & Winstall & 3 & 3 & 0 & 0 & 3,05~s\\
+\midrule
+Linux & GitHub & 3 & 3 & 0 & 0 & 5,14~s\\
+ & Enlace HTML & 3 & 2 & 1 & 0 & 3,77~s\\
+ & Página de descarga & 3 & 3 & 0 & 0 & 4,27~s\\
+\midrule
+macOS & GitHub & 3 & 3 & 0 & 0 & 5,46~s\\
+ & Enlace HTML & 3 & 3 & 0 & 0 & 4,35~s\\
+ & Página de descarga & 3 & 3 & 0 & 0 & 4,28~s\\
+\midrule
+Total & Todas las vías & 27 & 25 & 2 & 0 & 4,59~s\\
+\bottomrule
+\end{tabularx}
+\caption{Resultado por fuente y mediana hasta el último byte del ZIP. «Fallo» indica que no se recibió ni archivo verificado ni acceso manual válido.}
+\label{tab:entrega-plataformas}
+\end{table}
+
+En Windows y Linux se verificaron ocho archivos de nueve (88,89\,\%) y en macOS nueve de nueve. Las medianas por sistema fueron 4,28, 4,59 y 5,16~s. En RVTools (Windows) la revalidación recibió HTTP~404 y en FCEUX (Linux), HTTP~618. En ambos casos se entregó un acceso manual. Dos fichas de EShare remitieron al mismo archivo de macOS. Por ello, las 25 entregas verificadas (92,59\,\%) corresponden a 24 huellas distintas.
+
+En Linux se registraron tres recetas RPM, tres DEB y dos manuales. Estas últimas corresponden a los archivos comprimidos de Hatch y Vizb recibidos íntegramente. Se cuentan como archivos, aunque su instalación requiera intervención. El registro \path{entrega.json} conserva para cada trabajo los tiempos, los errores, el resultado y las huellas. Ninguna de estas proporciones estima el porcentaje descargable de todo el catálogo.

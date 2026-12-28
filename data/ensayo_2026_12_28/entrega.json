@@ -1,0 +1,2403 @@
+{
+  "revision": "d7a7586c4aa8899e7e0ac371bf94a4e652b0b88d",
+  "inicioUTC": "2026-12-28T18:23:43.454+00:00",
+  "resultados": [
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:23:44.289+00:00",
+      "s": {
+        "aceptacion": 0.228401,
+        "preparacion": 5.582084,
+        "cliente": 0.27725,
+        "total": 5.872644
+      },
+      "elementos": [
+        {
+          "slug": "orwell-coder-goshare",
+          "appId": "81572bc2-ffdd-4f62-86bf-e315cf03d889",
+          "sourceRef": "539c01aa-3e70-4c5c-b92b-70e1e42713d1",
+          "sistema": "windows",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 9423872,
+          "sha256": "11887ef986eed290d6b728af96b075840d6db6ab623a6221110593e08c950493",
+          "formato": ".exe"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:23:50.162+00:00",
+      "zip": {
+        "bytes": 9426350,
+        "sha256": "038c82f90dc08794d50e212bacd56e3bf95288ffdc11d78972bc01a80714e942",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.08031362,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.08031362
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.971364655,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.971364655
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 1.02198966,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.02198966
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 0.000199075,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 0.000199075
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.169821037,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.169821037
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:23:50.288+00:00",
+      "s": {
+        "aceptacion": 0.025408,
+        "preparacion": 4.208843,
+        "cliente": 0.057578,
+        "total": 4.280314
+      },
+      "elementos": [
+        {
+          "slug": "dig-pwautologin",
+          "appId": "547e6014-de2d-4324-bc9c-fc5ef8e47d52",
+          "sourceRef": "8f5aa7e4-b777-418e-a0b3-0d6f0a5ffc50",
+          "sistema": "windows",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 2629632,
+          "sha256": "4ff6b573c1500cc34d767abfa28880542ffc7e551808c9b8c4acbfc05e2b657d",
+          "formato": ".msi"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:23:54.568+00:00",
+      "zip": {
+        "bytes": 2631103,
+        "sha256": "79f22e4f921b03adbb8e8891610597e4ac9abbbc38cff1d5b7eca478463a854d",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 0.99967613,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 0.99967613
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 1.551183695,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.551183695
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.341710916,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.341710916
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.2522e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.2522e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.06026336,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.06026336
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:23:54.626+00:00",
+      "s": {
+        "aceptacion": 0.01735,
+        "preparacion": 6.174609,
+        "cliente": 0.028026,
+        "total": 6.215587
+      },
+      "elementos": [
+        {
+          "slug": "microsoft-directx-toolkit-xwbtool",
+          "appId": "3ad068bf-09df-4634-ba50-1c1d8ae8a1bb",
+          "sourceRef": "bbba7c04-ac78-47f8-b0fa-a9b200c0e7d6",
+          "sistema": "windows",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 127864,
+          "sha256": "cfeddaf86b2a55b3497fbbc5757d218b25a75dd731547fd6cb7fd5ffc5688b7f",
+          "formato": ".exe"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:00.842+00:00",
+      "zip": {
+        "bytes": 128925,
+        "sha256": "63de49b44a8b502270f53b2687ca838dd49883a2107d0085443d2b155e6700d4",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.002081117,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.002081117
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 2.954442868,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 2.954442868
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.328735153,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.328735153
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.8445e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.8445e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.043170643,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.043170643
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:00.872+00:00",
+      "s": {
+        "aceptacion": 0.028976,
+        "preparacion": 4.024354,
+        "cliente": 0.040619,
+        "total": 4.094651
+      },
+      "elementos": [
+        {
+          "slug": "robware-rvtools",
+          "appId": "4696171a-a458-432d-a2c5-5fa136fb5f29",
+          "sourceRef": "15136b34-94c2-4b97-a112-7b0c05fdc9f7",
+          "sistema": "windows",
+          "manual": true,
+          "verificado": false,
+          "estado": "FAILED",
+          "error": "source_revalidation_http_404"
+        }
+      ],
+      "http": 202,
+      "estado": "MANUAL_ONLY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:04.967+00:00",
+      "zip": {
+        "bytes": 1212,
+        "sha256": "ba48070a81a761b5626d63e6d1e632f35b9d0e2fe6bae4cf1ee5f4b912b99999",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.180262578,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.180262578
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.87460128,
+          "resultados": {
+            "rejected": {
+              "n": 1,
+              "s": 0.87460128
+            }
+          }
+        },
+        "transfer": {
+          "n": 0,
+          "s": null,
+          "resultados": {}
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.6511e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.6511e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.175344733,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.175344733
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:05.059+00:00",
+      "s": {
+        "aceptacion": 0.028841,
+        "preparacion": 3.54059,
+        "cliente": 0.058683,
+        "total": 3.609779
+      },
+      "elementos": [
+        {
+          "slug": "scs-alpha",
+          "appId": "3214cf8b-413e-49c2-90a1-cd60e28d130d",
+          "sourceRef": "9c5691c7-b242-446d-bc87-395403aa1304",
+          "sistema": "windows",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 6459210,
+          "sha256": "e5641b143a2a6d5d9afaacf7235c1832fde0fb8aaf7b6d3e416f30c2f847baa1",
+          "formato": ".exe"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:08.669+00:00",
+      "zip": {
+        "bytes": 6461233,
+        "sha256": "ad4b3c11f14dd0a67fcce425db8897ecea6a7b9b0349996ec547c49a93f5e76b",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 0.99916992,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 0.99916992
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.423167512,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.423167512
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.364042569,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.364042569
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.4237e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.4237e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.105123606,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.105123606
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:08.733+00:00",
+      "s": {
+        "aceptacion": 0.037339,
+        "preparacion": 5.429377,
+        "cliente": 0.094907,
+        "total": 5.558995
+      },
+      "elementos": [
+        {
+          "slug": "oire-sic",
+          "appId": "97ecda25-12e2-4371-b3e4-4a7bf1ad5b51",
+          "sourceRef": "4fe16f83-4b54-4edd-8e3b-2b12842b42b6",
+          "sistema": "windows",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 11249469,
+          "sha256": "9cba82e7a806647915ef882ab3fde5626dfe15f7228a96c8ea387af603c8ee8f",
+          "formato": ".exe"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:14.292+00:00",
+      "zip": {
+        "bytes": 11252279,
+        "sha256": "821834258692015cefb46602306e90b5fa313bc26d61e0476cfc26466eaae311",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.014572938,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.014572938
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.498236007,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.498236007
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 1.558756709,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.558756709
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.0073e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.0073e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.220328218,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.220328218
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:14.347+00:00",
+      "s": {
+        "aceptacion": 0.014743,
+        "preparacion": 2.978406,
+        "cliente": 0.040398,
+        "total": 3.049838
+      },
+      "elementos": [
+        {
+          "slug": "syndicode-infekt",
+          "appId": "83c7d469-6b48-432c-a788-8bb3e4cc2f9f",
+          "sourceRef": "36beac53-78d5-4af3-b7a2-e98103377b6c",
+          "sistema": "windows",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 3657990,
+          "sha256": "1e2cf1653b4cc8e1dbb724c3ea0db99d51e4985e6a1d2aa20d883b6b917d2aa6",
+          "formato": ".exe"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:17.397+00:00",
+      "zip": {
+        "bytes": 3659636,
+        "sha256": "8092804c007e85c2dcd47bbc62d833b76e2dca9bc420a7b6ff86ec146d664320",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.003796301,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.003796301
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.112379591,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.112379591
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.333207503,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.333207503
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 5.4733e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 5.4733e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.068810764,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.068810764
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:17.448+00:00",
+      "s": {
+        "aceptacion": 0.016811,
+        "preparacion": 2.804939,
+        "cliente": 0.053522,
+        "total": 2.86949
+      },
+      "elementos": [
+        {
+          "slug": "vovsoft-regexextractor",
+          "appId": "85efd774-7c73-4036-a090-e8a0a69c27cb",
+          "sourceRef": "f768c264-f857-4a95-8a4d-a21834bc61dd",
+          "sistema": "windows",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 3650760,
+          "sha256": "7c78120f09edc6167e19fe18fc577e923291e8584d2cbb7a3cce54708aca574c",
+          "formato": ".exe"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:20.318+00:00",
+      "zip": {
+        "bytes": 3652392,
+        "sha256": "dbc26cfd66484b1e6759ee9124d59478a33fb21af69580e9b6039b8ae91dc4b3",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.002488406,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.002488406
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.149591386,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.149591386
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.302471739,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.302471739
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 2.8692e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 2.8692e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.056029518,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.056029518
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:20.375+00:00",
+      "s": {
+        "aceptacion": 0.014891,
+        "preparacion": 7.101776,
+        "cliente": 0.1663,
+        "total": 7.314844
+      },
+      "elementos": [
+        {
+          "slug": "falcosoft-vstmididriver",
+          "appId": "0aac8452-53df-4044-9d63-92f85d5c94d1",
+          "sourceRef": "a1fc4ee1-35af-4ac6-a81a-5cdbe1fa70e3",
+          "sistema": "windows",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 594560,
+          "sha256": "33313ea54ea53480258fdfcc3067b3a5c1b3112d16feaacb0f749772594a1543",
+          "formato": ".exe"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:27.690+00:00",
+      "zip": {
+        "bytes": 595704,
+        "sha256": "8aa30e0d38c2deb7fab8ec1ca00b50f4e795611e35ff86c07be27adeee89fcca",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.001846408,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.001846408
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 4.263748785,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 4.263748785
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.285970386,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.285970386
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 2.7792e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 2.7792e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.053852886,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.053852886
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:27.738+00:00",
+      "s": {
+        "aceptacion": 0.052575,
+        "preparacion": 9.88209,
+        "cliente": 0.069928,
+        "total": 9.98455
+      },
+      "elementos": [
+        {
+          "slug": "jetbrains-teamcitycli",
+          "appId": "7bffcd70-ec26-489b-8908-d16e3b0543e3",
+          "sourceRef": "9a2c8ffd-5b9f-4b4b-80d4-b07de588b55a",
+          "sistema": "linux",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 7160882,
+          "sha256": "cb409f9fcefdc57d6747a2ea09e3483578869c170280df696be7ad9b7a55f316",
+          "formato": ".rpm",
+          "receta": "rpm"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:37.723+00:00",
+      "zip": {
+        "bytes": 7258427,
+        "sha256": "9e26feee82bc986a56caa3a346d5510728f0b22ecf38f8b8702a05b4c48195ac",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.111971458,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.111971458
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 5.254577708,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 5.254577708
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 1.126936817,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.126936817
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 2.7895e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 2.7895e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.146460238,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.146460238
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:37.779+00:00",
+      "s": {
+        "aceptacion": 0.017803,
+        "preparacion": 4.515689,
+        "cliente": 0.053059,
+        "total": 4.594795
+      },
+      "elementos": [
+        {
+          "slug": "excelano-xsync",
+          "appId": "b30e9aa0-43da-43e7-b45a-65a31d297d61",
+          "sourceRef": "ee34c139-4666-41d0-9c7d-849228620ad6",
+          "sistema": "linux",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 3119240,
+          "sha256": "b86bb9fc3f6066aa79a21a526ab8d7ff488589faf7aa5cef42e2f8c409cdf8b9",
+          "formato": ".deb",
+          "receta": "deb"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:42.374+00:00",
+      "zip": {
+        "bytes": 3216140,
+        "sha256": "5a65469b668e41339ce44948bae594f8a85bb8d55c38212649ab99b7a762c249",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.002536739,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.002536739
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 1.881325945,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.881325945
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.387462023,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.387462023
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.0381e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.0381e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.065203291,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.065203291
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:42.431+00:00",
+      "s": {
+        "aceptacion": 0.01463,
+        "preparacion": 5.080775,
+        "cliente": 0.045966,
+        "total": 5.137286
+      },
+      "elementos": [
+        {
+          "slug": "openclicollective-slack-chat-cli",
+          "appId": "2bf200b4-8cb7-4f02-8b31-61d77fd97526",
+          "sourceRef": "cfb307b6-ca31-41ad-981e-fcd4f9a4dc1f",
+          "sistema": "linux",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 4161192,
+          "sha256": "fd323ba2bfd4dbf8e6e4836ed634c60261c5c878b1fe6ed75458b555f24b9a59",
+          "formato": ".deb",
+          "receta": "deb"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:47.568+00:00",
+      "zip": {
+        "bytes": 4258311,
+        "sha256": "a6eb6125ee3fc3e62413a201466efea56dbc8a079e5a4aa240fe419ceae15aec",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.002572654,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.002572654
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 1.964816777,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.964816777
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.535764734,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.535764734
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.8048e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.8048e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.067119613,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.067119613
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:47.626+00:00",
+      "s": {
+        "aceptacion": 0.015014,
+        "preparacion": 3.733777,
+        "cliente": 0.030842,
+        "total": 3.774379
+      },
+      "elementos": [
+        {
+          "slug": "fceux-fceux",
+          "appId": "ead53770-d422-43e8-9ef7-81df24ad82c3",
+          "sourceRef": "3414f3b9-71fd-4554-a13c-eb54f8666c87",
+          "sistema": "linux",
+          "manual": true,
+          "verificado": false,
+          "estado": "FAILED",
+          "error": "source_revalidation_http_618"
+        }
+      ],
+      "http": 202,
+      "estado": "MANUAL_ONLY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:51.400+00:00",
+      "zip": {
+        "bytes": 1163,
+        "sha256": "d4aa6db73bad99a58d39c2c82b00a83665f1d11e9126d7c49985507f97437cc1",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.016846869,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.016846869
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 1.028266817,
+          "resultados": {
+            "rejected": {
+              "n": 1,
+              "s": 1.028266817
+            }
+          }
+        },
+        "transfer": {
+          "n": 0,
+          "s": null,
+          "resultados": {}
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.5e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.5e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.076952207,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.076952207
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:51.476+00:00",
+      "s": {
+        "aceptacion": 0.025125,
+        "preparacion": 3.567627,
+        "cliente": 0.034066,
+        "total": 3.63565
+      },
+      "elementos": [
+        {
+          "slug": "nicesoftware-amazondcvvirtualdisplay",
+          "appId": "54d74484-dcac-4894-a4ea-8c5f5a0c0fc4",
+          "sourceRef": "8032d31d-058d-4dd9-8567-0439b13d01c3",
+          "sistema": "linux",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 2268704,
+          "sha256": "c10e3b0badffea9235f3b61aa024c51f3d3d175b3d5b5de384b4a5cfa9f60fda",
+          "formato": ".rpm",
+          "receta": "rpm"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:24:55.111+00:00",
+      "zip": {
+        "bytes": 2365748,
+        "sha256": "831d3195b42ebf87af8219cc8997654eaa730eabfeab734632e1a42684782104",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.003358968,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.003358968
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.236485056,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.236485056
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.49462596,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.49462596
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 4.0766e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 4.0766e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.112177425,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.112177425
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:24:55.146+00:00",
+      "s": {
+        "aceptacion": 0.013356,
+        "preparacion": 6.159385,
+        "cliente": 0.05656,
+        "total": 6.250522
+      },
+      "elementos": [
+        {
+          "slug": "pypa-hatch",
+          "appId": "24864905-270e-416d-8da2-a60fa49335d7",
+          "sourceRef": "30040b21-3b13-4f94-83e0-bd7141dc0322",
+          "sistema": "linux",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 1888005,
+          "sha256": "8bbfa2464773e159c2b90126267455848871522f24478c7570328cc96b7caa03",
+          "formato": ".gz",
+          "receta": "manual"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:01.396+00:00",
+      "zip": {
+        "bytes": 1984864,
+        "sha256": "913d22ab3b6586940588732ff2326e3e7f724c252cb072bd171405121417657f",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.016403028,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.016403028
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 2.527828156,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 2.527828156
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.392286438,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.392286438
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 2.7439e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 2.7439e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.154798415,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.154798415
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:01.459+00:00",
+      "s": {
+        "aceptacion": 0.020399,
+        "preparacion": 5.407711,
+        "cliente": 0.065643,
+        "total": 5.491588
+      },
+      "elementos": [
+        {
+          "slug": "goptics-vizb",
+          "appId": "86b67d64-ba66-4188-9038-7ffe5f00c17e",
+          "sourceRef": "9903c8e9-f905-44a4-ba16-9569db5f38e1",
+          "sistema": "linux",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 5193056,
+          "sha256": "d7072562e79975215aedd14d54bd8109fd09894712858134d8cb1dc37dbb40b2",
+          "formato": ".gz",
+          "receta": "manual"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:06.950+00:00",
+      "zip": {
+        "bytes": 5290376,
+        "sha256": "afa372074749c04da0f12d83fcf78d2a5bcf00c586e9f58109d2ae86bd098d80",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.040704224,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.040704224
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 1.822601123,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.822601123
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.623115089,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.623115089
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.155e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.155e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.080931961,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.080931961
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:07.030+00:00",
+      "s": {
+        "aceptacion": 0.014739,
+        "preparacion": 4.185633,
+        "cliente": 0.075668,
+        "total": 4.270903
+      },
+      "elementos": [
+        {
+          "slug": "mongodb-mongodbcli",
+          "appId": "52dbae7b-b9b3-4804-99c6-f9e1e9771483",
+          "sourceRef": "13fb0ffd-c99d-4d9c-bf72-366d71c8bbeb",
+          "sistema": "linux",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 6443942,
+          "sha256": "b93a0fa594aa5d9244b072d2aeb5fa9ad399bd99767810844ff93c975266ce3c",
+          "formato": ".deb",
+          "receta": "deb"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:11.301+00:00",
+      "zip": {
+        "bytes": 6541419,
+        "sha256": "65e719806e107c5d230441658e02094b8b08dbdb1a8d1059d6deb7079f412f40",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.005526819,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.005526819
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.479215349,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.479215349
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 1.302951275,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.302951275
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 2.7665e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 2.7665e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.065539867,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.065539867
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:11.373+00:00",
+      "s": {
+        "aceptacion": 0.038302,
+        "preparacion": 3.671963,
+        "cliente": 0.0711,
+        "total": 3.753744
+      },
+      "elementos": [
+        {
+          "slug": "electronicteam-serialoverethernet",
+          "appId": "0ce2d360-8c31-45e2-8d2b-12069d464cd3",
+          "sourceRef": "c390a82c-5715-4cb4-8851-cd3ecb119c5a",
+          "sistema": "linux",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 3250918,
+          "sha256": "9e6c852481c86bb6072e1efeb019a498eeab51b32202fca1c4de39eeaff40ab0",
+          "formato": ".rpm",
+          "receta": "rpm"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:15.126+00:00",
+      "zip": {
+        "bytes": 3347956,
+        "sha256": "04dc6465927b542d809c12729b1b3756f4ae8308c1d54749b52e76ae2d74b625",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.015465192,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.015465192
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.211715885,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.211715885
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.382538401,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.382538401
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 4.9934e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 4.9934e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.212034337,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.212034337
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:15.182+00:00",
+      "s": {
+        "aceptacion": 0.024739,
+        "preparacion": 7.289922,
+        "cliente": 0.068068,
+        "total": 7.387325
+      },
+      "elementos": [
+        {
+          "slug": "cycl0o0-opendeezer",
+          "appId": "122ec5b1-017a-40be-9983-83b19e1ae44e",
+          "sourceRef": "6b8de160-4958-4f2a-acb8-f0549669e308",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 9915011,
+          "sha256": "e1cfac756207648afd5a5bc0b10ee9728eed929cca0e9133f8fb93f5a53e12d6",
+          "formato": ".zip"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:22.569+00:00",
+      "zip": {
+        "bytes": 9917638,
+        "sha256": "c44c4903f5ed5147452ff56ff380946e29661ae3e931d794bb8dcb5ab4ccaae3",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 0.999430305,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 0.999430305
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 3.08106997,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 3.08106997
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.922182601,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.922182601
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.0605e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.0605e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.177002057,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.177002057
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:22.639+00:00",
+      "s": {
+        "aceptacion": 0.013911,
+        "preparacion": 5.072775,
+        "cliente": 0.058045,
+        "total": 5.157777
+      },
+      "elementos": [
+        {
+          "slug": "eladser-mtop",
+          "appId": "c19c58c9-9a8e-49c1-8b99-2885e273f367",
+          "sourceRef": "7eb76a2b-a8a5-4e78-9059-d9f8535ac0d4",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 3356389,
+          "sha256": "221f49bf6daa33b05fff44f3b930468ffbb4dd6a0a059c4a113bec4b15686d55",
+          "formato": ".zip"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:27.797+00:00",
+      "zip": {
+        "bytes": 3358004,
+        "sha256": "9914bc683f70666d16334b9a57d42e3cc1a5c183c4abab79dd0cf2e72a1ec610",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.004461398,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.004461398
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 1.579240136,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.579240136
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.588977322,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.588977322
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.0783e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.0783e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.081154179,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.081154179
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:27.832+00:00",
+      "s": {
+        "aceptacion": 0.01598,
+        "preparacion": 5.41551,
+        "cliente": 0.01508,
+        "total": 5.462324
+      },
+      "elementos": [
+        {
+          "slug": "snesnopic-flacoutcpp",
+          "appId": "457b89fd-95d0-4b50-9fdd-25d4357a6a34",
+          "sourceRef": "bae4187a-e6bd-4225-84e9-4b7d5ba277c2",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 110344,
+          "sha256": "09fadd3a77bde17d1e10df3fcdb2b3485ee85b91ad56318cc68de5c6592dbf3c",
+          "formato": ".zip"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:33.294+00:00",
+      "zip": {
+        "bytes": 111455,
+        "sha256": "767e47b3c1750757cf3551385563355b82745d8cd0ea86dfd40b065f7bdfa7be",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 0.99836738,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 0.99836738
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 2.435135602,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 2.435135602
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.35271582,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.35271582
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.5783e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.5783e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.057007866,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.057007866
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:33.385+00:00",
+      "s": {
+        "aceptacion": 0.104894,
+        "preparacion": 4.258468,
+        "cliente": 0.054472,
+        "total": 4.349113
+      },
+      "elementos": [
+        {
+          "slug": "eshare-eshare-exe",
+          "appId": "23cd5581-085b-4e4d-b758-040c12d49adc",
+          "sourceRef": "4b57c796-acf1-4b15-b821-702e541c835a",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 7781951,
+          "sha256": "96ddb0e8370868d9e9315519944c04bbcdf8ce5460e32983c4daaab6e562b676",
+          "formato": ".dmg"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:37.734+00:00",
+      "zip": {
+        "bytes": 7784237,
+        "sha256": "68ad43aa8d3e29981f898318d0bc27873f38f9a298d2d8c62e79250b62190423",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.01198437,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.01198437
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.228086825,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.228086825
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.595975968,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.595975968
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.7622e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.7622e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.377119007,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.377119007
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:37.776+00:00",
+      "s": {
+        "aceptacion": 0.015664,
+        "preparacion": 3.529471,
+        "cliente": 0.052446,
+        "total": 3.592148
+      },
+      "elementos": [
+        {
+          "slug": "eshare-eshare",
+          "appId": "905dd122-25e9-4460-af83-10d0494a99aa",
+          "sourceRef": "dab4db5a-7618-4129-8761-4a737b29240b",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 7781951,
+          "sha256": "96ddb0e8370868d9e9315519944c04bbcdf8ce5460e32983c4daaab6e562b676",
+          "formato": ".dmg"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:41.368+00:00",
+      "zip": {
+        "bytes": 7784237,
+        "sha256": "5f898d68bf28c3b82eea3f06ae74d6629ae909d9eca5dbbcb055e1662af3dca6",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 0.995243448,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 0.995243448
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.14851607,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.14851607
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.472268937,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.472268937
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.057e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.057e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.103283155,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.103283155
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:41.427+00:00",
+      "s": {
+        "aceptacion": 0.013016,
+        "preparacion": 5.294697,
+        "cliente": 0.120172,
+        "total": 5.424704
+      },
+      "elementos": [
+        {
+          "slug": "opensourcephysics-tracker",
+          "appId": "f5615597-2fab-4b0a-8f93-fa36989e0468",
+          "sourceRef": "85267381-53a5-4b15-ad1c-a947a1f449f8",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 14856396,
+          "sha256": "276efe5ce592c5b5298d2c047cacf1b783ef2d9afcc20ccc58b298e645a370f9",
+          "formato": ".dmg"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:46.852+00:00",
+      "zip": {
+        "bytes": 14859811,
+        "sha256": "409a94a35dceaac96c76cec54b0c7ebf2e9a5d55e4397b64a72ed9c58e596d9e",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.003674333,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.003674333
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.774528739,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.774528739
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 1.289938158,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.289938158
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.1537e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.1537e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.178854021,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.178854021
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:46.983+00:00",
+      "s": {
+        "aceptacion": 0.042072,
+        "preparacion": 5.396641,
+        "cliente": 0.086141,
+        "total": 5.517004
+      },
+      "elementos": [
+        {
+          "slug": "transmission-transmission",
+          "appId": "11f36c89-1af6-4dcf-a690-0c2d04b7c7d2",
+          "sourceRef": "37ecc5ae-3208-4328-a974-d657eb0a1622",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 11186296,
+          "sha256": "d622736c19990262f2ab12183e1acaa5b0dad5777ddc7db0a187c06e035a7e1a",
+          "formato": ".dmg"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:52.500+00:00",
+      "zip": {
+        "bytes": 11189087,
+        "sha256": "0acdebc96657e1fa8813b5fae4e149a00db4c7e1444ab64431ecc6ab05e52566",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.00984444,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.00984444
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 1.818556754,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 1.818556754
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.762623843,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.762623843
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.87e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.87e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.164841309,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.164841309
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:52.580+00:00",
+      "s": {
+        "aceptacion": 0.012074,
+        "preparacion": 4.202049,
+        "cliente": 0.064176,
+        "total": 4.277776
+      },
+      "elementos": [
+        {
+          "slug": "rojetto-reneo-bone",
+          "appId": "de6ac550-43ce-4c47-a976-fdd7798a9b8f",
+          "sourceRef": "6a3a2b7e-8eea-4fb4-8e3e-baec637090de",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 5421861,
+          "sha256": "e244d78d61e9e449d0b9a4f2316b2108ec1908899687bbcc9880d1c4e520e745",
+          "formato": ".dmg"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:25:56.858+00:00",
+      "zip": {
+        "bytes": 5423743,
+        "sha256": "dab0af325ba16b752f3fa9dd55c378a0ef03d98a6368d3686eaa8aa901c6efe2",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.002626243,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.002626243
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.263279574,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.263279574
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.765170813,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.765170813
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.0619e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.0619e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.099731184,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.099731184
+            }
+          }
+        }
+      }
+    },
+    {
+      "lote": 1,
+      "inicioUTC": "2026-12-28T18:25:56.908+00:00",
+      "s": {
+        "aceptacion": 0.037892,
+        "preparacion": 3.429059,
+        "cliente": 0.04546,
+        "total": 3.485865
+      },
+      "elementos": [
+        {
+          "slug": "bartelsmedia-sharemouse",
+          "appId": "af855f49-6f4b-43f1-a3f8-fe84bfa7652a",
+          "sourceRef": "a3ac6196-633d-47a6-b723-cd1755b1afdf",
+          "sistema": "macos",
+          "manual": false,
+          "verificado": true,
+          "estado": "COMPLETED",
+          "error": null,
+          "bytes": 2367006,
+          "sha256": "71aa2ba72e05008da0f6c68ed3a373dc28f4edb60eb4c1c84a1ab398c4664d38",
+          "formato": ".dmg"
+        }
+      ],
+      "http": 202,
+      "estado": "READY",
+      "admitidas": 1,
+      "omitidas": 0,
+      "error": null,
+      "finUTC": "2026-12-28T18:26:00.394+00:00",
+      "zip": {
+        "bytes": 2368440,
+        "sha256": "8d740dab9df1718894dbccf8ab5145774e3aaafb2c376e741d4f3b5b88be8853",
+        "versionManifiesto": 3
+      },
+      "confirmacion": 204,
+      "fases": {
+        "queue_wait": {
+          "n": 1,
+          "s": 1.008896415,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 1.008896415
+            }
+          }
+        },
+        "resolution": {
+          "n": 1,
+          "s": 0.245936145,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.245936145
+            }
+          }
+        },
+        "transfer": {
+          "n": 1,
+          "s": 0.494607446,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.494607446
+            }
+          }
+        },
+        "packaging_wait": {
+          "n": 1,
+          "s": 3.1127e-05,
+          "resultados": {
+            "total": {
+              "n": 1,
+              "s": 3.1127e-05
+            }
+          }
+        },
+        "packaging": {
+          "n": 1,
+          "s": 0.051336407,
+          "resultados": {
+            "success": {
+              "n": 1,
+              "s": 0.051336407
+            }
+          }
+        }
+      }
+    }
+  ],
+  "huellaFuentes": "7606d2f98ab57aef32e5f8c2f5241ba26a32f7e0359bfbd23f7b05b7807acd02",
+  "finUTC": "2026-12-28T18:26:00.443+00:00"
+}
