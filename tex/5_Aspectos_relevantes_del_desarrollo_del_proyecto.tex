@@ -34,11 +34,15 @@ Un visitante puede buscar un editor de audio y pedir su instalador. Si quiere re
 
 \section{Arquitectura implementada}
 
-La fila central de la figura~\ref{fig:contenedores-implementados} sigue una solicitud de descarga en el despliegue web. Nginx sirve el cliente y dirige las peticiones de la API a Core. Este comprueba la identidad, los permisos y las cuotas, registra el trabajo y coordina la entrega. El trabajador se ocupa de obtener los archivos y comprimirlos.
+Desde el inicio elegí una arquitectura de microservicios por la escala prevista del catálogo y por el mantenimiento a largo plazo. Una aplicación única habría simplificado el despliegue y las llamadas internas. Separar el scraper permite adaptar la navegación a un cambio del editor sin modificar la API. A su vez, añadir trabajadores aumenta el número de transferencias que se pueden atender sin replicar todo el cliente y la lógica de cuentas.
+
+La fila central de la figura~\ref{fig:contenedores-implementados} sigue una solicitud de descarga. Nginx sirve el cliente y dirige las peticiones de la API a Core. Este comprueba la identidad, los permisos y las cuotas, registra el trabajo y coordina la entrega. El trabajador se ocupa de obtener los archivos y comprimirlos.
 
 La parte superior agrupa los servicios que traducen la interfaz, buscan por significado y envían enlaces de acceso. La inferior muestra cómo se prepara el índice y dónde se guarda el ZIP. El indexador lee las fichas del scraper y las colecciones de Core. Así, una consulta puede reutilizar los vectores calculados anteriormente.
 
-Core, el scraper y el trabajador comparten MySQL. Cada servicio gestiona sus tablas y su historial de migraciones. El servicio de notificaciones usa H2 para recordar qué mensajes ha tratado. PostgreSQL conserva el índice que se puede reconstruir a partir del catálogo y MinIO almacena temporalmente los resultados.
+Core, el scraper y el trabajador comparten MySQL. Esto obliga a ordenar las migraciones de Alembic y Flyway y a mantener contratos compatibles entre versiones. PostgreSQL aísla el cálculo de similitudes y requiere vigilar el desfase del índice. MinIO conserva el ZIP temporal y H2 registra los mensajes tratados por notificaciones.
+
+RabbitMQ permite reasignar un mensaje si se detiene un trabajador. A cambio, hay que desplegar y supervisar el intermediario, gestionar reintentos y evitar que una segunda entrega duplique el trabajo. En D.5, tras detener un trabajador, otro terminó los dos encargos en el mismo servidor. La capacidad bajo carga sostenida sigue pendiente de medición.
 
 \diagramaapaisado{05_arquitectura_contenedores.pdf}{Contenedores implementados y dependencias principales.}{fig:contenedores-implementados}
 
