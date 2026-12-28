@@ -319,7 +319,7 @@
 	\setcounter{figure}{0}
 	\setcounter{table}{0}
 	\chapter*{\thechapter.\enskip #2}
-	\addcontentsline{toc}{chapter}{\thechapter.\enskip #2}
+	\addcontentsline{toc}{chapter}{\thechapter.\texorpdfstring{\enskip}{ }#2}
 	\markboth{#2}{#2}
 }
 
@@ -385,6 +385,7 @@
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
 \maketitle
 
 
@@ -441,6 +442,7 @@ En Burgos, {\large \today}
 
 
 \frontmatter
+\hypersetup{pageanchor=true}
 
 % Abstract en castellano
 \renewcommand*\abstractname{Resumen}
