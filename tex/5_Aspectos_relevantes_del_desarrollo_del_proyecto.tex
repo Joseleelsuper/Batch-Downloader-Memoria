@@ -50,7 +50,7 @@ RabbitMQ permite reasignar un mensaje si se detiene un trabajador. A cambio, hay
 
 Al consultar una ficha, el usuario necesita saber si puede incluirla en un lote. Una aplicación está disponible si tiene al menos una fuente directa o alternativa con un candidato descargable. Sin esa opción, se clasifica en revisión cuando hay una fuente pendiente de intervención y, en los demás casos, sin instalador.
 
-MySQL conserva el estado calculado y los totales de estas tres categorías. Cuando cambia un candidato, los disparadores actualizan los contadores afectados dentro de la misma transacción. La suma de las tres categorías debe coincidir con el número de fichas activas. La fecha de la última comprobación puede caducar sin cambiar la categoría. El sistema revisará esa fuente al preparar una descarga.
+MySQL conserva el estado calculado y los totales de estas tres categorías. Cuando cambia un candidato, los disparadores actualizan los contadores afectados dentro de la misma transacción. La suma de las tres categorías debe coincidir con el número de fichas activas. La fecha de la última comprobación puede caducar sin cambiar la categoría. El sistema revisa esa fuente al preparar una descarga.
 
 El 21 de diciembre de 2026 a las 14:14 UTC, el catálogo público mostraba 17\,115 aplicaciones disponibles de 17\,577 (97,37\,\%) y 462 en revisión. A las 14:17, la consulta del apartado~\ref{sec:conceptos-semantica} devolvió cero coincidencias literales y 45 resultados semánticos. La captura muestra las tres primeras fichas por relevancia. NordPass ocupa el segundo lugar.
 
@@ -174,13 +174,19 @@ El proxy de Playwright admite navegación HTTP y HTTPS hacia direcciones públic
 
 \subsection{Validación de los enlaces y del binario}
 
-El validador del scraper exige HTTPS por defecto y vuelve a comprobar cada redirección. Para candidatos identificados como procedentes de Winstall admite excepcionalmente HTTP, incluso como reintento tras un error de verificación del certificado. Esa evidencia se marca y se excluye de los candidatos descargables. También se excluyen las respuestas que solo acreditan la existencia del recurso sin comprobar el archivo.
+El validador del scraper exige HTTPS por defecto y vuelve a comprobar cada redirección. Para candidatos procedentes de Winstall~\cite{winstall} admite excepcionalmente HTTP, incluso como reintento tras un error de verificación del certificado. Esa evidencia se marca y se excluye de los candidatos descargables. También se excluyen las respuestas que solo acreditan la existencia del recurso sin comprobar el archivo.
 
 El trabajador exige HTTPS, rechaza credenciales en la URL y comprueba la resolución DNS en cada salto. Descarta los destinos locales, privados y otros rangos excluidos. Su política de URI no restringe todas las conexiones al puerto 443. La descarga queda además sujeta a límites de tiempo, tamaño y redirecciones.
 
+\textbf{Procedencia e integridad.} Para justificar la relación con el editor se contrasta la página de la ficha con el enlace que ofrece o con los archivos del repositorio enlazado. La traza conserva la vía de descubrimiento (\path{candidate_source}), el dominio final y el grado de validación. Un enlace alternativo de Winstall requiere contrastar esa relación antes de atribuirlo al editor.
+
+HTTPS autentica al servidor de destino. El formato y el tamaño permiten descartar respuestas inadecuadas. La huella SHA-256 del manifiesto permite comprobar que se recibió el archivo empaquetado. Acreditar la autoría exige evidencia adicional, como una firma verificada con una clave del editor. La plataforma no comprueba esa firma de forma general.
+
 \subsection{Límites y protección frente a abuso}
 
-El perfil de producción versionado admite hasta 100 aplicaciones por trabajo, archivos de hasta 4~GiB (\ruta{4GB} en Spring~\cite{spring-datasize}), cinco redirecciones y, ante fallos temporales, hasta dos reintentos de descarga. Cada trabajo descarga como máximo dos archivos en paralelo y el worker puede empaquetar dos trabajos simultáneamente. Para usuarios anónimos se configuran diez creaciones por hora y navegador y treinta por hora e IP. No se fija un máximo de 20 GiB por trabajo ni un tope de trabajos no terminales por navegador: Core reserva un máximo global de 10 GiB para temporales, ZIP y transferencias multipart, y los trabajos que no caben esperan en FIFO. El worker mantiene 8 GB libres en el host y el bucket de ZIP tiene una cuota de 10 GB. Estos valores describen la configuración versionada; no acreditan por sí solos las variables efectivas del contenedor en producción.
+El perfil de producción versionado admite hasta 100 aplicaciones por trabajo, cinco redirecciones y dos reintentos ante fallos temporales. Cada trabajo descarga hasta dos archivos en paralelo y el trabajador puede empaquetar dos trabajos simultáneamente. Para usuarios anónimos se admiten diez creaciones por hora y navegador y treinta por hora e IP.
+
+Spring interpreta \ruta{4GB} y \ruta{8GB} como 4 y 8~GiB~\cite{spring-datasize}. El primer valor limita cada archivo y el segundo fija el espacio que debe quedar libre en el equipo. Core reserva hasta 10~GiB en total para temporales, ZIP y transferencias por partes. Los trabajos que no caben esperan por orden de llegada. La cuota del contenedor de ZIP se configura por separado con el argumento \ruta{10GB} de MinIO. Estos valores corresponden al perfil del repositorio. La configuración efectiva del despliegue puede variar.
 
 Los usuarios anónimos conservan la funcionalidad básica mediante una cookie de propiedad y cuotas inferiores.
 
@@ -204,7 +210,7 @@ La fase en la que se interrumpe el trabajo orienta la respuesta. Por ejemplo, re
 	\item[Enriquecimiento:] proveedor no disponible, cuota agotada, respuesta inválida o contexto insuficiente.
 \end{description}
 
-El usuario recibirá una explicación comprensible y un identificador de incidencia, mientras que el registro técnico conservará detalles para el administrador en caso de que se requiera una revisión.
+El usuario recibe una explicación y un identificador de incidencia. El registro técnico conserva los detalles que necesita el administrador para revisarla.
 
 \section{Observabilidad}
 
