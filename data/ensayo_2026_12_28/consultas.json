@@ -1,0 +1,519 @@
+{
+  "revision": "d7a7586c4aa8899e7e0ac371bf94a4e652b0b88d",
+  "fijadoUTC": "2026-12-28T18:22:07.541+00:00",
+  "filtros": {
+    "status": "all",
+    "page": 1,
+    "pageSize": 5,
+    "sort": "relevance"
+  },
+  "consultas": [
+    {
+      "id": "N01",
+      "tipo": "nombre",
+      "consulta": "NordPass",
+      "pertinentes": [
+        "nordsecurity-nordpass"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N02",
+      "tipo": "nombre",
+      "consulta": "7-Zip",
+      "pertinentes": [
+        "7zip-7zip"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N03",
+      "tipo": "nombre",
+      "consulta": "Audacity",
+      "pertinentes": [
+        "audacity-audacity"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N04",
+      "tipo": "nombre",
+      "consulta": "GIMP",
+      "pertinentes": [
+        "gimp-gimp"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N05",
+      "tipo": "nombre",
+      "consulta": "VLC media player",
+      "pertinentes": [
+        "videolan-vlc"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N06",
+      "tipo": "nombre",
+      "consulta": "OBS Studio",
+      "pertinentes": [
+        "obsproject-obsstudio"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N07",
+      "tipo": "nombre",
+      "consulta": "Rufus",
+      "pertinentes": [
+        "rufus-rufus"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N08",
+      "tipo": "nombre",
+      "consulta": "WinDirStat",
+      "pertinentes": [
+        "windirstat-windirstat"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N09",
+      "tipo": "nombre",
+      "consulta": "Inkscape",
+      "pertinentes": [
+        "inkscape-inkscape"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "N10",
+      "tipo": "nombre",
+      "consulta": "Greenshot",
+      "pertinentes": [
+        "greenshot-greenshot"
+      ],
+      "idioma": "neutro"
+    },
+    {
+      "id": "T01",
+      "tipo": "tarea",
+      "consulta": "guardar y gestionar mis contraseñas",
+      "pertinentes": [
+        "nordsecurity-nordpass",
+        "bitwarden-bitwarden",
+        "dominikreichl-keepass",
+        "dominikreichl-keepass-classic",
+        "agilebits-1password",
+        "keepassxcteam-keepassxc"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T02",
+      "tipo": "tarea",
+      "consulta": "comprimir y descomprimir archivos",
+      "pertinentes": [
+        "7zip-7zip",
+        "giorgiotani-peazip",
+        "rarlab-winrar"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T03",
+      "tipo": "tarea",
+      "consulta": "grabar y editar audio",
+      "pertinentes": [
+        "audacity-audacity"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T04",
+      "tipo": "tarea",
+      "consulta": "editar y retocar fotografías",
+      "pertinentes": [
+        "gimp-gimp",
+        "gimp-gimp-2",
+        "gimp-gimp-3",
+        "dotpdn-paintdotnet",
+        "kde-krita",
+        "darktable-darktable"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T05",
+      "tipo": "tarea",
+      "consulta": "reproducir vídeos y música",
+      "pertinentes": [
+        "videolan-vlc",
+        "videolan-vlc-nightly"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T06",
+      "tipo": "tarea",
+      "consulta": "grabar la pantalla del ordenador",
+      "pertinentes": [
+        "obsproject-obsstudio",
+        "sharex-sharex"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T07",
+      "tipo": "tarea",
+      "consulta": "crear una memoria USB de arranque",
+      "pertinentes": [
+        "rufus-rufus"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T08",
+      "tipo": "tarea",
+      "consulta": "analizar el uso del espacio en disco",
+      "pertinentes": [
+        "windirstat-windirstat",
+        "jamsoftware-treesize-free",
+        "antibodysoftware-wiztree"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T09",
+      "tipo": "tarea",
+      "consulta": "dibujar gráficos vectoriales",
+      "pertinentes": [
+        "inkscape-inkscape"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "T10",
+      "tipo": "tarea",
+      "consulta": "hacer capturas de pantalla",
+      "pertinentes": [
+        "greenshot-greenshot",
+        "sharex-sharex"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S01",
+      "tipo": "sinónimos",
+      "consulta": "custodiar las claves de mis cuentas",
+      "pertinentes": [
+        "nordsecurity-nordpass",
+        "bitwarden-bitwarden",
+        "dominikreichl-keepass",
+        "dominikreichl-keepass-classic",
+        "agilebits-1password",
+        "keepassxcteam-keepassxc"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S02",
+      "tipo": "sinónimos",
+      "consulta": "empaquetar ficheros para que ocupen menos",
+      "pertinentes": [
+        "7zip-7zip",
+        "giorgiotani-peazip",
+        "rarlab-winrar"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S03",
+      "tipo": "sinónimos",
+      "consulta": "registrar mi voz y recortar la grabación",
+      "pertinentes": [
+        "audacity-audacity"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S04",
+      "tipo": "sinónimos",
+      "consulta": "corregir imperfecciones de una foto",
+      "pertinentes": [
+        "gimp-gimp",
+        "gimp-gimp-2",
+        "gimp-gimp-3",
+        "dotpdn-paintdotnet",
+        "kde-krita",
+        "darktable-darktable"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S05",
+      "tipo": "sinónimos",
+      "consulta": "ver películas y escuchar canciones",
+      "pertinentes": [
+        "videolan-vlc",
+        "videolan-vlc-nightly"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S06",
+      "tipo": "sinónimos",
+      "consulta": "capturar en vídeo lo que hago en el escritorio",
+      "pertinentes": [
+        "obsproject-obsstudio",
+        "sharex-sharex"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S07",
+      "tipo": "sinónimos",
+      "consulta": "preparar un pendrive para iniciar el equipo",
+      "pertinentes": [
+        "rufus-rufus"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S08",
+      "tipo": "sinónimos",
+      "consulta": "averiguar qué carpetas ocupan más almacenamiento",
+      "pertinentes": [
+        "windirstat-windirstat",
+        "jamsoftware-treesize-free",
+        "antibodysoftware-wiztree"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S09",
+      "tipo": "sinónimos",
+      "consulta": "crear ilustraciones que se amplían sin perder calidad",
+      "pertinentes": [
+        "inkscape-inkscape"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "S10",
+      "tipo": "sinónimos",
+      "consulta": "sacar una instantánea del escritorio",
+      "pertinentes": [
+        "greenshot-greenshot",
+        "sharex-sharex"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "E01",
+      "tipo": "tarea",
+      "consulta": "store and manage my passwords",
+      "idioma": "en",
+      "pertinentes": [
+        "nordsecurity-nordpass",
+        "bitwarden-bitwarden",
+        "dominikreichl-keepass",
+        "dominikreichl-keepass-classic",
+        "agilebits-1password",
+        "keepassxcteam-keepassxc"
+      ]
+    },
+    {
+      "id": "E02",
+      "tipo": "tarea",
+      "consulta": "compress and extract files",
+      "idioma": "en",
+      "pertinentes": [
+        "7zip-7zip",
+        "giorgiotani-peazip",
+        "rarlab-winrar"
+      ]
+    },
+    {
+      "id": "E03",
+      "tipo": "tarea",
+      "consulta": "record and edit audio",
+      "idioma": "en",
+      "pertinentes": [
+        "audacity-audacity"
+      ]
+    },
+    {
+      "id": "E04",
+      "tipo": "tarea",
+      "consulta": "edit and retouch photos",
+      "idioma": "en",
+      "pertinentes": [
+        "gimp-gimp",
+        "gimp-gimp-2",
+        "gimp-gimp-3",
+        "dotpdn-paintdotnet",
+        "kde-krita",
+        "darktable-darktable"
+      ]
+    },
+    {
+      "id": "E05",
+      "tipo": "tarea",
+      "consulta": "play videos and music",
+      "idioma": "en",
+      "pertinentes": [
+        "videolan-vlc",
+        "videolan-vlc-nightly"
+      ]
+    },
+    {
+      "id": "E06",
+      "tipo": "tarea",
+      "consulta": "record my computer screen",
+      "idioma": "en",
+      "pertinentes": [
+        "obsproject-obsstudio",
+        "sharex-sharex"
+      ]
+    },
+    {
+      "id": "E07",
+      "tipo": "tarea",
+      "consulta": "create a bootable USB drive",
+      "idioma": "en",
+      "pertinentes": [
+        "rufus-rufus"
+      ]
+    },
+    {
+      "id": "E08",
+      "tipo": "tarea",
+      "consulta": "analyze disk space usage",
+      "idioma": "en",
+      "pertinentes": [
+        "windirstat-windirstat",
+        "jamsoftware-treesize-free",
+        "antibodysoftware-wiztree"
+      ]
+    },
+    {
+      "id": "E09",
+      "tipo": "tarea",
+      "consulta": "draw vector graphics",
+      "idioma": "en",
+      "pertinentes": [
+        "inkscape-inkscape"
+      ]
+    },
+    {
+      "id": "E10",
+      "tipo": "tarea",
+      "consulta": "take screenshots",
+      "idioma": "en",
+      "pertinentes": [
+        "greenshot-greenshot",
+        "sharex-sharex"
+      ]
+    },
+    {
+      "id": "A01",
+      "tipo": "ambigua",
+      "consulta": "capturar el escritorio",
+      "idioma": "es",
+      "pertinentes": [
+        "greenshot-greenshot",
+        "obsproject-obsstudio",
+        "sharex-sharex"
+      ]
+    },
+    {
+      "id": "A02",
+      "tipo": "ambigua",
+      "consulta": "editor de imágenes",
+      "idioma": "es",
+      "pertinentes": [
+        "darktable-darktable",
+        "dotpdn-paintdotnet",
+        "gimp-gimp",
+        "gimp-gimp-2",
+        "gimp-gimp-3",
+        "inkscape-inkscape",
+        "kde-krita"
+      ]
+    },
+    {
+      "id": "A03",
+      "tipo": "ambigua",
+      "consulta": "desktop capture",
+      "idioma": "en",
+      "pertinentes": [
+        "greenshot-greenshot",
+        "obsproject-obsstudio",
+        "sharex-sharex"
+      ]
+    },
+    {
+      "id": "A04",
+      "tipo": "ambigua",
+      "consulta": "image editor",
+      "idioma": "en",
+      "pertinentes": [
+        "darktable-darktable",
+        "dotpdn-paintdotnet",
+        "gimp-gimp",
+        "gimp-gimp-2",
+        "gimp-gimp-3",
+        "inkscape-inkscape",
+        "kde-krita"
+      ]
+    },
+    {
+      "id": "Z01",
+      "tipo": "sin_respuesta",
+      "consulta": "Torsavia",
+      "idioma": "es",
+      "pertinentes": []
+    },
+    {
+      "id": "Z02",
+      "tipo": "sin_respuesta",
+      "consulta": "Brenqito para editar audio",
+      "idioma": "es",
+      "pertinentes": []
+    },
+    {
+      "id": "Z03",
+      "tipo": "sin_respuesta",
+      "consulta": "gestor de claves Prazquor",
+      "idioma": "es",
+      "pertinentes": []
+    },
+    {
+      "id": "Z04",
+      "tipo": "sin_respuesta",
+      "consulta": "Lumektrix",
+      "idioma": "en",
+      "pertinentes": []
+    },
+    {
+      "id": "Z05",
+      "tipo": "sin_respuesta",
+      "consulta": "Velsorqa audio editor",
+      "idioma": "en",
+      "pertinentes": []
+    },
+    {
+      "id": "Z06",
+      "tipo": "sin_respuesta",
+      "consulta": "Xendulpi password manager",
+      "idioma": "en",
+      "pertinentes": []
+    }
+  ],
+  "bilingue": true,
+  "criterioSinRespuesta": "Marca ficticia obligatoria, ausente de identificadores, nombre, editor, descripciones y etiquetas. Se espera total cero."
+}
