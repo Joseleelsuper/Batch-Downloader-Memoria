@@ -27,25 +27,25 @@ La publicación de imágenes y el despliegue se acreditan por separado. Trabajar
 El 16 de junio de 2026 el anexo contenía solo el esquema. El 20 de junio se redactó el \href{https://github.com/Joseleelsuper/Batch-Downloader-Memoria/blob/e63ccd5679185a9966d3708d3401c7328acf46c8/tex/A_Plan_proyecto.tex}{primer plan de trabajo} (\ruta{8791d04}). Abarcaba dieciocho semanas y dejaba abierta la fecha de depósito. El enlace permite consultar el mismo fichero en la revisión pública \ruta{e63ccd5}. La tabla recoge los objetivos previstos entonces.
 
 \begin{longtable}{p{0.14\textwidth}p{0.25\textwidth}p{0.51\textwidth}}
-	\caption{Plan provisional conservado el 20 de junio de 2026.}\label{tabla:planificacion} \\
+	\caption{Plan provisional conservado el 20 de junio de 2026.}\label{tabla:planificacion}                                                                \\
 	\toprule
-	\textbf{Semanas} & \textbf{Fase}             & \textbf{Resultados esperados}                                                                                                     \\
+	\textbf{Semanas} & \textbf{Fase}             & \textbf{Resultados esperados}                                                                            \\
 	\midrule
 	\endfirsthead
 	\toprule
-	\textbf{Semanas} & \textbf{Fase}             & \textbf{Resultados esperados}                                                                                                     \\
+	\textbf{Semanas} & \textbf{Fase}             & \textbf{Resultados esperados}                                                                            \\
 	\midrule
 	\endhead
-	1--2             & Preparación               & Repositorios, convenciones, entornos Docker, integración continua, modelos iniciales y contrato OpenAPI.                          \\
-	3--4             & Catálogo y seguridad base & Usuarios, roles, aplicaciones, fuentes, etiquetas, validación de entradas y panel administrativo mínimo.                          \\
-	5--7             & Resolución y descargas    & Playwright, validación HTTPS y de red pública, RabbitMQ, workers y estados de trabajos.                                           \\
-	8--9             & ZIP y temporales          & Descarga controlada, manifiesto, resultado parcial, MinIO temporal, cancelación y limpieza automática.                            \\
+	1--2             & Preparación               & Repositorios, convenciones, entornos Docker, integración continua, modelos iniciales y contrato OpenAPI. \\
+	3--4             & Catálogo y seguridad base & Usuarios, roles, aplicaciones, fuentes, etiquetas, validación de entradas y panel administrativo mínimo. \\
+	5--7             & Resolución y descargas    & Playwright, validación HTTPS y de red pública, RabbitMQ, workers y estados de trabajos.                  \\
+	8--9             & ZIP y temporales          & Descarga controlada, manifiesto, resultado parcial, MinIO temporal, cancelación y limpieza automática.   \\
 	10--11           & Bundles y estrellas       & Bundles públicos, privados y oficiales, personalización temporal, enlaces, clonación y estrella binaria. \\
-	12               & Solicitudes y avisos      & Propuestas de nuevo software, revisión administrativa y notificaciones configurables. \\
-	13--14           & Búsqueda semántica        & Embeddings, PostgreSQL/pgvector, consultas por intención y filtros de negocio. \\
-	15               & Asistencia con LLM        & Recomendaciones explicables, borradores de bundles, validación de esquemas y resumen de errores. \\
-	16--17           & Pruebas y rendimiento     & Integración, extremo a extremo, seguridad, carga, concurrencia y almacenamiento. \\
-	18               & Despliegue y cierre       & Imágenes definitivas, demostración, documentación, manuales y preparación de defensa.                                             \\
+	12               & Solicitudes y avisos      & Propuestas de nuevo software, revisión administrativa y notificaciones configurables.                    \\
+	13--14           & Búsqueda semántica        & Embeddings, PostgreSQL/pgvector, consultas por intención y filtros de negocio.                           \\
+	15               & Asistencia con LLM        & Recomendaciones explicables, borradores de bundles, validación de esquemas y resumen de errores.         \\
+	16--17           & Pruebas y rendimiento     & Integración, extremo a extremo, seguridad, carga, concurrencia y almacenamiento.                         \\
+	18               & Despliegue y cierre       & Imágenes definitivas, demostración, documentación, manuales y preparación de defensa.                    \\
 	\bottomrule
 \end{longtable}
 
@@ -57,23 +57,23 @@ La replanificación comienza el 5 de noviembre. El campo Inicio identifica el co
 
 \begingroup\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
-\caption{Objetivos internos del cierre de enero.}\label{tabla:roadmap-enero}\\
-\toprule
-\textbf{Referencia} & \textbf{Resultado revisable} & \textbf{Objetivo} & \textbf{Dependencia}\\
-\midrule\endfirsthead
-\toprule
-\textbf{Referencia} & \textbf{Resultado revisable} & \textbf{Objetivo} & \textbf{Dependencia}\\
-\midrule\endhead
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/109}{\#109} & CI que ejecute las comprobaciones afectadas y un corte completo. & 09/11/2026 & Cambios funcionales\\
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/111}{\#111} & Tablero, hitos, incidencias y PR con trazabilidad verificable. & 12/11/2026 & Revisión del historial\\
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/112}{\#112} & Memoria y manuales coherentes con el producto. & 23/11/2026 & Alcance confirmado\\
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/113}{\#113} & Estimación de esfuerzo, presupuesto y licencias. & 27/11/2026 & Fuentes e inventario\\
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/114}{\#114} & Modelos de datos y matriz de requisitos, código y pruebas. & 04/12/2026 & Esquemas definitivos\\
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/43}{\#43} & Métricas, consultas de diagnóstico y pruebas de emisión. & 11/12/2026 & Core y worker\\
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/115}{\#115} & Evaluación, restauración y validación final reproducibles. & 18/12/2026 & Código e instrumentación\\
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/116}{\#116} & Entrega Docker versionada con recursos e instrucciones. & 23/12/2026 & Corte validado\\
-\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/117}{\#117} & PDF comprobados, demostración y preparación de defensa. & 08/01/2027 & Entrega reproducible\\
-\bottomrule
+	\caption{Objetivos internos del cierre de enero.}\label{tabla:roadmap-enero}                                                                                                                 \\
+	\toprule
+	\textbf{Referencia}                                                        & \textbf{Resultado revisable}                                     & \textbf{Objetivo} & \textbf{Dependencia}     \\
+	\midrule\endfirsthead
+	\toprule
+	\textbf{Referencia}                                                        & \textbf{Resultado revisable}                                     & \textbf{Objetivo} & \textbf{Dependencia}     \\
+	\midrule\endhead
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/109}{\#109} & CI que ejecute las comprobaciones afectadas y un corte completo. & 09/11/2026        & Cambios funcionales      \\
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/111}{\#111} & Tablero, hitos, incidencias y PR con trazabilidad verificable.   & 12/11/2026        & Revisión del historial   \\
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/112}{\#112} & Memoria y manuales coherentes con el producto.                   & 23/11/2026        & Alcance confirmado       \\
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/113}{\#113} & Estimación de esfuerzo, presupuesto y licencias.                 & 27/11/2026        & Fuentes e inventario     \\
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/114}{\#114} & Modelos de datos y matriz de requisitos, código y pruebas.       & 04/12/2026        & Esquemas definitivos     \\
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/43}{\#43}   & Métricas, consultas de diagnóstico y pruebas de emisión.         & 11/12/2026        & Core y worker            \\
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/115}{\#115} & Evaluación, restauración y validación final reproducibles.       & 18/12/2026        & Código e instrumentación \\
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/116}{\#116} & Entrega Docker versionada con recursos e instrucciones.          & 23/12/2026        & Corte validado           \\
+	\href{https://github.com/Joseleelsuper/Batch-Downloader/issues/117}{\#117} & PDF comprobados, demostración y preparación de defensa.          & 08/01/2027        & Entrega reproducible     \\
+	\bottomrule
 \end{longtable}
 \endgroup
 
@@ -82,20 +82,20 @@ La replanificación comienza el 5 de noviembre. El campo Inicio identifica el co
 El historial de Git permite distinguir cuatro etapas. La tabla~\ref{tabla:iteraciones-proyecto} las ordena por fecha y enlaza las evidencias de cada incremento. La última fecha es el objetivo de cierre. En la tercera etapa, el acceso por correo se incorporó el 21 de septiembre (\ruta{a7d8833}) y el orden por relevancia el 14 de octubre (\ruta{43408c1}). Los enlaces de la tabla llevan a los cambios públicos con el mismo contenido.
 
 \begin{table}[H]
-\centering\small\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
-\toprule
-\rowcolor{bdFondo}\textbf{I1. Catálogo} & \textbf{I2. Despliegue} & \textbf{I3. Búsqueda} & \textbf{I4. Entrega}\\
-16 jun.--8 jul. & 9 jul.--19 sep. & 20 sep.--22 oct. & 23 oct.--8 ene.\\
-\midrule
-\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/49}{Integración del catálogo} y primeras descargas por lotes. &
-\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/50}{Descargas asíncronas} y \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/53}{despliegue} con Docker y Coolify en Oracle. &
-\href{https://github.com/Joseleelsuper/Batch-Downloader/commit/1eb83538c7ed8d04a120c4a36e0c8b31da792a6b}{Acceso por correo}, indexación tras el rastreo y \href{https://github.com/Joseleelsuper/Batch-Downloader/commit/9129d43b2f1ba0635222759947ed5000d467a34c}{orden por relevancia}. &
-\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/146}{Seguridad}, clonación de bundles, propuestas y \href{https://github.com/Joseleelsuper/Batch-Downloader/issues/116}{distribución}.\\
-\bottomrule
-\end{tabularx}
-\caption{Iteraciones de junio de 2026 a enero de 2027.}
-\label{tabla:iteraciones-proyecto}
+	\centering\small\setlength{\tabcolsep}{3pt}
+	\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+		\toprule
+		\rowcolor{bdFondo}\textbf{I1. Catálogo}                                                                                                                                                                                                                                                   & \textbf{I2. Despliegue} & \textbf{I3. Búsqueda} & \textbf{I4. Entrega} \\
+		16 jun.--8 jul.                                                                                                                                                                                                                                                                           & 9 jul.--19 sep.         & 20 sep.--22 oct.      & 23 oct.--8 ene.      \\
+		\midrule
+		\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/49}{Integración del catálogo} y primeras descargas por lotes.                                                                                                                                                                &
+		\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/50}{Descargas asíncronas} y \href{https://github.com/Joseleelsuper/Batch-Downloader/pull/53}{despliegue} con Docker y Coolify en Oracle.                                                                                     &
+		\href{https://github.com/Joseleelsuper/Batch-Downloader/commit/1eb83538c7ed8d04a120c4a36e0c8b31da792a6b}{Acceso por correo}, indexación tras el rastreo y \href{https://github.com/Joseleelsuper/Batch-Downloader/commit/9129d43b2f1ba0635222759947ed5000d467a34c}{orden por relevancia}. &
+		\href{https://github.com/Joseleelsuper/Batch-Downloader/pull/146}{Seguridad}, clonación de bundles, propuestas y \href{https://github.com/Joseleelsuper/Batch-Downloader/issues/116}{distribución}.                                                                                                                                                                \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Iteraciones de junio de 2026 a enero de 2027.}
+	\label{tabla:iteraciones-proyecto}
 \end{table}
 
 \subsection{Desviaciones y decisiones de alcance}
@@ -113,23 +113,23 @@ El alcance de RNF-07 se concreta en auditoría administrativa y protección de s
 \subsection{Actividad y estimación de dedicación}
 \label{sec:estimacion-dedicacion}
 
-El corte de actividad termina el 5 de noviembre de 2026 a las 16:57:30 UTC, antes de iniciar esta auditoría. Se recorren los antecesores de los commits \ruta{73070ce} de la aplicación y \ruta{d3d791d} de la memoria: 420 commits sin fusiones ni autores automáticos identificados. Se revisan además 168 historiales de chats autorizados del proyecto; cinco no estaban disponibles. Tras excluir la auditoría actual, orígenes automáticos identificados y un chat mixto de mantenimiento programado, se obtienen 526 puntos de interacción depurados. No se publican sus contenidos ni identificadores.
+El corte de actividad termina el 5 de noviembre de 2026 a las 16:57:30 UTC, antes de iniciar esta auditoría. Se recorren los antecesores de los commits \ruta{73070ce} de la aplicación y \ruta{d3d791d} de la memoria.
 
 Los puntos se ordenan por día en la zona Europe/Madrid y se agrupan por separación temporal. Se añade un margen a los extremos de cada grupo, acotado al día, y un límite diario. La tabla muestra la sensibilidad a esos supuestos, redondeada a cinco horas. No se usan duración de turnos, tokens, líneas generadas ni tiempo automático del agente como horas de trabajo del autor.
 
 \begin{table}[H]
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-\textbf{Escenario} & \textbf{Separación} & \textbf{Margen/extremo} & \textbf{Tope diario} & \textbf{Actividad}\\
-\midrule
-Concentrado & 30 min & 15 min & 8 h & 205 h\\
-Central & 60 min & 30 min & 10 h & 320 h\\
-Amplio & 120 min & 45 min & 12 h & 410 h\\
-\bottomrule
-\end{tabular}
-\caption{Escenarios de dedicación reconstruida a partir de commits e interacciones.}
-\label{tabla:dedicacion-estimada}
+	\centering\small
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		\textbf{Escenario} & \textbf{Separación} & \textbf{Margen/extremo} & \textbf{Tope diario} & \textbf{Actividad} \\
+		\midrule
+		Concentrado        & 30 min              & 15 min                  & 8 h                  & 205 h              \\
+		Central            & 60 min              & 30 min                  & 10 h                 & 320 h              \\
+		Amplio             & 120 min             & 45 min                  & 12 h                 & 410 h              \\
+		\bottomrule
+	\end{tabular}
+	\caption{Escenarios de dedicación reconstruida a partir de commits e interacciones.}
+	\label{tabla:dedicacion-estimada}
 \end{table}
 
 El escenario central contiene actividad en 99 días. Con solo commits, el mismo criterio daría unas 180 horas, frente a 320 al incorporar interacciones. La diferencia muestra que el número de commits no basta para estimar la dedicación. El intervalo 205--410 horas es una sensibilidad metodológica, no un intervalo estadístico ni un parte certificado: puede incluir esperas y omitir lectura, diseño o trabajo sin registro. La actividad posterior al corte debe contabilizarse aparte.
@@ -158,33 +158,33 @@ La columna de evolución muestra la puntuación inicial y los cortes C1 y C2, en
 
 \begingroup\small\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}@{}}
-\caption{Registro de riesgos, exposición, medidas y casos de prueba.}\label{tabla:riesgos}\\
-\toprule\textbf{Riesgo e impacto} & \textbf{Medida y requisitos} & \textbf{Evolución y prueba}\\\midrule\endfirsthead
-\toprule\textbf{Riesgo e impacto} & \textbf{Medida y requisitos} & \textbf{Evolución y prueba}\\\midrule\endhead
-\textbf{R-01} · Producto, seguridad. I=5.\par URL o redirección maliciosa: acceso a redes internas (SSRF). & Validar HTTPS, DNS, IP efectiva y cada redirección con entradas controladas.\par RF-23; RNF-01 y RNF-04. & \cellcolor{bdAviso}\(\,20\to10\to10\)\par Mitigado\par CP-01\\
-\midrule
-\textbf{R-02} · Producto, seguridad. I=4.\par Nombre o binario no confiable: ZIP inseguro o contenido incorrecto. & Sanitizar nombres, límites, MIME y firma. Validar ZIP y resultado parcial.\par RF-10, RF-11 y RF-32; RNF-03 y RNF-15. & \cellcolor{bdFondo}\(\,12\to4\to4\)\par Mitigado\par CP-03\\
-\midrule
-\textbf{R-03} · Producto, operación. I=5.\par Descargas grandes y simultáneas: saturación de disco o servicio. & Cuotas, reserva global, cola FIFO, streaming y limpieza por actividad.\par RF-12 y RF-47; RNF-02, RNF-04, RNF-09, RNF-12, RNF-13 y RNF-27. & \cellcolor{bdAviso}\(\,20\to15\to10\)\par Parcial\par CP-04\par carga pendiente\\
-\midrule
-\textbf{R-04} · Producto, externo. I=4.\par Cambios en páginas oficiales: fuentes rotas o instaladores erróneos. & Resolvers específicos, revalidación JIT y revisión manual cuando falte evidencia.\par RF-21, RF-23, RF-25 y RF-39; RNF-18. & \cellcolor{bdAviso}\(\,20\to12\to12\)\par Aceptado\par CP-02\par fuente real variable\\
-\midrule
-\textbf{R-05} · Producto, seguridad. I=5.\par Enlace o permiso mal gestionado: acceso a cuenta o trabajo ajeno. & Enlace de un uso, sesión, CSRF y autorización por propietario o HMAC.\par RF-08, RF-09, RF-13 a RF-15 y RF-20; RNF-05, RNF-06 y RNF-19. & \cellcolor{bdAviso}\(\,20\to15\to10\)\par Mitigado\par CP-05\\
-\midrule
-\textbf{R-06} · Producto, datos. I=4.\par Migración o proyección incoherente: estados y contadores incorrectos. & Proyección incremental, migraciones y pruebas con MySQL real.\par RF-35 a RF-37 y RF-42; RNF-20 a RNF-22. & \cellcolor{bdAviso}\(\,16\to8\to8\)\par Parcial\par CP-06\par restauración pendiente\\
-\midrule
-\textbf{R-07} · Producto, legal. I=5.\par Conservación o terceros mal controlados: exposición de datos personales. & Política publicada y minimización; definir purga uniforme y revisar terceros.\par RF-12 y RF-13; RNF-02, RNF-07, RNF-16, RNF-19 y RNF-23. & \cellcolor{bdAlto}\(\,20\to20\to15\)\par Pendiente\par CP-07\par brecha explícita\\
-\midrule
-\textbf{R-08} · Producto, calidad. I=4.\par Índice semántico parcial: resultados, facetas o páginas incoherentes. & Verificar cobertura del índice y degradar la petición completa a literal.\par RF-26, RF-27 y RF-40 a RF-45; RNF-23 y RNF-24. & \cellcolor{bdAviso}\(\,16\to8\to8\)\par Mitigado\par CP-08\\
-\midrule
-\textbf{R-09} · Proyecto, operación. I=5.\par Despliegue sin restauración ensayada: recuperación incierta. & Tags inmutables, objetivos de migración y copias; ensayar restauración completa.\par RF-45; RNF-11, RNF-12 y RNF-16. & \cellcolor{bdAlto}\(\,20\to15\to15\)\par Pendiente\par CP-09\par sin ensayo\\
-\midrule
-\textbf{R-10} · Proyecto, plazo. I=3.\par Alcance y documentación crecientes: entrega difícil de revisar. & Dos cortes fijos y separación de síntesis y evidencias en anexos.\par RNF-08 y RNF-15; planificación, entregables y matriz completa. & \cellcolor{bdAviso}\(\,15\to9\to6\)\par Mitigado\par CP-10\\
-\midrule
-\textbf{R-11} · Producto, legal. I=4.\par Condiciones de editores diferentes: incorporación no autorizada. & Revisar términos y licencias por editor antes de incorporar fuentes.\par RF-21 y RF-25; revisión de licencias y condiciones por editor. & \cellcolor{bdAviso}\(\,16\to12\to12\)\par Pendiente\par CP-11\par revisión por fuente\\
-\midrule
-\textbf{R-12} · Producto, calidad. I=3.\par Descripciones solo en un idioma: experiencia desigual ES/EN. & Catálogos ES/EN y detección de descripciones faltantes por idioma.\par RF-28, RF-38 y RF-46; RNF-14 y RNF-26. & \cellcolor{bdAviso}\(\,12\to12\to9\)\par Parcial\par CP-12\par backfill pendiente\\
-\bottomrule\end{longtable}\endgroup
+	\caption{Registro de riesgos, exposición, medidas y casos de prueba.}\label{tabla:riesgos}                                                                                                                                                                                                                                                              \\
+	\toprule\textbf{Riesgo e impacto}                                                                                  & \textbf{Medida y requisitos}                                                                                                               & \textbf{Evolución y prueba}                                                           \\\midrule\endfirsthead
+	\toprule\textbf{Riesgo e impacto}                                                                                  & \textbf{Medida y requisitos}                                                                                                               & \textbf{Evolución y prueba}                                                           \\\midrule\endhead
+	\textbf{R-01} · Producto, seguridad. I=5.\par URL o redirección maliciosa: acceso a redes internas (SSRF).         & Validar HTTPS, DNS, IP efectiva y cada redirección con entradas controladas.\par RF-23; RNF-01 y RNF-04.                                   & \cellcolor{bdAviso}\(\,20\to10\to10\)\par Mitigado\par CP-01                          \\
+	\midrule
+	\textbf{R-02} · Producto, seguridad. I=4.\par Nombre o binario no confiable: ZIP inseguro o contenido incorrecto.  & Sanitizar nombres, límites, MIME y firma. Validar ZIP y resultado parcial.\par RF-10, RF-11 y RF-32; RNF-03 y RNF-15.                      & \cellcolor{bdFondo}\(\,12\to4\to4\)\par Mitigado\par CP-03                            \\
+	\midrule
+	\textbf{R-03} · Producto, operación. I=5.\par Descargas grandes y simultáneas: saturación de disco o servicio.     & Cuotas, reserva global, cola FIFO, streaming y limpieza por actividad.\par RF-12 y RF-47; RNF-02, RNF-04, RNF-09, RNF-12, RNF-13 y RNF-27. & \cellcolor{bdAviso}\(\,20\to15\to10\)\par Parcial\par CP-04\par carga pendiente       \\
+	\midrule
+	\textbf{R-04} · Producto, externo. I=4.\par Cambios en páginas oficiales: fuentes rotas o instaladores erróneos.   & Resolvers específicos, revalidación JIT y revisión manual cuando falte evidencia.\par RF-21, RF-23, RF-25 y RF-39; RNF-18.                 & \cellcolor{bdAviso}\(\,20\to12\to12\)\par Aceptado\par CP-02\par fuente real variable \\
+	\midrule
+	\textbf{R-05} · Producto, seguridad. I=5.\par Enlace o permiso mal gestionado: acceso a cuenta o trabajo ajeno.    & Enlace de un uso, sesión, CSRF y autorización por propietario o HMAC.\par RF-08, RF-09, RF-13 a RF-15 y RF-20; RNF-05, RNF-06 y RNF-19.    & \cellcolor{bdAviso}\(\,20\to15\to10\)\par Mitigado\par CP-05                          \\
+	\midrule
+	\textbf{R-06} · Producto, datos. I=4.\par Migración o proyección incoherente: estados y contadores incorrectos.    & Proyección incremental, migraciones y pruebas con MySQL real.\par RF-35 a RF-37 y RF-42; RNF-20 a RNF-22.                                  & \cellcolor{bdAviso}\(\,16\to8\to8\)\par Parcial\par CP-06\par restauración pendiente  \\
+	\midrule
+	\textbf{R-07} · Producto, legal. I=5.\par Conservación o terceros mal controlados: exposición de datos personales. & Política publicada y minimización; definir purga uniforme y revisar terceros.\par RF-12 y RF-13; RNF-02, RNF-07, RNF-16, RNF-19 y RNF-23.  & \cellcolor{bdAlto}\(\,20\to20\to15\)\par Pendiente\par CP-07\par brecha explícita     \\
+	\midrule
+	\textbf{R-08} · Producto, calidad. I=4.\par Índice semántico parcial: resultados, facetas o páginas incoherentes.  & Verificar cobertura del índice y degradar la petición completa a literal.\par RF-26, RF-27 y RF-40 a RF-45; RNF-23 y RNF-24.               & \cellcolor{bdAviso}\(\,16\to8\to8\)\par Mitigado\par CP-08                            \\
+	\midrule
+	\textbf{R-09} · Proyecto, operación. I=5.\par Despliegue sin restauración ensayada: recuperación incierta.         & Tags inmutables, objetivos de migración y copias; ensayar restauración completa.\par RF-45; RNF-11, RNF-12 y RNF-16.                       & \cellcolor{bdAlto}\(\,20\to15\to15\)\par Pendiente\par CP-09\par sin ensayo           \\
+	\midrule
+	\textbf{R-10} · Proyecto, plazo. I=3.\par Alcance y documentación crecientes: entrega difícil de revisar.          & Dos cortes fijos y separación de síntesis y evidencias en anexos.\par RNF-08 y RNF-15; planificación, entregables y matriz completa.       & \cellcolor{bdAviso}\(\,15\to9\to6\)\par Mitigado\par CP-10                            \\
+	\midrule
+	\textbf{R-11} · Producto, legal. I=4.\par Condiciones de editores diferentes: incorporación no autorizada.         & Revisar términos y licencias por editor antes de incorporar fuentes.\par RF-21 y RF-25; revisión de licencias y condiciones por editor.    & \cellcolor{bdAviso}\(\,16\to12\to12\)\par Pendiente\par CP-11\par revisión por fuente \\
+	\midrule
+	\textbf{R-12} · Producto, calidad. I=3.\par Descripciones solo en un idioma: experiencia desigual ES/EN.           & Catálogos ES/EN y detección de descripciones faltantes por idioma.\par RF-28, RF-38 y RF-46; RNF-14 y RNF-26.                              & \cellcolor{bdAviso}\(\,12\to12\to9\)\par Parcial\par CP-12\par backfill pendiente     \\
+	\bottomrule\end{longtable}\endgroup
 
 En C2, R-07 y R-09 siguen altos por las dudas sobre retención de datos y recuperación. R-04 se acepta porque los editores pueden cambiar sus páginas sin previo aviso. En R-08 se documenta la respuesta de aquel momento. En la versión actual, un índice parcial válido conserva los candidatos semánticos. Si faltan el modelo o los vectores, los datos son incoherentes o la enumeración se trunca, se repite la búsqueda en modo literal.
 
@@ -203,13 +203,13 @@ La probabilidad es una estimación ordinal. En S0 se asignó 4 a las entradas ex
 		\ruta{cf97d2d}\par\medskip
 		\begin{tabular}{c|ccccc}
 			\toprule
-			\textbf{P/I} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
+			\textbf{P/I} & \textbf{1} & \textbf{2} & \textbf{3}                    & \textbf{4}                    & \textbf{5}                    \\
 			\midrule
-			5 & --- & --- & --- & --- & --- \\
-			4 & --- & --- & \cellcolor{bdAviso}\textbf{2} & \cellcolor{bdAlto}\textbf{5} & \cellcolor{bdAlto}\textbf{3} \\
-			3 & --- & --- & \cellcolor{bdAviso}\textbf{1} & \cellcolor{bdAviso}\textbf{8} & \cellcolor{bdAlto}\textbf{4} \\
-			2 & --- & --- & --- & --- & \cellcolor{bdAviso}\textbf{1} \\
-			1 & --- & --- & --- & --- & --- \\
+			5            & ---        & ---        & ---                           & ---                           & ---                           \\
+			4            & ---        & ---        & \cellcolor{bdAviso}\textbf{2} & \cellcolor{bdAlto}\textbf{5}  & \cellcolor{bdAlto}\textbf{3}  \\
+			3            & ---        & ---        & \cellcolor{bdAviso}\textbf{1} & \cellcolor{bdAviso}\textbf{8} & \cellcolor{bdAlto}\textbf{4}  \\
+			2            & ---        & ---        & ---                           & ---                           & \cellcolor{bdAviso}\textbf{1} \\
+			1            & ---        & ---        & ---                           & ---                           & ---                           \\
 			\bottomrule
 		\end{tabular}
 	\end{minipage}\hfill
@@ -219,13 +219,13 @@ La probabilidad es una estimación ordinal. En S0 se asignó 4 a las entradas ex
 		\ruta{7f5b71c}\par\medskip
 		\begin{tabular}{c|ccccc}
 			\toprule
-			\textbf{P/I} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
+			\textbf{P/I} & \textbf{1} & \textbf{2} & \textbf{3}                    & \textbf{4}                     & \textbf{5}                    \\
 			\midrule
-			5 & --- & --- & --- & --- & --- \\
-			4 & --- & --- & --- & --- & --- \\
-			3 & --- & --- & --- & --- & --- \\
-			2 & --- & --- & --- & \cellcolor{bdAviso}\textbf{1} & \cellcolor{bdAviso}\textbf{5} \\
-			1 & --- & --- & \cellcolor{bdFondo}\textbf{3} & \cellcolor{bdFondo}\textbf{12} & \cellcolor{bdFondo}\textbf{3} \\
+			5            & ---        & ---        & ---                           & ---                            & ---                           \\
+			4            & ---        & ---        & ---                           & ---                            & ---                           \\
+			3            & ---        & ---        & ---                           & ---                            & ---                           \\
+			2            & ---        & ---        & ---                           & \cellcolor{bdAviso}\textbf{1}  & \cellcolor{bdAviso}\textbf{5} \\
+			1            & ---        & ---        & \cellcolor{bdFondo}\textbf{3} & \cellcolor{bdFondo}\textbf{12} & \cellcolor{bdFondo}\textbf{3} \\
 			\bottomrule
 		\end{tabular}
 	\end{minipage}
@@ -237,39 +237,39 @@ La tabla~\ref{tabla:riesgos-seguridad-s0-s1} detalla los valores de (P, I) y su 
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}p{0.13\textwidth}p{0.13\textwidth}p{0.12\textwidth}@{}}
-	\caption{Riesgos derivados de los hallazgos revalidados y avance de su mitigación local.}\label{tabla:riesgos-seguridad-s0-s1}\\
+	\caption{Riesgos derivados de los hallazgos revalidados y avance de su mitigación local.}\label{tabla:riesgos-seguridad-s0-s1}                                                                                          \\
 	\toprule
-	\textbf{ID} & \textbf{Causa, efecto y corrección} & \textbf{S0} & \textbf{S1} & \textbf{Evid.}\\
+	\textbf{ID} & \textbf{Causa, efecto y corrección}                                                                                                                          & \textbf{S0} & \textbf{S1} & \textbf{Evid.} \\
 	\midrule
 	\endfirsthead
 	\toprule
-	\textbf{ID} & \textbf{Causa, efecto y corrección} & \textbf{S0} & \textbf{S1} & \textbf{Evid.}\\
+	\textbf{ID} & \textbf{Causa, efecto y corrección}                                                                                                                          & \textbf{S0} & \textbf{S1} & \textbf{Evid.} \\
 	\midrule
 	\endhead
-	S-01 & Cabeceras de IP falsas eluden cuotas. Tomcat determina la dirección del cliente mediante la cadena de proxies de confianza. & $(4,4);16$ & $(1,4);4$ & E-J\\
-	S-02 & Páginas y redirecciones permiten acceso a la red interna. Se autoriza el destino público de cada conexión y cada salto. & $(4,5);20$ & $(2,5);10$ & E-S\\
-	S-03 & El navegador abre conexiones privadas desde páginas externas. Un proxy valida y fija las IP; se bloquean vías de salida que lo evitan. & $(4,5);20$ & $(2,5);10$ & E-S, E-N\\
-	S-04 & Cuerpos HTML y metadatos excesivos agotan memoria. Se leen en streaming con un presupuesto de bytes. & $(4,4);16$ & $(1,4);4$ & E-S\\
-	S-05 & Los reintentos escriben sin descontar reserva y saturan disco. El consumo se autoriza antes de escribir y solo se devuelve tras borrar. & $(4,5);20$ & $(2,5);10$ & E-J\\
-	S-06 & Un cuerpo de descarga bloqueado retiene capacidad. Un plazo total cierra la lectura y devuelve un error de tiempo agotado. & $(4,4);16$ & $(1,4);4$ & E-J\\
-	S-07 & Metadatos exportados se ejecutan como fórmulas CSV. Los campos peligrosos se marcan como texto antes del escape. & $(3,4);12$ & $(1,4);4$ & E-J\\
-	S-08 & Los enlaces tar afectan a archivos externos. Los enlaces duros solo copian miembros regulares internos y se valida el grafo final. & $(3,5);15$ & $(1,5);5$ & E-L\\
-	S-09 & Permisos escribibles permiten alterar una instalación de sistema. Se normalizan archivos y directorios, incluidos padres implícitos. & $(3,5);15$ & $(1,5);5$ & E-L\\
-	S-10 & Las cabeceras tar consumen recursos antes de los límites. Se acotan metadatos y miembros desde la primera cabecera. & $(3,4);12$ & $(1,4);4$ & E-L\\
-	S-11 & Una nueva resolución DNS evade la validación previa. La conexión utiliza la IP numérica aprobada y conserva la verificación TLS del origen. & $(3,5);15$ & $(2,5);10$ & E-S\\
-	S-12 & Texto largo provoca coste cuadrático al buscar instaladores. La expresión relativa exige el comienzo de un token. & $(4,3);12$ & $(1,3);3$ & E-S\\
-	S-13 & Un token cifrado se reutiliza para otro destinatario. El sobre \ruta{enc:v2} vincula destinatario y finalidad mediante datos autenticados. & $(2,5);10$ & $(1,5);5$ & E-J\\
-	S-14 & Un salto HTTP pierde su marca insegura al terminar en HTTPS. Se conserva la procedencia de toda la navegación. & $(3,4);12$ & $(1,4);4$ & E-S\\
-	S-15 & Un enlace cambia automáticamente la cuenta del navegador. El token se retira de la URL y solo se consume tras confirmación explícita. & $(3,4);12$ & $(1,4);4$ & E-W\\
-	S-16 & Trabajos privados permanecen visibles al cambiar de cuenta. Estado, continuaciones y entrega se vinculan al ámbito de la sesión. & $(3,4);12$ & $(1,4);4$ & E-W\\
-	S-17 & Un cierre fallido aparenta retirar una sesión aún válida. La interfaz conserva la cuenta, informa del error y permite reintentar. & $(3,4);12$ & $(1,4);4$ & E-W\\
-	S-18 & Nombres Unicode exceden el límite del sistema de archivos y provocan reencolado. Se limita su longitud en bytes UTF-8, reservando el sufijo. & $(3,3);9$ & $(1,3);3$ & E-J\\
-	S-19 & Consultas URL anidadas agotan pila o CPU. Se recorren de forma iterativa con límites de profundidad, caracteres, nodos y campos. & $(4,3);12$ & $(1,3);3$ & E-S\\
-	S-20 & Nombres de acceso enormes quedan retenidos en la caché de cuotas. Se guardan huellas de longitud fija, conservando la normalización. & $(4,4);16$ & $(1,4);4$ & E-J\\
-	S-21 & Respuestas lentas evitan el timeout por inactividad del scraper. Un plazo global incluye DNS, saltos y lectura del cuerpo. & $(4,4);16$ & $(1,4);4$ & E-S\\
-	S-22 & La adquisición de Winstall supera el presupuesto antes del límite por ejecución. Se acotan filas, páginas, bytes y plazo; un catálogo incompleto se rechaza. & $(3,4);12$ & $(2,4);8$ & E-S\\
-	S-23 & Respuestas JSON o HTML de Winstall se cargan sin límite. Se aplica lectura acotada con plazo, también al fallback HTML. & $(3,4);12$ & $(1,4);4$ & E-S\\
-	S-24 & Redirecciones del proveedor alcanzan servicios privados. Cada salto pasa por el transporte que autoriza la conexión pública. & $(3,5);15$ & $(2,5);10$ & E-S\\
+	S-01        & Cabeceras de IP falsas eluden cuotas. Tomcat determina la dirección del cliente mediante la cadena de proxies de confianza.                                  & $(4,4);16$  & $(1,4);4$   & E-J            \\
+	S-02        & Páginas y redirecciones permiten acceso a la red interna. Se autoriza el destino público de cada conexión y cada salto.                                      & $(4,5);20$  & $(2,5);10$  & E-S            \\
+	S-03        & El navegador abre conexiones privadas desde páginas externas. Un proxy valida y fija las IP; se bloquean vías de salida que lo evitan.                       & $(4,5);20$  & $(2,5);10$  & E-S, E-N       \\
+	S-04        & Cuerpos HTML y metadatos excesivos agotan memoria. Se leen en streaming con un presupuesto de bytes.                                                         & $(4,4);16$  & $(1,4);4$   & E-S            \\
+	S-05        & Los reintentos escriben sin descontar reserva y saturan disco. El consumo se autoriza antes de escribir y solo se devuelve tras borrar.                      & $(4,5);20$  & $(2,5);10$  & E-J            \\
+	S-06        & Un cuerpo de descarga bloqueado retiene capacidad. Un plazo total cierra la lectura y devuelve un error de tiempo agotado.                                   & $(4,4);16$  & $(1,4);4$   & E-J            \\
+	S-07        & Metadatos exportados se ejecutan como fórmulas CSV. Los campos peligrosos se marcan como texto antes del escape.                                             & $(3,4);12$  & $(1,4);4$   & E-J            \\
+	S-08        & Los enlaces tar afectan a archivos externos. Los enlaces duros solo copian miembros regulares internos y se valida el grafo final.                           & $(3,5);15$  & $(1,5);5$   & E-L            \\
+	S-09        & Permisos escribibles permiten alterar una instalación de sistema. Se normalizan archivos y directorios, incluidos padres implícitos.                         & $(3,5);15$  & $(1,5);5$   & E-L            \\
+	S-10        & Las cabeceras tar consumen recursos antes de los límites. Se acotan metadatos y miembros desde la primera cabecera.                                          & $(3,4);12$  & $(1,4);4$   & E-L            \\
+	S-11        & Una nueva resolución DNS evade la validación previa. La conexión utiliza la IP numérica aprobada y conserva la verificación TLS del origen.                  & $(3,5);15$  & $(2,5);10$  & E-S            \\
+	S-12        & Texto largo provoca coste cuadrático al buscar instaladores. La expresión relativa exige el comienzo de un token.                                            & $(4,3);12$  & $(1,3);3$   & E-S            \\
+	S-13        & Un token cifrado se reutiliza para otro destinatario. El sobre \ruta{enc:v2} vincula destinatario y finalidad mediante datos autenticados.                   & $(2,5);10$  & $(1,5);5$   & E-J            \\
+	S-14        & Un salto HTTP pierde su marca insegura al terminar en HTTPS. Se conserva la procedencia de toda la navegación.                                               & $(3,4);12$  & $(1,4);4$   & E-S            \\
+	S-15        & Un enlace cambia automáticamente la cuenta del navegador. El token se retira de la URL y solo se consume tras confirmación explícita.                        & $(3,4);12$  & $(1,4);4$   & E-W            \\
+	S-16        & Trabajos privados permanecen visibles al cambiar de cuenta. Estado, continuaciones y entrega se vinculan al ámbito de la sesión.                             & $(3,4);12$  & $(1,4);4$   & E-W            \\
+	S-17        & Un cierre fallido aparenta retirar una sesión aún válida. La interfaz conserva la cuenta, informa del error y permite reintentar.                            & $(3,4);12$  & $(1,4);4$   & E-W            \\
+	S-18        & Nombres Unicode exceden el límite del sistema de archivos y provocan reencolado. Se limita su longitud en bytes UTF-8, reservando el sufijo.                 & $(3,3);9$   & $(1,3);3$   & E-J            \\
+	S-19        & Consultas URL anidadas agotan pila o CPU. Se recorren de forma iterativa con límites de profundidad, caracteres, nodos y campos.                             & $(4,3);12$  & $(1,3);3$   & E-S            \\
+	S-20        & Nombres de acceso enormes quedan retenidos en la caché de cuotas. Se guardan huellas de longitud fija, conservando la normalización.                         & $(4,4);16$  & $(1,4);4$   & E-J            \\
+	S-21        & Respuestas lentas evitan el timeout por inactividad del scraper. Un plazo global incluye DNS, saltos y lectura del cuerpo.                                   & $(4,4);16$  & $(1,4);4$   & E-S            \\
+	S-22        & La adquisición de Winstall supera el presupuesto antes del límite por ejecución. Se acotan filas, páginas, bytes y plazo; un catálogo incompleto se rechaza. & $(3,4);12$  & $(2,4);8$   & E-S            \\
+	S-23        & Respuestas JSON o HTML de Winstall se cargan sin límite. Se aplica lectura acotada con plazo, también al fallback HTML.                                      & $(3,4);12$  & $(1,4);4$   & E-S            \\
+	S-24        & Redirecciones del proveedor alcanzan servicios privados. Cada salto pasa por el transporte que autoriza la conexión pública.                                 & $(3,5);15$  & $(2,5);10$  & E-S            \\
 	\bottomrule
 \end{longtable}
 \endgroup
@@ -278,13 +278,13 @@ La tabla~\ref{tabla:riesgos-seguridad-s0-s1} detalla los valores de (P, I) y su 
 	\centering\small
 	\begin{tabularx}{\textwidth}{@{}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}X@{}}
 		\toprule
-		\textbf{Código} & \textbf{Ámbito} & \textbf{Evidencia ejecutada sobre S1}\\
+		\textbf{Código} & \textbf{Ámbito}  & \textbf{Evidencia ejecutada sobre S1}                                                                                                                                                                                                                    \\
 		\midrule
-		E-J & Java & 460 pruebas superadas: contratos 5, Core 282, worker 113, notificaciones 45 y traducciones 15. Verificación Maven en UTC con JaCoCo, SpotBugs y análisis de dependencias. Incluye cuotas, reservas, cuerpo HTTP bloqueado, CSV y contexto criptográfico.\\
-		E-S & Scraper & 395 pruebas superadas, incluidas las de MySQL real; cobertura del 70,88\,\%. Regresiones de transporte público, DNS, límites de lectura y tiempo, parsing y Winstall; Ruff y mypy correctos.\\
-		E-W & Interfaz & 289 pruebas superadas en 42 archivos; lint, tipos y construcción correctos. Se comprueban confirmación del enlace, sesión inicial diferida, cambio de cuenta, entrega cancelada y reintento de cierre.\\
-		E-L & Instalador Linux & 27 casos unittest: 25 superados y 2 omitidos por requerir Arch/RPM; además, 3 Bats superados y comprobación de ShellCheck/Bash. Los 5 casos tar pasan tanto en Python 3.10 como en 3.14; estas repeticiones no se suman como casos nuevos.\\
-		E-N & Navegador real & Chromium descubre el instalador público de prueba y registra cero conexiones al servidor privado al probar HTTP, TLS, redirecciones, fetch, ventanas emergentes y WebSocket, en un contenedor aislado.\\
+		E-J             & Java             & 460 pruebas superadas: contratos 5, Core 282, worker 113, notificaciones 45 y traducciones 15. Verificación Maven en UTC con JaCoCo, SpotBugs y análisis de dependencias. Incluye cuotas, reservas, cuerpo HTTP bloqueado, CSV y contexto criptográfico. \\
+		E-S             & Scraper          & 395 pruebas superadas, incluidas las de MySQL real; cobertura del 70,88\,\%. Regresiones de transporte público, DNS, límites de lectura y tiempo, parsing y Winstall; Ruff y mypy correctos.                                                             \\
+		E-W             & Interfaz         & 289 pruebas superadas en 42 archivos; lint, tipos y construcción correctos. Se comprueban confirmación del enlace, sesión inicial diferida, cambio de cuenta, entrega cancelada y reintento de cierre.                                                   \\
+		E-L             & Instalador Linux & 27 casos unittest: 25 superados y 2 omitidos por requerir Arch/RPM; además, 3 Bats superados y comprobación de ShellCheck/Bash. Los 5 casos tar pasan tanto en Python 3.10 como en 3.14; estas repeticiones no se suman como casos nuevos.               \\
+		E-N             & Navegador real   & Chromium descubre el instalador público de prueba y registra cero conexiones al servidor privado al probar HTTP, TLS, redirecciones, fetch, ventanas emergentes y WebSocket, en un contenedor aislado.                                                   \\
 		\bottomrule
 	\end{tabularx}
 	\caption{Evidencias de las correcciones de seguridad, ejecutadas el 27 de octubre de 2026. Estos recuentos corresponden a S1 y no a las selecciones históricas de C1 y C2.}
@@ -317,28 +317,28 @@ Los desembolsos declarados ascienden a 32 euros. Se pagaron 12 euros por el domi
 Para valorar el escenario central de 320 horas se adopta un salario bruto supuesto de 20 euros/hora, equivalente a 32\,000 euros con 1\,600 horas efectivas anuales. Se supone contratación indefinida, trabajo exclusivo de oficina, bases proporcionales al salario y ausencia de bonificaciones. La cotización empresarial de referencia de 2026 se obtiene de la normativa y de la Seguridad Social~\cite{cotizacion2026,tarifaOficina2026}.
 
 \begin{table}[H]
-\centering\small
-\begin{tabular}{lr}
-\toprule
-\textbf{Concepto empresarial} & \textbf{Tipo supuesto}\\
-\midrule
-Contingencias comunes & 23,60 \%\\
-Desempleo, contrato indefinido & 5,50 \%\\
-FOGASA & 0,20 \%\\
-Formación profesional & 0,60 \%\\
-Mecanismo de Equidad Intergeneracional & 0,75 \%\\
-Accidentes y enfermedades profesionales, oficina & 1,50 \%\\
-\midrule
-\textbf{Total de referencia} & \textbf{32,15 \%}\\
-\bottomrule
-\end{tabular}
-\caption{Tipos empresariales utilizados en el supuesto presupuestario de 2026.}
-\label{tabla:cotizaciones-presupuesto}
+	\centering\small
+	\begin{tabular}{lr}
+		\toprule
+		\textbf{Concepto empresarial}                    & \textbf{Tipo supuesto} \\
+		\midrule
+		Contingencias comunes                            & 23,60 \%               \\
+		Desempleo, contrato indefinido                   & 5,50 \%                \\
+		FOGASA                                           & 0,20 \%                \\
+		Formación profesional                            & 0,60 \%                \\
+		Mecanismo de Equidad Intergeneracional           & 0,75 \%                \\
+		Accidentes y enfermedades profesionales, oficina & 1,50 \%                \\
+		\midrule
+		\textbf{Total de referencia}                     & \textbf{32,15 \%}      \\
+		\bottomrule
+	\end{tabular}
+	\caption{Tipos empresariales utilizados en el supuesto presupuestario de 2026.}
+	\label{tabla:cotizaciones-presupuesto}
 \end{table}
 
-La cuota del trabajador forma parte del salario bruto y no se suma de nuevo como coste empresarial. El supuesto no sustituye un cálculo de nómina: una contratación real debe aplicar bases, topes, actividad y normativa vigentes. Tampoco se da por conocido el tipo aplicable en 2027. El coste horario equivalente utilizado es:
+El coste horario equivalente utilizado es:
 \[
-C_{\mathrm{hora}}=20\,(1+0{,}3215)=26{,}43\ \text{euros/h}.
+	C_{\mathrm{hora}}=20\,(1+0{,}3215)=26{,}43\ \text{euros/h}.
 \]
 
 \subsubsection{Equipo y energía}
@@ -347,29 +347,29 @@ El equipo declarado es un HP Victus Gaming 16-r0037ns: Intel Core i7-13620H, 32 
 
 Se supone amortización lineal en cuatro años, valor residual cero y 1\,600 horas de uso al año. La fracción imputada a 320 horas es:
 \[
-C_{\mathrm{equipo}}=\frac{1\,379}{4\cdot1\,600}\cdot320=68{,}95\ \text{euros}.
+	C_{\mathrm{equipo}}=\frac{1\,379}{4\cdot1\,600}\cdot320=68{,}95\ \text{euros}.
 \]
 
-Como escenario energético, sin medición ni factura, se adoptan 150 W medios y 0,25 euros/kWh. El cálculo es \(0{,}150\cdot320\cdot0{,}25=12{,}00\) euros. Estas hipótesis pueden sustituirse cuando se disponga de datos reales; no describen consumo medido.
+Como escenario energético, sin medición ni factura, se adoptan 150 W medios y 0,25 euros/kWh. El cálculo es \(0{,}150\cdot320\cdot0{,}25=12{,}00\) euros.
 
 \begin{table}[H]
-\centering\small
-\begin{tabularx}{\textwidth}{Xr}
-\toprule
-\textbf{Concepto del escenario central} & \textbf{Importe}\\
-\midrule
-Trabajo equivalente: \(320\cdot20\) & 6\,400,00 €\\
-Cotización empresarial equivalente & 2\,057,60 €\\
-Amortización estimada del equipo & 68,95 €\\
-Energía supuesta & 12,00 €\\
-Dominio & 12,00 €\\
-Créditos de API de OpenAI y DeepSeek & 20,00 €\\
-\midrule
-\textbf{Total equivalente} & \textbf{8\,570,55 €}\\
-\bottomrule
-\end{tabularx}
-\caption{Valoración equivalente de la actividad reconstruida; no es el desembolso del autor.}
-\label{tabla:viabilidad-economica}
+	\centering\small
+	\begin{tabularx}{\textwidth}{Xr}
+		\toprule
+		\textbf{Concepto del escenario central} & \textbf{Importe}     \\
+		\midrule
+		Trabajo equivalente: \(320\cdot20\)     & 6\,400,00 €          \\
+		Cotización empresarial equivalente      & 2\,057,60 €          \\
+		Amortización estimada del equipo        & 68,95 €              \\
+		Energía supuesta                        & 12,00 €              \\
+		Dominio                                 & 12,00 €              \\
+		Créditos de API de OpenAI y DeepSeek    & 20,00 €              \\
+		\midrule
+		\textbf{Total equivalente}              & \textbf{8\,570,55 €} \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Valoración equivalente de la actividad reconstruida}
+	\label{tabla:viabilidad-economica}
 \end{table}
 
 Con los mismos precios y criterios, los escenarios de 205 y 410 horas dan 5\,502,01 y 10\,972,02 euros. La variación del esfuerzo explica la mayor parte de la diferencia entre las estimaciones.
